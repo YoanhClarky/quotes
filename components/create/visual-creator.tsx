@@ -45,6 +45,17 @@ const OWN = "__own__";
 
 type TabKey = "content" | "elements" | "background" | "style" | "format";
 
+/** How long the image waits for its fonts before it is drawn with what is already there (then redrawn). */
+const FONT_WAIT_MS = 2500;
+
+const wait = (ms: number) => new Promise<void>((resolve) => window.setTimeout(resolve, ms));
+
+/** What the browser said went wrong, short enough to show under the error and to read out. */
+function describe(error: unknown): string {
+  const text = error instanceof Error ? `${error.name}: ${error.message}` : String(error);
+  return text.length > 200 ? `${text.slice(0, 200)}…` : text;
+}
+
 /** The font stacks the images are drawn with, read from hidden probes so they match the site's CSS exactly. */
 const PROBES: Array<{ key: ProbeKey; className: string }> = [
   { key: "serif", className: "font-poster-serif" },
@@ -155,7 +166,8 @@ export function VisualCreator({
   const [editing, setEditing] = useState(false);
   const [metrics, setMetrics] = useState<Metrics | null>(null);
   const [scale, setScale] = useState(0);
-  const [failed, setFailed] = useState(false);
+  /** Why the image could not be made (the browser's own words), or null while all is well. */
+  const [failure, setFailure] = useState<string | null>(null);
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -201,24 +213,36 @@ export function VisualCreator({
     const spec = makeSpec(state, environment, editing);
 
     let cancelled = false;
+    const paint = () => {
+      const result = drawPoster(canvas, spec);
+      setMetrics({
+        ...result,
+        foreground: spec.foreground,
+        fontFamily: spec.fonts.quote,
+        weight: spec.weight,
+        dir: spec.dir,
+        align: spec.align,
+        alt: `${labels.previewLabel}: ${spec.quote}${spec.credit.author ? ` ${spec.credit.author}` : ""}`,
+      });
+      setFailure(null);
+    };
     (async () => {
       try {
-        // A canvas does not wait for fonts: load them first, or the image would use a fallback face.
-        await loadPosterFonts(spec);
+        // A canvas does not wait for fonts: ask for them first, or the image would use a fallback
+        // face. On a slow phone connection that must not leave the picture blank: after a short
+        // wait it is drawn with what is there, then drawn again once the fonts have arrived.
+        const loading = loadPosterFonts(spec);
+        const inTime = await Promise.race([loading.then(() => true), wait(FONT_WAIT_MS).then(() => false)]);
         if (cancelled) return;
-        const result = drawPoster(canvas, spec);
-        setMetrics({
-          ...result,
-          foreground: spec.foreground,
-          fontFamily: spec.fonts.quote,
-          weight: spec.weight,
-          dir: spec.dir,
-          align: spec.align,
-          alt: `${labels.previewLabel}: ${spec.quote}${spec.credit.author ? ` ${spec.credit.author}` : ""}`,
-        });
-        setFailed(false);
-      } catch {
-        if (!cancelled) setFailed(true);
+        paint();
+        if (!inTime) {
+          await loading;
+          if (!cancelled) paint();
+        }
+      } catch (error) {
+        if (cancelled) return;
+        console.error("Quotes creator: the image could not be drawn", error);
+        setFailure(describe(error));
       }
     })();
     return () => {
@@ -315,13 +339,14 @@ export function VisualCreator({
     try {
       // The canvas may be showing the editing view (no text): draw the finished image before saving it.
       drawPoster(canvas, makeSpec(current, environment, false));
-    } catch {
-      setFailed(true);
+    } catch (error) {
+      console.error("Quotes creator: the image could not be drawn", error);
+      setFailure(describe(error));
       return;
     }
     canvas.toBlob((blob) => {
       if (!blob) {
-        setFailed(true);
+        setFailure("The browser returned no image (the picture may be too large for this device).");
         return;
       }
       const url = URL.createObjectURL(blob);
@@ -466,10 +491,14 @@ export function VisualCreator({
           </button>
         </div>
         <p className="mt-2 text-sm text-muted">{interpolate(labels.sizeNote, { width, height })}</p>
-        {failed ? (
-          <p role="alert" className="mt-2 border border-accent px-3 py-2 text-sm text-accent">
-            {labels.error}
-          </p>
+        {failure ? (
+          <div role="alert" className="mt-2 border border-accent px-3 py-2 text-sm text-accent">
+            <p>{labels.error}</p>
+            {/* The browser's own explanation, in its own language, so a problem on one phone can be reported and found. */}
+            <p dir="ltr" lang="en" className="mt-1 break-words text-xs opacity-80">
+              {failure}
+            </p>
+          </div>
         ) : null}
       </div>
 

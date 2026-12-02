@@ -56,13 +56,24 @@ export interface PosterResult {
   lines: number;
 }
 
-/** Makes sure the fonts a poster uses are loaded before it is drawn: a canvas never waits for them. */
-export async function loadPosterFonts(spec: Pick<PosterSpec, "fonts" | "weight" | "quote" | "credit" | "brand">): Promise<void> {
+/**
+ * Asks the browser to load the fonts a poster uses: a canvas never waits for them by itself.
+ *
+ * This never rejects and never throws. Loading a font is an improvement, not a requirement: a
+ * browser may refuse the request (some phones reject a font list they cannot parse), the network may
+ * be slow or offline, or `document.fonts` may be missing. In every one of those cases the canvas
+ * simply draws with the next face of the stack, and the image still gets made.
+ */
+export function loadPosterFonts(spec: Pick<PosterSpec, "fonts" | "weight" | "quote" | "credit" | "brand">): Promise<void> {
   const small = [spec.credit.author, spec.credit.source, spec.brand].filter(Boolean).join(" ");
-  await Promise.all([
-    document.fonts.load(`${spec.weight} 64px ${spec.fonts.quote}`, spec.quote),
-    document.fonts.load(`600 32px ${spec.fonts.ui}`, small || "Aa"),
-  ]);
+  const ask = async (font: string, text: string): Promise<void> => {
+    try {
+      await document.fonts.load(font, text);
+    } catch {
+      // Not fatal, see above.
+    }
+  };
+  return Promise.all([ask(`${spec.weight} 64px ${spec.fonts.quote}`, spec.quote), ask(`600 32px ${spec.fonts.ui}`, small || "Aa")]).then(() => undefined);
 }
 
 /** The average luminance (0 to 1) of an image, from a small copy of it: enough to choose a readable text colour. */
