@@ -1,4 +1,5 @@
 import type { Locale } from "./i18n/config.ts";
+import { isKnownAuthorSlug } from "./quotes/authors.ts";
 import { QUOTE_THEMES, type QuoteTheme } from "./quotes/types.ts";
 
 /**
@@ -29,24 +30,37 @@ export function absoluteUrl(path: string): string {
 /**
  * The pages a language has, as the path that follows its prefix: "" is the home page. Add a page
  * here and the abuse guard, the sitemap and the language menu all know about it. There is one page
- * per topic (`/topics/mind`), so adding a topic to QUOTE_THEMES adds its page.
+ * per topic (`/topics/mind`), so adding a topic to QUOTE_THEMES adds its page. Author pages
+ * (`/authors/seneca`) come from the authors the site knows (see `isKnownAuthorSlug`), not from this
+ * list: there can be many of them.
  */
-export type PagePath = "" | "/create" | "/topics" | `/topics/${QuoteTheme}`;
+export type PagePath = "" | "/create" | "/topics" | `/topics/${QuoteTheme}` | "/authors" | `/authors/${string}`;
 
+/** The pages every language has, whatever the library holds. */
 export const PAGE_PATHS: readonly PagePath[] = [
   "",
   "/create",
   "/topics",
   ...QUOTE_THEMES.map((theme): PagePath => `/topics/${theme}`),
+  "/authors",
 ];
 
+const AUTHOR_PREFIX = "/authors/";
+
 export function isPagePath(value: unknown): value is PagePath {
-  return typeof value === "string" && (PAGE_PATHS as readonly string[]).includes(value);
+  if (typeof value !== "string") return false;
+  if ((PAGE_PATHS as readonly string[]).includes(value)) return true;
+  return value.startsWith(AUTHOR_PREFIX) && isKnownAuthorSlug(value.slice(AUTHOR_PREFIX.length));
 }
 
 /** The page of one topic. */
 export function topicPath(theme: QuoteTheme): PagePath {
   return `/topics/${theme}`;
+}
+
+/** The page of one author, by slug. Only an address for a known slug is ever served (see isPagePath). */
+export function authorPath(slug: string): PagePath {
+  return `${AUTHOR_PREFIX}${slug}`;
 }
 
 /** Request header the proxy sets so the layout knows which page it is for (the language menu stays on it). */

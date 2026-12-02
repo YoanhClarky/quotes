@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import { DemoNote } from "@/components/quote/demo-note";
 import { QuoteBlock } from "@/components/quote/quote-block";
 import { ArrowIcon } from "@/components/site/icons";
 import { TopicIcon } from "@/components/topics/topic-icon";
@@ -56,12 +57,7 @@ export default async function TopicPage({ params }: PageProps<"/[lang]/topics/[t
         <p className="mt-3 max-w-2xl text-pretty text-lg leading-snug text-muted sm:mt-5 sm:text-xl sm:leading-relaxed">
           {topics.descriptions[theme]}
         </p>
-        {quotes.some((quote) => quote.isDemo) ? (
-          <p className="mt-5 flex max-w-2xl flex-wrap items-center gap-x-3 gap-y-2 text-base text-muted">
-            <span className="badge">{demo.badge}</span>
-            <span className="min-w-0">{topics.demoNotice}</span>
-          </p>
-        ) : null}
+        {quotes.some((quote) => quote.isDemo) ? <DemoNote badge={demo.badge}>{topics.demoNotice}</DemoNote> : null}
 
         {views.length > 0 ? (
           // A single column of quotes between hairlines: it reads like a list whatever the count.

@@ -149,6 +149,20 @@ export const zh: Messages = {
     themeMetaTitle: "{topic}：按主题浏览的名言",
     themeMetaDescription: "{topic}：用你的语言阅读名言，并把它们变成图片。{description}",
   },
+  authors: {
+    metaTitle: "作者：按作者浏览名言",
+    metaDescription:
+      "按作者浏览名言，用你的语言阅读，并把喜欢的变成图片。名言库正在筹备中，目前每位作者只有演示名言。",
+    title: "作者",
+    lead: "按说出或写下名言的人来浏览。",
+    listLabel: "全部作者",
+    note: "名言库发布首批名言后，将有更多作者加入。",
+    demoNotice: "名言库开放之前，每位作者只有演示名言，它们不是真正的名言库。",
+    back: "全部作者",
+    empty: "这位作者暂无名言。",
+    authorMetaTitle: "{author}：名言与语录",
+    authorMetaDescription: "{author}：用你的语言阅读名言，并把它们变成图片。{description}",
+  },
   footer: {
     tagline: "来自世界各地的名言，很快可做成图片分享。",
     exploreTitle: "探索",
@@ -157,6 +171,7 @@ export const zh: Messages = {
       customize: "自定义",
       create: "制作图片",
       topics: "主题",
+      authors: "作者",
     },
     legalTitle: "法律信息",
     legal: {

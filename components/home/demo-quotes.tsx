@@ -19,13 +19,19 @@ export function DemoQuotes({ views, locale, messages }: { views: QuoteView[]; lo
           <span className="badge">{demo.badge}</span>
         </div>
         <p className="mt-4 max-w-2xl text-lg text-muted">{demo.notice}</p>
-        <a
-          href={localePath(locale, "/topics")}
-          className="mt-4 inline-flex min-h-11 items-center gap-2 font-medium text-fg underline-offset-4 hover:text-accent hover:underline"
-        >
-          {messages.header.nav.topics}
-          <ArrowIcon width={18} height={18} className="rtl:-scale-x-100" />
-        </a>
+        <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-1">
+          {([["/topics", messages.header.nav.topics], ["/authors", messages.header.nav.authors]] as const).map(([page, label]) => (
+            <li key={page}>
+              <a
+                href={localePath(locale, page)}
+                className="inline-flex min-h-11 items-center gap-2 font-medium text-fg underline-offset-4 hover:text-accent hover:underline"
+              >
+                {label}
+                <ArrowIcon width={18} height={18} className="rtl:-scale-x-100" />
+              </a>
+            </li>
+          ))}
+        </ul>
 
         {/* The one-pixel gap shows the line colour through: hairlines between the quotes, no cards. */}
         <div className="mt-12 grid gap-px border border-line bg-line md:grid-cols-2">

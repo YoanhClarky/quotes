@@ -70,13 +70,13 @@ describe("static security headers", () => {
 
 describe("known paths", () => {
   it("recognises what the site serves", () => {
-    for (const path of ["/", "/fr", "/en", "/zh", "/robots.txt", "/sitemap.xml", "/opengraph-image", "/icon.svg", "/favicon.ico", "/api/quotes", "/api/quotes/q_4h8w2nzk6e", "/_next/image", "/en/create", "/zh/create", "/ar/create", "/en/topics", "/ar/topics", "/en/topics/mind", "/zh/topics/ethics"]) {
+    for (const path of ["/", "/fr", "/en", "/zh", "/robots.txt", "/sitemap.xml", "/opengraph-image", "/icon.svg", "/favicon.ico", "/api/quotes", "/api/quotes/q_4h8w2nzk6e", "/_next/image", "/en/create", "/zh/create", "/ar/create", "/en/topics", "/ar/topics", "/en/topics/mind", "/zh/topics/ethics", "/en/authors", "/ar/authors", "/en/authors/seneca", "/zh/authors/confucius"]) {
       assert.ok(isKnownPath(path), path);
     }
   });
 
   it("does not recognise what scanners ask for", () => {
-    for (const path of ["/wp-login.php", "/.env", "/admin", "/xmlrpc.php", "/fr/nope", "/api/admin", "/FR", "/..%2f", "/.git/config", "/phpmyadmin/", "/en/create/x", "/xx/create", "/en/Create", "/en/admin", "/create", "/en/create/../x", "/topics", "/en/topics/nope", "/en/topics/Mind", "/en/topics/mind/x", "/xx/topics", "/en/topics/..", "/en/topics/%6dind"]) {
+    for (const path of ["/wp-login.php", "/.env", "/admin", "/xmlrpc.php", "/fr/nope", "/api/admin", "/FR", "/..%2f", "/.git/config", "/phpmyadmin/", "/en/create/x", "/xx/create", "/en/Create", "/en/admin", "/create", "/en/create/../x", "/topics", "/en/topics/nope", "/en/topics/Mind", "/en/topics/mind/x", "/xx/topics", "/en/topics/..", "/en/topics/%6dind", "/authors", "/en/authors/nobody", "/en/authors/Seneca", "/en/authors/SENECA", "/en/authors/seneca/x", "/en/authors/%73eneca", "/en/authors/..", "/en/authors/constructor", "/en/authors/__proto__", "/xx/authors/seneca"]) {
       assert.ok(!isKnownPath(path), path);
     }
   });
@@ -85,9 +85,11 @@ describe("known paths", () => {
     assert.equal(pageOfPath("/fr/create"), "/create");
     assert.equal(pageOfPath("/fr/topics"), "/topics");
     assert.equal(pageOfPath("/ar/topics/ethics"), "/topics/ethics");
+    assert.equal(pageOfPath("/fr/authors"), "/authors");
+    assert.equal(pageOfPath("/fr/authors/seneca"), "/authors/seneca");
     assert.equal(pageOfPath("/fr"), "");
     assert.equal(pageOfPath("/"), "");
-    for (const other of ["/create", "/xx/create", "/fr/create/x", "/fr/admin", "/fr/CREATE", "/api/quotes", "/fr/create%2f", "/fr/topics/nope", "/topics/mind", "/fr/topics/mind/x"]) {
+    for (const other of ["/create", "/xx/create", "/fr/create/x", "/fr/admin", "/fr/CREATE", "/api/quotes", "/fr/create%2f", "/fr/topics/nope", "/topics/mind", "/fr/topics/mind/x", "/fr/authors/nobody", "/authors/seneca", "/fr/authors/seneca/x"]) {
       assert.equal(pageOfPath(other), "", other);
     }
   });

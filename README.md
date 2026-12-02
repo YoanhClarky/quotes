@@ -50,11 +50,11 @@ An unknown address answers a real 404 (not 200), in the page's language (the vis
 
 ## Quotes
 
-`lib/quotes/types.ts` holds the shape the future library will have: original text, author, topic, original language, translations, source, date added, publication status, and a `demo` flag. Ids are random and opaque (`q_4h8w2nzk6e`), never a counter, so they cannot be enumerated.
+`lib/quotes/types.ts` holds the shape the future library will have: original text, author (an `Author`: a readable slug, name, years and one sentence, each in the site's languages), topic, original language, translations, source, date added, publication status, and a `demo` flag. Ids are random and opaque (`q_4h8w2nzk6e`), never a counter, so they cannot be enumerated.
 
 There are exactly two quotes, both ancient and well attributed (Seneca, Confucius), flagged `isDemo`. They are shown with a "Demo content" label, kept out of structured data, and marked `data-nosnippet` so search engines do not quote them.
 
-**Moving to PostgreSQL:** all reads go through the two methods of `QuoteRepository` (`lib/quotes/repository.ts`). Write another object with `list` and `findById`, return it from `getQuoteRepository()`, and no page, route or component changes.
+**Moving to PostgreSQL:** all reads go through the four methods of `QuoteRepository` (`lib/quotes/repository.ts`): `list` (by topic or author), `findById`, `authors` and `findAuthor`. Write another object with them, return it from `getQuoteRepository()`, and no page, route or component changes. The one other place to change is `isKnownAuthorSlug` (`lib/quotes/authors.ts`): it is synchronous because the proxy's address check is, and with a database it becomes a lookup the proxy awaits.
 
 ## Topics
 
@@ -65,6 +65,17 @@ There are exactly two quotes, both ancient and well attributed (Seneca, Confuciu
 - **Not indexed until it is worth indexing.** A page that only holds demo quotes is thin, so the topics pages carry `noindex, follow` and stay out of the sitemap while every quote in them is a demo one (`holdsRealQuotes` in `lib/quotes/topics.ts`). The first real quote switches it on by itself, for its topic and for the list. Structured data is a `BreadcrumbList` of names and addresses only.
 - **From a quote to an image.** Each quote block has "Create a visual from this quote": `/<lang>/create?quote=<id>` opens the creator on it. The id is checked against the id pattern and against the quotes the creator knows, and anything else is ignored. The canonical address stays `/<lang>/create`.
 - **No paging yet.** A topic page shows up to `TOPIC_PAGE_SIZE` (50) quotes. When a topic outgrows it, add `?page=` the way the API does (capped) instead of raising the number.
+
+## Authors
+
+`/<lang>/authors` lists the authors (alphabetical by their name in the page's language), `/<lang>/authors/<slug>` (`/en/authors/seneca`) shows who they were and their quotes. It works like Topics, and the two share the same rules:
+
+- **The slug is readable** (`seneca`, `confucius`: lowercase words, hyphens, 60 characters at most, `AUTHOR_SLUG_PATTERN`). Unlike a quote id it is meant to be seen in an address and shared. Quote ids stay random.
+- **An author is a registry entry, not a copy.** The quotes of an author point to the same `Author` object (`DEMO_AUTHORS` in `lib/quotes/data.ts`), which holds the name, the years and one sentence in all 8 languages. The years are a phrase written per language ("c. 4 BC to AD 65", "vers 4 av. J.-C. à 65 apr. J.-C."), because eras are written differently everywhere. The facts and their translations were written for the demo: have them checked with the rest of the interface.
+- **Unknown authors are a real 404**, like unknown topics: `isPagePath` accepts `/authors/<slug>` only for a registered slug (exactly: other case, a trailing path or encoded characters are refused), the proxy rewrites everything else to the 404 page, and each one counts as a probe. The authors page lists only authors with a published quote; an author with none has an empty page at their own address.
+- **Not indexed until it is worth indexing**, the same rule as topics (`holdsRealQuotes`): `noindex, follow` and out of the sitemap while every quote is a demo one, on by itself with the first real quote.
+- **Links.** The name of the author on every quote leads to their page (not on their own page), the header, the footer and the home page lead to the list, and the creator is one tap from each quote.
+- **API.** A quote now carries `author.slug` next to the name (additive). There is no author filter in the API yet.
 
 ## Visual creator
 
@@ -121,9 +132,9 @@ There is no `strict-dynamic`, so a same-origin script that Cloudflare adds at th
 - Title and description are specific to each language (a test fails if two languages share one or if one is too long).
 - `canonical` points to the page's own language, never to English. `hreflang` lists all 8 languages (`zh-Hans` for Chinese) plus `x-default` (English), in the page and in the sitemap.
 - Open Graph (`og:locale` and its alternates) and Twitter cards, with one share image for every language. It carries no translated text on purpose: the image generator only ships a Latin font.
-- `sitemap.xml`: the 8 language homes and the 8 creator pages, with their alternates, no `lastmod` (a date that changes on every build tells crawlers nothing). `/` is not listed, it redirects. The topics pages join it, and lose their `noindex`, once they hold a real quote (see Topics).
+- `sitemap.xml`: the 8 language homes and the 8 creator pages, with their alternates, no `lastmod` (a date that changes on every build tells crawlers nothing). `/` is not listed, it redirects. The topic and author pages join it, and lose their `noindex`, once they hold a real quote (see Topics and Authors).
 - JSON-LD `WebSite`, with no search action (search is not connected) and nothing about the demo quotes.
-- The home pages and the creator are indexed. The topics pages are not until they hold a real quote, and no thin or demo page is published.
+- The home pages and the creator are indexed. The topic and author pages are not until they hold a real quote, and no thin or demo page is published.
 - Images: none to optimize. The visuals are SVG and CSS. The fonts are the only sizeable download (see Design).
 
 ## Google Analytics
@@ -198,14 +209,15 @@ components/create/          The visual creator: state and canvas, tabs and contr
 components/topics/          The icon of each topic
 app/[lang]/create/          The creator page (server component: texts and quotes)
 app/[lang]/topics/          The topics list and one page per topic
+app/[lang]/authors/         The authors list and one page per author
 lib/i18n/                   Languages, negotiation, typography, dictionaries
-lib/quotes/                 Quote shape, demo data, repository (the PostgreSQL seam), topics
+lib/quotes/                 Quote and author shape, demo data, repository (the PostgreSQL seam), topics, authors
 lib/visual/                 The creator's logic: formats, line breaking, options, the pure image spec, the canvas drawing
 lib/security/               Client address, rate limit, abuse score, log, validation, CSP, Turnstile
 lib/{seo,site,analytics,theme}.ts
 ```
 
-Logic lives in `lib/` as plain TypeScript with unit tests (218), and `proxy.ts` only wires it together.
+Logic lives in `lib/` as plain TypeScript with unit tests (233), and `proxy.ts` only wires it together.
 
 ## Things worth knowing
 

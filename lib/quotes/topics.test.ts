@@ -19,6 +19,12 @@ function repositoryOf(quotes: Quote[]): QuoteRepository & { asked: Array<{ theme
     async findById(id) {
       return quotes.find((quote) => quote.id === id) ?? null;
     },
+    async authors() {
+      return [];
+    },
+    async findAuthor() {
+      return null;
+    },
   };
 }
 

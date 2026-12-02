@@ -4,7 +4,8 @@ import { describe, it } from "node:test";
 import { LOCALES, type Locale } from "./config.ts";
 import { interpolate } from "./format.ts";
 import { getMessages } from "./messages.ts";
-import { QUOTE_THEMES } from "../quotes/types.ts";
+import { DEMO_AUTHORS } from "../quotes/data.ts";
+import { QUOTE_THEMES, pickLocalized } from "../quotes/types.ts";
 
 type Tree = { [key: string]: string | Tree };
 
@@ -101,7 +102,7 @@ describe("dictionaries", async () => {
   it("keeps every page title and description within what a search result shows", async () => {
     for (const locale of LOCALES) {
       const messages = await load(locale);
-      for (const [title, description] of [["meta.title", "meta.description"], ["create.metaTitle", "create.metaDescription"], ["topics.metaTitle", "topics.metaDescription"]]) {
+      for (const [title, description] of [["meta.title", "meta.description"], ["create.metaTitle", "create.metaDescription"], ["topics.metaTitle", "topics.metaDescription"], ["authors.metaTitle", "authors.metaDescription"]]) {
         assert.ok(messages[title].length <= 60, `${locale} ${title} is ${messages[title].length} characters`);
         assert.ok(messages[description].length <= 175, `${locale} ${description} is ${messages[description].length} characters`);
         if (locale === "zh") continue; // a Chinese character carries much more than a Latin one
@@ -115,11 +116,11 @@ describe("dictionaries", async () => {
     const descriptions = new Set<string>();
     for (const locale of LOCALES) {
       const messages = await load(locale);
-      for (const key of ["meta.title", "create.metaTitle", "topics.metaTitle"]) titles.add(messages[key]);
-      for (const key of ["meta.description", "create.metaDescription", "topics.metaDescription"]) descriptions.add(messages[key]);
+      for (const key of ["meta.title", "create.metaTitle", "topics.metaTitle", "authors.metaTitle"]) titles.add(messages[key]);
+      for (const key of ["meta.description", "create.metaDescription", "topics.metaDescription", "authors.metaDescription"]) descriptions.add(messages[key]);
     }
-    assert.equal(titles.size, LOCALES.length * 3);
-    assert.equal(descriptions.size, LOCALES.length * 3);
+    assert.equal(titles.size, LOCALES.length * 4);
+    assert.equal(descriptions.size, LOCALES.length * 4);
   });
 
   it("describes every quote topic in one line, in every language", async () => {
@@ -155,6 +156,32 @@ describe("dictionaries", async () => {
       }
     }
     assert.equal(titles.size, LOCALES.length * QUOTE_THEMES.length);
+  });
+
+  it("gives each author page a title and a description that fit a search result, whoever the author", async () => {
+    for (const locale of LOCALES) {
+      const messages = await load(locale);
+      for (const author of DEMO_AUTHORS) {
+        const values = { author: pickLocalized(author.name, locale), description: pickLocalized(author.description, locale) };
+        const title = interpolate(messages["authors.authorMetaTitle"], values);
+        const description = interpolate(messages["authors.authorMetaDescription"], values);
+        assert.ok(title.length <= 60, `${locale} ${author.slug} title is ${title.length} characters: ${title}`);
+        assert.ok(description.length <= 175, `${locale} ${author.slug} description is ${description.length} characters`);
+        if (locale !== "zh") assert.ok(description.length >= 70, `${locale} ${author.slug} description is short (${description.length})`);
+      }
+    }
+  });
+
+  it("gives every author page its own title, so no two look like duplicates", async () => {
+    const titles = new Set<string>();
+    for (const locale of LOCALES) {
+      const messages = await load(locale);
+      for (const author of DEMO_AUTHORS) {
+        titles.add(interpolate(messages["authors.authorMetaTitle"], { author: pickLocalized(author.name, locale), description: "" }));
+      }
+    }
+    // "Seneca" is written the same in English and German: the same title in two languages is not a duplicate on one page.
+    assert.ok(titles.size >= LOCALES.length * DEMO_AUTHORS.length - 2, `${titles.size} different titles`);
   });
 
   it("follows French typography: a no-break space before ? ! : ; and never a plain space", async () => {

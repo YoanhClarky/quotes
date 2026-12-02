@@ -150,6 +150,20 @@ export const de: Messages = {
     themeMetaTitle: "{topic}: Zitate nach Thema",
     themeMetaDescription: "{topic}: Zitate zum Lesen in Ihrer Sprache und zum Verwandeln in Bilder. {description}",
   },
+  authors: {
+    metaTitle: "Autoren: Zitate nach Autor entdecken",
+    metaDescription:
+      "Entdecken Sie Zitate nach Autor, in Ihrer Sprache, und verwandeln Sie Ihre liebsten in Bilder. Die Bibliothek entsteht noch: Vorerst hat jeder Autor nur Demo-Zitate.",
+    title: "Autoren",
+    lead: "Stöbern Sie in Zitaten nach denen, die sie gesagt oder geschrieben haben.",
+    listLabel: "Alle Autoren",
+    note: "Weitere Autoren folgen mit den ersten veröffentlichten Zitaten.",
+    demoNotice: "Solange die Bibliothek nicht geöffnet ist, hat ein Autor nur die Demo-Zitate. Sie sind nicht die echte Sammlung.",
+    back: "Alle Autoren",
+    empty: "Von diesem Autor gibt es noch kein Zitat.",
+    authorMetaTitle: "{author}: Zitate und Sprüche",
+    authorMetaDescription: "{author}: Zitate zum Lesen in Ihrer Sprache und zum Verwandeln in Bilder. {description}",
+  },
   footer: {
     tagline: "Zitate aus der ganzen Welt, bald als Bilder zum Teilen bereit.",
     exploreTitle: "Entdecken",
@@ -158,6 +172,7 @@ export const de: Messages = {
       customize: "Anpassung",
       create: "Bild erstellen",
       topics: "Themen",
+      authors: "Autoren",
     },
     legalTitle: "Rechtliches",
     legal: {

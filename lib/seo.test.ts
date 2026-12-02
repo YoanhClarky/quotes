@@ -3,9 +3,10 @@ import { describe, it } from "node:test";
 
 import { LOCALES, LOCALE_INFO } from "./i18n/config.ts";
 import { getMessages } from "./i18n/messages.ts";
-import { QUOTE_THEMES } from "./quotes/types.ts";
-import { OG_HEIGHT, OG_IMAGE_PATH, OG_WIDTH, alternatePaths, alternateUrls, createMetadata, creatorJsonLd, homeMetadata, topicMetadata, topicsBreadcrumbJsonLd, topicsMetadata, websiteJsonLd } from "./seo.ts";
-import { DEFAULT_SITE_URL, PAGE_PATHS, SITE, absoluteUrl, isPagePath, localePath, resolveSiteUrl, topicPath } from "./site.ts";
+import { DEMO_AUTHORS } from "./quotes/data.ts";
+import { QUOTE_THEMES, pickLocalized } from "./quotes/types.ts";
+import { OG_HEIGHT, OG_IMAGE_PATH, OG_WIDTH, alternatePaths, alternateUrls, authorMetadata, authorsBreadcrumbJsonLd, authorsMetadata, createMetadata, creatorJsonLd, homeMetadata, topicMetadata, topicsBreadcrumbJsonLd, topicsMetadata, websiteJsonLd } from "./seo.ts";
+import { DEFAULT_SITE_URL, PAGE_PATHS, SITE, absoluteUrl, isPagePath, localePath, resolveSiteUrl, topicPath, authorPath } from "./site.ts";
 
 describe("site address", () => {
   it("defaults to the address that serves the pages, never to a www address", () => {
@@ -85,12 +86,14 @@ describe("structured data", () => {
 
 
 describe("pages", () => {
-  it("lists the home page, the visual creator, the topics and one page per topic, and refuses anything else", () => {
-    assert.deepEqual([...PAGE_PATHS], ["", "/create", "/topics", ...QUOTE_THEMES.map((theme) => `/topics/${theme}`)]);
-    assert.ok(isPagePath("") && isPagePath("/create") && isPagePath("/topics") && isPagePath("/topics/mind"));
-    for (const bad of ["/", "create", "/Create", "/admin", "/create/", "/topics/", "/topics/nope", "/topics/Mind", "/topics/mind/x", null, undefined, 3]) {
+  it("lists the home page, the visual creator, the topics, one page per topic and the authors, and refuses anything else", () => {
+    assert.deepEqual([...PAGE_PATHS], ["", "/create", "/topics", ...QUOTE_THEMES.map((theme) => `/topics/${theme}`), "/authors"]);
+    assert.ok(isPagePath("") && isPagePath("/create") && isPagePath("/topics") && isPagePath("/topics/mind") && isPagePath("/authors"));
+    for (const bad of ["/", "create", "/Create", "/admin", "/create/", "/topics/", "/topics/nope", "/topics/Mind", "/topics/mind/x", "/authors/", "/authors/nobody", "/authors/Seneca", "/authors/seneca/x", "/authors/seneca/", null, undefined, 3]) {
       assert.ok(!isPagePath(bad), String(bad));
     }
+    for (const author of DEMO_AUTHORS) assert.ok(isPagePath(authorPath(author.slug)), author.slug);
+    assert.equal(authorPath("seneca"), "/authors/seneca");
     assert.equal(topicPath("mind"), "/topics/mind");
     assert.equal(localePath("fr", topicPath("ethics")), "/fr/topics/ethics");
     assert.equal(localePath("fr", "/create"), "/fr/create");
@@ -177,5 +180,48 @@ describe("topic pages", () => {
     assert.deepEqual(one.itemListElement.map((entry) => entry.position), [1, 2, 3]);
     assert.deepEqual(one.itemListElement.map((entry) => entry.name), ["Quotes", messages.topics.title, messages.themes.ethics]);
     assert.equal(one.itemListElement[2].item, `${SITE.url}/fr/topics/ethics`);
+  });
+});
+
+describe("author pages", () => {
+  it("gives the authors page and every author page complete metadata, each canonical to itself", async () => {
+    for (const locale of LOCALES) {
+      const messages = await getMessages(locale);
+      const list = authorsMetadata(locale, messages, true);
+      assert.deepEqual(list.title, { absolute: messages.authors.metaTitle }, locale);
+      assert.equal(list.alternates?.canonical, `/${locale}/authors`);
+      assert.deepEqual(list.alternates?.languages, alternatePaths("/authors"));
+      assert.equal(list.robots, undefined, "indexable pages carry no robots directive");
+
+      for (const author of DEMO_AUTHORS) {
+        const meta = authorMetadata(locale, messages, author, true);
+        const og = meta.openGraph as Record<string, unknown>;
+        assert.equal(meta.alternates?.canonical, `/${locale}/authors/${author.slug}`);
+        assert.deepEqual(meta.alternates?.languages, alternatePaths(`/authors/${author.slug}`));
+        assert.equal(og.url, `${SITE.url}/${locale}/authors/${author.slug}`);
+        const title = (meta.title as { absolute: string }).absolute;
+        assert.ok(title.includes(pickLocalized(author.name, locale)), `${locale} ${author.slug}: the title names the author`);
+        assert.ok(String(meta.description).includes(pickLocalized(author.description, locale)), `${locale} ${author.slug}: the description says who they were`);
+        assert.ok(!/\{\w+\}/.test(title + String(meta.description)), `${locale} ${author.slug}: no placeholder left`);
+      }
+    }
+  });
+
+  it("asks search engines to leave a page out until it is worth indexing, but lets them follow its links", async () => {
+    const messages = await getMessages("en");
+    for (const meta of [authorsMetadata("en", messages, false), authorMetadata("en", messages, DEMO_AUTHORS[0], false)]) {
+      assert.deepEqual(meta.robots, { index: false, follow: true });
+      assert.ok(meta.alternates?.canonical, "still has its canonical address");
+    }
+  });
+
+  it("describes where an author sits, with names and addresses only", async () => {
+    const messages = await getMessages("de");
+    const list = authorsBreadcrumbJsonLd("de", messages) as { itemListElement: Array<{ item: string }> };
+    assert.deepEqual(list.itemListElement.map((entry) => entry.item), [`${SITE.url}/de`, `${SITE.url}/de/authors`]);
+    const one = authorsBreadcrumbJsonLd("de", messages, DEMO_AUTHORS[1]) as { "@type": string; itemListElement: Array<{ position: number; name: string; item: string }> };
+    assert.equal(one["@type"], "BreadcrumbList");
+    assert.deepEqual(one.itemListElement.map((entry) => entry.name), ["Quotes", messages.authors.title, "Konfuzius"]);
+    assert.equal(one.itemListElement[2].item, `${SITE.url}/de/authors/confucius`);
   });
 });

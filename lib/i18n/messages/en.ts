@@ -156,6 +156,20 @@ export const en = {
     themeMetaTitle: "{topic}: quotes by topic",
     themeMetaDescription: "{topic}: quotes to read in your language and turn into images. {description}",
   },
+  authors: {
+    metaTitle: "Authors: browse quotes by author",
+    metaDescription:
+      "Browse quotes by author, in the language you read, then turn the ones you like into images. The library is being prepared: each author has demo quotes for now.",
+    title: "Authors",
+    lead: "Browse quotes by the people who said or wrote them.",
+    listLabel: "All authors",
+    note: "More authors will join with the first published quotes.",
+    demoNotice: "Until the library opens, an author only has the demo quotes. They are not the real collection.",
+    back: "All authors",
+    empty: "No quote by this author yet.",
+    authorMetaTitle: "{author}: quotes and sayings",
+    authorMetaDescription: "{author}: quotes to read in your language and turn into images. {description}",
+  },
   footer: {
     tagline: "Quotes from around the world, soon ready to share as images.",
     exploreTitle: "Explore",
@@ -164,6 +178,7 @@ export const en = {
       customize: "Customization",
       create: "Create a visual",
       topics: "Topics",
+      authors: "Authors",
     },
     legalTitle: "Legal",
     legal: {

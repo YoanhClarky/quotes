@@ -3,8 +3,9 @@ import type { Metadata } from "next";
 import { LOCALES, LOCALE_INFO, type Locale } from "./i18n/config.ts";
 import { interpolate } from "./i18n/format.ts";
 import type { Messages } from "./i18n/messages.ts";
-import type { QuoteTheme } from "./quotes/types.ts";
-import { SITE, absoluteUrl, localePath, topicPath, type PagePath } from "./site.ts";
+import type { Author, QuoteTheme } from "./quotes/types.ts";
+import { pickLocalized } from "./quotes/types.ts";
+import { SITE, absoluteUrl, authorPath, localePath, topicPath, type PagePath } from "./site.ts";
 
 /** Size of the share image, which `app/opengraph-image.tsx` draws. */
 export const OG_WIDTH = 1200;
@@ -82,21 +83,46 @@ export function topicMetadata(locale: Locale, messages: Messages, theme: QuoteTh
   );
 }
 
-/**
- * Where a topic page sits: Quotes, Topics, then the topic. Only names and addresses, nothing about
- * the quotes themselves, which may be demo content.
- */
-export function topicsBreadcrumbJsonLd(locale: Locale, messages: Messages, theme?: QuoteTheme): Record<string, unknown> {
-  const trail = [
-    { name: SITE.name, path: localePath(locale) },
-    { name: messages.topics.title, path: localePath(locale, "/topics") },
-    ...(theme ? [{ name: messages.themes[theme], path: localePath(locale, topicPath(theme)) }] : []),
-  ];
+/** A trail of pages, as a BreadcrumbList. Only names and addresses, nothing about the quotes, which may be demo content. */
+function breadcrumbJsonLd(locale: Locale, trail: Array<{ name: string; path: string }>): Record<string, unknown> {
+  const items = [{ name: SITE.name, path: localePath(locale) }, ...trail];
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: trail.map((item, index) => ({ "@type": "ListItem", position: index + 1, name: item.name, item: absoluteUrl(item.path) })),
+    itemListElement: items.map((item, index) => ({ "@type": "ListItem", position: index + 1, name: item.name, item: absoluteUrl(item.path) })),
   };
+}
+
+/** Where the topics page, or one topic, sits: Quotes, Topics, then the topic. */
+export function topicsBreadcrumbJsonLd(locale: Locale, messages: Messages, theme?: QuoteTheme): Record<string, unknown> {
+  return breadcrumbJsonLd(locale, [
+    { name: messages.topics.title, path: localePath(locale, "/topics") },
+    ...(theme ? [{ name: messages.themes[theme], path: localePath(locale, topicPath(theme)) }] : []),
+  ]);
+}
+
+/** The authors page. `indexable` is false while the authors only have demo quotes (see holdsRealQuotes). */
+export function authorsMetadata(locale: Locale, messages: Messages, indexable: boolean): Metadata {
+  return pageMetadata(locale, "/authors", { title: messages.authors.metaTitle, description: messages.authors.metaDescription }, indexable);
+}
+
+/** The page of one author: their name and the sentence that says who they were, in the page's language. */
+export function authorMetadata(locale: Locale, messages: Messages, author: Author, indexable: boolean): Metadata {
+  const values = { author: pickLocalized(author.name, locale), description: pickLocalized(author.description, locale) };
+  return pageMetadata(
+    locale,
+    authorPath(author.slug),
+    { title: interpolate(messages.authors.authorMetaTitle, values), description: interpolate(messages.authors.authorMetaDescription, values) },
+    indexable,
+  );
+}
+
+/** Where the authors page, or one author, sits: Quotes, Authors, then the author. */
+export function authorsBreadcrumbJsonLd(locale: Locale, messages: Messages, author?: Author): Record<string, unknown> {
+  return breadcrumbJsonLd(locale, [
+    { name: messages.authors.title, path: localePath(locale, "/authors") },
+    ...(author ? [{ name: pickLocalized(author.name, locale), path: localePath(locale, authorPath(author.slug)) }] : []),
+  ]);
 }
 
 /**

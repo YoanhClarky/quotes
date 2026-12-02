@@ -150,6 +150,20 @@ export const it: Messages = {
     themeMetaTitle: "{topic}: citazioni per tema",
     themeMetaDescription: "{topic}: citazioni da leggere nella tua lingua e trasformare in immagini. {description}",
   },
+  authors: {
+    metaTitle: "Autori: sfoglia le citazioni per autore",
+    metaDescription:
+      "Sfoglia le citazioni per autore, nella tua lingua, e trasforma le preferite in immagini. La biblioteca è in preparazione: per ora ogni autore ha solo citazioni dimostrative.",
+    title: "Autori",
+    lead: "Sfoglia le citazioni in base a chi le ha dette o scritte.",
+    listLabel: "Tutti gli autori",
+    note: "Altri autori arriveranno con le prime citazioni pubblicate.",
+    demoNotice: "Finché la biblioteca non apre, ogni autore ha solo le citazioni dimostrative. Non sono la raccolta vera.",
+    back: "Tutti gli autori",
+    empty: "Non c’è ancora nessuna citazione di questo autore.",
+    authorMetaTitle: "{author}: citazioni e massime",
+    authorMetaDescription: "{author}: citazioni da leggere nella tua lingua e trasformare in immagini. {description}",
+  },
   footer: {
     tagline: "Citazioni da tutto il mondo, presto pronte da condividere come immagini.",
     exploreTitle: "Esplora",
@@ -158,6 +172,7 @@ export const it: Messages = {
       customize: "Personalizzazione",
       create: "Crea un’immagine",
       topics: "Temi",
+      authors: "Autori",
     },
     legalTitle: "Note legali",
     legal: {

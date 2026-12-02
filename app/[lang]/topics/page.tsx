@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import { DemoNote } from "@/components/quote/demo-note";
 import { ArrowIcon } from "@/components/site/icons";
 import { TopicIcon } from "@/components/topics/topic-icon";
 import { isLocale } from "@/lib/i18n/config";
@@ -40,12 +41,7 @@ export default async function TopicsPage({ params }: PageProps<"/[lang]/topics">
           {topics.title}
         </h1>
         <p className="mt-3 max-w-2xl text-pretty text-lg leading-snug text-muted sm:mt-5 sm:text-xl sm:leading-relaxed">{topics.lead}</p>
-        {onlyDemo ? (
-          <p className="mt-5 flex max-w-2xl flex-wrap items-center gap-x-3 gap-y-2 text-base text-muted">
-            <span className="badge">{demo.badge}</span>
-            <span className="min-w-0">{topics.demoNotice}</span>
-          </p>
-        ) : null}
+        {onlyDemo ? <DemoNote badge={demo.badge}>{topics.demoNotice}</DemoNote> : null}
 
         {/* Rows separated by hairlines, not cards: the whole row is the link, a comfortable target on a phone. */}
         <ul aria-label={topics.listLabel} className="mt-10 max-w-3xl divide-y divide-line border-y border-line sm:mt-14">

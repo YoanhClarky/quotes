@@ -9,6 +9,8 @@ export interface QuoteView {
   /** Language of `text`, for the `lang` attribute. */
   textLang: string;
   author: string;
+  /** For the link to the author's page. */
+  authorSlug: string;
   /** "Letters to Lucilius 13.4", or null. */
   source: string | null;
   theme: Quote["theme"];
@@ -52,6 +54,7 @@ export function presentQuote(quote: Quote, locale: Locale): QuoteView {
     text,
     textLang,
     author: pickLocalized(quote.author.name, locale),
+    authorSlug: quote.author.slug,
     source,
     theme: quote.theme,
     original: isOriginal

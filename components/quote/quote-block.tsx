@@ -4,7 +4,7 @@ import { LOCALE_INFO, type Locale } from "@/lib/i18n/config";
 import { interpolate, textDirection, wrapQuote } from "@/lib/i18n/format";
 import type { Messages } from "@/lib/i18n/messages";
 import type { QuoteView } from "@/lib/quotes/present";
-import { localePath, topicPath } from "@/lib/site";
+import { authorPath, localePath, topicPath } from "@/lib/site";
 
 /**
  * One quote, set as a page of a book: the text large, then who said it and where, then the
@@ -12,19 +12,22 @@ import { localePath, topicPath } from "@/lib/site";
  *
  * `data-nosnippet` keeps search engines from quoting demo text in a result: it is sample content.
  *
- * The topic is a link to the topic's page (`topicLink={false}` on that page, where it would link to
- * itself) and the quote leads to the visual creator, opened on it.
+ * The topic and the author are links to their pages (`topicLink={false}` and `authorLink={false}` on
+ * the page of that very topic or author, where they would link to themselves) and the quote leads
+ * to the visual creator, opened on it.
  */
 export function QuoteBlock({
   view,
   locale,
   messages,
   topicLink = true,
+  authorLink = true,
 }: {
   view: QuoteView;
   locale: Locale;
   messages: Messages;
   topicLink?: boolean;
+  authorLink?: boolean;
 }) {
   const { demo, themes } = messages;
   // The punctuation around the topic belongs to the language ("Topic: x", "Sujet : x", "主题：x").
@@ -59,7 +62,18 @@ export function QuoteBlock({
       </blockquote>
 
       <figcaption className="mt-8 border-t border-line pt-5">
-        <p className="text-lg font-semibold">{view.author}</p>
+        <p className="text-lg font-semibold">
+          {authorLink ? (
+            <a
+              href={localePath(locale, authorPath(view.authorSlug))}
+              className="-my-1 inline-block py-1 underline decoration-line underline-offset-4 hover:decoration-fg"
+            >
+              {view.author}
+            </a>
+          ) : (
+            view.author
+          )}
+        </p>
         {view.source ? <p className="text-base text-muted">{view.source}</p> : null}
       </figcaption>
 

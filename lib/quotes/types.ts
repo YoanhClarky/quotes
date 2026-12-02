@@ -18,6 +18,23 @@ export function pickLocalized(value: LocalizedText, locale: Locale): string {
 }
 
 /**
+ * Who said or wrote a quote. The `slug` is readable on purpose (`seneca`): it is in the address of
+ * the author's page, which is meant to be found and shared, unlike a quote's id, which is random so
+ * that quotes cannot be counted through.
+ */
+export interface Author {
+  slug: string;
+  name: LocalizedText;
+  /** When they lived, as a short phrase in each language ("551 to 479 BC"): eras are written differently everywhere. */
+  years: LocalizedText;
+  /** One sentence on who they were. */
+  description: LocalizedText;
+}
+
+/** Lowercase words joined by single hyphens, at most 60 characters. */
+export const AUTHOR_SLUG_PATTERN = /^(?=.{1,60}$)[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+/**
  * A quote, in the shape the future database will have. Only `published` quotes are ever shown or
  * returned by the API.
  */
@@ -28,7 +45,7 @@ export interface Quote {
   text: string;
   /** BCP 47 code of the original language, which may not be one of the site's languages ("la", "lzh"). */
   originalLanguage: string;
-  author: { name: LocalizedText };
+  author: Author;
   theme: QuoteTheme;
   /** Translations that exist, by site language. */
   translations: Partial<Record<Locale, string>>;
@@ -47,7 +64,7 @@ export interface PublicQuote {
   id: string;
   text: string;
   originalLanguage: string;
-  author: { name: LocalizedText };
+  author: Pick<Author, "slug" | "name">;
   theme: QuoteTheme;
   translations: Partial<Record<Locale, string>>;
   source: Quote["source"];
@@ -60,7 +77,7 @@ export function toPublicQuote(quote: Quote): PublicQuote {
     id: quote.id,
     text: quote.text,
     originalLanguage: quote.originalLanguage,
-    author: quote.author,
+    author: { slug: quote.author.slug, name: quote.author.name },
     theme: quote.theme,
     translations: quote.translations,
     source: quote.source,
