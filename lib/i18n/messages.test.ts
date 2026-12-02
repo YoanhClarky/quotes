@@ -1,0 +1,124 @@
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+
+import { LOCALES, type Locale } from "./config.ts";
+import { getMessages } from "./messages.ts";
+import { QUOTE_THEMES } from "../quotes/types.ts";
+
+type Tree = { [key: string]: string | Tree };
+
+/** "hero.title" => "..." for every leaf. */
+function flatten(tree: Tree, prefix = ""): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const [key, value] of Object.entries(tree)) {
+    const path = prefix === "" ? key : `${prefix}.${key}`;
+    if (typeof value === "string") out[path] = value;
+    else Object.assign(out, flatten(value, path));
+  }
+  return out;
+}
+
+async function load(locale: Locale): Promise<Record<string, string>> {
+  return flatten((await getMessages(locale)) as unknown as Tree);
+}
+
+const placeholders = (text: string) => [...text.matchAll(/\{(\w+)\}/g)].map((match) => match[1]).sort();
+
+/**
+ * Strings that are legitimately the same as English in some languages: a brand, a loanword
+ * (Story) or a word that happens to be identical (Source, Contact, Formats).
+ */
+const MAY_EQUAL_ENGLISH = new Set([
+  "footer.rights",
+  "preview.formats.story",
+  "preview.formats.portrait",
+  "controls.themeSystem",
+  "demo.source",
+  "demo.originalIn",
+  "customize.formats.title",
+  "footer.legal.contact",
+  "footer.legalTitle",
+  "header.homeLabel", // "Quotes, home": Italian says "home" too
+]);
+
+describe("dictionaries", async () => {
+  const english = await load("en");
+  const keys = Object.keys(english).sort();
+
+  it("has the same keys in every language as in English: none missing, none extra", async () => {
+    for (const locale of LOCALES) {
+      assert.deepEqual(Object.keys(await load(locale)).sort(), keys, locale);
+    }
+  });
+
+  it("has no empty value and no stray space at either end", async () => {
+    for (const locale of LOCALES) {
+      for (const [key, value] of Object.entries(await load(locale))) {
+        assert.ok(value.trim().length > 0, `${locale} ${key} is empty`);
+        assert.equal(value, value.trim(), `${locale} ${key} has a space at an end`);
+      }
+    }
+  });
+
+  it("uses the same placeholders as English in every string", async () => {
+    for (const locale of LOCALES) {
+      const messages = await load(locale);
+      for (const key of keys) assert.deepEqual(placeholders(messages[key]), placeholders(english[key]), `${locale} ${key}`);
+    }
+  });
+
+  it("is actually translated: a value equal to English must be on the short list of exceptions", async () => {
+    const untranslated: string[] = [];
+    for (const locale of LOCALES.filter((code) => code !== "en")) {
+      const messages = await load(locale);
+      for (const key of keys) {
+        if (messages[key] === english[key] && !MAY_EQUAL_ENGLISH.has(key)) untranslated.push(`${locale} ${key}`);
+      }
+    }
+    assert.deepEqual(untranslated, []);
+  });
+
+  it("labels every quote topic", async () => {
+    for (const locale of LOCALES) {
+      const messages = await load(locale);
+      for (const theme of QUOTE_THEMES) assert.ok(messages[`themes.${theme}`], `${locale} themes.${theme}`);
+    }
+  });
+
+  it("keeps the home page title and description within what a search result shows", async () => {
+    for (const locale of LOCALES) {
+      const messages = await load(locale);
+      assert.ok(messages["meta.title"].length <= 60, `${locale} title is ${messages["meta.title"].length} characters`);
+      assert.ok(messages["meta.description"].length <= 175, `${locale} description is ${messages["meta.description"].length} characters`);
+      if (locale === "zh") continue; // a Chinese character carries much more than a Latin one
+      assert.ok(messages["meta.description"].length >= 100, `${locale} description is short`);
+    }
+  });
+
+  it("gives every language a different title and description, so no two pages look like duplicates", async () => {
+    const titles = new Set<string>();
+    const descriptions = new Set<string>();
+    for (const locale of LOCALES) {
+      const messages = await load(locale);
+      titles.add(messages["meta.title"]);
+      descriptions.add(messages["meta.description"]);
+    }
+    assert.equal(titles.size, LOCALES.length);
+    assert.equal(descriptions.size, LOCALES.length);
+  });
+
+  it("follows French typography: a no-break space before ? ! : ; and never a plain space", async () => {
+    for (const [key, value] of Object.entries(await load("fr"))) {
+      assert.doesNotMatch(value, /[^ ][?!:;]/, `fr ${key}: ${value}`);
+      assert.doesNotMatch(value, / [?!:;]/, `fr ${key}: plain space before punctuation`);
+    }
+  });
+
+  it("writes no long dash in the interface text", async () => {
+    for (const locale of LOCALES) {
+      for (const [key, value] of Object.entries(await load(locale))) {
+        assert.doesNotMatch(value, /[\u2014\u2015]/, `${locale} ${key}`);
+      }
+    }
+  });
+});

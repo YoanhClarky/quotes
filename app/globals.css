@@ -1,26 +1,194 @@
 @import "tailwindcss";
 
+/*
+ * Design tokens. The look is editorial: warm paper in light mode, ink in dark mode, one accent,
+ * hairlines instead of cards, square corners. Colours are only ever used through these tokens.
+ * Contrast (WCAG AA) was checked for every text/background pair: see README, "Design".
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /*
+   * Font stacks. The browser picks a face per character, so mixed text works. Chinese uses system
+   * fonts (a web font for it would weigh megabytes). Every language but Arabic uses the Latin
+   * faces alone, so no Arabic font is ever downloaded for them.
+   */
+  --stack-serif:
+    var(--font-serif-latin), "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", Georgia, serif;
+  --stack-sans:
+    var(--font-sans-latin), system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei",
+    "Noto Sans CJK SC", sans-serif;
+
+  color-scheme: light;
+  --bg: #faf8f3;
+  --bg-sunken: #f1ede3;
+  --fg: #1c1a16;
+  --muted: #5c584e;
+  --line: #ddd7ca;
+  --accent: #a8412a;
+  --on-accent: #ffffff;
+
+  /* The three sample images in the visual creator preview look the same in both themes. */
+  --tile-paper-bg: #f4efe3;
+  --tile-paper-fg: #1c1a16;
+  --tile-ink-bg: #17150f;
+  --tile-ink-fg: #f2eee5;
+  --tile-clay-bg: #b4492f;
+  --tile-clay-fg: #ffffff;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
+/* Dark follows the system until the visitor chooses (data-theme set by the theme script and toggle). */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #14130f;
+    --bg-sunken: #1c1a15;
+    --fg: #efebe2;
+    --muted: #a8a295;
+    --line: #38352c;
+    --accent: #e58b6b;
+    --on-accent: #14130f;
   }
 }
 
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #14130f;
+  --bg-sunken: #1c1a15;
+  --fg: #efebe2;
+  --muted: #a8a295;
+  --line: #38352c;
+  --accent: #e58b6b;
+  --on-accent: #14130f;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-sunken: var(--bg-sunken);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+
+  /* The stacks themselves are in :root and html[lang="ar"] above and below: they depend on the language. */
+  --font-serif: var(--stack-serif);
+  --font-sans: var(--stack-sans);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--stack-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/*
+ * Arabic page: the Arabic face comes first. It has to: each Latin face brings a size-adjusted
+ * Arial fallback (to limit layout shift), and Arial has Arabic glyphs, so placed before the Arabic
+ * face it would draw the Arabic text itself. The Arabic faces are declared without such a fallback
+ * (app/fonts.ts) and also carry Latin letters, which the two rules below keep for the brand name
+ * and for Latin-language quotes, so those stay in the Latin face used on every other page.
+ * Without these rules the word "العربية" in the language lists, shown on every page, would make
+ * every visitor download the Arabic fonts: that is why the Arabic stack applies to Arabic pages only.
+ */
+html[lang="ar"] {
+  --stack-serif:
+    var(--font-serif-arabic), var(--font-serif-latin), "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC",
+    "SimSun", Georgia, serif;
+  --stack-sans:
+    var(--font-sans-arabic), var(--font-sans-latin), system-ui, -apple-system, "Segoe UI", "PingFang SC",
+    "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+}
+
+html[lang="ar"] [lang="la"] {
+  font-family: var(--font-serif-latin), Georgia, serif;
+}
+
+/* The brand name is Latin in every language and always uses the Latin serif face. */
+@utility font-brand {
+  font-family: var(--font-serif-latin), Georgia, serif;
+}
+
+/*
+ * Letter-spacing breaks Arabic (it cuts the joins between letters) and is wrong for Chinese. The
+ * utilities below add tracking for Latin text, so it is switched off for these two languages.
+ */
+:lang(ar),
+:lang(ar) *,
+:lang(zh),
+:lang(zh) * {
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* The content column: centred, with a gutter that grows with the screen. */
+@utility page-w {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 72rem;
+  padding-inline: 1.25rem;
+  @media (min-width: 40rem) {
+    padding-inline: 2rem;
+  }
+}
+
+/* Small label above a heading or a list. */
+@utility eyebrow {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* A short status word: "Soon", "Demo content". Outlined, square, in the accent colour. */
+@utility badge {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  padding: 0.125rem 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Hidden by default, visible when it takes the focus: lets keyboard users skip the header. */
+.skip-link {
+  position: absolute;
+  inset-inline-start: 1rem;
+  top: -4rem;
+  z-index: 50;
+  background: var(--fg);
+  color: var(--bg);
+  padding: 0.625rem 1rem;
+  font-weight: 600;
+}
+.skip-link:focus {
+  top: 1rem;
 }
