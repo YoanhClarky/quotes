@@ -1,7 +1,9 @@
 import { QuoteBlock } from "@/components/quote/quote-block";
+import { ArrowIcon } from "@/components/site/icons";
 import type { Locale } from "@/lib/i18n/config";
 import type { Messages } from "@/lib/i18n/messages";
 import type { QuoteView } from "@/lib/quotes/present";
+import { localePath } from "@/lib/site";
 
 /** The two demo quotes, labelled as demo content so they are not mistaken for the library. */
 export function DemoQuotes({ views, locale, messages }: { views: QuoteView[]; locale: Locale; messages: Messages }) {
@@ -17,6 +19,13 @@ export function DemoQuotes({ views, locale, messages }: { views: QuoteView[]; lo
           <span className="badge">{demo.badge}</span>
         </div>
         <p className="mt-4 max-w-2xl text-lg text-muted">{demo.notice}</p>
+        <a
+          href={localePath(locale, "/topics")}
+          className="mt-4 inline-flex min-h-11 items-center gap-2 font-medium text-fg underline-offset-4 hover:text-accent hover:underline"
+        >
+          {messages.header.nav.topics}
+          <ArrowIcon width={18} height={18} className="rtl:-scale-x-100" />
+        </a>
 
         {/* The one-pixel gap shows the line colour through: hairlines between the quotes, no cards. */}
         <div className="mt-12 grid gap-px border border-line bg-line md:grid-cols-2">

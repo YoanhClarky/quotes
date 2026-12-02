@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 
 import { LOCALES, LOCALE_INFO, type Locale } from "./i18n/config.ts";
+import { interpolate } from "./i18n/format.ts";
 import type { Messages } from "./i18n/messages.ts";
-import { SITE, absoluteUrl, localePath, type PagePath } from "./site.ts";
+import type { QuoteTheme } from "./quotes/types.ts";
+import { SITE, absoluteUrl, localePath, topicPath, type PagePath } from "./site.ts";
 
 /** Size of the share image, which `app/opengraph-image.tsx` draws. */
 export const OG_WIDTH = 1200;
@@ -27,9 +29,11 @@ export function alternateUrls(page: PagePath = ""): Record<string, string> {
 
 /**
  * A page's metadata, complete: in Next.js a page's `openGraph` replaces the layout's rather than
- * merging with it, so every field is set here, in one place, for every page.
+ * merging with it, so every field is set here, in one place, for every page. A page that is not
+ * `indexable` stays reachable and shareable but asks search engines to leave it out; links on it
+ * are still followed.
  */
-export function pageMetadata(locale: Locale, page: PagePath, text: { title: string; description: string }): Metadata {
+export function pageMetadata(locale: Locale, page: PagePath, text: { title: string; description: string }, indexable = true): Metadata {
   const info = LOCALE_INFO[locale];
   const { title, description } = text;
   const url = absoluteUrl(localePath(locale, page));
@@ -38,6 +42,7 @@ export function pageMetadata(locale: Locale, page: PagePath, text: { title: stri
   return {
     title: { absolute: title },
     description,
+    ...(indexable ? {} : { robots: { index: false, follow: true } }),
     alternates: { canonical: localePath(locale, page), languages: alternatePaths(page) },
     openGraph: {
       type: "website",
@@ -59,6 +64,39 @@ export function homeMetadata(locale: Locale, messages: Messages): Metadata {
 
 export function createMetadata(locale: Locale, messages: Messages): Metadata {
   return pageMetadata(locale, "/create", { title: messages.create.metaTitle, description: messages.create.metaDescription });
+}
+
+/** The topics page. `indexable` is false while the topics only hold demo quotes (see holdsRealQuotes). */
+export function topicsMetadata(locale: Locale, messages: Messages, indexable: boolean): Metadata {
+  return pageMetadata(locale, "/topics", { title: messages.topics.metaTitle, description: messages.topics.metaDescription }, indexable);
+}
+
+/** The page of one topic: its name and its one-line description, in the page's language. */
+export function topicMetadata(locale: Locale, messages: Messages, theme: QuoteTheme, indexable: boolean): Metadata {
+  const values = { topic: messages.themes[theme], description: messages.topics.descriptions[theme] };
+  return pageMetadata(
+    locale,
+    topicPath(theme),
+    { title: interpolate(messages.topics.themeMetaTitle, values), description: interpolate(messages.topics.themeMetaDescription, values) },
+    indexable,
+  );
+}
+
+/**
+ * Where a topic page sits: Quotes, Topics, then the topic. Only names and addresses, nothing about
+ * the quotes themselves, which may be demo content.
+ */
+export function topicsBreadcrumbJsonLd(locale: Locale, messages: Messages, theme?: QuoteTheme): Record<string, unknown> {
+  const trail = [
+    { name: SITE.name, path: localePath(locale) },
+    { name: messages.topics.title, path: localePath(locale, "/topics") },
+    ...(theme ? [{ name: messages.themes[theme], path: localePath(locale, topicPath(theme)) }] : []),
+  ];
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: trail.map((item, index) => ({ "@type": "ListItem", position: index + 1, name: item.name, item: absoluteUrl(item.path) })),
+  };
 }
 
 /**

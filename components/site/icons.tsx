@@ -124,3 +124,44 @@ export function CreditIcon(props: IconProps) {
     </Icon>
   );
 }
+
+/** A picture: the frame, the sun and the hills. Marks the choice of a photo of one's own. */
+export function PhotoIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="3" y="4" width="18" height="16" rx="2" />
+      <circle cx="9" cy="10" r="1.6" />
+      <path d="m21 16-4.6-4.6a2 2 0 0 0-2.8 0L5 20" />
+    </Icon>
+  );
+}
+
+/** An arrow that follows the reading direction: flip it with `rtl:-scale-x-100` where the text runs right to left. */
+export function ArrowIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </Icon>
+  );
+}
+
+/** A light bulb: ideas, thoughts, the mind. */
+export function BulbIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M9 18h6M10 21h4" />
+      <path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V17h5v-1.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z" />
+    </Icon>
+  );
+}
+
+/** A pair of scales: what is right, what we owe. */
+export function ScalesIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M12 4v16M7 20h10M5 7h14" />
+      <path d="m5 7-3 7a3.2 3.2 0 0 0 6 0L5 7Z" />
+      <path d="m19 7-3 7a3.2 3.2 0 0 0 6 0l-3-7Z" />
+    </Icon>
+  );
+}

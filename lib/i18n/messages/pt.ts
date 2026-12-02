@@ -48,6 +48,7 @@ export const pt: Messages = {
     topicLine: "Assunto: {topic}",
     source: "Fonte",
     addedOn: "Adicionada em {date}",
+    createFrom: "Criar uma imagem com esta citação",
   },
   preview: {
     title: "De uma citação a uma imagem",
@@ -132,6 +133,24 @@ export const pt: Messages = {
     mind: "Mente",
     ethics: "Ética",
   },
+  topics: {
+    metaTitle: "Temas: explore as citações por assunto",
+    metaDescription:
+      "Explore as citações por tema, no seu idioma, e transforme as suas preferidas em imagens. A biblioteca está em preparação: por ora, cada tema só tem citações de demonstração.",
+    title: "Temas",
+    lead: "Explore as citações conforme o assunto, no idioma que você lê.",
+    listLabel: "Todos os temas",
+    descriptions: {
+      mind: "Pensamentos, medos e a forma como damos sentido ao mundo.",
+      ethics: "Como viver e o que devemos uns aos outros.",
+    },
+    note: "Haverá mais temas com as primeiras citações publicadas.",
+    demoNotice: "Enquanto a biblioteca não abrir, cada tema só tem as citações de demonstração. Elas não são a coleção real.",
+    back: "Todos os temas",
+    empty: "Ainda não há citações neste tema.",
+    themeMetaTitle: "{topic}: citações por tema",
+    themeMetaDescription: "{topic}: citações para ler no seu idioma e transformar em imagens. {description}",
+  },
   footer: {
     tagline: "Citações de todo o mundo, em breve prontas para compartilhar como imagens.",
     exploreTitle: "Explorar",
@@ -139,6 +158,7 @@ export const pt: Messages = {
       demo: "Citações de demonstração",
       customize: "Personalização",
       create: "Criar uma imagem",
+      topics: "Temas",
     },
     legalTitle: "Informações legais",
     legal: {

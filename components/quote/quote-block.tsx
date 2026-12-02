@@ -1,16 +1,31 @@
+import { ArrowIcon } from "@/components/site/icons";
 import { LogoMark } from "@/components/site/logo";
 import { LOCALE_INFO, type Locale } from "@/lib/i18n/config";
 import { interpolate, textDirection, wrapQuote } from "@/lib/i18n/format";
 import type { Messages } from "@/lib/i18n/messages";
 import type { QuoteView } from "@/lib/quotes/present";
+import { localePath, topicPath } from "@/lib/site";
 
 /**
  * One quote, set as a page of a book: the text large, then who said it and where, then the
  * original wording when the text above is a translation.
  *
  * `data-nosnippet` keeps search engines from quoting demo text in a result: it is sample content.
+ *
+ * The topic is a link to the topic's page (`topicLink={false}` on that page, where it would link to
+ * itself) and the quote leads to the visual creator, opened on it.
  */
-export function QuoteBlock({ view, locale, messages }: { view: QuoteView; locale: Locale; messages: Messages }) {
+export function QuoteBlock({
+  view,
+  locale,
+  messages,
+  topicLink = true,
+}: {
+  view: QuoteView;
+  locale: Locale;
+  messages: Messages;
+  topicLink?: boolean;
+}) {
   const { demo, themes } = messages;
   // The punctuation around the topic belongs to the language ("Topic: x", "Sujet : x", "主题：x").
   const [topicBefore, topicAfter] = demo.topicLine.split("{topic}");
@@ -21,7 +36,16 @@ export function QuoteBlock({ view, locale, messages }: { view: QuoteView; locale
         <LogoMark className="h-6 w-6 text-accent" />
         <span>
           {topicBefore}
-          <span className="font-medium text-fg">{themes[view.theme]}</span>
+          {topicLink ? (
+            <a
+              href={localePath(locale, topicPath(view.theme))}
+              className="-my-2 inline-block py-2 font-medium text-fg underline decoration-line underline-offset-4 hover:decoration-fg"
+            >
+              {themes[view.theme]}
+            </a>
+          ) : (
+            <span className="font-medium text-fg">{themes[view.theme]}</span>
+          )}
           {topicAfter}
         </span>
       </div>
@@ -52,7 +76,16 @@ export function QuoteBlock({ view, locale, messages }: { view: QuoteView; locale
         </div>
       ) : null}
 
-      <p className="mt-auto pt-8 text-sm text-muted">{interpolate(demo.addedOn, { date: view.addedOn })}</p>
+      <div className="mt-auto flex flex-wrap items-center justify-between gap-x-6 gap-y-1 pt-8 text-sm text-muted">
+        <p>{interpolate(demo.addedOn, { date: view.addedOn })}</p>
+        <a
+          href={`${localePath(locale, "/create")}?quote=${view.id}`}
+          className="inline-flex min-h-11 items-center gap-1.5 font-medium text-fg underline-offset-4 hover:text-accent hover:underline"
+        >
+          {demo.createFrom}
+          <ArrowIcon width={16} height={16} className="rtl:-scale-x-100" />
+        </a>
+      </div>
     </figure>
   );
 }

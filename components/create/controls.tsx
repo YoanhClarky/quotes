@@ -31,6 +31,8 @@ interface ChoiceOption<T extends string> {
   label: string;
   /** Classes for a small square of colour shown before the label. */
   swatch?: string;
+  /** A small icon shown before the label, for a choice a word alone does not explain ("Image"). */
+  icon?: React.ReactNode;
   /** Classes for the label itself, to show a typeface in its own face. */
   labelClass?: string;
 }
@@ -64,6 +66,7 @@ export function Choice<T extends string>({
             />
             <span className="flex h-11 items-center gap-2.5 border border-line px-4 text-[0.9375rem] font-medium text-fg hover:border-fg peer-checked:border-fg peer-checked:bg-fg peer-checked:text-bg peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent">
               {option.swatch ? <span className={`h-4 w-4 border border-line ${option.swatch}`} aria-hidden="true" /> : null}
+              {option.icon ? <span className="inline-flex shrink-0" aria-hidden="true">{option.icon}</span> : null}
               <span className={option.labelClass}>{option.label}</span>
             </span>
           </label>

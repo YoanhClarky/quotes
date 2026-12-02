@@ -111,6 +111,26 @@ describe("typography", () => {
     for (const locale of LOCALES) assert.notEqual(languageName("la", locale), "la", locale);
   });
 
+  it("gives the same name whatever locale data the engine has (server and browser must agree)", () => {
+    const real = Intl.DisplayNames;
+    // An engine whose data has no name for the language: it answers with the bare code, as Chrome does for "lzh".
+    class BareCodes {
+      of(code: string) {
+        return code;
+      }
+    }
+    try {
+      const withData = LOCALES.map((locale) => languageName("lzh", locale));
+      Object.defineProperty(Intl, "DisplayNames", { value: BareCodes, configurable: true, writable: true });
+      const withoutData = LOCALES.map((locale) => languageName("lzh", locale));
+      assert.deepEqual(withoutData, withData);
+      for (const name of withoutData) assert.ok(name.length > 2 && name !== "lzh", name);
+      assert.equal(new Set(withoutData).size, LOCALES.length, "each language writes its own");
+    } finally {
+      Object.defineProperty(Intl, "DisplayNames", { value: real, configurable: true, writable: true });
+    }
+  });
+
   it("knows which languages run right to left", () => {
     assert.equal(textDirection("ar"), "rtl");
     assert.equal(textDirection("he-IL"), "rtl");

@@ -16,6 +16,7 @@ export function Footer({ locale, messages, pagePath = "" }: { locale: Locale; me
   const home = localePath(locale);
   const explore = [
     { href: localePath(locale, "/create"), label: footer.explore.create },
+    { href: localePath(locale, "/topics"), label: footer.explore.topics },
     { href: `${home}#demo`, label: footer.explore.demo },
     { href: `${home}#customize`, label: footer.explore.customize },
   ];

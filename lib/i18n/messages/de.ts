@@ -47,6 +47,7 @@ export const de: Messages = {
     topicLine: "Thema: {topic}",
     source: "Quelle",
     addedOn: "Hinzugefügt am {date}",
+    createFrom: "Bild mit diesem Zitat erstellen",
   },
   preview: {
     title: "Vom Zitat zum Bild",
@@ -131,6 +132,24 @@ export const de: Messages = {
     mind: "Geist",
     ethics: "Ethik",
   },
+  topics: {
+    metaTitle: "Themen: Zitate nach Thema entdecken",
+    metaDescription:
+      "Entdecken Sie Zitate nach Thema, in Ihrer Sprache, und verwandeln Sie Ihre liebsten in Bilder. Die Bibliothek entsteht noch: Vorerst enthält jedes Thema nur Demo-Zitate.",
+    title: "Themen",
+    lead: "Stöbern Sie nach Thema in den Zitaten, in der Sprache, die Sie lesen.",
+    listLabel: "Alle Themen",
+    descriptions: {
+      mind: "Gedanken, Ängste und die Art, wie wir die Welt verstehen.",
+      ethics: "Wie man lebt und was wir einander schulden.",
+    },
+    note: "Weitere Themen folgen mit den ersten veröffentlichten Zitaten.",
+    demoNotice: "Solange die Bibliothek nicht geöffnet ist, enthält ein Thema nur die Demo-Zitate. Sie sind nicht die echte Sammlung.",
+    back: "Alle Themen",
+    empty: "In diesem Thema gibt es noch kein Zitat.",
+    themeMetaTitle: "{topic}: Zitate nach Thema",
+    themeMetaDescription: "{topic}: Zitate zum Lesen in Ihrer Sprache und zum Verwandeln in Bilder. {description}",
+  },
   footer: {
     tagline: "Zitate aus der ganzen Welt, bald als Bilder zum Teilen bereit.",
     exploreTitle: "Entdecken",
@@ -138,6 +157,7 @@ export const de: Messages = {
       demo: "Demo-Zitate",
       customize: "Anpassung",
       create: "Bild erstellen",
+      topics: "Themen",
     },
     legalTitle: "Rechtliches",
     legal: {

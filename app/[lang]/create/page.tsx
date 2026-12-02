@@ -5,7 +5,7 @@ import { VisualCreator, type CreatorLabels } from "@/components/create/visual-cr
 import { isLocale } from "@/lib/i18n/config";
 import { getMessages } from "@/lib/i18n/messages";
 import { getQuoteRepository } from "@/lib/quotes/repository";
-import { toPublicQuote } from "@/lib/quotes/types";
+import { QUOTE_ID_PATTERN, toPublicQuote } from "@/lib/quotes/types";
 import { createMetadata, creatorJsonLd } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
@@ -19,9 +19,14 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/create">):
  * The visual creator. The page itself is a server component that hands the published quotes and the
  * texts to the client component, which draws the image in the visitor's browser.
  */
-export default async function CreatePage({ params }: PageProps<"/[lang]/create">) {
+export default async function CreatePage({ params, searchParams }: PageProps<"/[lang]/create">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
+
+  // "?quote=q_..." starts the creator on that quote (the link on every quote block). Anything that
+  // is not a well-formed id is ignored, and the component ignores an id it does not have.
+  const wanted = (await searchParams).quote;
+  const initialQuoteId = typeof wanted === "string" && QUOTE_ID_PATTERN.test(wanted) ? wanted : undefined;
 
   const messages = await getMessages(lang);
   const { create, preview } = messages;
@@ -46,7 +51,7 @@ export default async function CreatePage({ params }: PageProps<"/[lang]/create">
         </noscript>
 
         <div className="mt-4 sm:mt-12">
-          <VisualCreator quotes={quotes} locale={lang} labels={labels} brand={new URL(SITE.url).host} />
+          <VisualCreator quotes={quotes} locale={lang} labels={labels} brand={new URL(SITE.url).host} initialQuoteId={initialQuoteId} />
         </div>
       </div>
 

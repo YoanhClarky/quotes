@@ -33,6 +33,7 @@ import {
 } from "@/lib/visual/options";
 import { hasNothingToDraw, makeSpec, type CreatorState, type DrawEnvironment, type ProbeKey } from "@/lib/visual/spec";
 
+import { PaletteIcon, PhotoIcon } from "@/components/site/icons";
 import { Choice, ColourField, Field, Slider, Tabs, Toggle, inputClass, panelId, tabId } from "./controls";
 
 export type CreatorLabels = Messages["create"] & {
@@ -130,14 +131,17 @@ export function VisualCreator({
   locale,
   labels,
   brand,
+  initialQuoteId,
 }: {
   quotes: PublicQuote[];
   locale: Locale;
   labels: CreatorLabels;
   brand: string;
+  /** The quote to start with, when the visitor comes from one ("Create a visual from this quote"). Ignored if it is not in `quotes`. */
+  initialQuoteId?: string;
 }) {
   // ---- content
-  const [source, setSource] = useState<string>(quotes[0]?.id ?? OWN);
+  const [source, setSource] = useState<string>(quotes.find((candidate) => candidate.id === initialQuoteId)?.id ?? quotes[0]?.id ?? OWN);
   const quote = source === OWN ? null : (quotes.find((candidate) => candidate.id === source) ?? quotes[0] ?? null);
   const choices = quote ? availableTextChoices(quote) : [];
   const [wanted, setWanted] = useState<TextChoice>(locale);
@@ -588,8 +592,8 @@ export function VisualCreator({
             onChange={(next) => isBackgroundChoice(next) && setBackground(next)}
             options={[
               ...VISUAL_STYLES.map((value) => ({ value: value as BackgroundChoice, label: labels.styles[value], swatch: SWATCH[value] })),
-              { value: "color" as const, label: labels.backgroundColour },
-              { value: "image" as const, label: labels.backgroundImage },
+              { value: "color" as const, label: labels.backgroundColour, icon: <PaletteIcon width={18} height={18} /> },
+              { value: "image" as const, label: labels.backgroundImage, icon: <PhotoIcon width={18} height={18} /> },
             ]}
           />
 

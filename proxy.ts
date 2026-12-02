@@ -65,11 +65,13 @@ export function proxy(request: NextRequest) {
   const init = { request: { headers: requestHeaders } };
 
   let response: NextResponse;
-  if (!known && pathLocale === null) {
-    // An unknown top-level address (/about): render the 404 in the visitor's language. The address
-    // in the browser does not change, and the status stays 404.
+  if (!known) {
+    // An address the site does not have (/about, /fr/nothing, /en/topics/nothing): render the 404
+    // in the page's language, or the visitor's when the address names none. The address in the
+    // browser does not change, and the status stays 404. This also covers the topic pages: their
+    // route accepts any word, so the proxy is what keeps an unknown topic from reaching it.
     const target = request.nextUrl.clone();
-    target.pathname = `/${visitorLocale}/not-found`;
+    target.pathname = `/${pathLocale ?? visitorLocale}/not-found`;
     response = NextResponse.rewrite(target, init);
   } else {
     response = NextResponse.next(init);

@@ -33,11 +33,34 @@ export function formatDate(isoDate: string, locale: Locale): string {
 }
 
 /**
- * The name of a language (for example "la" or "lzh") in the visitor's language. When the locale data
- * has no name for it in that language (ICU returns the bare code), English is used rather than the
- * code, and the code only as a last resort.
+ * Names of languages that some engines' locale data lacks. ICU is not the same everywhere: Node
+ * names "lzh" in French, Chrome answers with the bare code. A name that differs between the server
+ * and the browser makes React report a hydration mismatch wherever a client component prints it, so
+ * these are written down and win over ICU: the same text comes out everywhere. Add a language here
+ * when a quote is added in it and any engine is missing its name.
+ */
+const WRITTEN_NAMES: Record<string, Record<Locale, string>> = {
+  lzh: {
+    en: "Literary Chinese",
+    fr: "chinois littéraire",
+    es: "chino clásico",
+    pt: "chinês clássico",
+    de: "Klassisches Chinesisch",
+    it: "cinese classico",
+    ar: "الصينية الكلاسيكية",
+    zh: "文言文",
+  },
+};
+
+/**
+ * The name of a language (for example "la" or "lzh") in the visitor's language. A written name (see
+ * WRITTEN_NAMES) comes first. Otherwise ICU is asked; when it has no name for the language in the
+ * visitor's (it returns the bare code), English is used rather than the code, and the code only as
+ * a last resort.
  */
 export function languageName(code: string, locale: Locale): string {
+  const written = WRITTEN_NAMES[code.toLowerCase()]?.[locale];
+  if (written) return written;
   for (const tag of [LOCALE_INFO[locale].intl, "en"]) {
     try {
       const name = new Intl.DisplayNames([tag], { type: "language" }).of(code);

@@ -46,6 +46,7 @@ export const zh: Messages = {
     topicLine: "主题：{topic}",
     source: "出处",
     addedOn: "添加于 {date}",
+    createFrom: "用这条名言制作图片",
   },
   preview: {
     title: "从名言到图片",
@@ -130,6 +131,24 @@ export const zh: Messages = {
     mind: "心智",
     ethics: "伦理",
   },
+  topics: {
+    metaTitle: "主题：按主题浏览名言",
+    metaDescription:
+      "按主题浏览名言，用你的语言阅读，并把喜欢的变成图片。名言库正在筹备中，目前每个主题只有演示名言。",
+    title: "主题",
+    lead: "按内容主题浏览名言，用你阅读的语言。",
+    listLabel: "全部主题",
+    descriptions: {
+      mind: "思想、恐惧，以及我们理解世界的方式。",
+      ethics: "如何生活，以及我们对彼此的责任。",
+    },
+    note: "名言库发布首批名言后，将开放更多主题。",
+    demoNotice: "名言库开放之前，每个主题只有演示名言，它们不是真正的名言库。",
+    back: "全部主题",
+    empty: "此主题下暂无名言。",
+    themeMetaTitle: "{topic}：按主题浏览的名言",
+    themeMetaDescription: "{topic}：用你的语言阅读名言，并把它们变成图片。{description}",
+  },
   footer: {
     tagline: "来自世界各地的名言，很快可做成图片分享。",
     exploreTitle: "探索",
@@ -137,6 +156,7 @@ export const zh: Messages = {
       demo: "演示名言",
       customize: "自定义",
       create: "制作图片",
+      topics: "主题",
     },
     legalTitle: "法律信息",
     legal: {

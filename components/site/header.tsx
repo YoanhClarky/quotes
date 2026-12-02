@@ -17,13 +17,15 @@ export function languageOptions(pagePath: PagePath = ""): LanguageOption[] {
 
 /**
  * Logo, navigation, language and theme controls, kept on one row and stuck to the top while the
- * page scrolls. The navigation links to the visual creator and names the sections that are still
- * planned as plain text, not links, because those pages do not exist (the banner above says so). It is hidden on narrow screens, where it
- * would only take a row for nothing to click.
+ * page scrolls. The navigation links to the topics and the visual creator and names the sections
+ * that are still planned as plain text, not links, because those pages do not exist (the banner
+ * above says so). It is hidden on narrow screens, where it would only take a row: phones reach the
+ * same pages from the footer and from the quotes themselves.
  */
 export function Header({ locale, messages, pagePath = "" }: { locale: Locale; messages: Messages; pagePath?: PagePath }) {
   const { header, controls } = messages;
-  const planned = [header.nav.quotes, header.nav.authors, header.nav.topics];
+  const planned = [header.nav.quotes, header.nav.authors];
+  const inTopics = pagePath === "/topics" || pagePath.startsWith("/topics/");
 
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-bg">
@@ -37,6 +39,15 @@ export function Header({ locale, messages, pagePath = "" }: { locale: Locale; me
                 {name}
               </li>
             ))}
+            <li>
+              <a
+                href={localePath(locale, "/topics")}
+                aria-current={inTopics ? "page" : undefined}
+                className="font-medium text-fg underline-offset-4 hover:underline aria-[current=page]:text-accent"
+              >
+                {header.nav.topics}
+              </a>
+            </li>
             <li>
               <a
                 href={localePath(locale, "/create")}

@@ -1,4 +1,5 @@
 import type { Locale } from "./i18n/config.ts";
+import { QUOTE_THEMES, type QuoteTheme } from "./quotes/types.ts";
 
 /**
  * The address that serves the pages. Search engines get it as the canonical host, in every
@@ -27,13 +28,25 @@ export function absoluteUrl(path: string): string {
 
 /**
  * The pages a language has, as the path that follows its prefix: "" is the home page. Add a page
- * here and the abuse guard, the sitemap and the language menu all know about it.
+ * here and the abuse guard, the sitemap and the language menu all know about it. There is one page
+ * per topic (`/topics/mind`), so adding a topic to QUOTE_THEMES adds its page.
  */
-export const PAGE_PATHS = ["", "/create"] as const;
-export type PagePath = (typeof PAGE_PATHS)[number];
+export type PagePath = "" | "/create" | "/topics" | `/topics/${QuoteTheme}`;
+
+export const PAGE_PATHS: readonly PagePath[] = [
+  "",
+  "/create",
+  "/topics",
+  ...QUOTE_THEMES.map((theme): PagePath => `/topics/${theme}`),
+];
 
 export function isPagePath(value: unknown): value is PagePath {
   return typeof value === "string" && (PAGE_PATHS as readonly string[]).includes(value);
+}
+
+/** The page of one topic. */
+export function topicPath(theme: QuoteTheme): PagePath {
+  return `/topics/${theme}`;
 }
 
 /** Request header the proxy sets so the layout knows which page it is for (the language menu stays on it). */

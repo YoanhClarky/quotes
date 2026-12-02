@@ -53,6 +53,7 @@ export const en = {
     topicLine: "Topic: {topic}",
     source: "Source",
     addedOn: "Added on {date}",
+    createFrom: "Create a visual from this quote",
   },
   preview: {
     title: "From a quote to an image",
@@ -137,6 +138,24 @@ export const en = {
     mind: "Mind",
     ethics: "Ethics",
   } satisfies Record<QuoteTheme, string>,
+  topics: {
+    metaTitle: "Topics: browse quotes by theme",
+    metaDescription:
+      "Browse quotes by topic, in the language you read, then turn the ones you like into images. The library is being prepared: each topic holds demo quotes for now.",
+    title: "Topics",
+    lead: "Browse quotes by what they are about, in the language you read.",
+    listLabel: "All topics",
+    descriptions: {
+      mind: "Thoughts, fears and the way we make sense of the world.",
+      ethics: "How to live, and what we owe to one another.",
+    } satisfies Record<QuoteTheme, string>,
+    note: "More topics open with the first published quotes.",
+    demoNotice: "Until the library opens, a topic only holds the demo quotes. They are not the real collection.",
+    back: "All topics",
+    empty: "No quote in this topic yet.",
+    themeMetaTitle: "{topic}: quotes by topic",
+    themeMetaDescription: "{topic}: quotes to read in your language and turn into images. {description}",
+  },
   footer: {
     tagline: "Quotes from around the world, soon ready to share as images.",
     exploreTitle: "Explore",
@@ -144,6 +163,7 @@ export const en = {
       demo: "Demo quotes",
       customize: "Customization",
       create: "Create a visual",
+      topics: "Topics",
     },
     legalTitle: "Legal",
     legal: {

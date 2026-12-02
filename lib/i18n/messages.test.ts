@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import { LOCALES, type Locale } from "./config.ts";
+import { interpolate } from "./format.ts";
 import { getMessages } from "./messages.ts";
 import { QUOTE_THEMES } from "../quotes/types.ts";
 
@@ -100,7 +101,7 @@ describe("dictionaries", async () => {
   it("keeps every page title and description within what a search result shows", async () => {
     for (const locale of LOCALES) {
       const messages = await load(locale);
-      for (const [title, description] of [["meta.title", "meta.description"], ["create.metaTitle", "create.metaDescription"]]) {
+      for (const [title, description] of [["meta.title", "meta.description"], ["create.metaTitle", "create.metaDescription"], ["topics.metaTitle", "topics.metaDescription"]]) {
         assert.ok(messages[title].length <= 60, `${locale} ${title} is ${messages[title].length} characters`);
         assert.ok(messages[description].length <= 175, `${locale} ${description} is ${messages[description].length} characters`);
         if (locale === "zh") continue; // a Chinese character carries much more than a Latin one
@@ -114,11 +115,46 @@ describe("dictionaries", async () => {
     const descriptions = new Set<string>();
     for (const locale of LOCALES) {
       const messages = await load(locale);
-      for (const key of ["meta.title", "create.metaTitle"]) titles.add(messages[key]);
-      for (const key of ["meta.description", "create.metaDescription"]) descriptions.add(messages[key]);
+      for (const key of ["meta.title", "create.metaTitle", "topics.metaTitle"]) titles.add(messages[key]);
+      for (const key of ["meta.description", "create.metaDescription", "topics.metaDescription"]) descriptions.add(messages[key]);
     }
-    assert.equal(titles.size, LOCALES.length * 2);
-    assert.equal(descriptions.size, LOCALES.length * 2);
+    assert.equal(titles.size, LOCALES.length * 3);
+    assert.equal(descriptions.size, LOCALES.length * 3);
+  });
+
+  it("describes every quote topic in one line, in every language", async () => {
+    for (const locale of LOCALES) {
+      const messages = await load(locale);
+      for (const theme of QUOTE_THEMES) {
+        const text = messages[`topics.descriptions.${theme}`];
+        assert.ok(text && text.length >= 12 && text.length <= 90, `${locale} topics.descriptions.${theme}`);
+      }
+    }
+  });
+
+  it("gives each topic page a title and a description that fit a search result, whatever the topic", async () => {
+    for (const locale of LOCALES) {
+      const messages = await load(locale);
+      for (const theme of QUOTE_THEMES) {
+        const values = { topic: messages[`themes.${theme}`], description: messages[`topics.descriptions.${theme}`] };
+        const title = interpolate(messages["topics.themeMetaTitle"], values);
+        const description = interpolate(messages["topics.themeMetaDescription"], values);
+        assert.ok(title.length <= 60, `${locale} ${theme} title is ${title.length} characters: ${title}`);
+        assert.ok(description.length <= 175, `${locale} ${theme} description is ${description.length} characters`);
+        if (locale !== "zh") assert.ok(description.length >= 70, `${locale} ${theme} description is short (${description.length})`);
+      }
+    }
+  });
+
+  it("gives every topic page its own title, so no two look like duplicates", async () => {
+    const titles = new Set<string>();
+    for (const locale of LOCALES) {
+      const messages = await load(locale);
+      for (const theme of QUOTE_THEMES) {
+        titles.add(interpolate(messages["topics.themeMetaTitle"], { topic: messages[`themes.${theme}`], description: "" }));
+      }
+    }
+    assert.equal(titles.size, LOCALES.length * QUOTE_THEMES.length);
   });
 
   it("follows French typography: a no-break space before ? ! : ; and never a plain space", async () => {

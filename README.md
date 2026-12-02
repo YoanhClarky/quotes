@@ -33,7 +33,7 @@ Every language has its own prefix, English included: `/en`, `/fr`, `/es`, `/pt`,
 
 `/` is not a page. It answers a 307 to the visitor's language: the one they chose by hand (cookie `quotes_locale`), else the best match of their browser's `Accept-Language`, else English. A link to `/en` is never redirected, so a visitor can always choose English whatever their browser says. The language links are real `<a href>`, so they work without JavaScript and crawlers follow them; the click only adds the cookie.
 
-An unknown address answers a real 404 (not 200), in the visitor's language, with the site's header and footer.
+An unknown address answers a real 404 (not 200), in the page's language (the visitor's when the address names none), with the site's header and footer.
 
 ## Internationalization
 
@@ -55,6 +55,16 @@ An unknown address answers a real 404 (not 200), in the visitor's language, with
 There are exactly two quotes, both ancient and well attributed (Seneca, Confucius), flagged `isDemo`. They are shown with a "Demo content" label, kept out of structured data, and marked `data-nosnippet` so search engines do not quote them.
 
 **Moving to PostgreSQL:** all reads go through the two methods of `QuoteRepository` (`lib/quotes/repository.ts`). Write another object with `list` and `findById`, return it from `getQuoteRepository()`, and no page, route or component changes.
+
+## Topics
+
+`/<lang>/topics` lists the topics, `/<lang>/topics/<topic>` (`/en/topics/mind`) shows the quotes of one. The header, the footer, the home page and the topic written on every quote all lead there, and the topic is the same link from a phone.
+
+- **A topic is a value of `QUOTE_THEMES`** in `lib/quotes/types.ts`. Adding one is a compile error until it has a label (`themes`), a one-line description (`topics.descriptions`) in all 8 dictionaries, and an icon (`components/topics/topic-icon.tsx`). Its page, its place in the language menu, the abuse guard and the hreflang all follow by themselves (`PAGE_PATHS` is built from the list). A topic with no published quote is not listed, and its page says so.
+- **Unknown topics are a real 404.** The topic route accepts any word, so `proxy.ts` is what refuses one: it rewrites every address the site does not have to the 404 page, counts it as a probe like any other unknown path, and never lets it reach the route.
+- **Not indexed until it is worth indexing.** A page that only holds demo quotes is thin, so the topics pages carry `noindex, follow` and stay out of the sitemap while every quote in them is a demo one (`holdsRealQuotes` in `lib/quotes/topics.ts`). The first real quote switches it on by itself, for its topic and for the list. Structured data is a `BreadcrumbList` of names and addresses only.
+- **From a quote to an image.** Each quote block has "Create a visual from this quote": `/<lang>/create?quote=<id>` opens the creator on it. The id is checked against the id pattern and against the quotes the creator knows, and anything else is ignored. The canonical address stays `/<lang>/create`.
+- **No paging yet.** A topic page shows up to `TOPIC_PAGE_SIZE` (50) quotes. When a topic outgrows it, add `?page=` the way the API does (capped) instead of raising the number.
 
 ## Visual creator
 
@@ -111,9 +121,9 @@ There is no `strict-dynamic`, so a same-origin script that Cloudflare adds at th
 - Title and description are specific to each language (a test fails if two languages share one or if one is too long).
 - `canonical` points to the page's own language, never to English. `hreflang` lists all 8 languages (`zh-Hans` for Chinese) plus `x-default` (English), in the page and in the sitemap.
 - Open Graph (`og:locale` and its alternates) and Twitter cards, with one share image for every language. It carries no translated text on purpose: the image generator only ships a Latin font.
-- `sitemap.xml`: the 8 language homes with their alternates, no `lastmod` (a date that changes on every build tells crawlers nothing). `/` is not listed, it redirects.
+- `sitemap.xml`: the 8 language homes and the 8 creator pages, with their alternates, no `lastmod` (a date that changes on every build tells crawlers nothing). `/` is not listed, it redirects. The topics pages join it, and lose their `noindex`, once they hold a real quote (see Topics).
 - JSON-LD `WebSite`, with no search action (search is not connected) and nothing about the demo quotes.
-- The home pages are indexed. Nothing else exists to index, and no thin or demo page is published.
+- The home pages and the creator are indexed. The topics pages are not until they hold a real quote, and no thin or demo page is published.
 - Images: none to optimize. The visuals are SVG and CSS. The fonts are the only sizeable download (see Design).
 
 ## Google Analytics
@@ -170,7 +180,7 @@ server {
 }
 ```
 
-Behind Cloudflare, `cf-connecting-ip` is used first. After a deploy, check: `curl -I https://quotes.codigone.com/` (307 to a language), the CSP header on `/en`, and that `https://quotes.codigone.com/sitemap.xml` lists 8 URLs. Then submit the sitemap in Search Console.
+Behind Cloudflare, `cf-connecting-ip` is used first. After a deploy, check: `curl -I https://quotes.codigone.com/` (307 to a language), the CSP header on `/en`, and that `https://quotes.codigone.com/sitemap.xml` lists 16 URLs (8 homes, 8 creator pages). Then submit the sitemap in Search Console.
 
 ## Structure
 
@@ -185,24 +195,27 @@ components/site/            Notice banner, header, footer, logo, language menu, 
 components/home/            The sections of the home page
 components/quote/           A quote as text (QuoteBlock) and as a poster (QuoteTile)
 components/create/          The visual creator: state and canvas, tabs and controls
+components/topics/          The icon of each topic
 app/[lang]/create/          The creator page (server component: texts and quotes)
+app/[lang]/topics/          The topics list and one page per topic
 lib/i18n/                   Languages, negotiation, typography, dictionaries
-lib/quotes/                 Quote shape, demo data, repository (the PostgreSQL seam)
+lib/quotes/                 Quote shape, demo data, repository (the PostgreSQL seam), topics
 lib/visual/                 The creator's logic: formats, line breaking, options, the pure image spec, the canvas drawing
 lib/security/               Client address, rate limit, abuse score, log, validation, CSP, Turnstile
 lib/{seo,site,analytics,theme}.ts
 ```
 
-Logic lives in `lib/` as plain TypeScript with unit tests (203), and `proxy.ts` only wires it together.
+Logic lives in `lib/` as plain TypeScript with unit tests (218), and `proxy.ts` only wires it together.
 
 ## Things worth knowing
 
-- **A `notFound()` thrown from a page does not work here.** In this app it makes Next.js fall back to a client-rendered error shell with no HTML in it, which crawlers cannot read. Unknown addresses are therefore routes that do not exist: `proxy.ts` rewrites an unknown top-level address (`/about`) to `/<language>/not-found`, and `app/not-found.tsx` renders the 404. Do not add a catch-all route or `dynamicParams = false` to `app/[lang]`.
+- **A `notFound()` thrown from a page does not work here.** In this app it makes Next.js fall back to a client-rendered error shell with no HTML in it, which crawlers cannot read. Unknown addresses are therefore routes that do not exist: `proxy.ts` rewrites every address the site does not have (`/about`, `/fr/nothing`, `/en/topics/nothing`) to `/<language>/not-found`, and `app/not-found.tsx` renders the 404. Do not add a catch-all route or `dynamicParams = false` to `app/[lang]`.
 - **Next.js refuses a relative `Location`** in a proxy redirect (`Invalid URL`): the redirect from `/` is absolute, built on the request's host.
 - **Switching language is a full page load** (a plain link, not `next/link`): a client-side navigation would keep the root layout and its old `lang` and `dir`.
 - **Tests run on Node's type stripping**, which only supports erasable syntax: no constructor parameter properties, no `enum`.
 - **Turbopack's build cache is off** (`turbopackFileSystemCacheForBuild: false` in `next.config.ts`). It once served a stylesheet without the Tailwind classes that a build had just added, which would have shipped a page missing part of its styling; `.next/cache` persists between deploys on the server. The site builds in about ten seconds anyway.
 - **An unknown or new page needs three places.** Add it to `PAGE_PATHS` in `lib/site.ts` and the abuse guard, the sitemap, the language menu and the hreflang all follow. Without it, each visit would count as a probe and a visitor would be put on hold after about thirty.
+- **The same text must come out on the server and in the browser.** Wherever a client component prints something computed from locale data, the two must agree or React reports a hydration mismatch (#418). ICU is not identical everywhere: Node names "lzh" in French, Chrome answers with the bare code. `languageName` therefore has a written table (`WRITTEN_NAMES` in `lib/i18n/format.ts`) that wins over ICU; add a language there when a quote is added in one that an engine may not know.
 - **`next dev` rewrites `AGENTS.md`** from the scaffold (the `agentFeedback` option was removed from `next.config.ts`). Leave the file as committed.
 
 ## Before the site opens to the public
