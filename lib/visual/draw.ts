@@ -37,6 +37,11 @@ export interface PosterSpec {
   credit: { author: string | null; source: string | null };
   /** A small line at the bottom, or null to leave it out. */
   brand: string | null;
+  /**
+   * Leave the quote out and only measure where it goes. Used while the visitor types straight on the
+   * image: the text field laid over the picture then shows the text, and this canvas shows the rest.
+   */
+  hideQuote?: boolean;
 }
 
 export interface PosterResult {
@@ -44,6 +49,11 @@ export interface PosterResult {
   fits: boolean;
   /** The font size the quote was drawn at, in pixels. */
   quoteSize: number;
+  /** The space the quote may take, in canvas pixels: what a text field laid over it must cover. */
+  box: { x: number; y: number; width: number; height: number };
+  /** Height of one line of the quote, in pixels, and how many lines it takes. */
+  step: number;
+  lines: number;
 }
 
 /** Makes sure the fonts a poster uses are loaded before it is drawn: a canvas never waits for them. */
@@ -189,12 +199,22 @@ export function drawPoster(canvas: HTMLCanvasElement, spec: PosterSpec): PosterR
   const size = spec.sizeScale >= 1 ? largest.size : Math.max(Math.floor(fitOptions.minSize), Math.round(largest.size * clamp(spec.sizeScale, 0.1, 1)));
   const fit = size === largest.size ? largest : layoutText(fitOptions, size);
 
-  ctx.font = `${spec.weight} ${fit.size}px ${spec.fonts.quote}`;
-  const blockHeight = fit.lines.length * fit.step;
-  const firstLine = boxTop + (boxHeight - blockHeight) / 2;
-  fit.lines.forEach((line, index) => ctx.fillText(line, anchorX, firstLine + (index + 0.5) * fit.step));
+  if (!spec.hideQuote) {
+    ctx.font = `${spec.weight} ${fit.size}px ${spec.fonts.quote}`;
+    const blockHeight = fit.lines.length * fit.step;
+    const firstLine = boxTop + (boxHeight - blockHeight) / 2;
+    fit.lines.forEach((line, index) => {
+      if (line !== "") ctx.fillText(line, anchorX, firstLine + (index + 0.5) * fit.step);
+    });
+  }
 
-  return { fits: fit.fits, quoteSize: fit.size };
+  return {
+    fits: fit.fits,
+    quoteSize: fit.size,
+    box: { x: pad, y: boxTop, width: maxLineWidth, height: boxHeight },
+    step: fit.step,
+    lines: fit.lines.length,
+  };
 }
 
 /** The two colours of a style, read from the same CSS variables as the sample images on the page. */

@@ -32,20 +32,20 @@ export default async function CreatePage({ params }: PageProps<"/[lang]/create">
 
   return (
     <section aria-labelledby="create-title">
-      <div className="page-w pb-20 pt-12 sm:pb-28 sm:pt-16">
+      <div className="page-w pb-16 pt-5 sm:pb-28 sm:pt-16">
         <h1
           id="create-title"
-          className="text-balance font-serif text-[clamp(2.2rem,4.6vw,3.75rem)] font-medium leading-[1.05] tracking-tight"
+          className="text-balance font-serif text-[clamp(1.75rem,4.6vw,3.75rem)] font-medium leading-[1.05] tracking-tight"
         >
           {create.title}
         </h1>
-        <p className="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-muted sm:text-xl">{create.lead}</p>
+        <p className="mt-2 max-w-2xl text-pretty text-[0.9375rem] leading-snug text-muted sm:mt-5 sm:text-xl sm:leading-relaxed">{create.lead}</p>
 
         <noscript>
           <p className="mt-8 border border-line bg-sunken p-4 text-base">{create.noScript}</p>
         </noscript>
 
-        <div className="mt-12">
+        <div className="mt-4 sm:mt-12">
           <VisualCreator quotes={quotes} locale={lang} labels={labels} brand={new URL(SITE.url).host} />
         </div>
       </div>

@@ -1,19 +1,18 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 
 import { LOCALE_INFO, type Locale } from "@/lib/i18n/config";
-import { interpolate, languageName, wrapQuote } from "@/lib/i18n/format";
+import { interpolate, languageName } from "@/lib/i18n/format";
 import type { Messages } from "@/lib/i18n/messages";
 import { pickLocalized, type PublicQuote } from "@/lib/quotes/types";
 import { availableTextChoices, creditFor, isTextChoice, resolveVisualText, type TextChoice } from "@/lib/visual/choice";
-import { drawPoster, loadPosterFonts, readPosterColors, sampleLuminance, type PosterSpec } from "@/lib/visual/draw";
+import { drawPoster, loadPosterFonts, readPosterColors, sampleLuminance, type PosterResult } from "@/lib/visual/draw";
 import {
   VISUAL_FORMATS,
   VISUAL_FORMAT_KEYS,
   VISUAL_STYLES,
   isVisualFormat,
-  isVisualStyle,
   visualFileName,
   type VisualFormat,
   type VisualStyle,
@@ -22,25 +21,19 @@ import {
   ALIGNMENTS,
   DIM_RANGE,
   FONT_CHOICES,
-  FONT_WEIGHTS,
   LIMITS,
   SIZE_RANGE,
-  dimmedLuminance,
-  inferText,
   isAlignment,
   isBackgroundChoice,
   isFontChoice,
-  isHexColour,
   limitText,
-  lineHeightFor,
-  relativeLuminance,
-  textColourFor,
   type Alignment,
   type BackgroundChoice,
   type FontChoice,
 } from "@/lib/visual/options";
+import { hasNothingToDraw, makeSpec, type CreatorState, type DrawEnvironment, type ProbeKey } from "@/lib/visual/spec";
 
-import { Choice, ColourField, Field, Section, Slider, Toggle, inputClass } from "./controls";
+import { Choice, ColourField, Field, Slider, Tabs, Toggle, inputClass, panelId, tabId } from "./controls";
 
 export type CreatorLabels = Messages["create"] & {
   styles: Record<VisualStyle, string>;
@@ -50,7 +43,7 @@ export type CreatorLabels = Messages["create"] & {
 /** The value of the quote list's last entry: the visitor's own text. */
 const OWN = "__own__";
 
-type ProbeKey = "serif" | "elegant" | "sans" | "hand" | "display" | "serifAr" | "sansAr";
+type TabKey = "content" | "elements" | "background" | "style" | "format";
 
 /** The font stacks the images are drawn with, read from hidden probes so they match the site's CSS exactly. */
 const PROBES: Array<{ key: ProbeKey; className: string }> = [
@@ -83,6 +76,30 @@ interface LoadedImage {
   luminance: number;
 }
 
+/** Where the quote sits on the image and how it is set: what a text field laid over it must match. */
+interface Metrics extends PosterResult {
+  foreground: string;
+  fontFamily: string;
+  weight: number;
+  dir: "ltr" | "rtl";
+  align: Alignment;
+  alt: string;
+}
+
+/** The font stacks and style colours, read from the page. Null until the probes are in the page. */
+function readEnvironment(probes: Partial<Record<ProbeKey, HTMLSpanElement | null>>): DrawEnvironment | null {
+  const stacks: Partial<Record<ProbeKey, string>> = {};
+  for (const probe of PROBES) {
+    const node = probes[probe.key];
+    if (!node) return null;
+    stacks[probe.key] = getComputedStyle(node).fontFamily;
+  }
+  return {
+    stacks: stacks as Record<ProbeKey, string>,
+    presets: { paper: readPosterColors("paper"), ink: readPosterColors("ink"), clay: readPosterColors("clay") },
+  };
+}
+
 /** A short, language-neutral name for a quote in a list: how it starts, and who said it. */
 function quoteOption(quote: PublicQuote, locale: Locale): string {
   const text = quote.translations[locale] ?? quote.text;
@@ -91,10 +108,11 @@ function quoteOption(quote: PublicQuote, locale: Locale): string {
 }
 
 /**
- * The visual creator: pick a library quote or write your own text, choose what appears on the image,
- * its background (a style, a colour or your own photo), typeface, size, alignment and format, see
- * the image and download it. It is drawn in this browser with a canvas, so Arabic and Chinese come
- * out right, and nothing is uploaded: a photo you choose never leaves your device.
+ * The visual creator. The image is the editor: tap the text on it and write, right there. Below it
+ * are the settings, one group at a time (text, elements, background, style, format), so a phone
+ * never has to scroll through a long form and the image stays in view. It is drawn in this browser
+ * with a canvas, so Arabic and Chinese come out right, and nothing is uploaded: a photo you choose
+ * never leaves your device.
  */
 export function VisualCreator({
   quotes,
@@ -131,89 +149,56 @@ export function VisualCreator({
   const [size, setSize] = useState<number>(SIZE_RANGE.initial);
   const [align, setAlign] = useState<Alignment>("start");
   const [format, setFormat] = useState<VisualFormat>("square");
+
+  // ---- the editor itself
+  const [tab, setTab] = useState<TabKey>("content");
+  const [editing, setEditing] = useState(false);
+  const [metrics, setMetrics] = useState<Metrics | null>(null);
+  const [scale, setScale] = useState(0);
   const [failed, setFailed] = useState(false);
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
   const probes = useRef<Partial<Record<ProbeKey, HTMLSpanElement | null>>>({});
   const imageRef = useRef<LoadedImage | null>(null);
+  const stateRef = useRef<CreatorState | null>(null);
+  const base = useId();
 
-  const writing = quote === null;
-  const typed = limitText(ownText, LIMITS.text).trim();
-  const empty = writing && typed === "";
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas || PROBES.some((probe) => !probes.current[probe.key])) return;
-    const stacks = Object.fromEntries(
-      PROBES.map((probe) => [probe.key, getComputedStyle(probes.current[probe.key] as HTMLElement).fontFamily]),
-    ) as Record<ProbeKey, string>;
-
-    // What is written, in which language and direction, and what to credit.
-    let text: string;
-    let lang: string;
-    let dir: "ltr" | "rtl";
-    let marksLocale: Locale;
-    let author: string | null;
-    let sourceLine: string | null;
-    let creditArabic: boolean;
-    if (quote === null) {
-      text = typed === "" ? labels.ownTextPlaceholder : typed;
-      const inferred = inferText(text);
-      lang = inferred.lang;
-      dir = inferred.dir;
-      marksLocale = lang === "ar" ? "ar" : lang === "zh" || lang === "ja" ? "zh" : locale;
-      author = limitText(ownAuthor, LIMITS.author).trim() || null;
-      sourceLine = limitText(ownSource, LIMITS.source).trim() || null;
-      creditArabic = inferText(`${author ?? ""} ${sourceLine ?? ""}`).lang === "ar";
-    } else {
-      const visual = resolveVisualText(quote, choice, locale);
-      text = visual.text;
-      lang = visual.lang;
-      dir = visual.dir;
-      marksLocale = visual.marksLocale;
-      const credit = creditFor(quote, visual.creditLocale);
-      author = credit.author;
-      sourceLine = credit.source;
-      creditArabic = visual.creditLocale === "ar";
-    }
-
-    // Colours: a style, a colour of the visitor's choice, or their image; the text colour follows the background.
-    let backgroundColour: string;
-    let foreground: string;
-    let backgroundImage: ImageBitmap | null = null;
-    if (background === "color") {
-      backgroundColour = isHexColour(customBackground) ? customBackground : "#0a0a0a";
-      foreground = textColourFor(relativeLuminance(backgroundColour));
-    } else if (background === "image" && image) {
-      backgroundColour = "#0a0a0a";
-      backgroundImage = image.bitmap;
-      foreground = textColourFor(dimmedLuminance(image.luminance, dim / 100));
-    } else {
-      const preset = readPosterColors(isVisualStyle(background) ? background : "ink");
-      backgroundColour = preset.background;
-      foreground = preset.foreground;
-    }
-    if (customText && isHexColour(textColour)) foreground = textColour;
-
-    const spec: PosterSpec = {
-      format,
-      background: { color: backgroundColour, image: backgroundImage, dim: dim / 100 },
-      foreground,
-      fonts: {
-        quote: lang === "ar" ? (font === "sans" ? stacks.sansAr : stacks.serifAr) : stacks[font],
-        ui: creditArabic ? stacks.sansAr : stacks.sans,
-      },
-      weight: FONT_WEIGHTS[font],
-      lineHeight: lineHeightFor(lang, font),
-      quote: elements.quoteMarks ? wrapQuote(text, marksLocale) : text,
-      lang,
-      dir,
+  const state = useMemo<CreatorState>(
+    () => ({
+      quote,
+      choice,
+      locale,
+      ownText,
+      ownAuthor,
+      ownSource,
+      placeholder: labels.ownTextPlaceholder,
+      elements,
+      background,
+      customBackground,
+      image,
+      dim,
+      customText,
+      textColour,
+      font,
+      size,
       align,
-      sizeScale: size / 100,
-      showMark: elements.logo,
-      credit: { author: elements.author ? author : null, source: elements.source ? sourceLine : null },
-      brand: elements.address ? brand : null,
-    };
+      format,
+      brand,
+    }),
+    [quote, choice, locale, ownText, ownAuthor, ownSource, labels.ownTextPlaceholder, elements, background, customBackground, image, dim, customText, textColour, font, size, align, format, brand],
+  );
+  const empty = hasNothingToDraw(state);
+
+  // Draw the image whenever anything changes. While the visitor types on it, the quote is left out
+  // here: the text field laid over the picture shows it, and only its place is measured.
+  useEffect(() => {
+    stateRef.current = state;
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const environment = readEnvironment(probes.current);
+    if (!environment) return;
+    const spec = makeSpec(state, environment, editing);
 
     let cancelled = false;
     (async () => {
@@ -221,7 +206,16 @@ export function VisualCreator({
         // A canvas does not wait for fonts: load them first, or the image would use a fallback face.
         await loadPosterFonts(spec);
         if (cancelled) return;
-        drawPoster(canvas, spec);
+        const result = drawPoster(canvas, spec);
+        setMetrics({
+          ...result,
+          foreground: spec.foreground,
+          fontFamily: spec.fonts.quote,
+          weight: spec.weight,
+          dir: spec.dir,
+          align: spec.align,
+          alt: `${labels.previewLabel}: ${spec.quote}${spec.credit.author ? ` ${spec.credit.author}` : ""}`,
+        });
         setFailed(false);
       } catch {
         if (!cancelled) setFailed(true);
@@ -230,7 +224,28 @@ export function VisualCreator({
     return () => {
       cancelled = true;
     };
-  }, [quote, choice, typed, ownAuthor, ownSource, elements, background, customBackground, image, dim, customText, textColour, font, size, align, format, locale, brand, labels.ownTextPlaceholder]);
+  }, [state, editing, labels.previewLabel]);
+
+  // How big the image is on screen, so the text field can be laid over the text exactly.
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const update = () => setScale(canvas.getBoundingClientRect().width / canvas.width);
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(canvas);
+    return () => observer.disconnect();
+  }, [format]);
+
+  // Put the cursor in the text field when editing starts.
+  const ready = metrics !== null;
+  useEffect(() => {
+    if (!editing || !ready) return;
+    const field = textareaRef.current;
+    if (!field) return;
+    field.focus();
+    field.setSelectionRange(field.value.length, field.value.length);
+  }, [editing, ready]);
 
   // Release the picture's memory when it is replaced and when the page goes away.
   useEffect(() => {
@@ -242,6 +257,19 @@ export function VisualCreator({
     },
     [],
   );
+
+  /** Tapping the text starts editing. A library quote becomes a copy the visitor can change. */
+  function startEditing() {
+    if (quote) {
+      const visual = resolveVisualText(quote, choice, locale);
+      const credit = creditFor(quote, visual.creditLocale);
+      setOwnText(visual.text);
+      setOwnAuthor(credit.author);
+      setOwnSource(credit.source ?? "");
+      setSource(OWN);
+    }
+    setEditing(true);
+  }
 
   async function chooseImage(file: File | undefined) {
     if (!file) return;
@@ -280,7 +308,17 @@ export function VisualCreator({
 
   function download() {
     const canvas = canvasRef.current;
-    if (!canvas || empty) return;
+    const current = stateRef.current;
+    if (!canvas || !current || hasNothingToDraw(current)) return;
+    const environment = readEnvironment(probes.current);
+    if (!environment) return;
+    try {
+      // The canvas may be showing the editing view (no text): draw the finished image before saving it.
+      drawPoster(canvas, makeSpec(current, environment, false));
+    } catch {
+      setFailed(true);
+      return;
+    }
     canvas.toBlob((blob) => {
       if (!blob) {
         setFailed(true);
@@ -289,7 +327,7 @@ export function VisualCreator({
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      link.download = visualFileName(quote?.id ?? "own", background, format);
+      link.download = visualFileName(current.quote?.id ?? "own", current.background, current.format);
       document.body.append(link);
       link.click();
       link.remove();
@@ -298,12 +336,6 @@ export function VisualCreator({
   }
 
   const { width, height } = VISUAL_FORMATS[format];
-  const visualText = quote ? resolveVisualText(quote, choice, locale) : null;
-  const alt =
-    quote && visualText
-      ? `${labels.previewLabel}: ${visualText.text} ${pickLocalized(quote.author.name, visualText.creditLocale)}`
-      : `${labels.previewLabel}: ${typed || labels.ownTextPlaceholder}`;
-
   const fontLabels: Record<FontChoice, string> = {
     serif: labels.fontSerif,
     elegant: labels.fontElegant,
@@ -313,15 +345,48 @@ export function VisualCreator({
   };
   const alignLabels: Record<Alignment, string> = { start: labels.alignStart, center: labels.alignCenter, end: labels.alignEnd };
   const element = (key: keyof typeof elements) => (checked: boolean) => setElements((current) => ({ ...current, [key]: checked }));
+  const tabs: Array<{ id: TabKey; label: string }> = [
+    { id: "content", label: labels.tabContent },
+    { id: "elements", label: labels.tabElements },
+    { id: "background", label: labels.tabBackground },
+    { id: "style", label: labels.tabStyle },
+    { id: "format", label: labels.tabFormat },
+  ];
+
+  // The text field and the tap target are laid exactly over the quote's place on the image.
+  const box =
+    metrics && scale > 0
+      ? { left: metrics.box.x * scale, top: metrics.box.y * scale, width: metrics.box.width * scale, height: metrics.box.height * scale }
+      : null;
+  let field: React.CSSProperties | null = null;
+  if (box && metrics) {
+    // Never below 16px on screen: a smaller text field makes phones zoom the page when it is focused.
+    const fontSize = Math.max(16, metrics.quoteSize * scale);
+    const lineHeight = fontSize * (metrics.step / metrics.quoteSize);
+    field = {
+      ...box,
+      fontFamily: metrics.fontFamily,
+      fontWeight: metrics.weight,
+      fontSize,
+      lineHeight: `${lineHeight}px`,
+      color: metrics.foreground,
+      caretColor: metrics.foreground,
+      textAlign: metrics.align === "center" ? "center" : metrics.align,
+      direction: metrics.dir,
+      paddingTop: Math.max(0, (box.height - metrics.lines * lineHeight) / 2),
+    };
+  }
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)] lg:gap-16">
+    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-start lg:gap-14">
       {/*
-        Hidden probes: the font stacks to draw with, read from the CSS so the image matches the site.
-        They are EMPTY on purpose: a probe that showed text would make the browser download its font on
-        every visit, and the extra typefaces are meant to load only when a visitor picks them.
+        Probes: the font stacks to draw with, read from the CSS so the image matches the site. They
+        are `display: none` on purpose. Even an empty element makes the browser download the first
+        web font of its stack (it needs it to measure the line), and the extra typefaces and the
+        Arabic ones are meant to load only when they are needed. A hidden element still has a
+        computed font-family, which is all that is read here.
       */}
-      <div aria-hidden="true" className="sr-only">
+      <div hidden>
         {PROBES.map((probe) => (
           <span
             key={probe.key}
@@ -333,12 +398,90 @@ export function VisualCreator({
         ))}
       </div>
 
-      <div className="order-2 space-y-8 lg:order-1">
-        <Section title={labels.contentTitle}>
+      {/* The image, and what to do with it. On a phone it stays under the header while the settings scroll. */}
+      <div className="sticky top-[3.6rem] z-20 -mx-5 min-w-0 bg-bg px-5 pb-3 pt-2 sm:mx-0 sm:px-0 lg:top-24 lg:pt-0">
+        <div className="relative mx-auto w-fit max-w-full lg:mx-0">
+          <canvas
+            ref={canvasRef}
+            width={width}
+            height={height}
+            role="img"
+            aria-label={metrics?.alt ?? labels.previewLabel}
+            className="block h-auto max-h-[34vh] w-auto max-w-full outline outline-1 outline-line max-[360px]:max-h-[26vh] lg:max-h-[70vh]"
+          />
+          {field && !editing ? (
+            <button
+              type="button"
+              aria-label={labels.editLabel}
+              title={labels.editLabel}
+              onClick={startEditing}
+              style={{ left: field.left, top: field.top, width: field.width, height: field.height }}
+              className="absolute cursor-text outline-2 -outline-offset-2 outline-transparent hover:outline-dashed hover:outline-accent focus-visible:outline-dashed focus-visible:outline-accent"
+            />
+          ) : null}
+          {field && editing ? (
+            <textarea
+              ref={textareaRef}
+              aria-label={labels.editLabel}
+              dir="auto"
+              maxLength={LIMITS.text}
+              value={ownText}
+              placeholder={labels.ownTextPlaceholder}
+              onChange={(event) => setOwnText(limitText(event.target.value, LIMITS.text))}
+              onBlur={() => setEditing(false)}
+              onKeyDown={(event) => {
+                // Leave directly: relying on the blur event is not enough (iOS keeps the focus when
+                // the visitor touches something that is not a control), so Escape and Done act at once.
+                if (event.key === "Escape") {
+                  setEditing(false);
+                  event.currentTarget.blur();
+                }
+              }}
+              style={field}
+              className="absolute m-0 resize-none overflow-auto border-0 bg-transparent p-0 outline-2 outline-dashed outline-offset-0 outline-current placeholder:text-current placeholder:opacity-50"
+            />
+          ) : null}
+        </div>
+
+        <div className="mt-3 flex items-center justify-between gap-3">
+          {editing ? (
+            <button
+              type="button"
+              onMouseDown={(event) => event.preventDefault()}
+              onClick={() => setEditing(false)}
+              className="h-12 shrink-0 border border-fg px-5 text-[0.9375rem] font-semibold hover:bg-fg hover:text-bg"
+            >
+              {labels.editDone}
+            </button>
+          ) : (
+            <p className="min-w-0 text-sm text-muted">{labels.editHint}</p>
+          )}
+          <button
+            type="button"
+            onClick={download}
+            disabled={empty}
+            className="inline-flex h-12 shrink-0 items-center justify-center bg-accent px-6 text-base font-semibold text-on-accent hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            {labels.download}
+          </button>
+        </div>
+        <p className="mt-2 text-sm text-muted">{interpolate(labels.sizeNote, { width, height })}</p>
+        {failed ? (
+          <p role="alert" className="mt-2 border border-accent px-3 py-2 text-sm text-accent">
+            {labels.error}
+          </p>
+        ) : null}
+      </div>
+
+      {/* The settings, one group at a time. min-w-0: the row of tabs scrolls sideways, it must not widen the page. */}
+      <div className="min-w-0">
+        <Tabs base={base} tabs={tabs} active={tab} onChange={setTab} />
+
+        <div role="tabpanel" id={panelId(base, "content")} aria-labelledby={tabId(base, "content")} hidden={tab !== "content"} className="space-y-5 py-6">
           <Field label={labels.quoteLabel} htmlFor="creator-quote">
             <select
               id="creator-quote"
-              value={writing ? OWN : (quote?.id ?? "")}
+              value={quote ? quote.id : OWN}
               onChange={(event) => setSource(event.target.value)}
               className={inputClass}
             >
@@ -373,18 +516,6 @@ export function VisualCreator({
             </Field>
           ) : (
             <>
-              <Field label={labels.ownTextLabel} htmlFor="creator-own-text">
-                <textarea
-                  id="creator-own-text"
-                  rows={4}
-                  dir="auto"
-                  maxLength={LIMITS.text}
-                  value={ownText}
-                  placeholder={labels.ownTextPlaceholder}
-                  onChange={(event) => setOwnText(event.target.value)}
-                  className={`${inputClass} h-auto resize-y py-3`}
-                />
-              </Field>
               <Field label={labels.ownAuthorLabel} htmlFor="creator-own-author">
                 <input
                   id="creator-own-author"
@@ -409,20 +540,19 @@ export function VisualCreator({
               </Field>
             </>
           )}
+        </div>
 
-          <fieldset>
-            <legend className="eyebrow mb-2.5">{labels.elementsLabel}</legend>
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-              <Toggle label={labels.elementLogo} checked={elements.logo} onChange={element("logo")} />
-              <Toggle label={labels.elementQuoteMarks} checked={elements.quoteMarks} onChange={element("quoteMarks")} />
-              <Toggle label={labels.elementAuthor} checked={elements.author} onChange={element("author")} />
-              <Toggle label={labels.elementSource} checked={elements.source} onChange={element("source")} />
-              <Toggle label={labels.elementAddress} checked={elements.address} onChange={element("address")} />
-            </div>
-          </fieldset>
-        </Section>
+        <div role="tabpanel" id={panelId(base, "elements")} aria-labelledby={tabId(base, "elements")} hidden={tab !== "elements"} className="py-6">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+            <Toggle label={labels.elementLogo} checked={elements.logo} onChange={element("logo")} />
+            <Toggle label={labels.elementQuoteMarks} checked={elements.quoteMarks} onChange={element("quoteMarks")} />
+            <Toggle label={labels.elementAuthor} checked={elements.author} onChange={element("author")} />
+            <Toggle label={labels.elementSource} checked={elements.source} onChange={element("source")} />
+            <Toggle label={labels.elementAddress} checked={elements.address} onChange={element("address")} />
+          </div>
+        </div>
 
-        <Section title={labels.lookTitle}>
+        <div role="tabpanel" id={panelId(base, "background")} aria-labelledby={tabId(base, "background")} hidden={tab !== "background"} className="space-y-6 py-6">
           <Choice
             legend={labels.backgroundLabel}
             value={background}
@@ -471,7 +601,22 @@ export function VisualCreator({
               ) : null}
             </div>
           ) : null}
+        </div>
 
+        <div role="tabpanel" id={panelId(base, "style")} aria-labelledby={tabId(base, "style")} hidden={tab !== "style"} className="space-y-6 py-6">
+          <Choice
+            legend={labels.fontLabel}
+            value={font}
+            onChange={(next) => isFontChoice(next) && setFont(next)}
+            options={FONT_CHOICES.map((value) => ({ value, label: fontLabels[value], labelClass: FONT_CLASS[value] }))}
+          />
+          <Slider label={labels.sizeLabel} value={size} min={SIZE_RANGE.min} max={SIZE_RANGE.max} step={SIZE_RANGE.step} onChange={setSize} />
+          <Choice
+            legend={labels.alignLabel}
+            value={align}
+            onChange={(next) => isAlignment(next) && setAlign(next)}
+            options={ALIGNMENTS.map((value) => ({ value, label: alignLabels[value] }))}
+          />
           <Choice
             legend={labels.textColourLabel}
             value={customText ? "custom" : "auto"}
@@ -482,59 +627,14 @@ export function VisualCreator({
             ]}
           />
           {customText ? <ColourField label={labels.colourPick} value={textColour} onChange={setTextColour} /> : null}
+        </div>
 
-          <Choice
-            legend={labels.fontLabel}
-            value={font}
-            onChange={(next) => isFontChoice(next) && setFont(next)}
-            options={FONT_CHOICES.map((value) => ({ value, label: fontLabels[value], labelClass: FONT_CLASS[value] }))}
-          />
-
-          <Slider label={labels.sizeLabel} value={size} min={SIZE_RANGE.min} max={SIZE_RANGE.max} step={SIZE_RANGE.step} onChange={setSize} />
-
-          <Choice
-            legend={labels.alignLabel}
-            value={align}
-            onChange={(next) => isAlignment(next) && setAlign(next)}
-            options={ALIGNMENTS.map((value) => ({ value, label: alignLabels[value] }))}
-          />
-
+        <div role="tabpanel" id={panelId(base, "format")} aria-labelledby={tabId(base, "format")} hidden={tab !== "format"} className="py-6">
           <Choice
             legend={labels.formatLabel}
             value={format}
             onChange={(next) => isVisualFormat(next) && setFormat(next)}
             options={VISUAL_FORMAT_KEYS.map((value) => ({ value, label: `${labels.formats[value]} ${VISUAL_FORMATS[value].ratio}` }))}
-          />
-        </Section>
-
-        <div>
-          <button
-            type="button"
-            onClick={download}
-            disabled={empty}
-            className="inline-flex h-14 w-full items-center justify-center bg-accent px-7 text-base font-semibold text-on-accent hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
-          >
-            {labels.download}
-          </button>
-          <p className="mt-3 text-sm text-muted">{interpolate(labels.sizeNote, { width, height })}</p>
-          {failed ? (
-            <p role="alert" className="mt-3 border border-accent px-3 py-2 text-sm text-accent">
-              {labels.error}
-            </p>
-          ) : null}
-        </div>
-      </div>
-
-      {/* On a phone the preview stays under the header while the controls scroll, so every change is seen. */}
-      <div className="sticky top-[3.6rem] z-20 order-1 bg-bg pb-3 pt-2 lg:static lg:top-24 lg:order-2 lg:self-start lg:pt-0">
-        <div className="lg:sticky lg:top-24">
-          <canvas
-            ref={canvasRef}
-            width={width}
-            height={height}
-            role="img"
-            aria-label={alt}
-            className="mx-auto h-auto max-h-[34vh] w-auto max-w-full border border-line lg:mx-0 lg:max-h-[72vh]"
           />
         </div>
       </div>

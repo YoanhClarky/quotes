@@ -147,3 +147,63 @@ export function ColourField({ label, value, onChange }: { label: string; value: 
     </div>
   );
 }
+
+/** The ids a tab and its panel give each other, so a screen reader can say which panel a tab controls. */
+export const tabId = (base: string, id: string) => `${base}-tab-${id}`;
+export const panelId = (base: string, id: string) => `${base}-panel-${id}`;
+
+/**
+ * A row of tabs. It scrolls sideways when the screen is too narrow, so a phone never has to show a
+ * long list of settings at once: one group at a time, right under the image. Arrow keys move
+ * between tabs (reversed in right-to-left languages), Home and End jump to the first and last.
+ */
+export function Tabs<T extends string>({
+  base,
+  tabs,
+  active,
+  onChange,
+}: {
+  base: string;
+  tabs: Array<{ id: T; label: string }>;
+  active: T;
+  onChange: (id: T) => void;
+}) {
+  function onKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
+    const index = tabs.findIndex((tab) => tab.id === active);
+    const rtl = getComputedStyle(event.currentTarget).direction === "rtl";
+    let next = index;
+    if (event.key === "ArrowRight") next = index + (rtl ? -1 : 1);
+    else if (event.key === "ArrowLeft") next = index + (rtl ? 1 : -1);
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = tabs.length - 1;
+    else return;
+    event.preventDefault();
+    const target = tabs[(next + tabs.length) % tabs.length];
+    onChange(target.id);
+    event.currentTarget.querySelector<HTMLElement>(`#${CSS.escape(tabId(base, target.id))}`)?.focus();
+  }
+
+  return (
+    <div
+      role="tablist"
+      onKeyDown={onKeyDown}
+      className="-mx-5 flex gap-1 overflow-x-auto border-b border-line px-5 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden"
+    >
+      {tabs.map((tab) => (
+        <button
+          key={tab.id}
+          type="button"
+          role="tab"
+          id={tabId(base, tab.id)}
+          aria-selected={active === tab.id}
+          aria-controls={panelId(base, tab.id)}
+          tabIndex={active === tab.id ? 0 : -1}
+          onClick={() => onChange(tab.id)}
+          className="-mb-px h-12 shrink-0 border-b-2 border-transparent px-4 text-[0.9375rem] font-medium text-muted hover:text-fg aria-selected:border-accent aria-selected:text-fg lg:px-3"
+        >
+          {tab.label}
+        </button>
+      ))}
+    </div>
+  );
+}

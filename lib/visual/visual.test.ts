@@ -77,8 +77,23 @@ describe("line breaking", () => {
     assert.deepEqual(wrapLines("   ", 100, at10, "en"), []);
   });
 
-  it("collapses runs of spaces and newlines", () => {
-    assert.deepEqual(wrapLines("a   b\n\nc", 1000, at10, "en"), ["a b c"]);
+  it("collapses runs of spaces, but keeps the line breaks the visitor typed", () => {
+    assert.deepEqual(wrapLines("a   b   c", 1000, at10, "en"), ["a b c"]);
+    assert.deepEqual(wrapLines("roses are red\nviolets are blue", 1000, at10, "en"), ["roses are red", "violets are blue"]);
+    assert.deepEqual(wrapLines("a\r\nb\rc", 1000, at10, "en"), ["a", "b", "c"]);
+  });
+
+  it("keeps a blank line between two verses, and drops blank lines at the start and the end", () => {
+    assert.deepEqual(wrapLines("one\n\ntwo", 1000, at10, "en"), ["one", "", "two"]);
+    assert.deepEqual(wrapLines("\n\n  one  \n\n", 1000, at10, "en"), ["one"]);
+    assert.deepEqual(wrapLines("\n \n", 1000, at10, "en"), []);
+  });
+
+  it("wraps each paragraph on its own", () => {
+    const lines = wrapLines("the quick brown fox jumps\nover the lazy dog", 60, at10, "en");
+    assert.ok(lines.length >= 3);
+    assert.ok(lines.every((line) => at10(line) <= 60));
+    assert.equal(lines.join(" ").replace(/ +/g, " "), "the quick brown fox jumps over the lazy dog");
   });
 
   it("cuts a word wider than the line between characters instead of running off the image", () => {

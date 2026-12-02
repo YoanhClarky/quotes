@@ -41,10 +41,11 @@ function breakLong(word: string, maxWidth: number, measure: Measure, locale: str
 }
 
 /**
- * Greedy line breaking: as many words as fit on each line. Works for left-to-right and right-to-left
- * text alike, because it only measures; where the lines are drawn is the caller's business.
+ * Greedy line breaking of one paragraph: as many words as fit on each line. Works for left-to-right
+ * and right-to-left text alike, because it only measures; where the lines are drawn is the caller's
+ * business.
  */
-export function wrapLines(text: string, maxWidth: number, measure: Measure, locale: string): string[] {
+function wrapParagraph(text: string, maxWidth: number, measure: Measure, locale: string): string[] {
   const lines: string[] = [];
   let current = "";
 
@@ -77,6 +78,20 @@ export function wrapLines(text: string, maxWidth: number, measure: Measure, loca
   }
 
   if (current.trim() !== "") lines.push(current.trimEnd());
+  return lines;
+}
+
+/**
+ * Lines for a text. A line break typed by the visitor is kept (a poem stays a poem) and a blank
+ * line stays blank; runs of spaces collapse, and blank lines at the very start or end are dropped.
+ */
+export function wrapLines(text: string, maxWidth: number, measure: Measure, locale: string): string[] {
+  const lines = text
+    .replace(/\r\n?/g, "\n")
+    .split("\n")
+    .flatMap((paragraph) => (paragraph.trim() === "" ? [""] : wrapParagraph(paragraph, maxWidth, measure, locale)));
+  while (lines.length > 0 && lines[0] === "") lines.shift();
+  while (lines.length > 0 && lines[lines.length - 1] === "") lines.pop();
   return lines;
 }
 

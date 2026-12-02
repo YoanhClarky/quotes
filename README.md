@@ -2,7 +2,7 @@
 
 An international quotes platform at https://quotes.codigone.com, part of the Codigone family of sites. Visitors will discover quotes from around the world and turn them into images for social networks.
 
-**This is the foundation, not the product.** What exists today: a home page in 8 languages, two clearly labelled demo quotes, anti-abuse protection, technical SEO and an optional Google Analytics. What does not exist yet, and is never presented as if it did: search, the quote library, the visual creator, the legal pages. The home page says so in plain words.
+**This is the foundation, not the finished product.** What exists today: a home page and a **visual creator** in 8 languages, two clearly labelled demo quotes, anti-abuse protection, technical SEO and an optional Google Analytics. What does not exist yet, and is never presented as if it did: search, the quote library, the legal pages. The notice at the top of every page says so in plain words.
 
 | | |
 | --- | --- |
@@ -55,6 +55,26 @@ An unknown address answers a real 404 (not 200), in the visitor's language, with
 There are exactly two quotes, both ancient and well attributed (Seneca, Confucius), flagged `isDemo`. They are shown with a "Demo content" label, kept out of structured data, and marked `data-nosnippet` so search engines do not quote them.
 
 **Moving to PostgreSQL:** all reads go through the two methods of `QuoteRepository` (`lib/quotes/repository.ts`). Write another object with `list` and `findById`, return it from `getQuoteRepository()`, and no page, route or component changes.
+
+## Visual creator
+
+`/<lang>/create`: turn a quote, or your own text, into an image to download (PNG). Everything happens in the visitor's browser: the image is drawn in a `<canvas>`, a photo chosen as background is read in place and never uploaded, and the server only sends the page. That is a design choice with three consequences worth knowing:
+
+- **Arabic and Chinese come out right.** The browser's own text engine shapes Arabic, writes it right to left and uses the visitor's fonts for Chinese; a server-side image generator would need every font shipped with it. (The site's share image has no translated text for exactly that reason.)
+- **What you see is what you download.** The preview and the file come from the same function (`drawPoster`), at 1080 px or 1920 px, and are only scaled for display.
+- **No load, no privacy question.** Nothing to rate limit or store.
+
+**What can be changed:** the quote (a library one in any of its 8 translations or its original, or your own text), five elements (logo, quotation marks, author, source, web address), the background (three ready-made styles, a colour, or your own photo that can be darkened), the typeface (five, the extra three load only when chosen), the size, the alignment, the text colour (automatic: black or white, whichever reads better on the background; or your own) and the format (square, portrait, story, landscape).
+
+**The image is the editor.** Tapping the text on the image opens a text field laid exactly over it, with the same typeface, size, alignment and colour, so the text does not move when you leave it. A library quote becomes an editable copy. Line breaks are kept (a poem stays a poem). Below the image, the settings are in five tabs, so a phone never has to scroll through a long form; on a phone the image stays in view while the tabs scroll, and the Download button is right under it, on the first screen from 320 px wide.
+
+How it is built, for whoever changes it:
+
+- `lib/visual/spec.ts` turns the visitor's choices into what is drawn. It is pure and has its own tests (which text, which language and direction, which colour, which font). `components/create/visual-creator.tsx` only holds the state and the canvas.
+- `lib/visual/layout.ts` breaks lines with `Intl.Segmenter`, which knows where words end in every script, and fits the text to its box with a binary search on the font size. `lib/visual/options.ts` holds the limits, the script guess for own text and the black-or-white text colour choice.
+- **Limits** (all in `LIMITS`): 600 characters of text, 80 for an author, 120 for a source, an image of 15 MB at most and reduced to 3000 px on its longer side before drawing. A colour that is not `#rrggbb` is refused before it reaches the canvas.
+- **Fonts.** The text field is never smaller than 16 px on screen, or a phone zooms the page when it is focused (so a very long text is slightly larger while being typed than on the image). Probes that read the font stacks are `display: none`: an empty element still makes the browser download the first web font of its stack, which once loaded five font files at every visit.
+- **Leaving the field** works with Escape and with the Done button, not only on blur: on iOS, touching something that is not a control does not remove the focus.
 
 ## Protection against scraping and abuse
 
@@ -113,10 +133,10 @@ Editorial and minimal: white and black with a single coral accent, hairlines ins
 
 How the page is organised, and why:
 
-- **One notice, not eight labels.** A single line at the very top says what does not exist yet (library, visual creator). It replaced a "Soon" label on every disabled element, which made the page feel unfinished. The planned navigation items are plain muted text, hidden on a phone where they would only take a row; the disabled search box carries one "Soon" badge and is described for screen readers.
-- **The product is shown, not explained.** The first screen has the headline, one action ("See the preview") and a large poster: the demo quote set as the image the visual creator will make. The same `QuoteTile` draws the poster and the three styles and formats of the preview.
+- **One notice, not eight labels.** A single line at the very top says what is not finished yet (the library; the creator is an early version). It replaced a "Soon" label on every disabled element, which made the page feel unfinished. The planned navigation items are plain muted text, hidden on a phone where they would only take a row; the disabled search box carries one "Soon" badge and is described for screen readers.
+- **The product is shown, not explained.** The first screen has the headline, one action ("Create a visual") and a large poster: the demo quote set as the image the visual creator makes. The same `QuoteTile` draws the poster and the three styles and formats of the preview.
 - **A header you keep.** One row, stuck to the top while scrolling, with a two-letter language code on a phone so it fits from 360 px (it wraps below that rather than overflow).
-- **Easier to read.** Nothing below 13 px, larger quotes, and an icon for each planned customization so the list can be scanned.
+- **Easier to read.** Nothing below 13 px, larger quotes, and an icon for each customization so the list can be scanned.
 
 - **Contrast**: every text pair meets WCAG AA, and `lib/design.test.ts` reads the colour tokens from `globals.css` and fails if one drops below 4.5:1 (it also checks that the two copies of the dark theme match).
 - **Fonts** (self-hosted by `next/font`, nothing fetched by a browser from Google): Newsreader (serif) and Instrument Sans, `latin` subset only, upright only: about 85 KB on a first visit. The Arabic faces (Noto Naskh Arabic, Noto Sans Arabic) are used only on `/ar`; Chinese uses system fonts. Three mistakes were made and fixed on the way, and are worth not repeating: an unused italic, the `latin-ext` subset (preloaded for every visitor) and the Arabic faces being triggered on every page by the word "العربية" in the language list. Together they were 705 KB.
@@ -163,13 +183,16 @@ app/{robots,sitemap}.ts     SEO files; icon.svg, favicon.ico, apple-icon, opengr
 components/site/            Notice banner, header, footer, logo, language menu, theme toggle, Analytics
 components/home/            The sections of the home page
 components/quote/           A quote as text (QuoteBlock) and as a poster (QuoteTile)
+components/create/          The visual creator: state and canvas, tabs and controls
+app/[lang]/create/          The creator page (server component: texts and quotes)
 lib/i18n/                   Languages, negotiation, typography, dictionaries
 lib/quotes/                 Quote shape, demo data, repository (the PostgreSQL seam)
+lib/visual/                 The creator's logic: formats, line breaking, options, the pure image spec, the canvas drawing
 lib/security/               Client address, rate limit, abuse score, log, validation, CSP, Turnstile
 lib/{seo,site,analytics,theme}.ts
 ```
 
-Logic lives in `lib/` as plain TypeScript with unit tests (130), and `proxy.ts` only wires it together.
+Logic lives in `lib/` as plain TypeScript with unit tests (203), and `proxy.ts` only wires it together.
 
 ## Things worth knowing
 
@@ -177,6 +200,8 @@ Logic lives in `lib/` as plain TypeScript with unit tests (130), and `proxy.ts` 
 - **Next.js refuses a relative `Location`** in a proxy redirect (`Invalid URL`): the redirect from `/` is absolute, built on the request's host.
 - **Switching language is a full page load** (a plain link, not `next/link`): a client-side navigation would keep the root layout and its old `lang` and `dir`.
 - **Tests run on Node's type stripping**, which only supports erasable syntax: no constructor parameter properties, no `enum`.
+- **Turbopack's build cache is off** (`turbopackFileSystemCacheForBuild: false` in `next.config.ts`). It once served a stylesheet without the Tailwind classes that a build had just added, which would have shipped a page missing part of its styling; `.next/cache` persists between deploys on the server. The site builds in about ten seconds anyway.
+- **An unknown or new page needs three places.** Add it to `PAGE_PATHS` in `lib/site.ts` and the abuse guard, the sitemap, the language menu and the hreflang all follow. Without it, each visit would count as a probe and a visitor would be put on hold after about thirty.
 - **`next dev` rewrites `AGENTS.md`** from the scaffold (the `agentFeedback` option was removed from `next.config.ts`). Leave the file as committed.
 
 ## Before the site opens to the public
@@ -185,4 +210,5 @@ Logic lives in `lib/` as plain TypeScript with unit tests (130), and `proxy.ts` 
 - [ ] Write the legal pages the footer lists as "Soon": privacy policy (describing Analytics if it is on), terms, legal notice, contact. No legal entity, address or contact email has been invented: they must come from the owner.
 - [ ] Create Quotes' GA4 property and set `NEXT_PUBLIC_GA_MEASUREMENT_ID`; decide on consent.
 - [ ] Put real quotes in the library. Until then the site stays a presentation page.
-- [ ] Set up the real search, then the visual creator, one at a time.
+- [ ] Set up the real search. The visual creator is an early version: it works with two demo quotes and any text a visitor writes, and gets the library when it exists.
+- [ ] Consider what happens to a visitor's own text: today nothing is kept or sent. If saving or sharing images is added, it needs a privacy policy and a moderation answer first.
