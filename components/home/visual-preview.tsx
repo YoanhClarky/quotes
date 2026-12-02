@@ -2,6 +2,7 @@ import { QuoteTile, type TileFormat, type TileStyle } from "@/components/quote/q
 import type { Locale } from "@/lib/i18n/config";
 import type { Messages } from "@/lib/i18n/messages";
 import type { QuoteView } from "@/lib/quotes/present";
+import { localePath } from "@/lib/site";
 
 /**
  * Same height, three widths: 1 : 0.8 : 0.5625 is exactly 1:1, 4:5 and 9:16 at equal height, so the
@@ -14,9 +15,8 @@ const TILES: Array<{ style: TileStyle; format: TileFormat; ratio: string }> = [
 ];
 
 /**
- * A static illustration of the planned visual creator: one short quote set in three styles and
- * three formats. Nothing here is interactive, and the text says plainly that the tool does not
- * exist yet.
+ * A static illustration of what the visual creator makes: one short quote set in three styles and
+ * three formats, with a way into the creator itself. The tiles are pictures, not controls.
  */
 export function VisualPreview({ view, locale, messages }: { view: QuoteView; locale: Locale; messages: Messages }) {
   const { preview } = messages;
@@ -28,7 +28,6 @@ export function VisualPreview({ view, locale, messages }: { view: QuoteView; loc
           <h2 id="preview-title" className="max-w-2xl text-balance font-serif text-3xl leading-tight sm:text-4xl">
             {preview.title}
           </h2>
-          <span className="badge">{preview.badge}</span>
         </div>
         <p className="mt-4 max-w-2xl text-lg text-muted">{preview.lead}</p>
 
@@ -47,7 +46,15 @@ export function VisualPreview({ view, locale, messages }: { view: QuoteView; loc
           ))}
         </div>
 
-        <p className="mt-8 max-w-2xl text-base text-muted">{preview.caption}</p>
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
+          <p className="max-w-2xl text-base text-muted">{preview.caption}</p>
+          <a
+            href={localePath(locale, "/create")}
+            className="inline-flex h-12 items-center bg-accent px-7 text-base font-semibold text-on-accent hover:opacity-90"
+          >
+            {preview.cta}
+          </a>
+        </div>
       </div>
     </section>
   );

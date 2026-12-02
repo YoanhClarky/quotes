@@ -25,7 +25,21 @@ export function absoluteUrl(path: string): string {
   return `${SITE.url}${path === "/" ? "" : path}`;
 }
 
-/** The path of a language's home page. Every language has its own prefix, English included. */
-export function localePath(locale: Locale): string {
-  return `/${locale}`;
+/**
+ * The pages a language has, as the path that follows its prefix: "" is the home page. Add a page
+ * here and the abuse guard, the sitemap and the language menu all know about it.
+ */
+export const PAGE_PATHS = ["", "/create"] as const;
+export type PagePath = (typeof PAGE_PATHS)[number];
+
+export function isPagePath(value: unknown): value is PagePath {
+  return typeof value === "string" && (PAGE_PATHS as readonly string[]).includes(value);
+}
+
+/** Request header the proxy sets so the layout knows which page it is for (the language menu stays on it). */
+export const PAGE_HEADER = "x-quotes-page";
+
+/** The path of a page in a language. Every language has its own prefix, English included. */
+export function localePath(locale: Locale, page: PagePath = ""): string {
+  return `/${locale}${page}`;
 }

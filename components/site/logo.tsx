@@ -1,14 +1,18 @@
 import type { SVGProps } from "react";
 
+import { LOGO_MARK_PATHS } from "@/lib/brand";
+
 /**
  * The mark: two tapered strokes, the shape of a straight quotation mark, leaning slightly. It
- * takes the colour of the text around it. The same shapes are in app/icon.svg.
+ * takes the colour of the text around it. The shapes are defined once in lib/brand.ts, which the
+ * canvas of the visual creator uses too, and repeated in app/icon.svg.
  */
 export function LogoMark(props: SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true" focusable="false" {...props}>
-      <path d="M7.4 5.5h6.6l-2.9 12.2a1.6 1.6 0 0 1-1.55 1.2H7.3a1.6 1.6 0 0 1-1.55-2Z" />
-      <path d="M18.4 5.5H25l-2.9 12.2a1.6 1.6 0 0 1-1.55 1.2H18.3a1.6 1.6 0 0 1-1.55-2Z" />
+      {LOGO_MARK_PATHS.map((d) => (
+        <path key={d} d={d} />
+      ))}
     </svg>
   );
 }

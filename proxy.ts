@@ -7,7 +7,8 @@ import { entryLocale } from "@/lib/i18n/negotiate";
 import { clientIp } from "@/lib/security/client-ip";
 import { getGuard, bucketFor, type GuardDecision } from "@/lib/security/guard";
 import { buildCsp, newNonce } from "@/lib/security/headers";
-import { isKnownPath, localeOfPath } from "@/lib/security/paths";
+import { isKnownPath, localeOfPath, pageOfPath } from "@/lib/security/paths";
+import { PAGE_HEADER } from "@/lib/site";
 
 /**
  * Runs before every page and API request, in this order:
@@ -54,6 +55,7 @@ export function proxy(request: NextRequest) {
   const pathLocale = localeOfPath(pathname);
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set(LOCALE_HEADER, pathLocale ?? visitorLocale);
+  requestHeaders.set(PAGE_HEADER, pageOfPath(pathname));
 
   const nonce = newNonce();
   const secure = request.nextUrl.protocol === "https:" || request.headers.get("x-forwarded-proto") === "https";

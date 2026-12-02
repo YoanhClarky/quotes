@@ -1,4 +1,4 @@
-import { Instrument_Sans, Newsreader, Noto_Naskh_Arabic, Noto_Sans_Arabic } from "next/font/google";
+import { Bebas_Neue, Caveat, Instrument_Sans, Newsreader, Noto_Naskh_Arabic, Noto_Sans_Arabic, Playfair_Display } from "next/font/google";
 
 /**
  * Fonts are downloaded at build time and served from this site: nothing is fetched from Google by
@@ -41,4 +41,37 @@ export const sansArabic = Noto_Sans_Arabic({
   adjustFontFallback: false,
 });
 
-export const fontVariables = [serifLatin, sansLatin, serifArabic, sansArabic].map((font) => font.variable).join(" ");
+/*
+ * Three more typefaces, for the visual creator only. They are declared here so the build downloads
+ * and serves them, but they are not preloaded and nothing on the site's own pages uses them, so a
+ * browser fetches a file only when a visitor picks that typeface in the creator. No size-adjusted
+ * fallback face either, for the reason given above.
+ */
+export const elegantLatin = Playfair_Display({
+  subsets: ["latin"],
+  variable: "--font-elegant",
+  display: "swap",
+  preload: false,
+  adjustFontFallback: false,
+});
+
+export const handLatin = Caveat({
+  subsets: ["latin"],
+  variable: "--font-hand",
+  display: "swap",
+  preload: false,
+  adjustFontFallback: false,
+});
+
+export const displayLatin = Bebas_Neue({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-display",
+  display: "swap",
+  preload: false,
+  adjustFontFallback: false,
+});
+
+export const fontVariables = [serifLatin, sansLatin, serifArabic, sansArabic, elegantLatin, handLatin, displayLatin]
+  .map((font) => font.variable)
+  .join(" ");

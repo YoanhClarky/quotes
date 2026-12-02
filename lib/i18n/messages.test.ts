@@ -38,6 +38,15 @@ const MAY_EQUAL_ENGLISH = new Set([
   "customize.formats.title",
   "footer.legal.contact",
   "footer.legalTitle",
+  "create.originalOption",
+  "create.backgroundImage",
+  "create.elementLogo",
+  "create.elementSource",
+  "create.fontElegant",
+  "create.fontSerif",
+  "create.styleLabel",
+  "create.formatLabel",
+  "create.sizeNote",
   "header.homeLabel", // "Quotes, home": Italian says "home" too
 ]);
 
@@ -85,26 +94,28 @@ describe("dictionaries", async () => {
     }
   });
 
-  it("keeps the home page title and description within what a search result shows", async () => {
+  it("keeps every page title and description within what a search result shows", async () => {
     for (const locale of LOCALES) {
       const messages = await load(locale);
-      assert.ok(messages["meta.title"].length <= 60, `${locale} title is ${messages["meta.title"].length} characters`);
-      assert.ok(messages["meta.description"].length <= 175, `${locale} description is ${messages["meta.description"].length} characters`);
-      if (locale === "zh") continue; // a Chinese character carries much more than a Latin one
-      assert.ok(messages["meta.description"].length >= 100, `${locale} description is short`);
+      for (const [title, description] of [["meta.title", "meta.description"], ["create.metaTitle", "create.metaDescription"]]) {
+        assert.ok(messages[title].length <= 60, `${locale} ${title} is ${messages[title].length} characters`);
+        assert.ok(messages[description].length <= 175, `${locale} ${description} is ${messages[description].length} characters`);
+        if (locale === "zh") continue; // a Chinese character carries much more than a Latin one
+        assert.ok(messages[description].length >= 100, `${locale} ${description} is short (${messages[description].length})`);
+      }
     }
   });
 
-  it("gives every language a different title and description, so no two pages look like duplicates", async () => {
+  it("gives every page in every language its own title and description, so none looks like a duplicate", async () => {
     const titles = new Set<string>();
     const descriptions = new Set<string>();
     for (const locale of LOCALES) {
       const messages = await load(locale);
-      titles.add(messages["meta.title"]);
-      descriptions.add(messages["meta.description"]);
+      for (const key of ["meta.title", "create.metaTitle"]) titles.add(messages[key]);
+      for (const key of ["meta.description", "create.metaDescription"]) descriptions.add(messages[key]);
     }
-    assert.equal(titles.size, LOCALES.length);
-    assert.equal(descriptions.size, LOCALES.length);
+    assert.equal(titles.size, LOCALES.length * 2);
+    assert.equal(descriptions.size, LOCALES.length * 2);
   });
 
   it("follows French typography: a no-break space before ? ! : ; and never a plain space", async () => {

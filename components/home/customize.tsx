@@ -1,7 +1,9 @@
 import { CreditIcon, FormatIcon, GlobeIcon, PaletteIcon, SwatchIcon, TypeIcon } from "@/components/site/icons";
 import type { Messages } from "@/lib/i18n/messages";
 
-/** What the visual creator is planned to let people change. A list of intentions, written as such, with an icon each to scan it. */
+/**
+ * What the visual creator lets people change: every item here is in the creator. An icon each, to scan it.
+ */
 export function Customize({ messages }: { messages: Messages }) {
   const { customize } = messages;
   const items = [

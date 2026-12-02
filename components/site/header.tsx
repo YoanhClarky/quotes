@@ -1,29 +1,29 @@
 import { LOCALES, LOCALE_INFO, type Locale } from "@/lib/i18n/config";
 import type { Messages } from "@/lib/i18n/messages";
-import { localePath } from "@/lib/site";
+import { localePath, type PagePath } from "@/lib/site";
 
 import { LanguageMenu, type LanguageOption } from "./language-menu";
 import { Logo } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
 
-export function languageOptions(): LanguageOption[] {
+export function languageOptions(pagePath: PagePath = ""): LanguageOption[] {
   return LOCALES.map((code) => ({
     code,
     name: LOCALE_INFO[code].name,
     htmlLang: LOCALE_INFO[code].htmlLang,
-    href: localePath(code),
+    href: localePath(code, pagePath),
   }));
 }
 
 /**
  * Logo, navigation, language and theme controls, kept on one row and stuck to the top while the
- * page scrolls. The navigation names the sections that are planned: plain text, not links, because
- * those pages do not exist (the banner above says so). It is hidden on narrow screens, where it
+ * page scrolls. The navigation links to the visual creator and names the sections that are still
+ * planned as plain text, not links, because those pages do not exist (the banner above says so). It is hidden on narrow screens, where it
  * would only take a row for nothing to click.
  */
-export function Header({ locale, messages }: { locale: Locale; messages: Messages }) {
+export function Header({ locale, messages, pagePath = "" }: { locale: Locale; messages: Messages; pagePath?: PagePath }) {
   const { header, controls } = messages;
-  const planned = [header.nav.quotes, header.nav.authors, header.nav.topics, header.nav.create];
+  const planned = [header.nav.quotes, header.nav.authors, header.nav.topics];
 
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-bg">
@@ -37,11 +37,20 @@ export function Header({ locale, messages }: { locale: Locale; messages: Message
                 {name}
               </li>
             ))}
+            <li>
+              <a
+                href={localePath(locale, "/create")}
+                aria-current={pagePath === "/create" ? "page" : undefined}
+                className="font-medium text-fg underline-offset-4 hover:underline aria-[current=page]:text-accent"
+              >
+                {header.nav.create}
+              </a>
+            </li>
           </ul>
         </nav>
 
         <div className="flex items-center gap-2">
-          <LanguageMenu current={locale} label={controls.language} options={languageOptions()} />
+          <LanguageMenu current={locale} label={controls.language} options={languageOptions(pagePath)} />
           <ThemeToggle
             labels={{
               group: controls.theme,

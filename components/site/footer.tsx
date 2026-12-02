@@ -1,7 +1,7 @@
 import { LOCALES, LOCALE_INFO, type Locale } from "@/lib/i18n/config";
 import { interpolate } from "@/lib/i18n/format";
 import type { Messages } from "@/lib/i18n/messages";
-import { SITE, localePath } from "@/lib/site";
+import { SITE, localePath, type PagePath } from "@/lib/site";
 
 import { LocaleLink } from "./locale-link";
 import { Logo } from "./logo";
@@ -10,12 +10,14 @@ import { Logo } from "./logo";
  * Navigation to the sections of this page, the legal pages that are still to be written (plain
  * text with a note saying so: no link to a page that does not exist) and the language list.
  */
-export function Footer({ locale, messages }: { locale: Locale; messages: Messages }) {
+export function Footer({ locale, messages, pagePath = "" }: { locale: Locale; messages: Messages; pagePath?: PagePath }) {
   const { footer, header } = messages;
+  // Absolute, so they work from the creator page as well as from the home page.
+  const home = localePath(locale);
   const explore = [
-    { href: "#demo", label: footer.explore.demo },
-    { href: "#preview", label: footer.explore.preview },
-    { href: "#customize", label: footer.explore.customize },
+    { href: localePath(locale, "/create"), label: footer.explore.create },
+    { href: `${home}#demo`, label: footer.explore.demo },
+    { href: `${home}#customize`, label: footer.explore.customize },
   ];
   const legal = [footer.legal.privacy, footer.legal.terms, footer.legal.notice, footer.legal.contact];
 
@@ -62,7 +64,7 @@ export function Footer({ locale, messages }: { locale: Locale; messages: Message
                 <li key={code}>
                   <LocaleLink
                     locale={code}
-                    href={localePath(code)}
+                    href={localePath(code, pagePath)}
                     htmlLang={LOCALE_INFO[code].htmlLang}
                     aria-current={code === locale ? "true" : undefined}
                     className="text-fg underline-offset-4 hover:underline aria-[current=true]:font-semibold aria-[current=true]:text-accent"

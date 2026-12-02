@@ -3,6 +3,7 @@ import { SearchIcon } from "@/components/site/icons";
 import type { Locale } from "@/lib/i18n/config";
 import type { Messages } from "@/lib/i18n/messages";
 import type { QuoteView } from "@/lib/quotes/present";
+import { localePath } from "@/lib/site";
 
 /**
  * The first screen: what the site is, one clear action, and the thing it will make, shown. The
@@ -54,7 +55,7 @@ export function Hero({ view, locale, messages }: { view: QuoteView | undefined; 
           </form>
 
           <a
-            href="#preview"
+            href={localePath(locale, "/create")}
             className="mt-7 inline-flex h-12 items-center bg-accent px-7 text-base font-semibold text-on-accent hover:opacity-90"
           >
             {hero.cta}

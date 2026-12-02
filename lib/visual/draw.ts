@@ -1,0 +1,212 @@
+import { LOGO_MARK_BOUNDS, LOGO_MARK_PATHS } from "../brand.ts";
+import { fitText, layoutText } from "./layout.ts";
+import { VISUAL_FORMATS, type VisualFormat, type VisualStyle } from "./formats.ts";
+import { clamp, type Alignment } from "./options.ts";
+
+/**
+ * Draws a quote as an image, in a canvas. This runs in the visitor's browser: the text is laid out
+ * with the browser's own fonts and text engine, so Arabic is shaped and written right to left and
+ * Chinese uses the fonts of the visitor's system, which a server-side generator could not do
+ * without shipping every font. Nothing is sent anywhere, a background photo included.
+ *
+ * Browser only (it needs a canvas and `document.fonts`); the line breaking it relies on is in
+ * layout.ts, where it is tested.
+ */
+export interface PosterSpec {
+  format: VisualFormat;
+  /** A colour, and optionally an image drawn over it (cover-fitted) and darkened by `dim` (0 to 1). */
+  background: { color: string; image: ImageBitmap | null; dim: number };
+  /** The colour of everything drawn on top. */
+  foreground: string;
+  /** CSS `font-family` lists: one for the quote, one for the small text. */
+  fonts: { quote: string; ui: string };
+  weight: number;
+  /** Line height of the quote, as a multiple of its font size. */
+  lineHeight: number;
+  /** The quote, quotation marks included. */
+  quote: string;
+  /** Language and direction of the quote. */
+  lang: string;
+  dir: "ltr" | "rtl";
+  /** Where the text sits: at the start of the line (left, or right for Arabic), centred, or at the end. */
+  align: Alignment;
+  /** Share (0 to 1) of the largest size that fits: below 1 makes the text smaller. */
+  sizeScale: number;
+  showMark: boolean;
+  /** Author and source: each null when it is left out. */
+  credit: { author: string | null; source: string | null };
+  /** A small line at the bottom, or null to leave it out. */
+  brand: string | null;
+}
+
+export interface PosterResult {
+  /** False when the text could not be made to fit even at the smallest size. */
+  fits: boolean;
+  /** The font size the quote was drawn at, in pixels. */
+  quoteSize: number;
+}
+
+/** Makes sure the fonts a poster uses are loaded before it is drawn: a canvas never waits for them. */
+export async function loadPosterFonts(spec: Pick<PosterSpec, "fonts" | "weight" | "quote" | "credit" | "brand">): Promise<void> {
+  const small = [spec.credit.author, spec.credit.source, spec.brand].filter(Boolean).join(" ");
+  await Promise.all([
+    document.fonts.load(`${spec.weight} 64px ${spec.fonts.quote}`, spec.quote),
+    document.fonts.load(`600 32px ${spec.fonts.ui}`, small || "Aa"),
+  ]);
+}
+
+/** The average luminance (0 to 1) of an image, from a small copy of it: enough to choose a readable text colour. */
+export function sampleLuminance(image: ImageBitmap): number {
+  const size = 24;
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return 0.5;
+  ctx.drawImage(image, 0, 0, size, size);
+  const { data } = ctx.getImageData(0, 0, size, size);
+  let total = 0;
+  for (let i = 0; i < data.length; i += 4) {
+    const [r, g, b] = [data[i], data[i + 1], data[i + 2]].map((v) => {
+      const c = v / 255;
+      return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    });
+    total += 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  }
+  return total / (size * size);
+}
+
+export function drawPoster(canvas: HTMLCanvasElement, spec: PosterSpec): PosterResult {
+  const { width, height } = VISUAL_FORMATS[spec.format];
+  canvas.width = width;
+  canvas.height = height;
+  const context = canvas.getContext("2d");
+  if (!context) throw new Error("This browser cannot draw images.");
+  const ctx: CanvasRenderingContext2D = context;
+
+  const side = Math.min(width, height);
+  const pad = Math.round(side * 0.085);
+  const rtl = spec.dir === "rtl";
+
+  // Background: a colour, then an image covering it, then a dark veil so the text stays readable.
+  ctx.fillStyle = spec.background.color;
+  ctx.fillRect(0, 0, width, height);
+  const image = spec.background.image;
+  if (image) {
+    const cover = Math.max(width / image.width, height / image.height);
+    const drawWidth = image.width * cover;
+    const drawHeight = image.height * cover;
+    ctx.drawImage(image, (width - drawWidth) / 2, (height - drawHeight) / 2, drawWidth, drawHeight);
+    if (spec.background.dim > 0) {
+      ctx.fillStyle = `rgba(0, 0, 0, ${clamp(spec.background.dim, 0, 1)})`;
+      ctx.fillRect(0, 0, width, height);
+    }
+  }
+
+  ctx.fillStyle = spec.foreground;
+  ctx.direction = spec.dir;
+  ctx.textBaseline = "middle";
+  ctx.fontKerning = "normal";
+  ctx.letterSpacing = "0px"; // letter-spacing would cut the joins between Arabic letters
+
+  // Where lines start, from the alignment: the start side flips for right-to-left text.
+  const startX = rtl ? width - pad : pad;
+  const endX = rtl ? pad : width - pad;
+  const anchorX = spec.align === "center" ? width / 2 : spec.align === "start" ? startX : endX;
+  ctx.textAlign = spec.align === "center" ? "center" : spec.align === "start" ? (rtl ? "right" : "left") : rtl ? "left" : "right";
+
+  // The mark.
+  const markWidth = Math.round(side * 0.13);
+  const markScale = markWidth / LOGO_MARK_BOUNDS.width;
+  const markHeight = spec.showMark ? LOGO_MARK_BOUNDS.height * markScale : 0;
+  if (spec.showMark) {
+    const markX = spec.align === "center" ? (width - markWidth) / 2 : spec.align === "start" ? (rtl ? width - pad - markWidth : pad) : rtl ? pad : width - pad - markWidth;
+    ctx.save();
+    ctx.translate(markX, pad);
+    ctx.scale(markScale, markScale);
+    ctx.translate(-LOGO_MARK_BOUNDS.x, -LOGO_MARK_BOUNDS.y);
+    for (const d of LOGO_MARK_PATHS) ctx.fill(new Path2D(d));
+    ctx.restore();
+  }
+
+  // One line of small text that shrinks to fit the width instead of running off the image.
+  const maxLineWidth = width - 2 * pad;
+  const drawSmall = (text: string, size: number, weight: number, y: number): void => {
+    let fitted = size;
+    ctx.font = `${weight} ${fitted}px ${spec.fonts.ui}`;
+    while (fitted > size * 0.6 && ctx.measureText(text).width > maxLineWidth) {
+      fitted -= 1;
+      ctx.font = `${weight} ${fitted}px ${spec.fonts.ui}`;
+    }
+    ctx.fillText(text, anchorX, y);
+  };
+
+  // Bottom of the image, from the bottom up: the brand line, then the credit.
+  const gap = Math.round(pad * 0.7);
+  let contentBottom = height - pad;
+  if (spec.brand) {
+    const brandSize = Math.round(side * 0.027);
+    const brandY = height - pad - brandSize / 2;
+    ctx.globalAlpha = 0.8;
+    drawSmall(spec.brand, brandSize, 600, brandY);
+    ctx.globalAlpha = 1;
+    contentBottom = brandY - brandSize / 2 - gap;
+  }
+
+  const { author, source } = spec.credit;
+  if (author || source) {
+    const authorSize = Math.round(side * 0.042);
+    const sourceSize = Math.round(side * 0.032);
+    const authorHeight = author ? authorSize * 1.3 : 0;
+    const sourceHeight = source ? sourceSize * 1.35 : 0;
+    const top = contentBottom - authorHeight - sourceHeight;
+    if (author) drawSmall(author, authorSize, 600, top + authorHeight / 2);
+    if (source) {
+      ctx.globalAlpha = 0.85;
+      drawSmall(source, sourceSize, 400, top + authorHeight + sourceHeight / 2);
+      ctx.globalAlpha = 1;
+    }
+    contentBottom = top - gap;
+  }
+
+  // The quote, as large as the space between the mark and the credit allows, then scaled down by the visitor's choice.
+  const boxTop = pad + markHeight + (spec.showMark ? gap : 0);
+  const boxHeight = Math.max(0, contentBottom - boxTop);
+  const fitOptions = {
+    text: spec.quote,
+    locale: spec.lang,
+    maxWidth: maxLineWidth,
+    maxHeight: boxHeight,
+    minSize: side * 0.02,
+    maxSize: side * 0.118,
+    lineHeight: spec.lineHeight,
+    measureAt: (size: number) => (text: string) => {
+      ctx.font = `${spec.weight} ${size}px ${spec.fonts.quote}`;
+      return ctx.measureText(text).width;
+    },
+  };
+  const largest = fitText(fitOptions);
+  const size = spec.sizeScale >= 1 ? largest.size : Math.max(Math.floor(fitOptions.minSize), Math.round(largest.size * clamp(spec.sizeScale, 0.1, 1)));
+  const fit = size === largest.size ? largest : layoutText(fitOptions, size);
+
+  ctx.font = `${spec.weight} ${fit.size}px ${spec.fonts.quote}`;
+  const blockHeight = fit.lines.length * fit.step;
+  const firstLine = boxTop + (boxHeight - blockHeight) / 2;
+  fit.lines.forEach((line, index) => ctx.fillText(line, anchorX, firstLine + (index + 0.5) * fit.step));
+
+  return { fits: fit.fits, quoteSize: fit.size };
+}
+
+/** The two colours of a style, read from the same CSS variables as the sample images on the page. */
+export function readPosterColors(style: VisualStyle): { background: string; foreground: string } {
+  const css = getComputedStyle(document.documentElement);
+  const fallback: Record<VisualStyle, [string, string]> = {
+    paper: ["#f4f4f5", "#0a0a0a"],
+    ink: ["#0a0a0a", "#fafafa"],
+    clay: ["#d61f4b", "#ffffff"],
+  };
+  return {
+    background: css.getPropertyValue(`--tile-${style}-bg`).trim() || fallback[style][0],
+    foreground: css.getPropertyValue(`--tile-${style}-fg`).trim() || fallback[style][1],
+  };
+}

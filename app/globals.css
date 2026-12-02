@@ -111,6 +111,33 @@ html[lang="ar"] [lang="la"] {
   font-family: var(--font-serif-latin), Georgia, serif;
 }
 
+/*
+ * The font stacks the visual creator draws its images with. One per kind of text and script,
+ * chosen by the image's language, never by the page's, so an Arabic quote on an English page still
+ * gets the Arabic face. The creator reads them from hidden probe elements and hands them to a canvas.
+ */
+@utility font-poster-serif {
+  font-family: var(--font-serif-latin), "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", Georgia, serif;
+}
+@utility font-poster-elegant {
+  font-family: var(--font-elegant), "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", Georgia, serif;
+}
+@utility font-poster-hand {
+  font-family: var(--font-hand), "KaiTi", "Kaiti SC", "STKaiti", "Noto Serif CJK SC", cursive;
+}
+@utility font-poster-display {
+  font-family: var(--font-display), "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", Impact, sans-serif;
+}
+@utility font-poster-serif-ar {
+  font-family: var(--font-serif-arabic), var(--font-serif-latin), Georgia, serif;
+}
+@utility font-poster-sans {
+  font-family: var(--font-sans-latin), system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+}
+@utility font-poster-sans-ar {
+  font-family: var(--font-sans-arabic), var(--font-sans-latin), system-ui, "Segoe UI", sans-serif;
+}
+
 /* The brand name is Latin in every language and always uses the Latin serif face. */
 @utility font-brand {
   font-family: var(--font-serif-latin), Georgia, serif;
