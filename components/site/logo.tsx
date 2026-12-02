@@ -17,8 +17,8 @@ export function LogoMark(props: SVGProps<SVGSVGElement>) {
 export function Logo({ href, label }: { href: string; label: string }) {
   return (
     <a href={href} aria-label={label} className="inline-flex items-center gap-2.5 text-fg">
-      <LogoMark className="h-7 w-7 text-accent" />
-      <span className="font-brand text-[1.65rem] font-semibold leading-none tracking-tight">Quotes</span>
+      <LogoMark className="h-6 w-6 text-accent sm:h-7 sm:w-7" />
+      <span className="font-brand text-[1.4rem] font-semibold leading-none tracking-tight sm:text-[1.65rem]">Quotes</span>
     </a>
   );
 }

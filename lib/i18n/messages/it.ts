@@ -29,12 +29,12 @@ export const it: Messages = {
     eyebrow: "Citazioni da tutto il mondo",
     title: "Parole che vale la pena conservare, rese belle.",
     lead: "Scopri citazioni di ogni cultura e lingua e trasforma quelle che ami in immagini pensate per essere condivise.",
+    cta: "Vai all’anteprima",
     status: "La libreria e il creatore di immagini sono in costruzione. Questa pagina è un primo sguardo.",
   },
   search: {
     label: "Cerca citazioni",
     placeholder: "Cerca per citazione, autore o tema",
-    button: "Cerca",
     note: "La ricerca non è ancora collegata. Si aprirà con le prime citazioni pubblicate.",
   },
   demo: {

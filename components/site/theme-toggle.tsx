@@ -68,7 +68,7 @@ export function ThemeToggle({ labels }: { labels: ThemeToggleLabels }) {
           aria-label={option.label}
           title={option.label}
           onClick={() => choose(option.value)}
-          className="flex w-10 items-center justify-center text-muted hover:text-fg aria-pressed:bg-fg aria-pressed:text-bg"
+          className="flex w-9 items-center justify-center text-muted hover:text-fg aria-pressed:bg-fg aria-pressed:text-bg sm:w-10"
         >
           {option.icon}
         </button>

@@ -50,7 +50,7 @@ export function Footer({ locale, messages }: { locale: Locale; messages: Message
                 <li key={name}>{name}</li>
               ))}
             </ul>
-            <p className="mt-4 text-xs text-muted">{footer.legalNote}</p>
+            <p className="mt-4 text-sm text-muted">{footer.legalNote}</p>
           </div>
 
           <nav aria-labelledby="footer-languages">

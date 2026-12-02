@@ -36,12 +36,12 @@ export const en = {
     eyebrow: "Quotes from around the world",
     title: "Words worth keeping, made beautiful.",
     lead: "Discover quotes from every culture and language, then turn the ones you love into images made for sharing.",
+    cta: "See the preview",
     status: "The library and the visual creator are being built. This page is a first look.",
   },
   search: {
     label: "Search quotes",
     placeholder: "Search by quote, author or topic",
-    button: "Search",
     note: "Search is not connected yet. It opens with the first published quotes.",
   },
   demo: {

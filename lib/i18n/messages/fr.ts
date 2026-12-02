@@ -30,12 +30,12 @@ export const fr: Messages = {
     eyebrow: "Des citations du monde entier",
     title: "Des mots à garder, mis en beauté.",
     lead: "Découvrez des citations de toutes les cultures et de toutes les langues, puis transformez celles que vous aimez en images pensées pour être partagées.",
+    cta: "Voir l’aperçu",
     status: "La bibliothèque et le créateur de visuels sont en cours de construction. Cette page en offre un premier aperçu.",
   },
   search: {
     label: "Rechercher des citations",
     placeholder: "Rechercher une citation, un auteur ou un thème",
-    button: "Rechercher",
     note: "La recherche n’est pas encore connectée. Elle ouvrira avec les premières citations publiées.",
   },
   demo: {

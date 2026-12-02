@@ -75,3 +75,52 @@ export function SearchIcon(props: IconProps) {
     </Icon>
   );
 }
+
+export function PaletteIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H17a4 4 0 0 0 4-4c0-4.4-4-8.2-9-8.2Z" />
+      <circle cx="7.5" cy="11" r="1" />
+      <circle cx="10.5" cy="7.5" r="1" />
+      <circle cx="15" cy="7.5" r="1" />
+    </Icon>
+  );
+}
+
+export function TypeIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M4 7V5h16v2M12 5v14M9 19h6" />
+    </Icon>
+  );
+}
+
+export function SwatchIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="3" y="3" width="8" height="8" rx="1" />
+      <rect x="13" y="3" width="8" height="8" rx="1" />
+      <rect x="3" y="13" width="8" height="8" rx="1" />
+      <path d="m15.5 17.5 2.5 2.5 3-4" />
+    </Icon>
+  );
+}
+
+export function FormatIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="3" y="6" width="11" height="11" rx="1" />
+      <rect x="16" y="4" width="5" height="9" rx="1" />
+      <path d="M16 17h5" />
+    </Icon>
+  );
+}
+
+export function CreditIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 20c1.2-3.4 4.2-5 8-5s6.8 1.6 8 5" />
+    </Icon>
+  );
+}

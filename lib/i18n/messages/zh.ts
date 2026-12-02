@@ -29,12 +29,12 @@ export const zh: Messages = {
     eyebrow: "来自世界各地的名言",
     title: "值得珍藏的话语，美好呈现。",
     lead: "发现来自各种文化与语言的名言，再把你喜欢的做成适合分享的图片。",
+    cta: "查看预览",
     status: "名言库和图片制作工具正在建设中，本页是第一眼预览。",
   },
   search: {
     label: "搜索名言",
     placeholder: "按名言、作者或主题搜索",
-    button: "搜索",
     note: "搜索功能尚未接通，将随首批正式发布的名言一起开放。",
   },
   demo: {

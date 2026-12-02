@@ -29,12 +29,12 @@ export const es: Messages = {
     eyebrow: "Citas de todo el mundo",
     title: "Palabras que merece la pena guardar, hechas bellas.",
     lead: "Descubre citas de todas las culturas e idiomas y convierte las que más te gusten en imágenes pensadas para compartir.",
+    cta: "Ver la vista previa",
     status: "La biblioteca y el creador de imágenes están en construcción. Esta página es un primer vistazo.",
   },
   search: {
     label: "Buscar citas",
     placeholder: "Busca por cita, autor o tema",
-    button: "Buscar",
     note: "La búsqueda aún no está conectada. Se abrirá con las primeras citas publicadas.",
   },
   demo: {

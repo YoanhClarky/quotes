@@ -46,11 +46,13 @@ export function LanguageMenu({ current, label, options }: { current: Locale; lab
 
   return (
     <details ref={ref} className="group relative">
-      <summary className="flex h-10 cursor-pointer list-none items-center gap-2 border border-line px-3 text-sm font-medium text-fg hover:border-fg [&::-webkit-details-marker]:hidden">
+      <summary className="flex h-10 cursor-pointer list-none items-center gap-2 border border-line px-2.5 text-sm sm:px-3 font-medium text-fg hover:border-fg [&::-webkit-details-marker]:hidden">
         <GlobeIcon width={18} height={18} />
         <span className="sr-only">{label}</span>
-        <span>{currentName}</span>
-        <ChevronIcon width={16} height={16} className="text-muted transition-transform group-open:rotate-180" />
+        {/* The full name where there is room, a two-letter code on a phone so the header fits on one row. */}
+        <span className="hidden sm:inline">{currentName}</span>
+        <span className="sm:hidden">{current.toUpperCase()}</span>
+        <ChevronIcon width={16} height={16} className="hidden text-muted transition-transform group-open:rotate-180 sm:block" />
       </summary>
       <ul className="absolute end-0 z-20 mt-2 min-w-44 border border-line bg-bg py-1">
         {options.map((option) => (

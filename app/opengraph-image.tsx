@@ -22,12 +22,12 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#faf8f3",
-          color: "#1c1a16",
+          background: "#ffffff",
+          color: "#0a0a0a",
           padding: "84px 96px",
         }}
       >
-        <svg width="200" height="150" viewBox="3 3 26 18" fill="#a8412a">
+        <svg width="200" height="150" viewBox="3 3 26 18" fill="#d61f4b">
           <path d="M7.4 5.5h6.6l-2.9 12.2a1.6 1.6 0 0 1-1.55 1.2H7.3a1.6 1.6 0 0 1-1.55-2Z" />
           <path d="M18.4 5.5H25l-2.9 12.2a1.6 1.6 0 0 1-1.55 1.2H18.3a1.6 1.6 0 0 1-1.55-2Z" />
         </svg>
@@ -35,8 +35,8 @@ export default function OpenGraphImage() {
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 168, fontWeight: 700, letterSpacing: "-0.04em", lineHeight: 1 }}>Quotes</div>
           <div style={{ display: "flex", alignItems: "center", marginTop: 36 }}>
-            <div style={{ width: 64, height: 4, background: "#a8412a", marginRight: 24 }} />
-            <div style={{ fontSize: 36, color: "#5c584e" }}>{new URL(DEFAULT_SITE_URL).host}</div>
+            <div style={{ width: 64, height: 4, background: "#d61f4b", marginRight: 24 }} />
+            <div style={{ fontSize: 36, color: "#52525b" }}>{new URL(DEFAULT_SITE_URL).host}</div>
           </div>
         </div>
       </div>

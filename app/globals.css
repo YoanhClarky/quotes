@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
- * Design tokens. The look is editorial: warm paper in light mode, ink in dark mode, one accent,
+ * Design tokens. The look is editorial: white and black, one coral accent,
  * hairlines instead of cards, square corners. Colours are only ever used through these tokens.
  * Contrast (WCAG AA) was checked for every text/background pair: see README, "Design".
  */
@@ -18,20 +18,20 @@
     "Noto Sans CJK SC", sans-serif;
 
   color-scheme: light;
-  --bg: #faf8f3;
-  --bg-sunken: #f1ede3;
-  --fg: #1c1a16;
-  --muted: #5c584e;
-  --line: #ddd7ca;
-  --accent: #a8412a;
+  --bg: #ffffff;
+  --bg-sunken: #f4f4f5;
+  --fg: #0a0a0a;
+  --muted: #52525b;
+  --line: #e4e4e7;
+  --accent: #d61f4b;
   --on-accent: #ffffff;
 
   /* The three sample images in the visual creator preview look the same in both themes. */
-  --tile-paper-bg: #f4efe3;
-  --tile-paper-fg: #1c1a16;
-  --tile-ink-bg: #17150f;
-  --tile-ink-fg: #f2eee5;
-  --tile-clay-bg: #b4492f;
+  --tile-paper-bg: #f4f4f5;
+  --tile-paper-fg: #0a0a0a;
+  --tile-ink-bg: #0a0a0a;
+  --tile-ink-fg: #fafafa;
+  --tile-clay-bg: #d61f4b;
   --tile-clay-fg: #ffffff;
 }
 
@@ -39,25 +39,25 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --bg: #14130f;
-    --bg-sunken: #1c1a15;
-    --fg: #efebe2;
-    --muted: #a8a295;
-    --line: #38352c;
-    --accent: #e58b6b;
-    --on-accent: #14130f;
+    --bg: #0a0a0a;
+    --bg-sunken: #141414;
+    --fg: #fafafa;
+    --muted: #a1a1aa;
+    --line: #27272a;
+    --accent: #fb7185;
+    --on-accent: #0a0a0a;
   }
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #14130f;
-  --bg-sunken: #1c1a15;
-  --fg: #efebe2;
-  --muted: #a8a295;
-  --line: #38352c;
-  --accent: #e58b6b;
-  --on-accent: #14130f;
+  --bg: #0a0a0a;
+  --bg-sunken: #141414;
+  --fg: #fafafa;
+  --muted: #a1a1aa;
+  --line: #27272a;
+  --accent: #fb7185;
+  --on-accent: #0a0a0a;
 }
 
 @theme inline {
@@ -157,10 +157,10 @@ html[lang="ar"] [lang="la"] {
 
 /* Small label above a heading or a list. */
 @utility eyebrow {
-  font-size: 0.75rem;
-  line-height: 1rem;
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -172,7 +172,7 @@ html[lang="ar"] [lang="la"] {
   border: 1px solid var(--accent);
   color: var(--accent);
   padding: 0.125rem 0.5rem;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   line-height: 1.25rem;
   font-weight: 600;
   white-space: nowrap;

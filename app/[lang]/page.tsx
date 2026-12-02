@@ -25,15 +25,18 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const { items } = await getQuoteRepository().list({ limit: 10, page: 1 });
   const views = items.map((quote) => presentQuote(quote, lang));
 
-  // The preview sets the shortest quote: it has to fit three small frames.
-  const shortest = views.reduce((best, view) => (view.text.length < best.text.length ? view : best), views[0]);
+  // The poster and the preview set the shortest quote: it has to fit small frames.
+  const shortest = views.reduce<(typeof views)[number] | undefined>(
+    (best, view) => (best === undefined || view.text.length < best.text.length ? view : best),
+    undefined,
+  );
 
   return (
     <>
-      <Hero messages={messages} />
+      <Hero view={shortest} locale={lang} messages={messages} />
       <DemoQuotes views={views} locale={lang} messages={messages} />
       {shortest ? <VisualPreview view={shortest} locale={lang} messages={messages} /> : null}
-      <Customize locale={lang} messages={messages} />
+      <Customize messages={messages} />
       {/* JSON-LD is data, not script: the CSP does not apply. "<" is escaped so no value can close the tag. */}
       <script
         type="application/ld+json"

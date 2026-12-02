@@ -16,25 +16,26 @@ export function languageOptions(): LanguageOption[] {
 }
 
 /**
- * Logo, navigation, language and theme controls. The navigation names the sections that are
- * planned: they are plain text with a "Soon" label, not links, because those pages do not exist.
+ * Logo, navigation, language and theme controls, kept on one row and stuck to the top while the
+ * page scrolls. The navigation names the sections that are planned: plain text, not links, because
+ * those pages do not exist (the banner above says so). It is hidden on narrow screens, where it
+ * would only take a row for nothing to click.
  */
 export function Header({ locale, messages }: { locale: Locale; messages: Messages }) {
   const { header, controls } = messages;
   const planned = [header.nav.quotes, header.nav.authors, header.nav.topics, header.nav.create];
 
   return (
-    <header className="border-b border-line">
-      <div className="page-w flex flex-wrap items-center justify-between gap-x-8 gap-y-4 py-4">
+    <header className="sticky top-0 z-30 border-b border-line bg-bg">
+      <div className="page-w flex flex-wrap items-center justify-between gap-x-3 gap-y-2 py-3 sm:gap-x-6">
         <Logo href={localePath(locale)} label={header.homeLabel} />
 
-        <nav aria-label={header.navLabel} className="order-last w-full md:order-none md:w-auto md:flex-1">
-          <ul className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted">
-            <li>
-              <span className="badge">{header.soon}</span>
-            </li>
+        <nav aria-label={header.navLabel} className="hidden flex-1 md:block">
+          <ul className="flex flex-wrap items-center gap-x-7 gap-y-1 text-[0.9375rem] text-muted">
             {planned.map((name) => (
-              <li key={name}>{name}</li>
+              <li key={name} title={header.soon} className="cursor-default">
+                {name}
+              </li>
             ))}
           </ul>
         </nav>

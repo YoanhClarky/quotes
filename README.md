@@ -109,7 +109,14 @@ NEXT_PUBLIC_GA_MEASUREMENT_ID=G-XXXXXXXXXX     # read at BUILD time: rebuild aft
 
 ## Design
 
-Editorial and minimal: warm paper in light mode, ink in dark mode, a single accent colour, hairlines instead of cards, square corners, no shadows or gradients. Light and dark follow the system until the visitor chooses (three buttons: system, light, dark); the choice is stored in `localStorage` and applied before the first paint by a small script, so there is no flash.
+Editorial and minimal: white and black with a single coral accent, hairlines instead of cards, square corners, no shadows or gradients. Light and dark follow the system until the visitor chooses (three buttons: system, light, dark); the choice is stored in `localStorage` and applied before the first paint by a small script, so there is no flash.
+
+How the page is organised, and why:
+
+- **One notice, not eight labels.** A single line at the very top says what does not exist yet (library, visual creator). It replaced a "Soon" label on every disabled element, which made the page feel unfinished. The planned navigation items are plain muted text, hidden on a phone where they would only take a row; the disabled search box carries one "Soon" badge and is described for screen readers.
+- **The product is shown, not explained.** The first screen has the headline, one action ("See the preview") and a large poster: the demo quote set as the image the visual creator will make. The same `QuoteTile` draws the poster and the three styles and formats of the preview.
+- **A header you keep.** One row, stuck to the top while scrolling, with a two-letter language code on a phone so it fits from 360 px (it wraps below that rather than overflow).
+- **Easier to read.** Nothing below 13 px, larger quotes, and an icon for each planned customization so the list can be scanned.
 
 - **Contrast**: every text pair meets WCAG AA, and `lib/design.test.ts` reads the colour tokens from `globals.css` and fails if one drops below 4.5:1 (it also checks that the two copies of the dark theme match).
 - **Fonts** (self-hosted by `next/font`, nothing fetched by a browser from Google): Newsreader (serif) and Instrument Sans, `latin` subset only, upright only: about 85 KB on a first visit. The Arabic faces (Noto Naskh Arabic, Noto Sans Arabic) are used only on `/ar`; Chinese uses system fonts. Three mistakes were made and fixed on the way, and are worth not repeating: an unused italic, the `latin-ext` subset (preloaded for every visitor) and the Arabic faces being triggered on every page by the word "العربية" in the language list. Together they were 705 KB.
@@ -153,8 +160,9 @@ app/[lang]/                 Language layout (header, footer) and the home page
 app/not-found.tsx           The only 404 page, in the visitor's language
 app/api/quotes/             List and by-id routes, validated and rate limited
 app/{robots,sitemap}.ts     SEO files; icon.svg, favicon.ico, apple-icon, opengraph-image
-components/site/            Header, footer, logo, language menu, theme toggle, Analytics
+components/site/            Notice banner, header, footer, logo, language menu, theme toggle, Analytics
 components/home/            The sections of the home page
+components/quote/           A quote as text (QuoteBlock) and as a poster (QuoteTile)
 lib/i18n/                   Languages, negotiation, typography, dictionaries
 lib/quotes/                 Quote shape, demo data, repository (the PostgreSQL seam)
 lib/security/               Client address, rate limit, abuse score, log, validation, CSP, Turnstile

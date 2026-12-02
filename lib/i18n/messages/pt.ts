@@ -30,12 +30,12 @@ export const pt: Messages = {
     eyebrow: "Citações de todo o mundo",
     title: "Palavras que valem a pena guardar, tornadas belas.",
     lead: "Descubra citações de todas as culturas e idiomas e transforme as que mais gosta em imagens feitas para compartilhar.",
+    cta: "Ver a prévia",
     status: "A biblioteca e o criador de imagens estão em construção. Esta página é uma primeira prévia.",
   },
   search: {
     label: "Pesquisar citações",
     placeholder: "Pesquise por citação, autor ou tema",
-    button: "Pesquisar",
     note: "A pesquisa ainda não está conectada. Ela abrirá com as primeiras citações publicadas.",
   },
   demo: {

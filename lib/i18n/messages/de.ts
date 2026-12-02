@@ -29,12 +29,12 @@ export const de: Messages = {
     eyebrow: "Zitate aus der ganzen Welt",
     title: "Worte, die es wert sind, bewahrt zu werden, schön gestaltet.",
     lead: "Entdecken Sie Zitate aus allen Kulturen und Sprachen und verwandeln Sie Ihre liebsten in Bilder zum Teilen.",
+    cta: "Zur Vorschau",
     status: "Die Bibliothek und die Bildgestaltung sind im Aufbau. Diese Seite ist ein erster Einblick.",
   },
   search: {
     label: "Zitate suchen",
     placeholder: "Nach Zitat, Autor oder Thema suchen",
-    button: "Suchen",
     note: "Die Suche ist noch nicht verbunden. Sie startet mit den ersten veröffentlichten Zitaten.",
   },
   demo: {
