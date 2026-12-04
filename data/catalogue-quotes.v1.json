@@ -1,0 +1,1014 @@
+{
+  "version": 1,
+  "themes": [],
+  "authors": [
+    {
+      "slug": "seneca",
+      "name": {
+        "en": "Seneca",
+        "fr": "Sénèque",
+        "es": "Séneca",
+        "pt": "Sêneca",
+        "de": "Seneca",
+        "it": "Seneca",
+        "ar": "سينيكا",
+        "zh": "塞涅卡"
+      },
+      "years": {
+        "en": "c. 4 BC to AD 65",
+        "fr": "vers 4 av. J.-C. à 65 apr. J.-C.",
+        "es": "hacia 4 a. C. a 65 d. C.",
+        "pt": "c. 4 a.C. a 65 d.C.",
+        "de": "ca. 4 v. Chr. bis 65 n. Chr.",
+        "it": "circa 4 a.C. a 65 d.C.",
+        "ar": "نحو 4 ق.م إلى 65 م",
+        "zh": "约公元前4年至公元65年"
+      },
+      "description": {
+        "en": "Roman Stoic philosopher, playwright and statesman.",
+        "fr": "Philosophe stoïcien, dramaturge et homme d’État romain.",
+        "es": "Filósofo estoico, dramaturgo y estadista romano.",
+        "pt": "Filósofo estoico, dramaturgo e estadista romano.",
+        "de": "Römischer Stoiker, Dramatiker und Staatsmann.",
+        "it": "Filosofo stoico, drammaturgo e uomo di Stato romano.",
+        "ar": "فيلسوف رواقي روماني وكاتب مسرحي ورجل دولة.",
+        "zh": "古罗马斯多葛派哲学家、剧作家和政治家。"
+      },
+      "category": "philosophy"
+    },
+    {
+      "slug": "confucius",
+      "name": {
+        "en": "Confucius",
+        "fr": "Confucius",
+        "es": "Confucio",
+        "pt": "Confúcio",
+        "de": "Konfuzius",
+        "it": "Confucio",
+        "ar": "كونفوشيوس",
+        "zh": "孔子"
+      },
+      "years": {
+        "en": "551 to 479 BC",
+        "fr": "551 à 479 av. J.-C.",
+        "es": "551 a 479 a. C.",
+        "pt": "551 a 479 a.C.",
+        "de": "551 bis 479 v. Chr.",
+        "it": "551 a 479 a.C.",
+        "ar": "551 إلى 479 ق.م",
+        "zh": "公元前551年至前479年"
+      },
+      "description": {
+        "en": "Chinese philosopher and teacher. His teachings are recorded in the Analects.",
+        "fr": "Philosophe et maître chinois. Ses enseignements sont réunis dans les Entretiens.",
+        "es": "Filósofo y maestro chino. Sus enseñanzas están recogidas en las Analectas.",
+        "pt": "Filósofo e mestre chinês. Seus ensinamentos estão reunidos nos Analectos.",
+        "de": "Chinesischer Philosoph und Lehrer. Seine Lehren sind in den Gesprächen überliefert.",
+        "it": "Filosofo e maestro cinese. I suoi insegnamenti sono raccolti nei Dialoghi.",
+        "ar": "فيلسوف ومعلم صيني دُوّنت تعاليمه في كتاب «المختارات».",
+        "zh": "中国哲学家、教育家，其言论见于《论语》。"
+      },
+      "category": "philosophy"
+    },
+    {
+      "slug": "william-shakespeare",
+      "name": {
+        "en": "William Shakespeare",
+        "fr": "William Shakespeare",
+        "es": "William Shakespeare",
+        "pt": "William Shakespeare",
+        "de": "William Shakespeare",
+        "it": "William Shakespeare",
+        "ar": "ويليام شكسبير",
+        "zh": "威廉·莎士比亚"
+      },
+      "years": {
+        "en": "1564 to 1616",
+        "fr": "1564 à 1616",
+        "es": "1564 a 1616",
+        "pt": "1564 a 1616",
+        "de": "1564 bis 1616",
+        "it": "1564-1616",
+        "ar": "1564 إلى 1616",
+        "zh": "1564年至1616年"
+      },
+      "description": {
+        "en": "English playwright and poet whose works include Hamlet and Romeo and Juliet.",
+        "fr": "Dramaturge et poète anglais, auteur de Hamlet et de Roméo et Juliette.",
+        "es": "Dramaturgo y poeta inglés, autor de Hamlet y Romeo y Julieta.",
+        "pt": "Dramaturgo e poeta inglês, autor de Hamlet e Romeu e Julieta.",
+        "de": "Englischer Dramatiker und Dichter, bekannt für Hamlet und Romeo und Julia.",
+        "it": "Drammaturgo e poeta inglese, autore di Amleto e Romeo e Giulietta.",
+        "ar": "كاتب مسرحي وشاعر إنجليزي، من أعماله «هاملت» و«روميو وجولييت».",
+        "zh": "英国剧作家、诗人，代表作包括《哈姆雷特》和《罗密欧与朱丽叶》。"
+      },
+      "category": "literature"
+    },
+    {
+      "slug": "benjamin-franklin",
+      "name": {
+        "en": "Benjamin Franklin",
+        "fr": "Benjamin Franklin",
+        "es": "Benjamin Franklin",
+        "pt": "Benjamin Franklin",
+        "de": "Benjamin Franklin",
+        "it": "Benjamin Franklin",
+        "ar": "بنجامين فرانكلين",
+        "zh": "本杰明·富兰克林"
+      },
+      "years": {
+        "en": "1706 to 1790",
+        "fr": "1706 à 1790",
+        "es": "1706 a 1790",
+        "pt": "1706 a 1790",
+        "de": "1706 bis 1790",
+        "it": "1706-1790",
+        "ar": "1706 إلى 1790",
+        "zh": "1706年至1790年"
+      },
+      "description": {
+        "en": "American writer, printer, scientist and public servant, and a founding father of the United States.",
+        "fr": "Écrivain, imprimeur, scientifique et homme d’État américain, l’un des fondateurs des États-Unis.",
+        "es": "Escritor, impresor, científico y servidor público estadounidense, considerado uno de los padres fundadores.",
+        "pt": "Escritor, impressor, cientista e servidor público americano, um dos pais fundadores dos Estados Unidos.",
+        "de": "Amerikanischer Schriftsteller, Drucker, Wissenschaftler und Staatsmann sowie Mitbegründer der Vereinigten Staaten.",
+        "it": "Scrittore, tipografo, scienziato e uomo politico statunitense, tra i padri fondatori degli Stati Uniti.",
+        "ar": "كاتب وطبّاع وعالم ورجل دولة أمريكي، وأحد الآباء المؤسسين للولايات المتحدة.",
+        "zh": "美国作家、印刷商、科学家和公职人员，也是美国开国元勋之一。"
+      },
+      "category": "history"
+    }
+  ],
+  "quotes": [
+    {
+      "text": "It is a truth universally acknowledged, that a single man in possession of a good fortune must be in want of a wife.",
+      "language": "en",
+      "author": "jane-austen",
+      "theme": "love",
+      "translations": {
+        "en": "It is a truth universally acknowledged, that a single man in possession of a good fortune must be in want of a wife.",
+        "fr": "C’est une vérité universellement reconnue qu’un célibataire fortuné doit vouloir se marier.",
+        "es": "Es una verdad universalmente reconocida que un hombre soltero con una buena fortuna debe desear casarse.",
+        "pt": "É uma verdade universalmente reconhecida que um homem solteiro com uma boa fortuna deve desejar casar-se.",
+        "de": "Es ist eine allgemein anerkannte Wahrheit, dass ein vermögender Junggeselle eine Frau sucht.",
+        "it": "È una verità universalmente riconosciuta che un uomo non sposato e benestante debba desiderare una moglie.",
+        "ar": "من الحقائق المعترف بها عالميًا أن الرجل الأعزب الميسور لا بد أن يرغب في زوجة.",
+        "zh": "众所周知，一位拥有可观财产的单身男子必定想要一位妻子。"
+      },
+      "source": {
+        "title": {
+          "en": "Pride and Prejudice",
+          "fr": "Orgueil et Préjugés",
+          "es": "Orgullo y prejuicio",
+          "pt": "Orgulho e Preconceito",
+          "de": "Stolz und Vorurteil",
+          "it": "Orgoglio e pregiudizio",
+          "ar": "كبرياء وتحامل",
+          "zh": "傲慢与偏见"
+        },
+        "reference": "Chapter I"
+      },
+      "status": "published"
+    },
+    {
+      "text": "I declare after all there is no enjoyment like reading!",
+      "language": "en",
+      "author": "jane-austen",
+      "theme": "knowledge",
+      "translations": {
+        "en": "I declare after all there is no enjoyment like reading!",
+        "fr": "Je déclare qu’après tout, rien n’égale le plaisir de lire !",
+        "es": "¡Declaro que, después de todo, no hay placer como leer!",
+        "pt": "Declaro que, afinal, não há prazer como o da leitura!",
+        "de": "Ich erkläre: Letztlich gibt es kein Vergnügen wie das Lesen!",
+        "it": "Dichiaro che, dopotutto, non c’è piacere pari alla lettura!",
+        "ar": "أقول إن متعة القراءة لا تضاهيها متعة أخرى!",
+        "zh": "我敢说，归根结底，没有什么乐趣比得上阅读！"
+      },
+      "source": {
+        "title": {
+          "en": "Pride and Prejudice",
+          "fr": "Orgueil et Préjugés",
+          "es": "Orgullo y prejuicio",
+          "pt": "Orgulho e Preconceito",
+          "de": "Stolz und Vorurteil",
+          "it": "Orgoglio e pregiudizio",
+          "ar": "كبرياء وتحامل",
+          "zh": "傲慢与偏见"
+        },
+        "reference": "Chapter XI"
+      },
+      "status": "published"
+    },
+    {
+      "text": "I dearly love a laugh.",
+      "language": "en",
+      "author": "jane-austen",
+      "theme": "happiness",
+      "translations": {
+        "en": "I dearly love a laugh.",
+        "fr": "J’aime profondément rire.",
+        "es": "Me encanta reír.",
+        "pt": "Adoro rir.",
+        "de": "Ich lache für mein Leben gern.",
+        "it": "Amo molto ridere.",
+        "ar": "أحب الضحك كثيرًا.",
+        "zh": "我非常喜欢开怀一笑。"
+      },
+      "source": {
+        "title": {
+          "en": "Pride and Prejudice",
+          "fr": "Orgueil et Préjugés",
+          "es": "Orgullo y prejuicio",
+          "pt": "Orgulho e Preconceito",
+          "de": "Stolz und Vorurteil",
+          "it": "Orgoglio e pregiudizio",
+          "ar": "كبرياء وتحامل",
+          "zh": "傲慢与偏见"
+        },
+        "reference": "Chapter XI"
+      },
+      "status": "published"
+    },
+    {
+      "text": "The wisest and the best of men, nay, the wisest and best of their actions, may be rendered ridiculous by a person whose first object in life is a joke.",
+      "language": "en",
+      "author": "jane-austen",
+      "theme": "wisdom",
+      "translations": {
+        "en": "The wisest and the best of men, nay, the wisest and best of their actions, may be rendered ridiculous by a person whose first object in life is a joke.",
+        "fr": "Les hommes les plus sages et les meilleurs, et même leurs actions les plus sages et les meilleures, peuvent être tournés en ridicule par quelqu’un dont le premier dessein dans la vie est de plaisanter.",
+        "es": "Los hombres más sabios y mejores, e incluso sus acciones más sabias y mejores, pueden parecer ridículos ante quien tiene por principal propósito en la vida hacer bromas.",
+        "pt": "Os homens mais sábios e melhores, e até suas ações mais sábias e melhores, podem parecer ridículos a alguém cujo principal objetivo na vida é fazer piadas.",
+        "de": "Die weisesten und besten Menschen, ja selbst ihre weisesten und besten Taten, können jemandem lächerlich erscheinen, dessen erstes Lebensziel ein Scherz ist.",
+        "it": "Gli uomini più saggi e migliori, e persino le loro azioni più sagge e migliori, possono apparire ridicoli a chi ha come primo scopo nella vita fare battute.",
+        "ar": "قد يبدو أحكم الناس وأفضلهم، بل وأحكم أفعالهم وأفضلها، مثيرين للسخرية في نظر من يجعل المزاح غايته الأولى في الحياة.",
+        "zh": "在一个一生以开玩笑为首要目的的人眼里，最明智、最优秀的人，甚至他们最明智、最优秀的行为，也可能显得可笑。"
+      },
+      "source": {
+        "title": {
+          "en": "Pride and Prejudice",
+          "fr": "Orgueil et Préjugés",
+          "es": "Orgullo y prejuicio",
+          "pt": "Orgulho e Preconceito",
+          "de": "Stolz und Vorurteil",
+          "it": "Orgoglio e pregiudizio",
+          "ar": "كبرياء وتحامل",
+          "zh": "傲慢与偏见"
+        },
+        "reference": "Chapter XI"
+      },
+      "status": "published"
+    },
+    {
+      "text": "All that we see or seem / Is but a dream within a dream.",
+      "language": "en",
+      "author": "edgar-allan-poe",
+      "theme": "mind",
+      "translations": {
+        "en": "All that we see or seem / Is but a dream within a dream.",
+        "fr": "Tout ce que nous voyons ou croyons voir / N’est qu’un rêve dans un rêve.",
+        "es": "Todo lo que vemos o creemos ver / no es más que un sueño dentro de un sueño.",
+        "pt": "Tudo o que vemos ou parecemos ver / não passa de um sonho dentro de um sonho.",
+        "de": "Alles, was wir sehen oder zu sehen meinen, / ist nur ein Traum in einem Traum.",
+        "it": "Tutto ciò che vediamo o sembriamo vedere / non è che un sogno dentro un sogno.",
+        "ar": "كل ما نراه أو نظن أننا نراه / ليس إلا حلمًا داخل حلم.",
+        "zh": "我们所见或所似见的一切，/ 不过是梦中之梦。"
+      },
+      "source": {
+        "title": {
+          "en": "A Dream within a Dream",
+          "fr": "Un rêve dans un rêve",
+          "es": "Un sueño dentro de un sueño",
+          "pt": "Um sonho dentro de um sonho",
+          "de": "Ein Traum in einem Traum",
+          "it": "Un sogno dentro un sogno",
+          "ar": "حلم داخل حلم",
+          "zh": "梦中之梦"
+        },
+        "reference": "The Works of the Late Edgar Allan Poe, Volume II"
+      },
+      "status": "published"
+    },
+    {
+      "text": "Take this kiss upon the brow!",
+      "language": "en",
+      "author": "edgar-allan-poe",
+      "theme": "love",
+      "translations": {
+        "en": "Take this kiss upon the brow!",
+        "fr": "Reçois ce baiser sur le front !",
+        "es": "Recibe este beso en la frente.",
+        "pt": "Recebe este beijo na testa!",
+        "de": "Nimm diesen Kuss auf die Stirn!",
+        "it": "Ricevi questo bacio sulla fronte!",
+        "ar": "تلقَّ هذه القبلة على الجبين!",
+        "zh": "请接受这落在额头上的一吻！"
+      },
+      "source": {
+        "title": {
+          "en": "A Dream within a Dream",
+          "fr": "Un rêve dans un rêve",
+          "es": "Un sueño dentro de un sueño",
+          "pt": "Um sonho dentro de um sonho",
+          "de": "Ein Traum in einem Traum",
+          "it": "Un sogno dentro un sogno",
+          "ar": "حلم داخل حلم",
+          "zh": "梦中之梦"
+        },
+        "reference": "The Works of the Late Edgar Allan Poe, Volume II"
+      },
+      "status": "published"
+    },
+    {
+      "text": "Yet if hope has flown away / In a night, or in a day, / In a vision, or in none, / Is it therefore the less gone?",
+      "language": "en",
+      "author": "edgar-allan-poe",
+      "theme": "hope",
+      "translations": {
+        "en": "Yet if hope has flown away / In a night, or in a day, / In a vision, or in none, / Is it therefore the less gone?",
+        "fr": "Pourtant, si l’espoir s’est envolé / En une nuit ou en un jour, / Dans une vision ou dans aucune, / En est-il moins absent ?",
+        "es": "Y si la esperanza se ha ido volando / en una noche o en un día, / en una visión o en ninguna, / ¿por eso se ha ido menos?",
+        "pt": "E se a esperança se foi voando / numa noite ou num dia, / numa visão ou em nenhuma, / terá partido menos por isso?",
+        "de": "Doch wenn die Hoffnung fortgeflogen ist, / bei Nacht oder bei Tag, / in einer Vision oder in keiner, / ist sie deshalb weniger fort?",
+        "it": "E se la speranza è volata via / in una notte o in un giorno, / in una visione o in nessuna, / è forse meno svanita?",
+        "ar": "لكن إن كانت الآمال قد طارت بعيدًا، / في ليلة أو في نهار، / في رؤيا أو بلا رؤيا، / أفهذا يجعلها أقل غيابًا؟",
+        "zh": "然而，若希望已然飞逝，/ 无论在夜里还是白日，/ 无论在梦中还是梦外，/ 它就因此少了几分远去吗？"
+      },
+      "source": {
+        "title": {
+          "en": "A Dream within a Dream",
+          "fr": "Un rêve dans un rêve",
+          "es": "Un sueño dentro de un sueño",
+          "pt": "Um sonho dentro de um sonho",
+          "de": "Ein Traum in einem Traum",
+          "it": "Un sogno dentro un sogno",
+          "ar": "حلم داخل حلم",
+          "zh": "梦中之梦"
+        },
+        "reference": "The Works of the Late Edgar Allan Poe, Volume II"
+      },
+      "status": "published"
+    },
+    {
+      "text": "Grains of the golden sand— / How few! yet how they creep / Through my fingers to the deep, / While I weep—while I weep!",
+      "language": "en",
+      "author": "edgar-allan-poe",
+      "theme": "time",
+      "translations": {
+        "en": "Grains of the golden sand— / How few! yet how they creep / Through my fingers to the deep, / While I weep—while I weep!",
+        "fr": "Des grains de sable doré — / Si peu ! et pourtant ils glissent / Entre mes doigts vers le fond, / Tandis que je pleure, que je pleure !",
+        "es": "Granos de arena dorada: / ¡Cuán pocos! Y, sin embargo, se escurren / Entre mis dedos hacia el abismo, / Mientras lloro, mientras lloro.",
+        "pt": "Grãos de areia dourada: / Tão poucos! E, no entanto, deslizam / Entre meus dedos rumo ao fundo, / Enquanto choro, enquanto choro!",
+        "de": "Körner goldenen Sands — / Wie wenige! Und doch rinnen sie / Durch meine Finger in die Tiefe, / Während ich weine, während ich weine!",
+        "it": "Granelli di sabbia dorata: / così pochi! Eppure scivolano / tra le mie dita verso il fondo, / mentre piango, mentre piango!",
+        "ar": "حبات من الرمل الذهبي — / ما أقلها! ومع ذلك تنساب / بين أصابعي إلى الأعماق، / وأنا أبكي، أبكي!",
+        "zh": "金色沙粒，/ 多么稀少！却仍从我指间 / 滑向深处，/ 我哭泣着，一再哭泣！"
+      },
+      "source": {
+        "title": {
+          "en": "A Dream within a Dream",
+          "fr": "Un rêve dans un rêve",
+          "es": "Un sueño dentro de un sueño",
+          "pt": "Um sonho dentro de um sonho",
+          "de": "Ein Traum in einem Traum",
+          "it": "Un sogno dentro un sogno",
+          "ar": "حلم داخل حلم",
+          "zh": "梦中之梦"
+        },
+        "reference": "The Works of the Late Edgar Allan Poe, Volume II"
+      },
+      "status": "published"
+    },
+    {
+      "text": "Le bon sens est la chose du monde la mieux partagée.",
+      "language": "fr",
+      "author": "rene-descartes",
+      "theme": "wisdom",
+      "translations": {
+        "en": "Good sense is the most evenly distributed thing in the world.",
+        "fr": "Le bon sens est la chose du monde la mieux partagée.",
+        "es": "El buen sentido es la cosa mejor repartida del mundo.",
+        "pt": "O bom senso é a coisa mais bem distribuída do mundo.",
+        "de": "Der gesunde Menschenverstand ist die am gleichmäßigsten verteilte Sache der Welt.",
+        "it": "Il buon senso è la cosa meglio distribuita al mondo.",
+        "ar": "العقل السليم هو أكثر الأشياء توزيعًا بالتساوي في العالم.",
+        "zh": "良知是世上分配得最均匀的东西。"
+      },
+      "source": {
+        "title": {
+          "en": "Discourse on the Method",
+          "fr": "Discours de la méthode",
+          "es": "Discurso del método",
+          "pt": "Discurso do Método",
+          "de": "Abhandlung über die Methode",
+          "it": "Discorso sul metodo",
+          "ar": "مقال عن المنهج",
+          "zh": "谈谈方法"
+        },
+        "reference": "Part I"
+      },
+      "status": "published"
+    },
+    {
+      "text": "Ce n’est pas assez d’avoir l’esprit bon, mais le principal est de l’appliquer bien.",
+      "language": "fr",
+      "author": "rene-descartes",
+      "theme": "knowledge",
+      "translations": {
+        "en": "It is not enough to have a good mind; the main thing is to use it well.",
+        "fr": "Ce n’est pas assez d’avoir l’esprit bon, mais le principal est de l’appliquer bien.",
+        "es": "No basta con tener buen juicio; lo principal es aplicarlo bien.",
+        "pt": "Não basta ter uma boa inteligência; o principal é aplicá-la bem.",
+        "de": "Es genügt nicht, einen guten Verstand zu haben; entscheidend ist, ihn richtig anzuwenden.",
+        "it": "Non basta avere una buona mente; l’essenziale è applicarla bene.",
+        "ar": "لا يكفي أن يمتلك المرء عقلًا جيدًا؛ الأهم أن يحسن استخدامه.",
+        "zh": "光有好的头脑还不够，关键在于善加运用。"
+      },
+      "source": {
+        "title": {
+          "en": "Discourse on the Method",
+          "fr": "Discours de la méthode",
+          "es": "Discurso del método",
+          "pt": "Discurso do Método",
+          "de": "Abhandlung über die Methode",
+          "it": "Discorso sul metodo",
+          "ar": "مقال عن المنهج",
+          "zh": "谈谈方法"
+        },
+        "reference": "Part I"
+      },
+      "status": "published"
+    },
+    {
+      "text": "Les plus grandes âmes sont capables des plus grands vices aussi bien que des plus grandes vertus.",
+      "language": "fr",
+      "author": "rene-descartes",
+      "theme": "ethics",
+      "translations": {
+        "en": "The greatest souls are capable of the greatest vices as well as the greatest virtues.",
+        "fr": "Les plus grandes âmes sont capables des plus grands vices aussi bien que des plus grandes vertus.",
+        "es": "Las almas más grandes son capaces tanto de los mayores vicios como de las mayores virtudes.",
+        "pt": "As almas mais grandiosas são capazes tanto dos maiores vícios quanto das maiores virtudes.",
+        "de": "Die größten Seelen vermögen sowohl die größten Laster als auch die größten Tugenden.",
+        "it": "Le anime più grandi sono capaci tanto dei vizi più grandi quanto delle virtù più grandi.",
+        "ar": "أعظم النفوس قادرة على أعظم الرذائل كما هي قادرة على أعظم الفضائل.",
+        "zh": "最伟大的灵魂既能行最大的恶，也能成就最大的善。"
+      },
+      "source": {
+        "title": {
+          "en": "Discourse on the Method",
+          "fr": "Discours de la méthode",
+          "es": "Discurso del método",
+          "pt": "Discurso do Método",
+          "de": "Abhandlung über die Methode",
+          "it": "Discorso sul metodo",
+          "ar": "مقال عن المنهج",
+          "zh": "谈谈方法"
+        },
+        "reference": "Part I"
+      },
+      "status": "published"
+    },
+    {
+      "text": "Aufklärung ist der Ausgang des Menschen aus seiner selbst verschuldeten Unmündigkeit.",
+      "language": "de",
+      "author": "immanuel-kant",
+      "theme": "knowledge",
+      "translations": {
+        "en": "Enlightenment is humanity’s emergence from its self-incurred immaturity.",
+        "fr": "Les Lumières sont la sortie de l’être humain de la minorité dont il est lui-même responsable.",
+        "es": "La Ilustración es la salida de la humanidad de la minoría de edad que ella misma se ha impuesto.",
+        "pt": "O Esclarecimento é a saída da humanidade da menoridade pela qual ela própria é responsável.",
+        "de": "Aufklärung ist der Ausgang des Menschen aus seiner selbst verschuldeten Unmündigkeit.",
+        "it": "L’Illuminismo è l’uscita dell’umanità dallo stato di minorità di cui essa stessa è responsabile.",
+        "ar": "التنوير هو خروج البشرية من القصور الذي تسببت فيه بنفسها.",
+        "zh": "启蒙就是人类摆脱自己造成的不成熟状态。"
+      },
+      "source": {
+        "title": {
+          "en": "Answering the Question: What Is Enlightenment?",
+          "fr": "Réponse à la question : Qu’est-ce que les Lumières ?",
+          "es": "Respuesta a la pregunta: ¿Qué es la Ilustración?",
+          "pt": "Resposta à pergunta: O que é o Esclarecimento?",
+          "de": "Beantwortung der Frage: Was ist Aufklärung?",
+          "it": "Risposta alla domanda: Che cos’è l’Illuminismo?",
+          "ar": "الإجابة عن سؤال: ما التنوير؟",
+          "zh": "答“什么是启蒙？”"
+        },
+        "reference": "Berlinische Monatsschrift, 1784"
+      },
+      "status": "published"
+    },
+    {
+      "text": "Sapere aude! Habe Muth dich deines eigenen Verstandes zu bedienen!",
+      "language": "de",
+      "author": "immanuel-kant",
+      "theme": "courage",
+      "translations": {
+        "en": "Dare to know! Have the courage to use your own understanding!",
+        "fr": "Ose savoir ! Aie le courage de te servir de ton propre entendement !",
+        "es": "¡Atrévete a saber! ¡Ten el valor de servirte de tu propio entendimiento!",
+        "pt": "Ouse saber! Tenha coragem de usar o seu próprio entendimento!",
+        "de": "Sapere aude! Habe Muth dich deines eigenen Verstandes zu bedienen!",
+        "it": "Abbi il coraggio di servirti della tua propria intelligenza!",
+        "ar": "تجرأ على المعرفة! وتحلَّ بالشجاعة لتستخدم فهمك الخاص!",
+        "zh": "敢于求知！要有勇气运用自己的理性！"
+      },
+      "source": {
+        "title": {
+          "en": "Answering the Question: What Is Enlightenment?",
+          "fr": "Réponse à la question : Qu’est-ce que les Lumières ?",
+          "es": "Respuesta a la pregunta: ¿Qué es la Ilustración?",
+          "pt": "Resposta à pergunta: O que é o Esclarecimento?",
+          "de": "Beantwortung der Frage: Was ist Aufklärung?",
+          "it": "Risposta alla domanda: Che cos’è l’Illuminismo?",
+          "ar": "الإجابة عن سؤال: ما التنوير؟",
+          "zh": "答“什么是启蒙？”"
+        },
+        "reference": "Berlinische Monatsschrift, 1784"
+      },
+      "status": "published"
+    },
+    {
+      "text": "Der öffentliche Gebrauch seiner Vernunft muß jederzeit frei sein.",
+      "language": "de",
+      "author": "immanuel-kant",
+      "theme": "freedom",
+      "translations": {
+        "en": "The public use of reason must always be free.",
+        "fr": "L’usage public de la raison doit toujours être libre.",
+        "es": "El uso público de la razón debe ser siempre libre.",
+        "pt": "O uso público da razão deve ser sempre livre.",
+        "de": "Der öffentliche Gebrauch seiner Vernunft muß jederzeit frei sein.",
+        "it": "L’uso pubblico della ragione deve essere sempre libero.",
+        "ar": "يجب أن يكون الاستخدام العلني للعقل حرًا دائمًا.",
+        "zh": "理性的公开运用必须始终自由。"
+      },
+      "source": {
+        "title": {
+          "en": "Answering the Question: What Is Enlightenment?",
+          "fr": "Réponse à la question : Qu’est-ce que les Lumières ?",
+          "es": "Respuesta a la pregunta: ¿Qué es la Ilustración?",
+          "pt": "Resposta à pergunta: O que é o Esclarecimento?",
+          "de": "Beantwortung der Frage: Was ist Aufklärung?",
+          "it": "Risposta alla domanda: Che cos’è l’Illuminismo?",
+          "ar": "الإجابة عن سؤال: ما التنوير؟",
+          "zh": "答“什么是启蒙？”"
+        },
+        "reference": "Berlinische Monatsschrift, 1784"
+      },
+      "status": "published"
+    },
+    {
+      "text": "La Femme naît libre et demeure égale à l’homme en droits.",
+      "language": "fr",
+      "author": "olympe-de-gouges",
+      "theme": "freedom",
+      "translations": {
+        "en": "Woman is born free and remains equal to man in rights.",
+        "fr": "La Femme naît libre et demeure égale à l’homme en droits.",
+        "es": "La mujer nace libre y permanece igual al hombre en derechos.",
+        "pt": "A mulher nasce livre e permanece igual ao homem em direitos.",
+        "de": "Die Frau wird frei geboren und bleibt dem Mann an Rechten gleich.",
+        "it": "La donna nasce libera e rimane uguale all’uomo nei diritti.",
+        "ar": "تولد المرأة حرة وتظل مساوية للرجل في الحقوق.",
+        "zh": "女人生而自由，在权利上始终与男人平等。"
+      },
+      "source": {
+        "title": {
+          "en": "Declaration of the Rights of Woman and of the Female Citizen",
+          "fr": "Déclaration des droits de la femme et de la citoyenne",
+          "es": "Declaración de los Derechos de la Mujer y de la Ciudadana",
+          "pt": "Declaração dos Direitos da Mulher e da Cidadã",
+          "de": "Erklärung der Rechte der Frau und Bürgerin",
+          "it": "Dichiarazione dei diritti della donna e della cittadina",
+          "ar": "إعلان حقوق المرأة والمواطنة",
+          "zh": "《妇女和女公民权利宣言》"
+        },
+        "reference": "Article I, 1791"
+      },
+      "status": "published"
+    },
+    {
+      "text": "La liberté et la justice consistent à rendre tout ce qui appartient à autrui.",
+      "language": "fr",
+      "author": "olympe-de-gouges",
+      "theme": "freedom",
+      "translations": {
+        "en": "Liberty and justice consist in giving to each person what belongs to them.",
+        "fr": "La liberté et la justice consistent à rendre tout ce qui appartient à autrui.",
+        "es": "La libertad y la justicia consisten en devolver a cada cual lo que le pertenece.",
+        "pt": "A liberdade e a justiça consistem em devolver a cada pessoa o que lhe pertence.",
+        "de": "Freiheit und Gerechtigkeit bestehen darin, jedem das zu geben, was ihm zusteht.",
+        "it": "La libertà e la giustizia consistono nel restituire a ciascuno ciò che gli appartiene.",
+        "ar": "تتمثل الحرية والعدالة في ردّ كل ما يخص الآخرين إليهم.",
+        "zh": "自由与正义，在于把属于他人的一切归还给他们。"
+      },
+      "source": {
+        "title": {
+          "en": "Declaration of the Rights of Woman and of the Female Citizen",
+          "fr": "Déclaration des droits de la femme et de la citoyenne",
+          "es": "Declaración de los Derechos de la Mujer y de la Ciudadana",
+          "pt": "Declaração dos Direitos da Mulher e da Cidadã",
+          "de": "Erklärung der Rechte der Frau und Bürgerin",
+          "it": "Dichiarazione dei diritti della donna e della cittadina",
+          "ar": "إعلان حقوق المرأة والمواطنة",
+          "zh": "《妇女和女公民权利宣言》"
+        },
+        "reference": "Article IV, 1791"
+      },
+      "status": "published"
+    },
+    {
+      "text": "La femme a le droit de monter sur l’échafaud ; elle doit avoir également celui de monter à la Tribune.",
+      "language": "fr",
+      "author": "olympe-de-gouges",
+      "theme": "freedom",
+      "translations": {
+        "en": "A woman has the right to mount the scaffold; she must likewise have the right to mount the rostrum.",
+        "fr": "La femme a le droit de monter sur l’échafaud ; elle doit avoir également celui de monter à la Tribune.",
+        "es": "La mujer tiene derecho a subir al cadalso; también debe tener derecho a subir a la tribuna.",
+        "pt": "A mulher tem o direito de subir ao cadafalso; deve igualmente ter o direito de subir à tribuna.",
+        "de": "Die Frau hat das Recht, das Schafott zu besteigen; sie muss ebenso das Recht haben, die Rednertribüne zu besteigen.",
+        "it": "La donna ha il diritto di salire sul patibolo; deve avere ugualmente quello di salire alla tribuna.",
+        "ar": "للمرأة حق الصعود إلى المقصلة؛ وينبغي أن يكون لها أيضًا حق الصعود إلى المنصة.",
+        "zh": "女人有权登上断头台；她也应有权登上讲坛。"
+      },
+      "source": {
+        "title": {
+          "en": "Declaration of the Rights of Woman and of the Female Citizen",
+          "fr": "Déclaration des droits de la femme et de la citoyenne",
+          "es": "Declaración de los Derechos de la Mujer y de la Ciudadana",
+          "pt": "Declaração dos Direitos da Mulher e da Cidadã",
+          "de": "Erklärung der Rechte der Frau und Bürgerin",
+          "it": "Dichiarazione dei diritti della donna e della cittadina",
+          "ar": "إعلان حقوق المرأة والمواطنة",
+          "zh": "《妇女和女公民权利宣言》"
+        },
+        "reference": "Article X, 1791"
+      },
+      "status": "published"
+    },
+    {
+      "text": "La libre communication des pensées et des opinions est un des droits les plus précieux de la femme.",
+      "language": "fr",
+      "author": "olympe-de-gouges",
+      "theme": "freedom",
+      "translations": {
+        "en": "The free communication of thoughts and opinions is one of the most precious rights of women.",
+        "fr": "La libre communication des pensées et des opinions est un des droits les plus précieux de la femme.",
+        "es": "La libre comunicación de los pensamientos y las opiniones es uno de los derechos más preciados de la mujer.",
+        "pt": "A livre comunicação dos pensamentos e das opiniões é um dos direitos mais preciosos da mulher.",
+        "de": "Die freie Mitteilung von Gedanken und Meinungen ist eines der kostbarsten Rechte der Frau.",
+        "it": "La libera comunicazione dei pensieri e delle opinioni è uno dei diritti più preziosi della donna.",
+        "ar": "إن حرية التعبير عن الأفكار والآراء من أثمن حقوق المرأة.",
+        "zh": "自由表达思想和意见，是女性最珍贵的权利之一。"
+      },
+      "source": {
+        "title": {
+          "en": "Declaration of the Rights of Woman and of the Female Citizen",
+          "fr": "Déclaration des droits de la femme et de la citoyenne",
+          "es": "Declaración de los Derechos de la Mujer y de la Ciudadana",
+          "pt": "Declaração dos Direitos da Mulher e da Cidadã",
+          "de": "Erklärung der Rechte der Frau und Bürgerin",
+          "it": "Dichiarazione dei diritti della donna e della cittadina",
+          "ar": "إعلان حقوق المرأة والمواطنة",
+          "zh": "《妇女和女公民权利宣言》"
+        },
+        "reference": "Article XI, 1791"
+      },
+      "status": "published"
+    },
+    {
+      "text": "Vita, si uti scias, longa est.",
+      "language": "la",
+      "author": "seneca",
+      "theme": "life",
+      "translations": {
+        "en": "Life is long if you know how to use it.",
+        "fr": "La vie est longue, si tu sais en faire usage.",
+        "es": "La vida es larga si sabes aprovecharla.",
+        "pt": "A vida é longa se souberes usá-la.",
+        "de": "Das Leben ist lang, wenn du es zu nutzen weißt.",
+        "it": "La vita è lunga, se sai farne buon uso.",
+        "ar": "الحياة طويلة إن عرفت كيف تنتفع بها.",
+        "zh": "懂得善用人生，生命便不会短暂。"
+      },
+      "source": {
+        "title": {
+          "en": "On the Shortness of Life",
+          "fr": "De la brièveté de la vie",
+          "es": "De la brevedad de la vida",
+          "pt": "Da brevidade da vida",
+          "de": "Von der Kürze des Lebens",
+          "it": "Della brevità della vita",
+          "ar": "عن قصر الحياة",
+          "zh": "《论生命之短暂》"
+        },
+        "reference": "2.1"
+      },
+      "status": "published"
+    },
+    {
+      "text": "Non exiguum temporis habemus, sed multum perdimus.",
+      "language": "la",
+      "author": "seneca",
+      "theme": "time",
+      "translations": {
+        "en": "We have not a little time, but we lose much of it.",
+        "fr": "Nous n’avons pas peu de temps, mais nous en perdons beaucoup.",
+        "es": "No es que tengamos poco tiempo, sino que perdemos mucho.",
+        "pt": "Não temos pouco tempo; é muito que desperdiçamos.",
+        "de": "Wir haben nicht zu wenig Zeit, sondern verlieren viel davon.",
+        "it": "Non abbiamo poco tempo, ma ne perdiamo molto.",
+        "ar": "ليس لدينا وقت قليل، لكننا نهدر الكثير منه.",
+        "zh": "我们拥有的时间并不少，只是浪费了很多。"
+      },
+      "source": {
+        "title": {
+          "en": "On the Shortness of Life",
+          "fr": "De la brièveté de la vie",
+          "es": "De la brevedad de la vida",
+          "pt": "Da brevidade da vida",
+          "de": "Von der Kürze des Lebens",
+          "it": "Della brevità della vita",
+          "ar": "عن قصر الحياة",
+          "zh": "《论生命之短暂》"
+        },
+        "reference": "1.3"
+      },
+      "status": "published"
+    },
+    {
+      "text": "學而時習之，不亦說乎？",
+      "language": "lzh",
+      "author": "confucius",
+      "theme": "knowledge",
+      "translations": {
+        "en": "To learn and, at due times, to practise what one has learned, is that not a pleasure?",
+        "fr": "Étudier et, à l’occasion, mettre en pratique ce qu’on a appris, n’est-ce pas un plaisir ?",
+        "es": "Estudiar y practicar a su debido tiempo lo aprendido, ¿no es un placer?",
+        "pt": "Estudar e praticar no momento oportuno o que se aprendeu, não é um prazer?",
+        "de": "Lernen und das Gelernte zu gegebener Zeit üben: Ist das nicht eine Freude?",
+        "it": "Imparare e mettere in pratica a tempo debito ciò che si è appreso: non è forse un piacere?",
+        "ar": "أن تتعلم وتمارس ما تعلمته في أوانه، أليس ذلك مبعث سرور؟",
+        "zh": "学而时习之，不亦说乎？"
+      },
+      "source": {
+        "title": {
+          "en": "The Analects",
+          "fr": "Les Entretiens",
+          "es": "Analectas",
+          "pt": "Analectos",
+          "de": "Gespräche",
+          "it": "Dialoghi",
+          "ar": "مختارات كونفوشيوس",
+          "zh": "《论语》"
+        },
+        "reference": "1.1"
+      },
+      "status": "published"
+    },
+    {
+      "text": "人不知而不慍，不亦君子乎？",
+      "language": "lzh",
+      "author": "confucius",
+      "theme": "wisdom",
+      "translations": {
+        "en": "If others do not recognize you and you do not resent it, are you not a noble person?",
+        "fr": "Si les autres ne te reconnaissent pas et que tu ne leur en veuilles pas, n’est-ce pas là le fait d’un homme de bien ?",
+        "es": "Si los demás no te reconocen y no te resientes por ello, ¿no eres una persona noble?",
+        "pt": "Se os outros não o reconhecem e você não se ressente disso, não é essa a atitude de uma pessoa nobre?",
+        "de": "Wenn andere dich nicht anerkennen und du es ihnen nicht verübelst, bist du dann nicht ein edler Mensch?",
+        "it": "Se gli altri non ti riconoscono e tu non te ne risenti, non è forse questo il segno di una persona nobile?",
+        "ar": "إذا لم يعرفك الآخرون ولم تستاء من ذلك، أليس هذا من شأن الإنسان النبيل؟",
+        "zh": "人家不了解我，我却不怨恨，不正是君子吗？"
+      },
+      "source": {
+        "title": {
+          "en": "The Analects",
+          "fr": "Les Entretiens",
+          "es": "Analectas",
+          "pt": "Analectos",
+          "de": "Gespräche",
+          "it": "Dialoghi",
+          "ar": "مختارات كونفوشيوس",
+          "zh": "《论语》"
+        },
+        "reference": "1.1"
+      },
+      "status": "published"
+    },
+    {
+      "text": "學而不思則罔，思而不學則殆。",
+      "language": "lzh",
+      "author": "confucius",
+      "theme": "knowledge",
+      "translations": {
+        "en": "Learning without thought is futile; thought without learning is perilous.",
+        "fr": "Étudier sans réfléchir ne mène à rien ; réfléchir sans étudier est périlleux.",
+        "es": "Estudiar sin reflexionar es inútil; reflexionar sin estudiar es peligroso.",
+        "pt": "Estudar sem refletir é inútil; refletir sem estudar é arriscado.",
+        "de": "Lernen ohne Nachdenken ist vergeblich; Nachdenken ohne Lernen ist gefährlich.",
+        "it": "Studiare senza riflettere è vano; riflettere senza studiare è rischioso.",
+        "ar": "التعلم بلا تفكر عبث، والتفكر بلا تعلم محفوف بالمخاطر.",
+        "zh": "学而不思则罔，思而不学则殆。"
+      },
+      "source": {
+        "title": {
+          "en": "The Analects",
+          "fr": "Les Entretiens",
+          "es": "Analectas",
+          "pt": "Analectos",
+          "de": "Gespräche",
+          "it": "Dialoghi",
+          "ar": "مختارات كونفوشيوس",
+          "zh": "《论语》"
+        },
+        "reference": "2.15"
+      },
+      "status": "published"
+    },
+    {
+      "text": "There is nothing either good or bad, but thinking makes it so.",
+      "language": "en",
+      "author": "william-shakespeare",
+      "theme": "mind",
+      "translations": {
+        "en": "There is nothing either good or bad, but thinking makes it so.",
+        "fr": "Rien n’est bon ni mauvais en soi ; c’est la pensée qui le rend tel.",
+        "es": "Nada es bueno ni malo en sí; es el pensamiento quien lo hace así.",
+        "pt": "Nada é bom ou mau em si; é o pensamento que o torna assim.",
+        "de": "Nichts ist an sich gut oder schlecht; erst das Denken macht es dazu.",
+        "it": "Nulla è buono o cattivo in sé; è il pensiero a renderlo tale.",
+        "ar": "لا شيء خير أو شر في ذاته؛ إنما الفكر هو ما يجعله كذلك.",
+        "zh": "世上本无所谓好坏，思想使然。"
+      },
+      "source": {
+        "title": {
+          "en": "Hamlet",
+          "fr": "Hamlet",
+          "es": "Hamlet",
+          "pt": "Hamlet",
+          "de": "Hamlet",
+          "it": "Amleto",
+          "ar": "هاملت",
+          "zh": "《哈姆雷特》"
+        },
+        "reference": "Act II, Scene II"
+      },
+      "status": "published"
+    },
+    {
+      "text": "To be, or not to be: that is the question.",
+      "language": "en",
+      "author": "william-shakespeare",
+      "theme": "life",
+      "translations": {
+        "en": "To be, or not to be: that is the question.",
+        "fr": "Être ou ne pas être, telle est la question.",
+        "es": "Ser o no ser: esa es la cuestión.",
+        "pt": "Ser ou não ser: eis a questão.",
+        "de": "Sein oder Nichtsein; das ist hier die Frage.",
+        "it": "Essere o non essere: questo è il dilemma.",
+        "ar": "أكون أو لا أكون؛ تلك هي المسألة.",
+        "zh": "生存还是毁灭，这是一个问题。"
+      },
+      "source": {
+        "title": {
+          "en": "Hamlet",
+          "fr": "Hamlet",
+          "es": "Hamlet",
+          "pt": "Hamlet",
+          "de": "Hamlet",
+          "it": "Amleto",
+          "ar": "هاملت",
+          "zh": "《哈姆雷特》"
+        },
+        "reference": "Act III, Scene I"
+      },
+      "status": "published"
+    },
+    {
+      "text": "This above all: to thine own self be true.",
+      "language": "en",
+      "author": "william-shakespeare",
+      "theme": "wisdom",
+      "translations": {
+        "en": "This above all: to thine own self be true.",
+        "fr": "Et surtout, sois fidèle à toi-même.",
+        "es": "Y, sobre todo, sé fiel a ti mismo.",
+        "pt": "E, acima de tudo, sê fiel a ti mesmo.",
+        "de": "Vor allem aber: Sei dir selbst treu.",
+        "it": "E soprattutto: sii fedele a te stesso.",
+        "ar": "وفوق كل شيء، كن صادقًا مع نفسك.",
+        "zh": "最重要的是：忠于你自己。"
+      },
+      "source": {
+        "title": {
+          "en": "Hamlet",
+          "fr": "Hamlet",
+          "es": "Hamlet",
+          "pt": "Hamlet",
+          "de": "Hamlet",
+          "it": "Amleto",
+          "ar": "هاملت",
+          "zh": "《哈姆雷特》"
+        },
+        "reference": "Act I, Scene III"
+      },
+      "status": "published"
+    },
+    {
+      "text": "Well done is better than well said.",
+      "language": "en",
+      "author": "benjamin-franklin",
+      "theme": "work",
+      "translations": {
+        "en": "Well done is better than well said.",
+        "fr": "Ce qui est bien fait vaut mieux que ce qui est bien dit.",
+        "es": "Bien hecho vale más que bien dicho.",
+        "pt": "Bem feito vale mais do que bem dito.",
+        "de": "Gut getan ist besser als gut gesagt.",
+        "it": "Ben fatto è meglio che ben detto.",
+        "ar": "الفعل المتقن خير من القول الجميل.",
+        "zh": "做得好胜过说得好。"
+      },
+      "source": {
+        "title": {
+          "en": "Poor Richard's Almanack",
+          "fr": "L’Almanach du pauvre Richard",
+          "es": "Almanaque del pobre Richard",
+          "pt": "Almanaque do Pobre Ricardo",
+          "de": "Poor Richard’s Almanach",
+          "it": "Almanacco del povero Richard",
+          "ar": "تقويم ريتشارد المسكين",
+          "zh": "《穷理查年鉴》"
+        },
+        "reference": "1737"
+      },
+      "status": "published"
+    },
+    {
+      "text": "Early to bed, and early to rise, makes a man healthy, wealthy, and wise.",
+      "language": "en",
+      "author": "benjamin-franklin",
+      "theme": "life",
+      "translations": {
+        "en": "Early to bed, and early to rise, makes a man healthy, wealthy, and wise.",
+        "fr": "Se coucher tôt et se lever tôt rend sain, riche et sage.",
+        "es": "Acostarse temprano y levantarse temprano hace a una persona sana, próspera y sabia.",
+        "pt": "Deitar cedo e levantar cedo torna a pessoa saudável, próspera e sábia.",
+        "de": "Früh zu Bett und früh aufgestanden macht gesund, wohlhabend und weise.",
+        "it": "Andare a letto presto e alzarsi presto rende sani, prosperi e saggi.",
+        "ar": "النوم مبكرًا والاستيقاظ مبكرًا يجعلان المرء صحيحًا وميسورًا وحكيمًا.",
+        "zh": "早睡早起，使人健康、富足而明智。"
+      },
+      "source": {
+        "title": {
+          "en": "Poor Richard's Almanack",
+          "fr": "L’Almanach du pauvre Richard",
+          "es": "Almanaque del pobre Richard",
+          "pt": "Almanaque do Pobre Ricardo",
+          "de": "Poor Richard’s Almanach",
+          "it": "Almanacco del povero Richard",
+          "ar": "تقويم ريتشارد المسكين",
+          "zh": "《穷理查年鉴》"
+        },
+        "reference": "1735"
+      },
+      "status": "published"
+    },
+    {
+      "text": "Lost time is never found again.",
+      "language": "en",
+      "author": "benjamin-franklin",
+      "theme": "time",
+      "translations": {
+        "en": "Lost time is never found again.",
+        "fr": "Le temps perdu ne se retrouve jamais.",
+        "es": "El tiempo perdido nunca se recupera.",
+        "pt": "O tempo perdido nunca é recuperado.",
+        "de": "Verlorene Zeit kehrt niemals zurück.",
+        "it": "Il tempo perduto non si ritrova mai.",
+        "ar": "الوقت الضائع لا يعود أبدًا.",
+        "zh": "失去的时间永远无法找回。"
+      },
+      "source": {
+        "title": {
+          "en": "Poor Richard's Almanack",
+          "fr": "L’Almanach du pauvre Richard",
+          "es": "Almanaque del pobre Richard",
+          "pt": "Almanaque do Pobre Ricardo",
+          "de": "Poor Richard’s Almanach",
+          "it": "Almanacco del povero Richard",
+          "ar": "تقويم ريتشارد المسكين",
+          "zh": "《穷理查年鉴》"
+        },
+        "reference": "1746"
+      },
+      "status": "published"
+    }
+  ]
+}

@@ -2,11 +2,39 @@ import type { Locale } from "../i18n/config.ts";
 
 /** The topics a quote can have. Each one needs a label in every dictionary (`themes` in messages/en.ts). */
 export const QUOTE_THEMES = ["mind", "ethics"] as const;
-export type QuoteTheme = (typeof QUOTE_THEMES)[number];
+export type QuoteTheme = string;
 
 export function isQuoteTheme(value: unknown): value is QuoteTheme {
-  return typeof value === "string" && (QUOTE_THEMES as readonly string[]).includes(value);
+  return typeof value === "string" && AUTHOR_SLUG_PATTERN.test(value);
 }
+
+export interface Theme {
+  slug: QuoteTheme;
+  name: LocalizedText;
+  description: LocalizedText;
+  category: ThemeCategory;
+}
+
+export const THEME_CATEGORIES = [
+  "emotions",
+  "relationships",
+  "personal-growth",
+  "life-and-death",
+  "philosophy-and-ethics",
+  "society-and-culture",
+  "politics-and-leadership",
+  "arts-and-literature",
+  "science-and-learning",
+  "nature-and-environment",
+  "spirituality-and-faith",
+  "work-and-economics",
+  "health-and-wellbeing",
+  "everyday-life",
+  "technology-and-future",
+  "history-and-memory",
+  "general",
+] as const;
+export type ThemeCategory = (typeof THEME_CATEGORIES)[number];
 
 export type QuoteStatus = "draft" | "published" | "archived";
 
@@ -16,6 +44,33 @@ export type LocalizedText = { en: string } & Partial<Record<Locale, string>>;
 export function pickLocalized(value: LocalizedText, locale: Locale): string {
   return value[locale] ?? value.en;
 }
+
+export const AUTHOR_CATEGORIES = [
+  "fiction",
+  "manga",
+  "philosophy",
+  "science",
+  "literature",
+  "history",
+  "art",
+  "entertainment",
+  "music",
+  "leadership",
+  "sports",
+  "activism",
+  "religion",
+  "psychology",
+  "technology",
+  "business",
+  "education",
+  "journalism",
+  "exploration",
+  "culinary",
+  "architecture",
+  "comics",
+  "mythology",
+] as const;
+export type AuthorCategory = (typeof AUTHOR_CATEGORIES)[number];
 
 /**
  * Who said or wrote a quote. The `slug` is readable on purpose (`seneca`): it is in the address of
@@ -29,10 +84,12 @@ export interface Author {
   years: LocalizedText;
   /** One sentence on who they were. */
   description: LocalizedText;
+  /** Broad cultural category used to browse the author catalogue. */
+  category: AuthorCategory;
 }
 
 /** Lowercase words joined by single hyphens, at most 60 characters. */
-export const AUTHOR_SLUG_PATTERN = /^(?=.{1,60}$)[a-z0-9]+(?:-[a-z0-9]+)*$/;
+export const AUTHOR_SLUG_PATTERN = /^(?!constructor$|prototype$)(?=.{1,60}$)[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 /**
  * A quote, in the shape the future database will have. Only `published` quotes are ever shown or

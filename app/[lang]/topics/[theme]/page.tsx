@@ -9,6 +9,7 @@ import { isLocale } from "@/lib/i18n/config";
 import { getMessages } from "@/lib/i18n/messages";
 import { presentQuote } from "@/lib/quotes/present";
 import { holdsRealQuotes, loadTopic } from "@/lib/quotes/topics";
+import { pickLocalized } from "@/lib/quotes/types";
 import { isQuoteTheme } from "@/lib/quotes/types";
 import { topicMetadata, topicsBreadcrumbJsonLd } from "@/lib/seo";
 import { localePath } from "@/lib/site";
@@ -16,8 +17,15 @@ import { localePath } from "@/lib/site";
 export async function generateMetadata({ params }: PageProps<"/[lang]/topics/[theme]">): Promise<Metadata> {
   const { lang, theme } = await params;
   if (!isLocale(lang) || !isQuoteTheme(theme)) return {};
-  const { quotes } = await loadTopic(theme);
-  return topicMetadata(lang, await getMessages(lang), theme, holdsRealQuotes(quotes));
+  const topic = await loadTopic(theme);
+  if (topic === null) return {};
+  return topicMetadata(
+    lang,
+    await getMessages(lang),
+    theme,
+    holdsRealQuotes(topic.quotes),
+    { slug: theme, name: topic.name, description: topic.description, category: topic.category },
+  );
 }
 
 /**
@@ -30,8 +38,10 @@ export default async function TopicPage({ params }: PageProps<"/[lang]/topics/[t
   if (!isLocale(lang) || !isQuoteTheme(theme)) notFound();
 
   const messages = await getMessages(lang);
-  const { topics, themes, demo } = messages;
-  const { quotes } = await loadTopic(theme);
+  const { topics, demo } = messages;
+  const topic = await loadTopic(theme);
+  if (topic === null) notFound();
+  const { quotes } = topic;
   const views = quotes.map((quote) => presentQuote(quote, lang));
 
   return (
@@ -51,11 +61,11 @@ export default async function TopicPage({ params }: PageProps<"/[lang]/topics/[t
             id="topic-title"
             className="min-w-0 text-balance font-serif text-[clamp(2rem,5vw,3.75rem)] font-medium leading-[1.05] tracking-tight"
           >
-            {themes[theme]}
+            {pickLocalized(topic.name, lang)}
           </h1>
         </div>
         <p className="mt-3 max-w-2xl text-pretty text-lg leading-snug text-muted sm:mt-5 sm:text-xl sm:leading-relaxed">
-          {topics.descriptions[theme]}
+          {pickLocalized(topic.description, lang)}
         </p>
         {quotes.some((quote) => quote.isDemo) ? <DemoNote badge={demo.badge}>{topics.demoNotice}</DemoNote> : null}
 
@@ -63,7 +73,14 @@ export default async function TopicPage({ params }: PageProps<"/[lang]/topics/[t
           // A single column of quotes between hairlines: it reads like a list whatever the count.
           <div className="mt-10 max-w-3xl divide-y divide-line border border-line sm:mt-14">
             {views.map((view) => (
-              <QuoteBlock key={view.id} view={view} locale={lang} messages={messages} topicLink={false} />
+              <QuoteBlock
+                key={view.id}
+                view={view}
+                locale={lang}
+                messages={messages}
+                topicLink={false}
+                themeNames={{ [theme]: topic.name }}
+              />
             ))}
           </div>
         ) : (
@@ -74,7 +91,16 @@ export default async function TopicPage({ params }: PageProps<"/[lang]/topics/[t
       {/* JSON-LD is data, not script: the CSP does not apply. "<" is escaped so no value can close the tag. */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(topicsBreadcrumbJsonLd(lang, messages, theme)).replace(/</g, "\\u003c") }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            topicsBreadcrumbJsonLd(lang, messages, theme, {
+              slug: theme,
+              name: topic.name,
+              description: topic.description,
+              category: topic.category,
+            }),
+          ).replace(/</g, "\\u003c"),
+        }}
       />
     </section>
   );

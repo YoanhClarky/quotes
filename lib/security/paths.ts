@@ -14,6 +14,7 @@ export function isKnownPath(pathname: string): boolean {
   if (pathname === "/" || FILES.has(pathname)) return true;
   if (pathname.startsWith("/_next/")) return true;
   if (pathname === "/api/quotes" || pathname.startsWith("/api/quotes/")) return true;
+  if (process.env.NODE_ENV !== "production" && (pathname === "/admin" || pathname === "/api/admin/import")) return true;
   const [first, ...rest] = pathname.split("/").filter(Boolean);
   if (rest.length === 0) return isLocale(first);
   return isLocale(first) && isPagePath(`/${rest.join("/")}`);

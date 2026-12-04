@@ -8,6 +8,7 @@ import { isLocale } from "@/lib/i18n/config";
 import { getMessages } from "@/lib/i18n/messages";
 import { presentQuote } from "@/lib/quotes/present";
 import { loadAuthor } from "@/lib/quotes/authors";
+import { getQuoteRepository } from "@/lib/quotes/repository";
 import { holdsRealQuotes } from "@/lib/quotes/topics";
 import { pickLocalized } from "@/lib/quotes/types";
 import { authorMetadata, authorsBreadcrumbJsonLd } from "@/lib/seo";
@@ -35,6 +36,8 @@ export default async function AuthorPage({ params }: PageProps<"/[lang]/authors/
   const messages = await getMessages(lang);
   const { authors, demo } = messages;
   const { author, quotes } = page;
+  const themes = await getQuoteRepository().registeredThemes();
+  const themeNames = Object.fromEntries(themes.map((theme) => [theme.slug, theme.name]));
   const views = quotes.map((quote) => presentQuote(quote, lang));
 
   return (
@@ -67,7 +70,7 @@ export default async function AuthorPage({ params }: PageProps<"/[lang]/authors/
           // A single column of quotes between hairlines: it reads like a list whatever the count.
           <div className="mt-10 max-w-3xl divide-y divide-line border border-line sm:mt-14">
             {views.map((view) => (
-              <QuoteBlock key={view.id} view={view} locale={lang} messages={messages} authorLink={false} />
+              <QuoteBlock key={view.id} view={view} locale={lang} messages={messages} authorLink={false} themeNames={themeNames} />
             ))}
           </div>
         ) : (

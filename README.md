@@ -2,13 +2,14 @@
 
 An international quotes platform at https://quotes.codigone.com, part of the Codigone family of sites. Visitors will discover quotes from around the world and turn them into images for social networks.
 
-**This is the foundation, not the finished product.** What exists today: a home page and a **visual creator** in 8 languages, two clearly labelled demo quotes, anti-abuse protection, technical SEO and an optional Google Analytics. What does not exist yet, and is never presented as if it did: search, the quote library, the legal pages. The notice at the top of every page says so in plain words.
+**This is the foundation, not the finished product.** What exists today: a home page and a **visual creator** in 8 languages, a PostgreSQL-backed quotes/authors/themes catalogue with import tooling, anti-abuse protection, technical SEO and optional Google Analytics. Search and legal pages are still pending.
 
 | | |
 | --- | --- |
 | Languages | English (reference, default), French, Spanish, Portuguese, German, Italian, Arabic (right to left), Simplified Chinese |
 | Stack | Next.js 16 (App Router), React 19, TypeScript (strict), Tailwind CSS 4 |
-| Not used | database, authentication, payments, any paid or external service. **No dependency was added** to the `create-next-app` scaffold |
+| Persistence | PostgreSQL when `DATABASE_URL` is set; otherwise the local demo repository |
+| Admin | Local-only JSON import UI at `/admin` in development. It is intentionally unavailable in production until authentication is implemented. |
 | Rendering | Every page is rendered on request (a per-request CSP nonce needs it, see below) |
 
 ## Getting started
@@ -54,25 +55,42 @@ An unknown address answers a real 404 (not 200), in the page's language (the vis
 
 There are exactly two quotes, both ancient and well attributed (Seneca, Confucius), flagged `isDemo`. They are shown with a "Demo content" label, kept out of structured data, and marked `data-nosnippet` so search engines do not quote them.
 
-**Moving to PostgreSQL:** all reads go through the four methods of `QuoteRepository` (`lib/quotes/repository.ts`): `list` (by topic or author), `findById`, `authors` and `findAuthor`. Write another object with them, return it from `getQuoteRepository()`, and no page, route or component changes. The one other place to change is `isKnownAuthorSlug` (`lib/quotes/authors.ts`): it is synchronous because the proxy's address check is, and with a database it becomes a lookup the proxy awaits.
+**PostgreSQL:** set `DATABASE_URL`, then run `npm run db:migrate`. The app uses PostgreSQL automatically when configured and retains the local demo data otherwise. The schema is in `db/migrations/`; it stores themes, categories, authors, translations and quotes with foreign-key relations.
+
+**Import format:** `npm run db:import -- path/to/catalogue.json` imports from the command line. In development, `/admin` offers the same import from a JSON file. The document must have `version: 1` and `themes`, `authors`, `quotes` arrays. Every localized field is an object keyed by supported locale (`en` is required as the fallback). Theme category is optional and defaults to `general`; supported theme categories are listed in `lib/quotes/types.ts`. Quotes refer to authors and themes by slug. Supported author categories are listed in `AUTHOR_CATEGORIES` in `lib/quotes/types.ts`. Quote status defaults to `draft`; only explicitly published quotes appear publicly.
+
+Imports are transactional and non-destructive: existing theme/author slugs are not overwritten, and a normalized author + original-language + quote-text fingerprint prevents duplicate citations even if the same file is imported again. A missing author or theme reference rejects the entire file. Imports are limited to 100,000 rows per array and the browser admin accepts files up to 5 MiB. The unauthenticated UI and endpoint run only outside production; use the local CLI for production database imports until an authenticated admin is added. A complete example is at `public/catalogue-import.example.json`.
+
+The initial catalogue contains 512 themes across 16 categories, localized in all eight site languages in `data/catalogue-themes.v1.json`. Load it with `npm run db:import -- data/catalogue-themes.v1.json`; re-importing skips existing slugs without overwriting them.
+
+The author catalogue contains 2,804 people and fictional characters across 23 categories. The latest batch adds 100 profiles to every category, using public Wikidata records with localized names and available descriptions. Names, years and descriptions are provided in all eight site languages in `data/catalogue-authors.v1.json`. Load it with `npm run db:import -- data/catalogue-authors.v1.json`.
+
+The first quote batch is in `data/catalogue-quotes.v1.json`: 29 sourced, public-domain excerpts from Jane Austen, Edgar Allan Poe, René Descartes, Immanuel Kant, Olympe de Gouges, Seneca, Confucius, William Shakespeare and Benjamin Franklin, translated into all eight site languages. It also adds profiles for Seneca, Confucius, Shakespeare and Franklin. Import it with `npm run db:import -- data/catalogue-quotes.v1.json`; re-imports safely skip duplicates.
+
+The second batch is in `data/catalogue-quotes.v2.json`: 200 excerpts from 18 public-domain works, with Project Gutenberg references and translations in all eight site languages. These quotes are published and appear in the public catalogue; their source references are retained for review. Import the file after the theme and author catalogues with `npm run db:import -- data/catalogue-quotes.v2.json`; re-imports safely skip duplicates.
+
+The third batch is in `data/catalogue-quotes.v3.json`: 100 additional sourced excerpts from Jane Austen and Edgar Allan Poe, translated into all eight site languages. These quotes are published and appear in the public catalogue. Import it with `npm run db:import -- data/catalogue-quotes.v3.json`; re-imports safely skip duplicates.
+
+**SEO:** authors and topics are looked up dynamically by slug; quote and category counts come from SQL aggregates rather than loading the full library. Drafts never appear in public pages, the API or sitemap. Publish only verified citations with reliable sourcing.
 
 ## Topics
 
 `/<lang>/topics` lists the topics, `/<lang>/topics/<topic>` (`/en/topics/mind`) shows the quotes of one. The header, the footer, the home page and the topic written on every quote all lead there, and the topic is the same link from a phone.
 
-- **A topic is a value of `QUOTE_THEMES`** in `lib/quotes/types.ts`. Adding one is a compile error until it has a label (`themes`), a one-line description (`topics.descriptions`) in all 8 dictionaries, and an icon (`components/topics/topic-icon.tsx`). Its page, its place in the language menu, the abuse guard and the hreflang all follow by themselves (`PAGE_PATHS` is built from the list). A topic with no published quote is not listed, and its page says so.
-- **Unknown topics are a real 404.** The topic route accepts any word, so `proxy.ts` is what refuses one: it rewrites every address the site does not have to the 404 page, counts it as a probe like any other unknown path, and never lets it reach the route.
-- **Not indexed until it is worth indexing.** A page that only holds demo quotes is thin, so the topics pages carry `noindex, follow` and stay out of the sitemap while every quote in them is a demo one (`holdsRealQuotes` in `lib/quotes/topics.ts`). The first real quote switches it on by itself, for its topic and for the list. Structured data is a `BreadcrumbList` of names and addresses only.
+- **Topics are database records** with a slug, category and localized name/description. A quote references a theme by slug; the topics list and detail pages are read from the repository. The overview supports text search, category filters and pagination. Imported themes use a general icon unless a dedicated icon exists.
+- **Every registered topic is displayed**, even before it has quotes. Its detail page shows the localized empty state until a quote is published.
+- **Unknown topics are a real 404.** The proxy syntax-checks the slug and the route verifies it against the repository before rendering.
+- **Not indexed until it is worth indexing.** The topics pages carry `noindex, follow` and stay out of the sitemap until they contain a real quote (`holdsRealQuotes` in `lib/quotes/topics.ts`), including when a topic has no quotes yet. The first real quote switches indexing on for its topic and for the list. Structured data is a `BreadcrumbList` of names and addresses only.
 - **From a quote to an image.** Each quote block has "Create a visual from this quote": `/<lang>/create?quote=<id>` opens the creator on it. The id is checked against the id pattern and against the quotes the creator knows, and anything else is ignored. The canonical address stays `/<lang>/create`.
 - **No paging yet.** A topic page shows up to `TOPIC_PAGE_SIZE` (50) quotes. When a topic outgrows it, add `?page=` the way the API does (capped) instead of raising the number.
 
 ## Authors
 
-`/<lang>/authors` lists the authors (alphabetical by their name in the page's language), `/<lang>/authors/<slug>` (`/en/authors/seneca`) shows who they were and their quotes. It works like Topics, and the two share the same rules:
+`/<lang>/authors` shows category cards with live author and published-quote counts. Selecting a category lists authors 50 at a time; `/<lang>/authors/<slug>` (`/en/authors/seneca`) shows the author and their quotes.
 
 - **The slug is readable** (`seneca`, `confucius`: lowercase words, hyphens, 60 characters at most, `AUTHOR_SLUG_PATTERN`). Unlike a quote id it is meant to be seen in an address and shared. Quote ids stay random.
 - **An author is a registry entry, not a copy.** The quotes of an author point to the same `Author` object (`DEMO_AUTHORS` in `lib/quotes/data.ts`), which holds the name, the years and one sentence in all 8 languages. The years are a phrase written per language ("c. 4 BC to AD 65", "vers 4 av. J.-C. à 65 apr. J.-C."), because eras are written differently everywhere. The facts and their translations were written for the demo: have them checked with the rest of the interface.
-- **Unknown authors are a real 404**, like unknown topics: `isPagePath` accepts `/authors/<slug>` only for a registered slug (exactly: other case, a trailing path or encoded characters are refused), the proxy rewrites everything else to the 404 page, and each one counts as a probe. The authors page lists only authors with a published quote; an author with none has an empty page at their own address.
+- **Unknown authors are a real 404**, like unknown topics: the proxy syntax-checks the slug, then the route looks it up in the configured repository.
 - **Not indexed until it is worth indexing**, the same rule as topics (`holdsRealQuotes`): `noindex, follow` and out of the sitemap while every quote is a demo one, on by itself with the first real quote.
 - **Links.** The name of the author on every quote leads to their page (not on their own page), the header, the footer and the home page lead to the list, and the creator is one tap from each quote.
 - **API.** A quote now carries `author.slug` next to the name (additive). There is no author filter in the API yet.

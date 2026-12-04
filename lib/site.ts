@@ -1,6 +1,5 @@
 import type { Locale } from "./i18n/config.ts";
-import { isKnownAuthorSlug } from "./quotes/authors.ts";
-import { QUOTE_THEMES, type QuoteTheme } from "./quotes/types.ts";
+import { AUTHOR_SLUG_PATTERN, QUOTE_THEMES, isQuoteTheme, type QuoteTheme } from "./quotes/types.ts";
 
 /**
  * The address that serves the pages. Search engines get it as the canonical host, in every
@@ -30,16 +29,16 @@ export function absoluteUrl(path: string): string {
 /**
  * The pages a language has, as the path that follows its prefix: "" is the home page. Add a page
  * here and the abuse guard, the sitemap and the language menu all know about it. There is one page
- * per topic (`/topics/mind`), so adding a topic to QUOTE_THEMES adds its page. Author pages
- * (`/authors/seneca`) come from the authors the site knows (see `isKnownAuthorSlug`), not from this
- * list: there can be many of them.
+ * per topic (`/topics/mind`) and one per author (`/authors/seneca`). Author and topic slugs are
+ * syntax-checked here and looked up against the database in their route.
  */
-export type PagePath = "" | "/create" | "/topics" | `/topics/${QuoteTheme}` | "/authors" | `/authors/${string}`;
+export type PagePath = "" | "/create" | "/quotes" | "/topics" | `/topics/${string}` | "/authors" | `/authors/${string}`;
 
 /** The pages every language has, whatever the library holds. */
 export const PAGE_PATHS: readonly PagePath[] = [
   "",
   "/create",
+  "/quotes",
   "/topics",
   ...QUOTE_THEMES.map((theme): PagePath => `/topics/${theme}`),
   "/authors",
@@ -50,7 +49,9 @@ const AUTHOR_PREFIX = "/authors/";
 export function isPagePath(value: unknown): value is PagePath {
   if (typeof value !== "string") return false;
   if ((PAGE_PATHS as readonly string[]).includes(value)) return true;
-  return value.startsWith(AUTHOR_PREFIX) && isKnownAuthorSlug(value.slice(AUTHOR_PREFIX.length));
+  if (value.startsWith(AUTHOR_PREFIX)) return AUTHOR_SLUG_PATTERN.test(value.slice(AUTHOR_PREFIX.length));
+  const topic = value.startsWith("/topics/") ? value.slice("/topics/".length) : "";
+  return isQuoteTheme(topic);
 }
 
 /** The page of one topic. */

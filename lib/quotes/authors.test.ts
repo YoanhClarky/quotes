@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import { LOCALES } from "../i18n/config.ts";
-import { AUTHOR_PAGE_SIZE, isKnownAuthorSlug, loadAuthor, loadAuthors } from "./authors.ts";
+import { AUTHOR_PAGE_SIZE, isValidAuthorSlug, loadAuthor, loadAuthorCatalogue, loadAuthors } from "./authors.ts";
 import { DEMO_AUTHORS, DEMO_QUOTES } from "./data.ts";
 import type { QuoteRepository } from "./repository.ts";
 import { AUTHOR_SLUG_PATTERN, toPublicQuote, type Author, type Quote } from "./types.ts";
@@ -20,11 +20,36 @@ function repositoryOf(quotes: Quote[], registered: Author[] = DEMO_AUTHORS.slice
     async findById(id) {
       return quotes.find((quote) => quote.id === id) ?? null;
     },
+    async registeredAuthors() {
+      return registered;
+    },
+    async authorCatalogue({ category, limit }) {
+      const items = registered.filter((author) => author.category === category).slice(0, limit).map((author) => ({
+        author,
+        quoteCount: quotes.filter((quote) => quote.author.slug === author.slug && quote.status === "published").length,
+      }));
+      return { items, hasMore: false };
+    },
+    async catalogueStats() {
+      return { authors: registered.length, quotes: quotes.length, realQuotes: quotes.filter((quote) => !quote.isDemo).length, categories: {} };
+    },
     async authors() {
       return registered.filter((author) => quotes.some((quote) => quote.author.slug === author.slug));
     },
+    async realAuthors() {
+      return registered.filter((author) => quotes.some((quote) => quote.author.slug === author.slug && !quote.isDemo));
+    },
     async findAuthor(slug) {
       return registered.find((author) => author.slug === slug) ?? null;
+    },
+    async registeredThemes() {
+      return [];
+    },
+    async themeCatalogue() {
+      return [];
+    },
+    async findTheme() {
+      return null;
     },
   };
 }
@@ -44,14 +69,22 @@ describe("the authors of the demo quotes", () => {
 
   it("are named, dated and described in every language of the site", () => {
     for (const author of DEMO_AUTHORS) {
+      assert.ok(author.name.en.trim(), `${author.slug} English name`);
+      assert.ok(author.years.en.trim(), `${author.slug} English years`);
+      assert.ok(author.description.en.trim(), `${author.slug} English description`);
       for (const locale of LOCALES) {
-        assert.ok(author.name[locale]?.trim(), `${author.slug} name ${locale}`);
-        assert.ok(author.years[locale]?.trim(), `${author.slug} years ${locale}`);
-        assert.ok(author.description[locale]?.trim(), `${author.slug} description ${locale}`);
-        assert.doesNotMatch(author.description[locale] ?? "", /[—―]/, `${author.slug} ${locale}: no long dash`);
-        assert.doesNotMatch(author.years[locale] ?? "", /[—―]/, `${author.slug} ${locale}: no long dash`);
+        assert.ok((author.name[locale] ?? author.name.en).trim(), `${author.slug} name ${locale}`);
+        assert.ok((author.years[locale] ?? author.years.en).trim(), `${author.slug} years ${locale}`);
+        assert.ok((author.description[locale] ?? author.description.en).trim(), `${author.slug} description ${locale}`);
+        assert.doesNotMatch(author.description[locale] ?? author.description.en, /[—―]/, `${author.slug} ${locale}: no long dash`);
+        assert.doesNotMatch(author.years[locale] ?? author.years.en, /[—―]/, `${author.slug} ${locale}: no long dash`);
       }
     }
+  });
+
+  it("provides around one hundred authors in broad categories", () => {
+    assert.ok(DEMO_AUTHORS.length >= 100);
+    assert.ok(DEMO_AUTHORS.every((author) => author.category));
   });
 
   it("are the very authors of the demo quotes, not copies", () => {
@@ -65,11 +98,12 @@ describe("the authors of the demo quotes", () => {
   });
 });
 
-describe("which authors the site knows", () => {
-  it("knows a registered slug exactly, and nothing near it", () => {
-    for (const author of DEMO_AUTHORS) assert.ok(isKnownAuthorSlug(author.slug), author.slug);
-    for (const bad of ["", "Seneca", "SENECA", "seneca ", " seneca", "seneca/", "seneca/x", "sen", "%73eneca", "../seneca", "nobody", "constructor", "__proto__"]) {
-      assert.ok(!isKnownAuthorSlug(bad), JSON.stringify(bad));
+describe("author address slugs", () => {
+  it("accepts valid slugs without requiring a compile-time author registry", () => {
+    for (const author of DEMO_AUTHORS) assert.ok(isValidAuthorSlug(author.slug), author.slug);
+    assert.ok(isValidAuthorSlug("new-database-author"));
+    for (const bad of ["", "Seneca", "SENECA", "seneca ", " seneca", "seneca/", "seneca/x", "%73eneca", "../seneca", "a".repeat(61)]) {
+      assert.ok(!isValidAuthorSlug(bad), JSON.stringify(bad));
     }
   });
 });
@@ -100,6 +134,11 @@ describe("loading authors", () => {
     assert.deepEqual(await loadAuthors(repositoryOf([])), []);
     const both = await loadAuthors(repositoryOf([by(seneca), by(confucius)]));
     assert.deepEqual(both.map((page) => page.author.slug).sort(), ["confucius", "seneca"]);
+  });
+
+  it("loads the complete author catalogue, including authors awaiting their first quote", async () => {
+    const pages = await loadAuthorCatalogue(repositoryOf([by(seneca)]));
+    assert.equal(pages.length, DEMO_AUTHORS.length);
   });
 
   it("finds every demo quote under its author in the real repository", async () => {

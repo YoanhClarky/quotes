@@ -4,6 +4,7 @@ import { LOCALE_INFO, type Locale } from "@/lib/i18n/config";
 import { interpolate, textDirection, wrapQuote } from "@/lib/i18n/format";
 import type { Messages } from "@/lib/i18n/messages";
 import type { QuoteView } from "@/lib/quotes/present";
+import { pickLocalized, type LocalizedText } from "@/lib/quotes/types";
 import { authorPath, localePath, topicPath } from "@/lib/site";
 
 /**
@@ -22,14 +23,17 @@ export function QuoteBlock({
   messages,
   topicLink = true,
   authorLink = true,
+  themeNames,
 }: {
   view: QuoteView;
   locale: Locale;
   messages: Messages;
   topicLink?: boolean;
   authorLink?: boolean;
+  themeNames?: Readonly<Record<string, LocalizedText>>;
 }) {
-  const { demo, themes } = messages;
+  const { demo } = messages;
+  const themes: Record<string, string> = messages.themes;
   // The punctuation around the topic belongs to the language ("Topic: x", "Sujet : x", "主题：x").
   const [topicBefore, topicAfter] = demo.topicLine.split("{topic}");
 
@@ -44,10 +48,10 @@ export function QuoteBlock({
               href={localePath(locale, topicPath(view.theme))}
               className="-my-2 inline-block py-2 font-medium text-fg underline decoration-line underline-offset-4 hover:decoration-fg"
             >
-              {themes[view.theme]}
+              {themeNames?.[view.theme] ? pickLocalized(themeNames[view.theme], locale) : themes[view.theme] ?? view.theme}
             </a>
           ) : (
-            <span className="font-medium text-fg">{themes[view.theme]}</span>
+            <span className="font-medium text-fg">{themeNames?.[view.theme] ? pickLocalized(themeNames[view.theme], locale) : themes[view.theme] ?? view.theme}</span>
           )}
           {topicAfter}
         </span>

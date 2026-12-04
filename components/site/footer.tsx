@@ -15,6 +15,7 @@ export function Footer({ locale, messages, pagePath = "" }: { locale: Locale; me
   // Absolute, so they work from the creator page as well as from the home page.
   const home = localePath(locale);
   const explore = [
+    { href: localePath(locale, "/quotes"), label: footer.explore.quotes },
     { href: localePath(locale, "/create"), label: footer.explore.create },
     { href: localePath(locale, "/topics"), label: footer.explore.topics },
     { href: localePath(locale, "/authors"), label: footer.explore.authors },

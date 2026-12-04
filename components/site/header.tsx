@@ -17,14 +17,13 @@ export function languageOptions(pagePath: PagePath = ""): LanguageOption[] {
 
 /**
  * Logo, navigation, language and theme controls, kept on one row and stuck to the top while the
- * page scrolls. The navigation links to the authors, the topics and the visual creator and names the
- * sections that are still planned as plain text, not links, because those pages do not exist (the
- * banner above says so). It is hidden on narrow screens, where it would only take a row: phones reach the
+ * page scrolls. The navigation links to quotes, authors, topics and the visual creator.
+ * It is hidden on narrow screens, where it would only take a row: phones reach the
  * same pages from the footer and from the quotes themselves.
  */
 export function Header({ locale, messages, pagePath = "" }: { locale: Locale; messages: Messages; pagePath?: PagePath }) {
   const { header, controls } = messages;
-  const planned = [header.nav.quotes];
+  const inQuotes = pagePath === "/quotes";
   const inTopics = pagePath === "/topics" || pagePath.startsWith("/topics/");
   const inAuthors = pagePath === "/authors" || pagePath.startsWith("/authors/");
 
@@ -35,11 +34,15 @@ export function Header({ locale, messages, pagePath = "" }: { locale: Locale; me
 
         <nav aria-label={header.navLabel} className="hidden flex-1 md:block">
           <ul className="flex flex-wrap items-center gap-x-7 gap-y-1 text-[0.9375rem] text-muted">
-            {planned.map((name) => (
-              <li key={name} title={header.soon} className="cursor-default">
-                {name}
-              </li>
-            ))}
+            <li>
+              <a
+                href={localePath(locale, "/quotes")}
+                aria-current={inQuotes ? "page" : undefined}
+                className="font-medium text-fg underline-offset-4 hover:underline aria-[current=page]:text-accent"
+              >
+                {header.nav.quotes}
+              </a>
+            </li>
             <li>
               <a
                 href={localePath(locale, "/authors")}

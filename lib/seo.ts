@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { LOCALES, LOCALE_INFO, type Locale } from "./i18n/config.ts";
 import { interpolate } from "./i18n/format.ts";
 import type { Messages } from "./i18n/messages.ts";
-import type { Author, QuoteTheme } from "./quotes/types.ts";
+import type { Author, QuoteTheme, Theme } from "./quotes/types.ts";
 import { pickLocalized } from "./quotes/types.ts";
 import { SITE, absoluteUrl, authorPath, localePath, topicPath, type PagePath } from "./site.ts";
 
@@ -67,14 +67,28 @@ export function createMetadata(locale: Locale, messages: Messages): Metadata {
   return pageMetadata(locale, "/create", { title: messages.create.metaTitle, description: messages.create.metaDescription });
 }
 
-/** The topics page. `indexable` is false while the topics only hold demo quotes (see holdsRealQuotes). */
+/** The complete quotes page. It stays out of search while it only lists demo quotes. */
+export function quotesMetadata(locale: Locale, messages: Messages, indexable: boolean): Metadata {
+  return pageMetadata(locale, "/quotes", { title: messages.quotes.metaTitle, description: messages.quotes.metaDescription }, indexable);
+}
+
+/** Where the quotes page sits: Quotes, then Citations. */
+export function quotesBreadcrumbJsonLd(locale: Locale, messages: Messages): Record<string, unknown> {
+  return breadcrumbJsonLd(locale, [{ name: messages.quotes.title, path: localePath(locale, "/quotes") }]);
+}
+
+/** The topics page. `indexable` stays false until at least one real quote is published. */
 export function topicsMetadata(locale: Locale, messages: Messages, indexable: boolean): Metadata {
   return pageMetadata(locale, "/topics", { title: messages.topics.metaTitle, description: messages.topics.metaDescription }, indexable);
 }
 
 /** The page of one topic: its name and its one-line description, in the page's language. */
-export function topicMetadata(locale: Locale, messages: Messages, theme: QuoteTheme, indexable: boolean): Metadata {
-  const values = { topic: messages.themes[theme], description: messages.topics.descriptions[theme] };
+export function topicMetadata(locale: Locale, messages: Messages, theme: QuoteTheme, indexable: boolean, registered?: Theme): Metadata {
+  const themes: Record<string, string> = messages.themes;
+  const descriptions: Record<string, string> = messages.topics.descriptions;
+  const topic = registered ? pickLocalized(registered.name, locale) : themes[theme] ?? theme;
+  const description = registered ? pickLocalized(registered.description, locale) : descriptions[theme] ?? "";
+  const values = { topic, description };
   return pageMetadata(
     locale,
     topicPath(theme),
@@ -94,10 +108,11 @@ function breadcrumbJsonLd(locale: Locale, trail: Array<{ name: string; path: str
 }
 
 /** Where the topics page, or one topic, sits: Quotes, Topics, then the topic. */
-export function topicsBreadcrumbJsonLd(locale: Locale, messages: Messages, theme?: QuoteTheme): Record<string, unknown> {
+export function topicsBreadcrumbJsonLd(locale: Locale, messages: Messages, theme?: QuoteTheme, registered?: Theme): Record<string, unknown> {
+  const themes: Record<string, string> = messages.themes;
   return breadcrumbJsonLd(locale, [
     { name: messages.topics.title, path: localePath(locale, "/topics") },
-    ...(theme ? [{ name: messages.themes[theme], path: localePath(locale, topicPath(theme)) }] : []),
+    ...(theme ? [{ name: registered ? pickLocalized(registered.name, locale) : themes[theme] ?? theme, path: localePath(locale, topicPath(theme)) }] : []),
   ]);
 }
 

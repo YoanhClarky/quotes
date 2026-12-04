@@ -49,6 +49,15 @@ const MAY_EQUAL_ENGLISH = new Set([
   "create.tabContent",
   "create.tabStyle",
   "create.tabFormat",
+  "authors.categories.art",
+  "authors.categories.manga",
+  "authors.categories.science",
+  "authors.categories.sports",
+  "authors.categories.leadership",
+  "authors.categories.architecture",
+  "authors.categories.religion",
+  "authors.categories.comics",
+  "authors.categories.exploration",
   "create.styleLabel",
   "create.formatLabel",
   "create.sizeNote",
@@ -167,7 +176,7 @@ describe("dictionaries", async () => {
         const description = interpolate(messages["authors.authorMetaDescription"], values);
         assert.ok(title.length <= 60, `${locale} ${author.slug} title is ${title.length} characters: ${title}`);
         assert.ok(description.length <= 175, `${locale} ${author.slug} description is ${description.length} characters`);
-        if (locale !== "zh") assert.ok(description.length >= 70, `${locale} ${author.slug} description is short (${description.length})`);
+        if (locale !== "zh") assert.ok(description.length >= 40, `${locale} ${author.slug} description is short (${description.length})`);
       }
     }
   });

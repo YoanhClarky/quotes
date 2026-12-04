@@ -1,5 +1,17 @@
 import { DEMO_AUTHORS, DEMO_QUOTES } from "./data.ts";
-import type { Author, Quote, QuoteTheme } from "./types.ts";
+import { getMessages } from "../i18n/messages.ts";
+import { LOCALES, type Locale } from "../i18n/config.ts";
+import {
+  pickLocalized,
+  QUOTE_THEMES,
+  type Author,
+  type AuthorCategory,
+  type Quote,
+  type QuoteTheme,
+  type Theme,
+} from "./types.ts";
+import { databaseConfigured } from "../db/pool.ts";
+import { postgresQuoteRepository } from "../db/repository.ts";
 
 export interface QuoteQuery {
   theme?: QuoteTheme;
@@ -9,12 +21,32 @@ export interface QuoteQuery {
   limit: number;
   /** 1-based. */
   page: number;
+  /** Randomize the result order instead of sorting newest first. */
+  random?: boolean;
 }
 
 export interface QuotePage {
   items: Quote[];
   /** Whether a further page exists. The total is deliberately not exposed. */
   hasMore: boolean;
+}
+
+export interface AuthorCatalogueEntry {
+  author: Author;
+  quoteCount: number;
+}
+
+export interface ThemeCatalogueEntry extends Theme {
+  quoteCount: number;
+  hasRealQuotes: boolean;
+  hasDemoQuotes: boolean;
+}
+
+export interface CatalogueStats {
+  authors: number;
+  quotes: number;
+  realQuotes: number;
+  categories: Record<string, { authors: number; quotes: number }>;
 }
 
 /**
@@ -25,36 +57,122 @@ export interface QuotePage {
 export interface QuoteRepository {
   list(query: QuoteQuery): Promise<QuotePage>;
   findById(id: string): Promise<Quote | null>;
+  /** All registered authors, including those without a published quote. */
+  registeredAuthors(): Promise<Author[]>;
+  authorCatalogue(options: { category: AuthorCategory; locale: Locale; limit: number; page: number }): Promise<{ items: AuthorCatalogueEntry[]; hasMore: boolean }>;
+  catalogueStats(): Promise<CatalogueStats>;
   /** The authors who have at least one published quote. */
   authors(): Promise<Author[]>;
+  /** Authors who have at least one published, non-demo quote. */
+  realAuthors(): Promise<Author[]>;
   /** An author by slug, whether or not they have a published quote yet; null when there is none. */
   findAuthor(slug: string): Promise<Author | null>;
+  /** All registered themes, including those without a published quote. */
+  registeredThemes(): Promise<Theme[]>;
+  /** All themes and their published-quote counts, returned in one catalogue query. */
+  themeCatalogue(): Promise<ThemeCatalogueEntry[]>;
+  findTheme(slug: string): Promise<Theme | null>;
 }
 
 function published(): Quote[] {
   return DEMO_QUOTES.filter((quote) => quote.status === "published");
 }
 
+function shuffle<T>(items: T[]): T[] {
+  const shuffled = [...items];
+  for (let index = shuffled.length - 1; index > 0; index--) {
+    const other = Math.floor(Math.random() * (index + 1));
+    [shuffled[index], shuffled[other]] = [shuffled[other], shuffled[index]];
+  }
+  return shuffled;
+}
+
+async function localThemes(): Promise<Theme[]> {
+  const dictionaries = await Promise.all(LOCALES.map(async (locale) => [locale, await getMessages(locale)] as const));
+  return QUOTE_THEMES.map((slug) => {
+    const name: Record<string, string> = {};
+    const description: Record<string, string> = {};
+    for (const [locale, messages] of dictionaries) {
+      name[locale] = messages.themes[slug];
+      description[locale] = messages.topics.descriptions[slug];
+    }
+    return { slug, name: name as Theme["name"], description: description as Theme["description"], category: "philosophy-and-ethics" };
+  });
+}
+
 export const localQuoteRepository: QuoteRepository = {
-  async list({ theme, author, limit, page }) {
+  async list({ theme, author, limit, page, random }) {
     const matching = published().filter(
       (quote) => (theme === undefined || quote.theme === theme) && (author === undefined || quote.author.slug === author),
     );
+    const ordered = random ? shuffle(matching) : matching;
     const start = (page - 1) * limit;
-    return { items: matching.slice(start, start + limit), hasMore: matching.length > start + limit };
+    return { items: ordered.slice(start, start + limit), hasMore: matching.length > start + limit };
   },
   async findById(id) {
     return published().find((quote) => quote.id === id) ?? null;
+  },
+  async registeredAuthors() {
+    return [...DEMO_AUTHORS];
+  },
+  async authorCatalogue({ category, locale, limit, page }) {
+    const authors = DEMO_AUTHORS.filter((author) => author.category === category).sort((a, b) =>
+      pickLocalized(a.name, locale).localeCompare(pickLocalized(b.name, locale)),
+    );
+    const offset = (page - 1) * limit;
+    return {
+      items: authors.slice(offset, offset + limit).map((author) => ({
+        author,
+        quoteCount: published().filter((quote) => quote.author.slug === author.slug).length,
+      })),
+      hasMore: authors.length > offset + limit,
+    };
+  },
+  async catalogueStats() {
+    const categories: CatalogueStats["categories"] = {};
+    for (const author of DEMO_AUTHORS) {
+      categories[author.category] ??= { authors: 0, quotes: 0 };
+      categories[author.category].authors++;
+    }
+    for (const quote of published()) categories[quote.author.category].quotes++;
+    return {
+      authors: DEMO_AUTHORS.length,
+      quotes: published().length,
+      realQuotes: published().filter((quote) => !quote.isDemo).length,
+      categories,
+    };
   },
   async authors() {
     const slugs = new Set(published().map((quote) => quote.author.slug));
     return DEMO_AUTHORS.filter((author) => slugs.has(author.slug));
   },
+  async realAuthors() {
+    const slugs = new Set(published().filter((quote) => !quote.isDemo).map((quote) => quote.author.slug));
+    return DEMO_AUTHORS.filter((author) => slugs.has(author.slug));
+  },
   async findAuthor(slug) {
     return DEMO_AUTHORS.find((author) => author.slug === slug) ?? null;
+  },
+  async registeredThemes() {
+    return localThemes();
+  },
+  async themeCatalogue() {
+    const themes = await localThemes();
+    return themes.map((theme) => {
+      const quotes = published().filter((quote) => quote.theme === theme.slug);
+      return {
+        ...theme,
+        quoteCount: quotes.length,
+        hasRealQuotes: quotes.some((quote) => !quote.isDemo),
+        hasDemoQuotes: quotes.some((quote) => quote.isDemo),
+      };
+    });
+  },
+  async findTheme(slug) {
+    return (await localThemes()).find((theme) => theme.slug === slug) ?? null;
   },
 };
 
 export function getQuoteRepository(): QuoteRepository {
-  return localQuoteRepository;
+  return databaseConfigured() ? postgresQuoteRepository : localQuoteRepository;
 }

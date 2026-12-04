@@ -1,0 +1,2307 @@
+{
+  "version": 1,
+  "themes": [],
+  "authors": [],
+  "quotes": [
+    {
+      "text": "It is what we happily have never known any thing of; but it must be a life of misery.",
+      "language": "en",
+      "author": "jane-austen",
+      "theme": "life",
+      "translations": {
+        "en": "It is what we happily have never known any thing of; but it must be a life of misery.",
+        "fr": "C?est heureusement quelque chose que nous n?avons jamais connu ; mais cela doit ?tre une vie de mis?re.",
+        "es": "Por suerte, nunca hemos conocido algo as?; pero debe de ser una vida miserable.",
+        "pt": "Felizmente, nunca conhecemos algo assim; mas deve ser uma vida de sofrimento.",
+        "de": "Zum Gl?ck haben wir so etwas nie kennengelernt; doch es muss ein Leben voller Elend sein.",
+        "it": "Per fortuna, non abbiamo mai conosciuto nulla del genere; ma dev?essere una vita di miseria.",
+        "ar": "لحسن الحظ، لم نعرف شيئًا من هذا قط؛ لكن لا بد أنها حياة بائسة.",
+        "zh": "幸好我们从未经历过这种事；但那一定是痛苦的一生。"
+      },
+      "source": {
+        "title": {
+          "en": "Emma"
+        },
+        "reference": "Paragraph 625 in the Project Gutenberg plain text, ebook #158. Book page: https://www.gutenberg.org/ebooks/158; source edition: https://raw.githubusercontent.com/GITenberg/Emma_158/master/158-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "When one is in great pain, you know one cannot feel any blessing quite as it may deserve.",
+      "language": "en",
+      "author": "jane-austen",
+      "theme": "life",
+      "translations": {
+        "en": "When one is in great pain, you know one cannot feel any blessing quite as it may deserve.",
+        "fr": "Quand on souffre beaucoup, on ne peut pas appr?cier pleinement les bienfaits comme ils le m?riteraient.",
+        "es": "Cuando se sufre mucho, uno no puede apreciar plenamente las bendiciones como merecen.",
+        "pt": "Quando se sofre muito, n?o se consegue apreciar plenamente as b?n??os como elas merecem.",
+        "de": "Wenn man gro?e Schmerzen hat, kann man die Segnungen nicht so empfinden, wie sie es verdienten.",
+        "it": "Quando si soffre molto, non si riesce ad apprezzare appieno le benedizioni come meriterebbero.",
+        "ar": "حين يعاني المرء ألمًا شديدًا، لا يستطيع أن يقدّر النعم كما تستحق.",
+        "zh": "人深受痛苦时，便无法充分体会那些本应珍视的福分。"
+      },
+      "source": {
+        "title": {
+          "en": "Emma"
+        },
+        "reference": "Paragraph 1898 in the Project Gutenberg plain text, ebook #158. Book page: https://www.gutenberg.org/ebooks/158; source edition: https://raw.githubusercontent.com/GITenberg/Emma_158/master/158-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "To understand, thoroughly understand her own heart, was the first endeavour.",
+      "language": "en",
+      "author": "jane-austen",
+      "theme": "wisdom",
+      "translations": {
+        "en": "To understand, thoroughly understand her own heart, was the first endeavour.",
+        "fr": "Son premier effort fut de comprendre, de comprendre pleinement son propre c?ur.",
+        "es": "Su primer empe?o fue comprender, comprender a fondo su propio coraz?n.",
+        "pt": "Seu primeiro esfor?o foi compreender, compreender profundamente o pr?prio cora??o.",
+        "de": "Ihr erster Versuch war, ihr eigenes Herz gr?ndlich zu verstehen.",
+        "it": "Il suo primo sforzo fu capire, capire a fondo il proprio cuore.",
+        "ar": "كان أول ما سعت إليه أن تفهم قلبها، وأن تفهمه حقًا.",
+        "zh": "她首先努力去理解，彻底理解自己的内心。"
+      },
+      "source": {
+        "title": {
+          "en": "Emma"
+        },
+        "reference": "Paragraph 2061 in the Project Gutenberg plain text, ebook #158. Book page: https://www.gutenberg.org/ebooks/158; source edition: https://raw.githubusercontent.com/GITenberg/Emma_158/master/158-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "The dread of being awakened from the happiest dream, was perhaps the most prominent feeling.",
+      "language": "en",
+      "author": "jane-austen",
+      "theme": "hope",
+      "translations": {
+        "en": "The dread of being awakened from the happiest dream, was perhaps the most prominent feeling.",
+        "fr": "La crainte d??tre tir?e du plus heureux des r?ves ?tait peut-?tre le sentiment le plus vif.",
+        "es": "El temor a despertar del m?s feliz de los sue?os era quiz? el sentimiento m?s intenso.",
+        "pt": "O receio de despertar do mais feliz dos sonhos era talvez o sentimento mais marcante.",
+        "de": "Die Angst, aus dem gl?cklichsten Traum geweckt zu werden, war vielleicht ihr st?rkstes Gef?hl.",
+        "it": "Il timore di essere destata dal pi? felice dei sogni era forse il sentimento pi? vivo.",
+        "ar": "كان الخوف من الاستيقاظ من أسعد الأحلام، ربما، أقوى ما شعرت به.",
+        "zh": "害怕从最幸福的梦中醒来，或许是她最强烈的感受。"
+      },
+      "source": {
+        "title": {
+          "en": "Emma"
+        },
+        "reference": "Paragraph 2126 in the Project Gutenberg plain text, ebook #158. Book page: https://www.gutenberg.org/ebooks/158; source edition: https://raw.githubusercontent.com/GITenberg/Emma_158/master/158-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "A mind lively and at ease, can do with seeing nothing, and can see nothing that does not answer.",
+      "language": "en",
+      "author": "jane-austen",
+      "theme": "wisdom",
+      "translations": {
+        "en": "A mind lively and at ease, can do with seeing nothing, and can see nothing that does not answer.",
+        "fr": "Un esprit vif et serein peut se contenter de ne rien voir, et ne rien voir qui ne lui convienne.",
+        "es": "Una mente despierta y serena puede prescindir de mirar, y no ve nada que no le agrade.",
+        "pt": "Uma mente vivaz e tranquila pode dispensar a observa??o e n?o ver nada que n?o lhe agrade.",
+        "de": "Ein lebhafter, gelassener Geist kommt ohne viel Anschauung aus und sieht nichts, was ihm nicht zusagt.",
+        "it": "Una mente vivace e serena pu? fare a meno di guardare e non vedere nulla che non le piaccia.",
+        "ar": "العقل اليقظ والمرتاح قد يستغني عن النظر، ولا يرى شيئًا لا يروقه.",
+        "zh": "心境活泼而安宁的人无需多看，也不会看见不合心意的事物。"
+      },
+      "source": {
+        "title": {
+          "en": "Emma"
+        },
+        "reference": "Paragraph 1122 in the Project Gutenberg plain text, ebook #158. Book page: https://www.gutenberg.org/ebooks/158; source edition: https://raw.githubusercontent.com/GITenberg/Emma_158/master/158-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "What happiness it must be to her good old grandmother and excellent aunt, when she comes to visit them!",
+      "language": "en",
+      "author": "jane-austen",
+      "theme": "happiness",
+      "translations": {
+        "en": "What happiness it must be to her good old grandmother and excellent aunt, when she comes to visit them!",
+        "fr": "Quel bonheur cela doit ?tre pour sa ch?re grand-m?re et son excellente tante lorsqu?elle vient leur rendre visite !",
+        "es": "?Qu? felices deben de ser su querida abuela y su excelente t?a cuando ella va a visitarlas!",
+        "pt": "Que felicidade deve ser para sua querida av? e sua excelente tia quando ela vai visit?-las!",
+        "de": "Wie gl?cklich m?ssen ihre liebe alte Gro?mutter und ihre vortreffliche Tante sein, wenn sie zu Besuch kommt!",
+        "it": "Che gioia dev?essere per la sua cara nonna e l?ottima zia quando va a trovarle!",
+        "ar": "كم لا بد أن تكون جدتها الطيبة وخالتها الفاضلة سعيدتين حين تزورهما!",
+        "zh": "她去探望时，她那位慈爱的祖母和极好的姑妈该有多高兴啊！"
+      },
+      "source": {
+        "title": {
+          "en": "Emma"
+        },
+        "reference": "Paragraph 544 in the Project Gutenberg plain text, ebook #158. Book page: https://www.gutenberg.org/ebooks/158; source edition: https://raw.githubusercontent.com/GITenberg/Emma_158/master/158-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "Every body who sees it is struck by its beauty; but to me, it has been quite a home.",
+      "language": "en",
+      "author": "jane-austen",
+      "theme": "nature",
+      "translations": {
+        "en": "Every body who sees it is struck by its beauty; but to me, it has been quite a home.",
+        "fr": "Tous ceux qui le voient sont frapp?s par sa beaut? ; mais, pour moi, c?est devenu un v?ritable foyer.",
+        "es": "A todos los que lo ven les impresiona su belleza; pero para m? ha sido un verdadero hogar.",
+        "pt": "Todos que o veem ficam impressionados com sua beleza; para mim, por?m, tornou-se um verdadeiro lar.",
+        "de": "Jeder, der es sieht, ist von seiner Sch?nheit beeindruckt; f?r mich ist es jedoch ein richtiges Zuhause geworden.",
+        "it": "Chiunque lo veda resta colpito dalla sua bellezza; per me, invece, ? stato proprio una casa.",
+        "ar": "كل من يراه تُدهشه جماله؛ أما أنا فقد كان لي بيتًا حقيقيًا.",
+        "zh": "每个见到它的人都会为它的美丽所打动；但对我而言，它一直像个真正的家。"
+      },
+      "source": {
+        "title": {
+          "en": "Emma"
+        },
+        "reference": "Paragraph 1348 in the Project Gutenberg plain text, ebook #158. Book page: https://www.gutenberg.org/ebooks/158; source edition: https://raw.githubusercontent.com/GITenberg/Emma_158/master/158-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "Never had she felt so agitated, mortified, grieved, at any circumstance in her life.",
+      "language": "en",
+      "author": "jane-austen",
+      "theme": "life",
+      "translations": {
+        "en": "Never had she felt so agitated, mortified, grieved, at any circumstance in her life.",
+        "fr": "Jamais elle ne s??tait sentie aussi boulevers?e, humili?e et afflig?e par un ?v?nement de sa vie.",
+        "es": "Nunca se hab?a sentido tan alterada, humillada y afligida por ning?n suceso de su vida.",
+        "pt": "Nunca se sentira t?o agitada, humilhada e magoada por qualquer acontecimento de sua vida.",
+        "de": "Noch nie hatte sie sich durch ein Ereignis in ihrem Leben so aufgew?hlt, gedem?tigt und betr?bt gef?hlt.",
+        "it": "Non si era mai sentita cos? turbata, mortificata e addolorata per un avvenimento della sua vita.",
+        "ar": "لم تشعر قط بمثل هذا الاضطراب والإهانة والأسى بسبب حدث في حياتها.",
+        "zh": "她一生中从未因任何事情感到如此激动、受辱和悲伤。"
+      },
+      "source": {
+        "title": {
+          "en": "Emma"
+        },
+        "reference": "Paragraph 1888 in the Project Gutenberg plain text, ebook #158. Book page: https://www.gutenberg.org/ebooks/158; source edition: https://raw.githubusercontent.com/GITenberg/Emma_158/master/158-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "The good was all to myself, by making you an object of the tenderest affection to me.",
+      "language": "en",
+      "author": "jane-austen",
+      "theme": "love",
+      "translations": {
+        "en": "The good was all to myself, by making you an object of the tenderest affection to me.",
+        "fr": "Tout le bonheur m?est revenu lorsque vous ?tes devenu l?objet de ma plus tendre affection.",
+        "es": "Todo lo bueno fue m?o al convertirte en objeto de mi m?s tierna afecci?n.",
+        "pt": "Todo o bem ficou comigo quando voc? se tornou objeto do meu mais terno afeto.",
+        "de": "Das Gl?ck wurde ganz zu meinem, als du zum Gegenstand meiner innigsten Zuneigung wurdest.",
+        "it": "Tutto il bene ? stato mio, quando sei diventato oggetto del mio pi? tenero affetto.",
+        "ar": "كان كل الخير من نصيبي حين أصبحت موضع أرقّ عاطفتي.",
+        "zh": "当你成为我最深切爱意的对象时，所有美好便都属于我。"
+      },
+      "source": {
+        "title": {
+          "en": "Emma"
+        },
+        "reference": "Paragraph 2253 in the Project Gutenberg plain text, ebook #158. Book page: https://www.gutenberg.org/ebooks/158; source edition: https://raw.githubusercontent.com/GITenberg/Emma_158/master/158-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "Every body is so surprized; and every body says the same obliging things.",
+      "language": "en",
+      "author": "jane-austen",
+      "theme": "life",
+      "translations": {
+        "en": "Every body is so surprized; and every body says the same obliging things.",
+        "fr": "Tout le monde est si ?tonn?, et chacun dit les m?mes paroles aimables.",
+        "es": "Todo el mundo est? tan sorprendido y dice las mismas cosas amables.",
+        "pt": "Todos est?o t?o surpresos e dizem as mesmas coisas gentis.",
+        "de": "Alle sind so ?berrascht, und jeder sagt dieselben freundlichen Worte.",
+        "it": "Tutti sono cos? sorpresi e dicono le stesse gentili parole.",
+        "ar": "الجميع مندهشون، ويقول كل منهم الكلمات اللطيفة نفسها.",
+        "zh": "大家都很惊讶，每个人说的客套话也都一样。"
+      },
+      "source": {
+        "title": {
+          "en": "Emma"
+        },
+        "reference": "Paragraph 770 in the Project Gutenberg plain text, ebook #158. Book page: https://www.gutenberg.org/ebooks/158; source edition: https://raw.githubusercontent.com/GITenberg/Emma_158/master/158-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "It struck her with dreadful force, and she was ready to give it every bad name in the world.",
+      "language": "en",
+      "author": "jane-austen",
+      "theme": "life",
+      "translations": {
+        "en": "It struck her with dreadful force, and she was ready to give it every bad name in the world.",
+        "fr": "Cela la frappa avec une force terrible, et elle ?tait pr?te ? le couvrir de tous les noms d?oiseaux.",
+        "es": "La golpe? con una fuerza terrible, y estaba dispuesta a llamarlo de todas las formas imaginables.",
+        "pt": "Aquilo a atingiu com for?a terr?vel, e ela estava pronta para lhe dar todos os nomes ruins do mundo.",
+        "de": "Es traf sie mit furchtbarer Wucht, und sie war bereit, es mit allen Schimpfnamen der Welt zu belegen.",
+        "it": "La colp? con una forza terribile, ed era pronta a insultarlo in tutti i modi possibili.",
+        "ar": "أصابها ذلك بقوة رهيبة، وكادت تصفه بكل نعت سيئ في الدنيا.",
+        "zh": "这件事给她沉重一击，她恨不得把世上所有难听的话都用来形容它。"
+      },
+      "source": {
+        "title": {
+          "en": "Emma"
+        },
+        "reference": "Paragraph 2050 in the Project Gutenberg plain text, ebook #158. Book page: https://www.gutenberg.org/ebooks/158; source edition: https://raw.githubusercontent.com/GITenberg/Emma_158/master/158-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "A room at an inn was always damp and dangerous; never properly aired, or fit to be inhabited.",
+      "language": "en",
+      "author": "jane-austen",
+      "theme": "life",
+      "translations": {
+        "en": "A room at an inn was always damp and dangerous; never properly aired, or fit to be inhabited.",
+        "fr": "Une chambre d?auberge ?tait toujours humide et malsaine : jamais bien a?r?e ni vraiment habitable.",
+        "es": "Una habitaci?n de posada siempre era h?meda y peligrosa: nunca estaba bien ventilada ni era habitable.",
+        "pt": "Um quarto de hospedaria era sempre ?mido e insalubre: nunca era bem arejado nem pr?prio para morar.",
+        "de": "Ein Gasthauszimmer war stets feucht und ungesund, nie richtig gel?ftet oder zum Wohnen geeignet.",
+        "it": "Una camera di locanda era sempre umida e malsana, mai ben arieggiata n? adatta a viverci.",
+        "ar": "كانت غرفة النزل رطبة وخطيرة دائمًا، لا تُهوّى جيدًا ولا تصلح للسكن.",
+        "zh": "客栈的房间总是潮湿又不卫生，从来通风不好，也不适合居住。"
+      },
+      "source": {
+        "title": {
+          "en": "Emma"
+        },
+        "reference": "Paragraph 1234 in the Project Gutenberg plain text, ebook #158. Book page: https://www.gutenberg.org/ebooks/158; source edition: https://raw.githubusercontent.com/GITenberg/Emma_158/master/158-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "The time was coming when the news must spread farther, and other persons' reception of it tried.",
+      "language": "en",
+      "author": "jane-austen",
+      "theme": "time",
+      "translations": {
+        "en": "The time was coming when the news must spread farther, and other persons' reception of it tried.",
+        "fr": "Le moment approchait o? la nouvelle se r?pandrait plus loin et o? l?on ?prouverait la r?action des autres.",
+        "es": "Se acercaba el momento en que la noticia se extender?a y se pondr?a a prueba la reacci?n de los dem?s.",
+        "pt": "Aproximava-se o momento em que a not?cia se espalharia e se testaria a rea??o das outras pessoas.",
+        "de": "Die Zeit r?ckte n?her, in der sich die Nachricht weiterverbreiten und die Reaktion anderer zeigen w?rde.",
+        "it": "Si avvicinava il momento in cui la notizia si sarebbe diffusa e si sarebbe messa alla prova la reazione degli altri.",
+        "ar": "كان الوقت يقترب لانتشار الخبر على نطاق أوسع واختبار ردود فعل الآخرين.",
+        "zh": "消息即将传开，也将检验其他人的反应。"
+      },
+      "source": {
+        "title": {
+          "en": "Emma"
+        },
+        "reference": "Paragraph 2274 in the Project Gutenberg plain text, ebook #158. Book page: https://www.gutenberg.org/ebooks/158; source edition: https://raw.githubusercontent.com/GITenberg/Emma_158/master/158-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "The friends from whom she had just parted, though very good sort of people, must be doing her harm.",
+      "language": "en",
+      "author": "jane-austen",
+      "theme": "friendship",
+      "translations": {
+        "en": "The friends from whom she had just parted, though very good sort of people, must be doing her harm.",
+        "fr": "Les amis qu?elle venait de quitter, malgr? leurs grandes qualit?s, devaient lui faire du mal.",
+        "es": "Los amigos de quienes acababa de despedirse, aunque eran muy buenas personas, deb?an de perjudicarla.",
+        "pt": "Os amigos de quem ela acabara de se despedir, embora fossem ?timas pessoas, deviam estar lhe fazendo mal.",
+        "de": "Die Freunde, von denen sie sich gerade verabschiedet hatte, mochten sehr gute Menschen sein, mussten ihr aber schaden.",
+        "it": "Gli amici da cui si era appena separata, pur essendo persone perbene, dovevano farle del male.",
+        "ar": "لا بد أن أصدقاءها الذين فارقتهم، رغم طيبتهم، كانوا يؤذونها.",
+        "zh": "她刚告别的那些朋友虽都是好人，却一定在伤害她。"
+      },
+      "source": {
+        "title": {
+          "en": "Emma"
+        },
+        "reference": "Paragraph 78 in the Project Gutenberg plain text, ebook #158. Book page: https://www.gutenberg.org/ebooks/158; source edition: https://raw.githubusercontent.com/GITenberg/Emma_158/master/158-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "A poet in love must be encouraged in both capacities, or neither.",
+      "language": "en",
+      "author": "jane-austen",
+      "theme": "love",
+      "translations": {
+        "en": "A poet in love must be encouraged in both capacities, or neither.",
+        "fr": "Un po?te amoureux doit ?tre encourag? dans ses deux talents, ou dans aucun.",
+        "es": "A un poeta enamorado hay que animarlo en ambas facetas, o en ninguna.",
+        "pt": "Um poeta apaixonado deve ser incentivado nas duas condi??es, ou em nenhuma delas.",
+        "de": "Ein verliebter Dichter muss in beiden Eigenschaften best?rkt werden ? oder in keiner.",
+        "it": "Un poeta innamorato va incoraggiato in entrambe le sue qualit?, oppure in nessuna.",
+        "ar": "ينبغي تشجيع الشاعر العاشق في صفتيه كلتيهما، أو عدم تشجيعه في أي منهما.",
+        "zh": "一个坠入爱河的诗人，作为诗人和恋人都该受到鼓励，否则两者都不该。"
+      },
+      "source": {
+        "title": {
+          "en": "Emma"
+        },
+        "reference": "Paragraph 380 in the Project Gutenberg plain text, ebook #158. Book page: https://www.gutenberg.org/ebooks/158; source edition: https://raw.githubusercontent.com/GITenberg/Emma_158/master/158-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "A young lady who faints, must be recovered; questions must be answered, and surprizes be explained.",
+      "language": "en",
+      "author": "jane-austen",
+      "theme": "life",
+      "translations": {
+        "en": "A young lady who faints, must be recovered; questions must be answered, and surprizes be explained.",
+        "fr": "Une jeune femme qui s??vanouit doit reprendre ses esprits ; il faut r?pondre aux questions et expliquer les surprises.",
+        "es": "Una joven que se desmaya debe recobrar el sentido; hay que responder preguntas y aclarar las sorpresas.",
+        "pt": "Uma jovem que desmaia precisa recobrar os sentidos; ? preciso responder ?s perguntas e explicar as surpresas.",
+        "de": "Eine junge Dame, die in Ohnmacht f?llt, muss wieder zu sich kommen; Fragen sind zu beantworten und ?berraschungen zu erkl?ren.",
+        "it": "Una giovane svenuta deve riprendersi; bisogna rispondere alle domande e chiarire le sorprese.",
+        "ar": "على الشابة التي أُغمي عليها أن تستعيد وعيها؛ ويجب الإجابة عن الأسئلة وتوضيح المفاجآت.",
+        "zh": "年轻女士晕倒后必须苏醒；问题要回答，意外也要解释清楚。"
+      },
+      "source": {
+        "title": {
+          "en": "Emma"
+        },
+        "reference": "Paragraph 1657 in the Project Gutenberg plain text, ebook #158. Book page: https://www.gutenberg.org/ebooks/158; source edition: https://raw.githubusercontent.com/GITenberg/Emma_158/master/158-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "What ever she might feel of brighter hope, she betrayed nothing.",
+      "language": "en",
+      "author": "jane-austen",
+      "theme": "hope",
+      "translations": {
+        "en": "What ever she might feel of brighter hope, she betrayed nothing.",
+        "fr": "Quels que fussent ses espoirs les plus lumineux, elle n?en laissait rien para?tre.",
+        "es": "Por m?s esperanzas luminosas que pudiera sentir, no dejaba traslucir nada.",
+        "pt": "Por mais brilhantes que fossem suas esperan?as, ela n?o deixava transparecer nada.",
+        "de": "Wie hoffnungsvoll sie auch sein mochte, sie lie? sich nichts anmerken.",
+        "it": "Per quanto luminose fossero le sue speranze, non lasciava trapelare nulla.",
+        "ar": "مهما كانت آمالها مشرقة، لم تُفصح عن شيء.",
+        "zh": "无论她心中怀有多么光明的希望，都没有流露出来。"
+      },
+      "source": {
+        "title": {
+          "en": "Emma"
+        },
+        "reference": "Paragraph 1939 in the Project Gutenberg plain text, ebook #158. Book page: https://www.gutenberg.org/ebooks/158; source edition: https://raw.githubusercontent.com/GITenberg/Emma_158/master/158-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "Every body was punctual, every body in their best looks: not a tear, and hardly a long face to be seen.",
+      "language": "en",
+      "author": "jane-austen",
+      "theme": "life",
+      "translations": {
+        "en": "Every body was punctual, every body in their best looks: not a tear, and hardly a long face to be seen.",
+        "fr": "Tout le monde ?tait ? l?heure et avait bonne mine : pas une larme, presque aucun visage triste.",
+        "es": "Todos fueron puntuales y ten?an buen aspecto: ni una l?grima, y casi ninguna cara triste.",
+        "pt": "Todos chegaram pontualmente e estavam com boa apar?ncia: nem uma l?grima, quase nenhum semblante triste.",
+        "de": "Alle waren p?nktlich und sahen gut aus: keine Tr?ne, kaum ein trauriges Gesicht.",
+        "it": "Tutti erano puntuali e di buon umore: neanche una lacrima e quasi nessun volto triste.",
+        "ar": "حضر الجميع في الموعد وبأفضل هيئة؛ لم تذرف دمعة، ولم يظهر إلا قليل من الوجوه العابسة.",
+        "zh": "人人准时到场，个个气色不错：没有眼泪，也几乎看不到愁容。"
+      },
+      "source": {
+        "title": {
+          "en": "Emma"
+        },
+        "reference": "Paragraph 39 in the Project Gutenberg plain text, ebook #158. Book page: https://www.gutenberg.org/ebooks/158; source edition: https://raw.githubusercontent.com/GITenberg/Emma_158/master/158-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "A man must be very much in love, indeed, to describe her so.",
+      "language": "en",
+      "author": "jane-austen",
+      "theme": "love",
+      "translations": {
+        "en": "A man must be very much in love, indeed, to describe her so.",
+        "fr": "Un homme doit ?tre vraiment tr?s amoureux pour la d?crire ainsi.",
+        "es": "Un hombre debe de estar muy enamorado para describirla de ese modo.",
+        "pt": "Um homem precisa estar muito apaixonado para descrev?-la assim.",
+        "de": "Ein Mann muss wirklich sehr verliebt sein, um sie so zu beschreiben.",
+        "it": "Un uomo deve essere davvero molto innamorato per descriverla cos?.",
+        "ar": "لا بد أن يكون الرجل واقعًا في حبها بشدة ليصفها هكذا.",
+        "zh": "一个男人得深爱着她，才会这样描述她。"
+      },
+      "source": {
+        "title": {
+          "en": "Emma"
+        },
+        "reference": "Paragraph 340 in the Project Gutenberg plain text, ebook #158. Book page: https://www.gutenberg.org/ebooks/158; source edition: https://raw.githubusercontent.com/GITenberg/Emma_158/master/158-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "There could be no doubt of his great pleasure in seeing her.",
+      "language": "en",
+      "author": "jane-austen",
+      "theme": "happiness",
+      "translations": {
+        "en": "There could be no doubt of his great pleasure in seeing her.",
+        "fr": "Il ne faisait aucun doute qu?il ?tait tr?s heureux de la voir.",
+        "es": "No cab?a duda de que le alegraba mucho verla.",
+        "pt": "N?o havia d?vida de que ele estava muito feliz em v?-la.",
+        "de": "Es bestand kein Zweifel, dass es ihm gro?e Freude bereitete, sie zu sehen.",
+        "it": "Non c?era dubbio che fosse molto felice di vederla.",
+        "ar": "لم يكن هناك شك في سعادته الكبيرة برؤيتها.",
+        "zh": "毫无疑问，见到她令他十分高兴。"
+      },
+      "source": {
+        "title": {
+          "en": "Emma"
+        },
+        "reference": "Paragraph 1582 in the Project Gutenberg plain text, ebook #158. Book page: https://www.gutenberg.org/ebooks/158; source edition: https://raw.githubusercontent.com/GITenberg/Emma_158/master/158-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "His good and her bad feelings yielded to love, and such love must unite them.",
+      "language": "en",
+      "author": "jane-austen",
+      "theme": "love",
+      "translations": {
+        "en": "His good and her bad feelings yielded to love, and such love must unite them.",
+        "fr": "Ses bons sentiments et les siens, moins bons, c?d?rent ? l?amour, et un tel amour devait les unir.",
+        "es": "Sus buenos sentimientos y los malos de ella cedieron al amor, y un amor as? deb?a unirlos.",
+        "pt": "Os bons sentimentos dele e os maus dela cederam ao amor, e esse amor tinha de uni-los.",
+        "de": "Seine guten und ihre schlechten Gef?hle wichen der Liebe, und eine solche Liebe musste sie vereinen.",
+        "it": "I suoi buoni sentimenti e quelli cattivi di lei cedettero all?amore, e un amore simile doveva unirli.",
+        "ar": "تغلّبت المحبة على مشاعره الطيبة ومشاعرها السيئة، وكان لا بد لهذا الحب أن يجمعهما.",
+        "zh": "他的善意和她的不快都让位于爱情，这样的爱情必会使他们结合。"
+      },
+      "source": {
+        "title": {
+          "en": "Mansfield Park"
+        },
+        "reference": "Paragraph 1540 in the Project Gutenberg plain text, ebook #141. Book page: https://www.gutenberg.org/ebooks/141; source edition: https://raw.githubusercontent.com/GITenberg/Mansfield-Park_141/master/141-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "She must do her duty, and trust that time might make her duty easier than it now was.",
+      "language": "en",
+      "author": "jane-austen",
+      "theme": "wisdom",
+      "translations": {
+        "en": "She must do her duty, and trust that time might make her duty easier than it now was.",
+        "fr": "Elle devait faire son devoir et croire que le temps le rendrait moins p?nible.",
+        "es": "Deb?a cumplir con su deber y confiar en que el tiempo se lo har?a m?s llevadero.",
+        "pt": "Ela devia cumprir seu dever e confiar que o tempo o tornaria mais f?cil.",
+        "de": "Sie musste ihre Pflicht erf?llen und darauf vertrauen, dass die Zeit sie erleichtern w?rde.",
+        "it": "Doveva compiere il proprio dovere e confidare che col tempo sarebbe diventato meno gravoso.",
+        "ar": "كان عليها أن تؤدي واجبها، وأن تثق بأن الزمن سيجعله أيسر مما هو الآن.",
+        "zh": "她必须尽自己的责任，并相信时间会让这份责任变得不那么艰难。"
+      },
+      "source": {
+        "title": {
+          "en": "Mansfield Park"
+        },
+        "reference": "Paragraph 1385 in the Project Gutenberg plain text, ebook #141. Book page: https://www.gutenberg.org/ebooks/141; source edition: https://raw.githubusercontent.com/GITenberg/Mansfield-Park_141/master/141-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "She had been a beauty, and a prosperous beauty, all her life; and beauty and wealth were all that excited her respect.",
+      "language": "en",
+      "author": "jane-austen",
+      "theme": "wisdom",
+      "translations": {
+        "en": "She had been a beauty, and a prosperous beauty, all her life; and beauty and wealth were all that excited her respect.",
+        "fr": "Elle avait ?t? belle et fortun?e toute sa vie ; la beaut? et la richesse ?taient les seules choses qui lui inspiraient du respect.",
+        "es": "Hab?a sido hermosa y pr?spera toda su vida; la belleza y la riqueza eran lo ?nico que despertaba su respeto.",
+        "pt": "Ela fora bela e pr?spera a vida inteira; beleza e riqueza eram tudo o que lhe inspirava respeito.",
+        "de": "Ihr ganzes Leben lang war sie sch?n und wohlhabend gewesen; nur Sch?nheit und Reichtum fl??ten ihr Achtung ein.",
+        "it": "Era stata bella e prospera per tutta la vita; solo la bellezza e la ricchezza suscitavano il suo rispetto.",
+        "ar": "عاشت جميلة وميسورة طوال حياتها؛ ولم يكن يثير احترامها سوى الجمال والثروة.",
+        "zh": "她一生美丽而富足；唯有美貌与财富能赢得她的敬重。"
+      },
+      "source": {
+        "title": {
+          "en": "Mansfield Park"
+        },
+        "reference": "Paragraph 1390 in the Project Gutenberg plain text, ebook #141. Book page: https://www.gutenberg.org/ebooks/141; source edition: https://raw.githubusercontent.com/GITenberg/Mansfield-Park_141/master/141-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "Her heart is made for love and kindness, not for resentment.",
+      "language": "en",
+      "author": "jane-austen",
+      "theme": "love",
+      "translations": {
+        "en": "Her heart is made for love and kindness, not for resentment.",
+        "fr": "Son c?ur est fait pour l?amour et la bont?, non pour le ressentiment.",
+        "es": "Su coraz?n est? hecho para el amor y la bondad, no para el resentimiento.",
+        "pt": "Seu cora??o foi feito para o amor e a bondade, n?o para o ressentimento.",
+        "de": "Ihr Herz ist f?r Liebe und G?te geschaffen, nicht f?r Groll.",
+        "it": "Il suo cuore ? fatto per l?amore e la gentilezza, non per il risentimento.",
+        "ar": "قلبها مهيأ للحب واللطف، لا للضغينة.",
+        "zh": "她的心生来向往爱与善意，而非怨恨。"
+      },
+      "source": {
+        "title": {
+          "en": "Mansfield Park"
+        },
+        "reference": "Paragraph 1484 in the Project Gutenberg plain text, ebook #141. Book page: https://www.gutenberg.org/ebooks/141; source edition: https://raw.githubusercontent.com/GITenberg/Mansfield-Park_141/master/141-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "There is nothing awful here, nothing melancholy, nothing grand.",
+      "language": "en",
+      "author": "jane-austen",
+      "theme": "life",
+      "translations": {
+        "en": "There is nothing awful here, nothing melancholy, nothing grand.",
+        "fr": "Il n?y a ici rien d?effrayant, rien de m?lancolique, rien de grandiose.",
+        "es": "Aqu? no hay nada terrible, nada melanc?lico, nada grandioso.",
+        "pt": "Aqui n?o h? nada assustador, nada melanc?lico, nada grandioso.",
+        "de": "Hier ist nichts Schreckliches, nichts Melancholisches, nichts Erhabenes.",
+        "it": "Qui non c?? nulla di spaventoso, nulla di malinconico, nulla di grandioso.",
+        "ar": "لا شيء هنا رهيب أو كئيب أو مهيب.",
+        "zh": "这里没有可怕的、忧郁的，也没有壮丽的事物。"
+      },
+      "source": {
+        "title": {
+          "en": "Mansfield Park"
+        },
+        "reference": "Paragraph 363 in the Project Gutenberg plain text, ebook #141. Book page: https://www.gutenberg.org/ebooks/141; source edition: https://raw.githubusercontent.com/GITenberg/Mansfield-Park_141/master/141-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "You have given us an amusing sketch, and human nature cannot say it was not so.",
+      "language": "en",
+      "author": "jane-austen",
+      "theme": "life",
+      "translations": {
+        "en": "You have given us an amusing sketch, and human nature cannot say it was not so.",
+        "fr": "Vous nous avez bross? un tableau amusant, et la nature humaine ne peut pr?tendre qu?il soit faux.",
+        "es": "Nos has ofrecido un retrato divertido, y la naturaleza humana no puede decir que sea falso.",
+        "pt": "Voc? nos deu um retrato divertido, e a natureza humana n?o pode dizer que n?o seja verdadeiro.",
+        "de": "Du hast uns ein am?santes Bild gezeichnet, und die menschliche Natur kann nicht behaupten, es sei unwahr.",
+        "it": "Ci hai offerto un ritratto divertente, e la natura umana non pu? dire che sia falso.",
+        "ar": "لقد رسمت لنا صورة طريفة، ولا تستطيع الطبيعة البشرية أن تنكر صحتها.",
+        "zh": "你给我们描绘了一幅有趣的画面，人性无法否认它是真实的。"
+      },
+      "source": {
+        "title": {
+          "en": "Mansfield Park"
+        },
+        "reference": "Paragraph 373 in the Project Gutenberg plain text, ebook #141. Book page: https://www.gutenberg.org/ebooks/141; source edition: https://raw.githubusercontent.com/GITenberg/Mansfield-Park_141/master/141-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "Believe me, I have no pleasure in the world superior to that of contributing to yours.",
+      "language": "en",
+      "author": "jane-austen",
+      "theme": "happiness",
+      "translations": {
+        "en": "Believe me, I have no pleasure in the world superior to that of contributing to yours.",
+        "fr": "Croyez-moi, rien au monde ne me pla?t davantage que de contribuer ? votre bonheur.",
+        "es": "Cr?ame, no hay nada en el mundo que me agrade m?s que contribuir a su felicidad.",
+        "pt": "Acredite, nada no mundo me d? mais prazer do que contribuir para a sua felicidade.",
+        "de": "Glaub mir, nichts auf der Welt bereitet mir mehr Freude, als zu deinem Gl?ck beizutragen.",
+        "it": "Credimi, nulla al mondo mi d? pi? gioia che contribuire alla tua felicit?.",
+        "ar": "صدقني، لا شيء في الدنيا يسعدني أكثر من أن أساهم في سعادتك.",
+        "zh": "请相信我，世上没有什么比为你的幸福出一份力更让我快乐。"
+      },
+      "source": {
+        "title": {
+          "en": "Mansfield Park"
+        },
+        "reference": "Paragraph 1124 in the Project Gutenberg plain text, ebook #141. Book page: https://www.gutenberg.org/ebooks/141; source edition: https://raw.githubusercontent.com/GITenberg/Mansfield-Park_141/master/141-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "Say not a word of it; hear nothing, surmise nothing, whisper nothing till I write again.",
+      "language": "en",
+      "author": "jane-austen",
+      "theme": "wisdom",
+      "translations": {
+        "en": "Say not a word of it; hear nothing, surmise nothing, whisper nothing till I write again.",
+        "fr": "N?en dites pas un mot ; n??coutez rien, ne supposez rien, ne murmurez rien jusqu?? ma prochaine lettre.",
+        "es": "No digas ni una palabra; no escuches, no supongas ni susurres nada hasta que vuelva a escribirte.",
+        "pt": "N?o diga uma palavra; n?o ou?a, n?o suponha nem comente nada at? que eu escreva de novo.",
+        "de": "Sag kein Wort dar?ber; h?r nichts, vermute nichts und fl?stere nichts, bis ich wieder schreibe.",
+        "it": "Non dirne una parola; non ascoltare, non supporre e non sussurrare nulla finch? non ti scriver? di nuovo.",
+        "ar": "لا تقل كلمة عنه؛ ولا تسمع أو تظن أو تهمس بشيء حتى أكتب إليك مجددًا.",
+        "zh": "此事一个字也别提；在我再次写信前，什么也别听、别猜、别私语。"
+      },
+      "source": {
+        "title": {
+          "en": "Mansfield Park"
+        },
+        "reference": "Paragraph 1741 in the Project Gutenberg plain text, ebook #141. Book page: https://www.gutenberg.org/ebooks/141; source edition: https://raw.githubusercontent.com/GITenberg/Mansfield-Park_141/master/141-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "Every feeling of duty, honour, and tenderness was wounded by her sister's speech and her mother's reply.",
+      "language": "en",
+      "author": "jane-austen",
+      "theme": "family",
+      "translations": {
+        "en": "Every feeling of duty, honour, and tenderness was wounded by her sister's speech and her mother's reply.",
+        "fr": "Les paroles de sa s?ur et la r?ponse de sa m?re bless?rent en elle tout sentiment du devoir, de l?honneur et de la tendresse.",
+        "es": "Las palabras de su hermana y la respuesta de su madre hirieron todos sus sentimientos de deber, honor y ternura.",
+        "pt": "As palavras da irm? e a resposta da m?e feriram nela todo sentimento de dever, honra e ternura.",
+        "de": "Die Worte ihrer Schwester und die Antwort ihrer Mutter verletzten jedes Gef?hl von Pflicht, Ehre und Z?rtlichkeit in ihr.",
+        "it": "Le parole della sorella e la risposta della madre ferirono in lei ogni sentimento di dovere, onore e tenerezza.",
+        "ar": "جرحت كلمات أختها ورد أمها كل ما لديها من إحساس بالواجب والشرف والحنان.",
+        "zh": "姐姐的话和母亲的回答伤害了她心中每一份责任感、荣誉感与温情。"
+      },
+      "source": {
+        "title": {
+          "en": "Mansfield Park"
+        },
+        "reference": "Paragraph 1608 in the Project Gutenberg plain text, ebook #141. Book page: https://www.gutenberg.org/ebooks/141; source edition: https://raw.githubusercontent.com/GITenberg/Mansfield-Park_141/master/141-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "She had great pleasure in feeling her usefulness, but could not conceive how they would have managed without her.",
+      "language": "en",
+      "author": "jane-austen",
+      "theme": "happiness",
+      "translations": {
+        "en": "She had great pleasure in feeling her usefulness, but could not conceive how they would have managed without her.",
+        "fr": "Elle ?prouvait une grande joie ? se sentir utile, mais ne pouvait imaginer comment ils auraient fait sans elle.",
+        "es": "Le alegraba mucho sentirse ?til, aunque no pod?a imaginar c?mo se las habr?an arreglado sin ella.",
+        "pt": "Ela sentia grande prazer em ser ?til, mas n?o conseguia imaginar como teriam se arranjado sem ela.",
+        "de": "Es bereitete ihr gro?e Freude, sich n?tzlich zu f?hlen, doch sie konnte sich nicht vorstellen, wie sie ohne sie zurechtgekommen w?ren.",
+        "it": "Le dava grande gioia sentirsi utile, ma non riusciva a immaginare come avrebbero fatto senza di lei.",
+        "ar": "كانت تسعد كثيرًا بشعورها بأنها نافعة، لكنها لم تتصور كيف كانوا سيتدبرون أمورهم من دونها.",
+        "zh": "她因自己能派上用场而十分欣慰，却想不出没有她他们该如何应付。"
+      },
+      "source": {
+        "title": {
+          "en": "Mansfield Park"
+        },
+        "reference": "Paragraph 1620 in the Project Gutenberg plain text, ebook #141. Book page: https://www.gutenberg.org/ebooks/141; source edition: https://raw.githubusercontent.com/GITenberg/Mansfield-Park_141/master/141-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "Fanny's spirit was as much refreshed as her body; her head and heart were soon the better for such well-timed kindness.",
+      "language": "en",
+      "author": "jane-austen",
+      "theme": "gratitude",
+      "translations": {
+        "en": "Fanny's spirit was as much refreshed as her body; her head and heart were soon the better for such well-timed kindness.",
+        "fr": "L?esprit de Fanny fut aussi revigor? que son corps ; sa t?te et son c?ur se trouv?rent bient?t r?confort?s par cette bont? si opportune.",
+        "es": "El ?nimo de Fanny se reanim? tanto como su cuerpo; su mente y su coraz?n pronto mejoraron gracias a aquella bondad tan oportuna.",
+        "pt": "O ?nimo de Fanny se renovou tanto quanto o corpo; sua mente e seu cora??o logo se beneficiaram daquela gentileza t?o oportuna.",
+        "de": "Fannys Gem?t erholte sich ebenso wie ihr K?rper; Kopf und Herz wurden bald durch diese so rechtzeitige G?te gest?rkt.",
+        "it": "Lo spirito di Fanny si rinvigor? quanto il corpo; la mente e il cuore trassero presto beneficio da quella gentilezza cos? tempestiva.",
+        "ar": "انتعشت روح فاني بقدر ما انتعش جسدها؛ وسرعان ما تحسنت حالتها بفضل ذلك اللطف الذي جاء في حينه.",
+        "zh": "范妮的精神和身体一样恢复了活力；这份及时的善意很快让她心情舒畅、心神安定。"
+      },
+      "source": {
+        "title": {
+          "en": "Mansfield Park"
+        },
+        "reference": "Paragraph 1598 in the Project Gutenberg plain text, ebook #141. Book page: https://www.gutenberg.org/ebooks/141; source edition: https://raw.githubusercontent.com/GITenberg/Mansfield-Park_141/master/141-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "Nature had given them no inconsiderable share of beauty, and every Sunday dressed them in their cleanest skins and best attire.",
+      "language": "en",
+      "author": "jane-austen",
+      "theme": "nature",
+      "translations": {
+        "en": "Nature had given them no inconsiderable share of beauty, and every Sunday dressed them in their cleanest skins and best attire.",
+        "fr": "La nature les avait dot?es d?une beaut? remarquable, et chaque dimanche elles rev?taient leurs tenues les plus propres et les plus ?l?gantes.",
+        "es": "La naturaleza les hab?a concedido bastante belleza, y cada domingo vest?an sus ropas m?s limpias y elegantes.",
+        "pt": "A natureza lhes dera uma beleza consider?vel, e todo domingo elas vestiam suas roupas mais limpas e elegantes.",
+        "de": "Die Natur hatte sie mit beachtlicher Sch?nheit ausgestattet, und jeden Sonntag trugen sie ihre sauberste und beste Kleidung.",
+        "it": "La natura aveva concesso loro una notevole bellezza, e ogni domenica indossavano gli abiti pi? puliti e belli.",
+        "ar": "وهبتهم الطبيعة نصيبًا وافرًا من الجمال، وكانوا يرتدون كل أحد أنظف ثيابهم وأحسنها.",
+        "zh": "大自然赋予了她们不俗的美貌，每逢星期日，她们便穿上最整洁漂亮的衣裳。"
+      },
+      "source": {
+        "title": {
+          "en": "Mansfield Park"
+        },
+        "reference": "Paragraph 1663 in the Project Gutenberg plain text, ebook #141. Book page: https://www.gutenberg.org/ebooks/141; source edition: https://raw.githubusercontent.com/GITenberg/Mansfield-Park_141/master/141-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "It was barbarous to be happy when Edmund was suffering.",
+      "language": "en",
+      "author": "jane-austen",
+      "theme": "friendship",
+      "translations": {
+        "en": "It was barbarous to be happy when Edmund was suffering.",
+        "fr": "Il ?tait cruel d??tre heureuse alors qu?Edmund souffrait.",
+        "es": "Era cruel sentirse feliz mientras Edmund sufr?a.",
+        "pt": "Era cruel sentir-se feliz enquanto Edmund sofria.",
+        "de": "Es war grausam, gl?cklich zu sein, w?hrend Edmund litt.",
+        "it": "Era crudele essere felici mentre Edmund soffriva.",
+        "ar": "كان من القسوة أن تكون سعيدة بينما كان إدموند يتألم.",
+        "zh": "埃德蒙正在受苦，自己却感到快乐，这实在残忍。"
+      },
+      "source": {
+        "title": {
+          "en": "Mansfield Park"
+        },
+        "reference": "Paragraph 1178 in the Project Gutenberg plain text, ebook #141. Book page: https://www.gutenberg.org/ebooks/141; source edition: https://raw.githubusercontent.com/GITenberg/Mansfield-Park_141/master/141-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "There is nothing like employment, active indispensable employment, for relieving sorrow.",
+      "language": "en",
+      "author": "jane-austen",
+      "theme": "work",
+      "translations": {
+        "en": "There is nothing like employment, active indispensable employment, for relieving sorrow.",
+        "fr": "Rien ne vaut une activit?, une occupation r?elle et indispensable, pour apaiser le chagrin.",
+        "es": "Nada alivia la pena como estar ocupado con una actividad real e indispensable.",
+        "pt": "Nada alivia a tristeza como uma ocupa??o ativa e indispens?vel.",
+        "de": "Nichts lindert Kummer so sehr wie eine aktive, unerl?ssliche Besch?ftigung.",
+        "it": "Niente allevia il dolore quanto un?attivit? concreta e indispensabile.",
+        "ar": "لا شيء يخفف الحزن مثل الانشغال بعمل فعّال لا غنى عنه.",
+        "zh": "没有什么比积极而不可或缺的工作更能缓解悲伤。"
+      },
+      "source": {
+        "title": {
+          "en": "Mansfield Park"
+        },
+        "reference": "Paragraph 1763 in the Project Gutenberg plain text, ebook #141. Book page: https://www.gutenberg.org/ebooks/141; source edition: https://raw.githubusercontent.com/GITenberg/Mansfield-Park_141/master/141-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "There is no reason in the world why you should not be important where you are known.",
+      "language": "en",
+      "author": "jane-austen",
+      "theme": "life",
+      "translations": {
+        "en": "There is no reason in the world why you should not be important where you are known.",
+        "fr": "Rien ne justifie que vous ne comptiez pas l? o? l?on vous conna?t.",
+        "es": "No hay raz?n para que no seas importante all? donde te conocen.",
+        "pt": "N?o h? motivo para voc? n?o ser importante onde ? conhecido.",
+        "de": "Es gibt keinen Grund, warum du dort, wo man dich kennt, nicht wichtig sein solltest.",
+        "it": "Non c?? motivo per cui tu non debba essere importante l? dove ti conoscono.",
+        "ar": "لا يوجد سبب يمنعك من أن تكون مهمًا حيث يعرفك الناس.",
+        "zh": "在认识你的人面前，你理应有分量。"
+      },
+      "source": {
+        "title": {
+          "en": "Mansfield Park"
+        },
+        "reference": "Paragraph 91 in the Project Gutenberg plain text, ebook #141. Book page: https://www.gutenberg.org/ebooks/141; source edition: https://raw.githubusercontent.com/GITenberg/Mansfield-Park_141/master/141-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "It was done completely; not a remnant of light in the wick could give hope to the rekindling breath.",
+      "language": "en",
+      "author": "jane-austen",
+      "theme": "hope",
+      "translations": {
+        "en": "It was done completely; not a remnant of light in the wick could give hope to the rekindling breath.",
+        "fr": "Tout ?tait consum? ; la m?che ne gardait pas la moindre lueur qui p?t ranimer l?espoir.",
+        "es": "Se hab?a consumido por completo; ni un resto de luz en la mecha pod?a alimentar la esperanza de reavivarla.",
+        "pt": "Tudo se consumira; n?o restava na mecha sequer um vest?gio de luz que pudesse reacender a esperan?a.",
+        "de": "Es war vollst?ndig erloschen; kein Rest Licht im Docht konnte noch Hoffnung auf ein Wiederaufflammen geben.",
+        "it": "Si era consumato del tutto; non restava nello stoppino neppure un barlume che potesse riaccendere la speranza.",
+        "ar": "انطفأ تمامًا؛ ولم يبق في الفتيل أي بصيص يبعث الأمل في اشتعاله من جديد.",
+        "zh": "它已完全燃尽，灯芯上连一丝光亮也不剩，无法再燃起希望。"
+      },
+      "source": {
+        "title": {
+          "en": "Northanger Abbey"
+        },
+        "reference": "Paragraph 784 in the Project Gutenberg plain text, ebook #121. Book page: https://www.gutenberg.org/ebooks/121; source edition: https://raw.githubusercontent.com/GITenberg/Northanger-Abbey_121/master/121-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "To have her acquaintance with the Tilneys end so soon was an evil which nothing could counterbalance.",
+      "language": "en",
+      "author": "jane-austen",
+      "theme": "friendship",
+      "translations": {
+        "en": "To have her acquaintance with the Tilneys end so soon was an evil which nothing could counterbalance.",
+        "fr": "Voir sa relation avec les Tilney prendre fin si t?t ?tait un mal que rien ne pouvait compenser.",
+        "es": "Que su relaci?n con los Tilney terminara tan pronto era una desgracia que nada pod?a compensar.",
+        "pt": "Ver sua conviv?ncia com os Tilney terminar t?o cedo era um mal que nada poderia compensar.",
+        "de": "Dass ihre Bekanntschaft mit den Tilneys so bald endete, war ein Verlust, den nichts ausgleichen konnte.",
+        "it": "Vedere finire cos? presto la sua frequentazione dei Tilney era una perdita che nulla poteva compensare.",
+        "ar": "كان انتهاء معرفتها بعائلة تيلني بهذه السرعة خسارة لا يعوضها شيء.",
+        "zh": "她与蒂尔尼一家的交往如此快便结束，这是任何事都无法弥补的遗憾。"
+      },
+      "source": {
+        "title": {
+          "en": "Northanger Abbey"
+        },
+        "reference": "Paragraph 666 in the Project Gutenberg plain text, ebook #121. Book page: https://www.gutenberg.org/ebooks/121; source edition: https://raw.githubusercontent.com/GITenberg/Northanger-Abbey_121/master/121-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "To be driven by him, next to being dancing with him, was certainly the greatest happiness in the world.",
+      "language": "en",
+      "author": "jane-austen",
+      "theme": "happiness",
+      "translations": {
+        "en": "To be driven by him, next to being dancing with him, was certainly the greatest happiness in the world.",
+        "fr": "?tre conduite par lui, apr?s avoir dans? avec lui, ?tait assur?ment le plus grand bonheur du monde.",
+        "es": "Que ?l la llevara, despu?s de haber bailado con ?l, era sin duda la mayor felicidad del mundo.",
+        "pt": "Ser conduzida por ele, depois de dan?ar com ele, era certamente a maior felicidade do mundo.",
+        "de": "Von ihm gefahren zu werden, gleich nach dem Tanz mit ihm, war gewiss das gr??te Gl?ck der Welt.",
+        "it": "Farsi accompagnare da lui, subito dopo averci ballato, era senza dubbio la pi? grande felicit? del mondo.",
+        "ar": "أن يصطحبها بالسيارة، بعد أن ترقص معه، كان بلا شك أعظم سعادة في العالم.",
+        "zh": "由他驾车相送，仅次于与他共舞，确实是世上最大的幸福。"
+      },
+      "source": {
+        "title": {
+          "en": "Northanger Abbey"
+        },
+        "reference": "Paragraph 748 in the Project Gutenberg plain text, ebook #121. Book page: https://www.gutenberg.org/ebooks/121; source edition: https://raw.githubusercontent.com/GITenberg/Northanger-Abbey_121/master/121-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "The men think us incapable of real friendship, you know, and I am determined to show them the difference.",
+      "language": "en",
+      "author": "jane-austen",
+      "theme": "friendship",
+      "translations": {
+        "en": "The men think us incapable of real friendship, you know, and I am determined to show them the difference.",
+        "fr": "Les hommes nous croient incapables d?une v?ritable amiti?, vous savez, et je suis r?solue ? leur prouver le contraire.",
+        "es": "Los hombres nos creen incapaces de una amistad verdadera, ya sabes, y estoy decidida a demostrarles lo contrario.",
+        "pt": "Os homens nos julgam incapazes de uma amizade verdadeira, sabe, e estou decidida a mostrar-lhes o contr?rio.",
+        "de": "Die M?nner halten uns f?r unf?hig zu wahrer Freundschaft, und ich werde ihnen den Unterschied beweisen.",
+        "it": "Gli uomini ci credono incapaci di vera amicizia, sai, e sono decisa a dimostrare loro il contrario.",
+        "ar": "يظن الرجال أننا عاجزات عن الصداقة الحقيقية، وأنا عازمة على أن أُريهم الفرق.",
+        "zh": "男人认为我们不懂真正的友谊，而我决心让他们看看事实并非如此。"
+      },
+      "source": {
+        "title": {
+          "en": "Northanger Abbey"
+        },
+        "reference": "Paragraph 135 in the Project Gutenberg plain text, ebook #121. Book page: https://www.gutenberg.org/ebooks/121; source edition: https://raw.githubusercontent.com/GITenberg/Northanger-Abbey_121/master/121-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "To be always firm must be to be often obstinate.",
+      "language": "en",
+      "author": "jane-austen",
+      "theme": "wisdom",
+      "translations": {
+        "en": "To be always firm must be to be often obstinate.",
+        "fr": "? force d??tre toujours ferme, on devient souvent obstin?.",
+        "es": "Ser siempre firme equivale a menudo a ser obstinado.",
+        "pt": "Ser sempre firme significa muitas vezes ser teimoso.",
+        "de": "Wer stets standhaft ist, ist oft auch stur.",
+        "it": "Essere sempre risoluti significa spesso essere ostinati.",
+        "ar": "أن تكون ثابتًا دائمًا يعني غالبًا أن تكون عنيدًا.",
+        "zh": "总是坚定，往往也就意味着常常固执。"
+      },
+      "source": {
+        "title": {
+          "en": "Northanger Abbey"
+        },
+        "reference": "Paragraph 650 in the Project Gutenberg plain text, ebook #121. Book page: https://www.gutenberg.org/ebooks/121; source edition: https://raw.githubusercontent.com/GITenberg/Northanger-Abbey_121/master/121-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "The weather was at present favourable, and at this time of year the uncertainty was very great of its continuing so.",
+      "language": "en",
+      "author": "jane-austen",
+      "theme": "nature",
+      "translations": {
+        "en": "The weather was at present favourable, and at this time of year the uncertainty was very great of its continuing so.",
+        "fr": "Le temps ?tait favorable pour l?instant, mais, ? cette saison, rien ne garantissait qu?il le resterait.",
+        "es": "El tiempo era favorable por el momento, pero en esa ?poca del a?o era muy incierto que siguiera as?.",
+        "pt": "O tempo estava favor?vel naquele momento, mas, nessa ?poca do ano, era muito incerto que continuasse assim.",
+        "de": "Das Wetter war derzeit g?nstig, doch um diese Jahreszeit war ungewiss, ob es so bleiben w?rde.",
+        "it": "Il tempo era favorevole, ma in quel periodo dell?anno era assai incerto che restasse tale.",
+        "ar": "كان الطقس ملائمًا في الوقت الحالي، لكن استمراره في هذا الفصل لم يكن مضمونًا.",
+        "zh": "眼下天气不错，但在一年中的这个时节，很难说是否会持续如此。"
+      },
+      "source": {
+        "title": {
+          "en": "Northanger Abbey"
+        },
+        "reference": "Paragraph 802 in the Project Gutenberg plain text, ebook #121. Book page: https://www.gutenberg.org/ebooks/121; source edition: https://raw.githubusercontent.com/GITenberg/Northanger-Abbey_121/master/121-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "The day which she had spent at that place had been one of the happiest of her life.",
+      "language": "en",
+      "author": "jane-austen",
+      "theme": "happiness",
+      "translations": {
+        "en": "The day which she had spent at that place had been one of the happiest of her life.",
+        "fr": "La journ?e qu?elle avait pass?e l?-bas avait ?t? l?une des plus heureuses de sa vie.",
+        "es": "El d?a que hab?a pasado en aquel lugar hab?a sido uno de los m?s felices de su vida.",
+        "pt": "O dia que ela passara naquele lugar fora um dos mais felizes de sua vida.",
+        "de": "Der Tag, den sie dort verbracht hatte, war einer der gl?cklichsten ihres Lebens gewesen.",
+        "it": "La giornata trascorsa in quel luogo era stata una delle pi? felici della sua vita.",
+        "ar": "كان اليوم الذي أمضته في ذلك المكان من أسعد أيام حياتها.",
+        "zh": "她在那地方度过的那一天，是她一生中最幸福的日子之一。"
+      },
+      "source": {
+        "title": {
+          "en": "Northanger Abbey"
+        },
+        "reference": "Paragraph 1003 in the Project Gutenberg plain text, ebook #121. Book page: https://www.gutenberg.org/ebooks/121; source edition: https://raw.githubusercontent.com/GITenberg/Northanger-Abbey_121/master/121-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "It is a power little worth knowing, however, since it can deceive and pain you.",
+      "language": "en",
+      "author": "jane-austen",
+      "theme": "wisdom",
+      "translations": {
+        "en": "It is a power little worth knowing, however, since it can deceive and pain you.",
+        "fr": "C?est toutefois un pouvoir peu enviable, puisqu?il peut vous tromper et vous faire souffrir.",
+        "es": "Sin embargo, es un poder poco deseable, pues puede enga?arte y hacerte sufrir.",
+        "pt": "No entanto, ? um poder pouco desej?vel, pois pode enganar e causar sofrimento.",
+        "de": "Es ist jedoch eine wenig erstrebenswerte F?higkeit, denn sie kann t?uschen und Schmerz bereiten.",
+        "it": "? tuttavia un potere poco desiderabile, perch? pu? ingannare e far soffrire.",
+        "ar": "ومع ذلك، فهي قدرة لا تستحق العناء، إذ قد تخدعك وتؤلمك.",
+        "zh": "不过，这种能力并不值得追求，因为它会欺骗你、令你痛苦。"
+      },
+      "source": {
+        "title": {
+          "en": "Northanger Abbey"
+        },
+        "reference": "Paragraph 868 in the Project Gutenberg plain text, ebook #121. Book page: https://www.gutenberg.org/ebooks/121; source edition: https://raw.githubusercontent.com/GITenberg/Northanger-Abbey_121/master/121-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "It would be hideous to be always together; we should be the jest of the place.",
+      "language": "en",
+      "author": "jane-austen",
+      "theme": "friendship",
+      "translations": {
+        "en": "It would be hideous to be always together; we should be the jest of the place.",
+        "fr": "Ce serait affreux d??tre toujours ensemble ; nous deviendrions la ris?e de tout le monde.",
+        "es": "Ser?a horrible estar siempre juntos; nos convertir?amos en la burla del lugar.",
+        "pt": "Seria horr?vel estarmos sempre juntos; virar?amos motivo de chacota no lugar.",
+        "de": "Es w?re schrecklich, st?ndig zusammen zu sein; wir w?rden zum Gesp?tt des Ortes.",
+        "it": "Sarebbe terribile stare sempre insieme; diventeremmo lo zimbello del posto.",
+        "ar": "سيكون الأمر فظيعًا أن نبقى معًا دائمًا؛ سنصبح أضحوكة المكان.",
+        "zh": "总待在一起会很糟糕；我们会成为当地人的笑柄。"
+      },
+      "source": {
+        "title": {
+          "en": "Northanger Abbey"
+        },
+        "reference": "Paragraph 682 in the Project Gutenberg plain text, ebook #121. Book page: https://www.gutenberg.org/ebooks/121; source edition: https://raw.githubusercontent.com/GITenberg/Northanger-Abbey_121/master/121-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "Never had Catherine listened to anything so full of interest, wonder, and joy.",
+      "language": "en",
+      "author": "jane-austen",
+      "theme": "happiness",
+      "translations": {
+        "en": "Never had Catherine listened to anything so full of interest, wonder, and joy.",
+        "fr": "Catherine n?avait jamais rien ?cout? d?aussi passionnant, merveilleux et r?jouissant.",
+        "es": "Catherine nunca hab?a escuchado nada tan lleno de inter?s, asombro y alegr?a.",
+        "pt": "Catherine nunca ouvira nada t?o interessante, maravilhoso e alegre.",
+        "de": "Catherine hatte noch nie etwas so Spannendes, Erstaunliches und Erfreuliches geh?rt.",
+        "it": "Catherine non aveva mai ascoltato nulla di cos? interessante, meraviglioso e gioioso.",
+        "ar": "لم تستمع كاثرين من قبل إلى شيء يفيض بهذا القدر من التشويق والدهشة والفرح.",
+        "zh": "凯瑟琳从未听过如此引人入胜、令人惊叹又欢喜的事情。"
+      },
+      "source": {
+        "title": {
+          "en": "Northanger Abbey"
+        },
+        "reference": "Paragraph 573 in the Project Gutenberg plain text, ebook #121. Book page: https://www.gutenberg.org/ebooks/121; source edition: https://raw.githubusercontent.com/GITenberg/Northanger-Abbey_121/master/121-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "My dear Catherine, you alone, who know my heart, can judge of my present happiness.",
+      "language": "en",
+      "author": "jane-austen",
+      "theme": "love",
+      "translations": {
+        "en": "My dear Catherine, you alone, who know my heart, can judge of my present happiness.",
+        "fr": "Ma ch?re Catherine, toi seule, qui connais mon c?ur, peux mesurer mon bonheur actuel.",
+        "es": "Mi querida Catherine, solo t?, que conoces mi coraz?n, puedes juzgar mi felicidad actual.",
+        "pt": "Minha querida Catherine, s? voc?, que conhece meu cora??o, pode avaliar minha felicidade neste momento.",
+        "de": "Meine liebe Catherine, nur du, die mein Herz kennt, kannst mein jetziges Gl?ck ermessen.",
+        "it": "Mia cara Catherine, solo tu, che conosci il mio cuore, puoi giudicare la mia felicit? attuale.",
+        "ar": "عزيزتي كاثرين، أنت وحدك، إذ تعرفين قلبي، تستطيعين تقدير سعادتي الآن.",
+        "zh": "亲爱的凯瑟琳，只有了解我内心的你，才能体会我此刻的幸福。"
+      },
+      "source": {
+        "title": {
+          "en": "Northanger Abbey"
+        },
+        "reference": "Paragraph 571 in the Project Gutenberg plain text, ebook #121. Book page: https://www.gutenberg.org/ebooks/121; source edition: https://raw.githubusercontent.com/GITenberg/Northanger-Abbey_121/master/121-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "The person, be it gentleman or lady, who has not pleasure in a good novel, must be intolerably stupid.",
+      "language": "en",
+      "author": "jane-austen",
+      "theme": "knowledge",
+      "translations": {
+        "en": "The person, be it gentleman or lady, who has not pleasure in a good novel, must be intolerably stupid.",
+        "fr": "Quiconque, homme ou femme, ne prend pas plaisir ? un bon roman doit ?tre d?une b?tise insupportable.",
+        "es": "Quien, hombre o mujer, no disfruta de una buena novela debe de ser insoportablemente necio.",
+        "pt": "Quem, homem ou mulher, n?o aprecia um bom romance deve ser insuportavelmente tolo.",
+        "de": "Wer, ob Mann oder Frau, keine Freude an einem guten Roman hat, muss unertr?glich einf?ltig sein.",
+        "it": "Chiunque, uomo o donna, non provi piacere nella lettura di un buon romanzo dev?essere terribilmente sciocco.",
+        "ar": "من لا يستمتع برواية جيدة، رجلًا كان أو امرأة، لا بد أنه شديد البلاهة.",
+        "zh": "无论男女，若不爱读一部好小说，那一定愚蠢得令人难以忍受。"
+      },
+      "source": {
+        "title": {
+          "en": "Northanger Abbey"
+        },
+        "reference": "Paragraph 516 in the Project Gutenberg plain text, ebook #121. Book page: https://www.gutenberg.org/ebooks/121; source edition: https://raw.githubusercontent.com/GITenberg/Northanger-Abbey_121/master/121-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "Wherever you are you should always be contented, but especially at home, because there you must spend the most of your time.",
+      "language": "en",
+      "author": "jane-austen",
+      "theme": "happiness",
+      "translations": {
+        "en": "Wherever you are you should always be contented, but especially at home, because there you must spend the most of your time.",
+        "fr": "O? que vous soyez, vous devriez toujours ?tre satisfait, surtout chez vous, puisque c?est l? que vous passez le plus clair de votre temps.",
+        "es": "Dondequiera que est?s, deber?as estar contento, sobre todo en casa, pues all? pasas la mayor parte del tiempo.",
+        "pt": "Onde quer que esteja, voc? deveria estar sempre contente, sobretudo em casa, pois ? l? que passa a maior parte do tempo.",
+        "de": "Wo immer du bist, solltest du zufrieden sein, besonders zu Hause, denn dort verbringst du die meiste Zeit.",
+        "it": "Ovunque tu sia dovresti essere contento, soprattutto a casa, dove trascorri la maggior parte del tempo.",
+        "ar": "ينبغي أن تكون راضيًا أينما كنت، ولا سيما في بيتك، لأنك تقضي فيه معظم وقتك.",
+        "zh": "无论身在何处，都应心怀满足，尤其是在家里，因为你大部分时间都在那里度过。"
+      },
+      "source": {
+        "title": {
+          "en": "Northanger Abbey"
+        },
+        "reference": "Paragraph 1034 in the Project Gutenberg plain text, ebook #121. Book page: https://www.gutenberg.org/ebooks/121; source edition: https://raw.githubusercontent.com/GITenberg/Northanger-Abbey_121/master/121-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "I make it a rule never to mind what they say.",
+      "language": "en",
+      "author": "jane-austen",
+      "theme": "wisdom",
+      "translations": {
+        "en": "I make it a rule never to mind what they say.",
+        "fr": "Je me suis fait une r?gle de ne jamais pr?ter attention ? ce qu?ils disent.",
+        "es": "Me he impuesto la regla de no hacer caso nunca de lo que dicen.",
+        "pt": "Estabeleci como regra nunca dar aten??o ao que dizem.",
+        "de": "Ich habe es mir zur Regel gemacht, nie darauf zu achten, was sie sagen.",
+        "it": "Mi sono data la regola di non badare mai a ci? che dicono.",
+        "ar": "جعلت من عادتي ألا أبالي أبدًا بما يقولون.",
+        "zh": "我给自己定了规矩：绝不在意他们说什么。"
+      },
+      "source": {
+        "title": {
+          "en": "Northanger Abbey"
+        },
+        "reference": "Paragraph 147 in the Project Gutenberg plain text, ebook #121. Book page: https://www.gutenberg.org/ebooks/121; source edition: https://raw.githubusercontent.com/GITenberg/Northanger-Abbey_121/master/121-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "You know I carry my notions of friendship pretty high.",
+      "language": "en",
+      "author": "jane-austen",
+      "theme": "friendship",
+      "translations": {
+        "en": "You know I carry my notions of friendship pretty high.",
+        "fr": "Vous savez que j?ai une conception tr?s exigeante de l?amiti?.",
+        "es": "Ya sabes que tengo una idea muy elevada de la amistad.",
+        "pt": "Voc? sabe que tenho um conceito bastante elevado de amizade.",
+        "de": "Du wei?t, dass ich sehr hohe Anspr?che an Freundschaft stelle.",
+        "it": "Sai che ho un?idea molto alta dell?amicizia.",
+        "ar": "أنت تعرف أنني أرفع سقف توقعاتي من الصداقة.",
+        "zh": "你知道，我对友谊的标准一向很高。"
+      },
+      "source": {
+        "title": {
+          "en": "Northanger Abbey"
+        },
+        "reference": "Paragraph 700 in the Project Gutenberg plain text, ebook #121. Book page: https://www.gutenberg.org/ebooks/121; source edition: https://raw.githubusercontent.com/GITenberg/Northanger-Abbey_121/master/121-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "In truth, the man who would behold aright the glory of God upon earth must in solitude behold that glory.",
+      "language": "en",
+      "author": "edgar-allan-poe",
+      "theme": "wisdom",
+      "translations": {
+        "en": "In truth, the man who would behold aright the glory of God upon earth must in solitude behold that glory.",
+        "fr": "En v?rit?, celui qui veut contempler justement la gloire de Dieu sur terre doit la contempler dans la solitude.",
+        "es": "En verdad, quien quiera contemplar debidamente la gloria de Dios en la tierra debe hacerlo en soledad.",
+        "pt": "Na verdade, quem quiser contemplar corretamente a gl?ria de Deus na Terra deve faz?-lo em solid?o.",
+        "de": "Wer Gottes Herrlichkeit auf Erden wahrhaft erkennen will, muss sie in der Einsamkeit betrachten.",
+        "it": "In verit?, chi vuole contemplare rettamente la gloria di Dio sulla terra deve farlo in solitudine.",
+        "ar": "حقًا، من أراد أن يرى مجد الله على الأرض رؤية صائبة، فعليه أن يراه في العزلة.",
+        "zh": "诚然，若要真正领略上帝在人间的荣耀，就必须在独处中观照它。"
+      },
+      "source": {
+        "title": {
+          "en": "The Works of Edgar Allan Poe, Volume 2"
+        },
+        "reference": "Paragraph 627 in the Project Gutenberg plain text, ebook #2148. Book page: https://www.gutenberg.org/ebooks/2148; source edition: https://raw.githubusercontent.com/GITenberg/The-Works-of-Edgar-Allan-Poe---Volume-2_2148/master/2148-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "In truth, it was a dream-like and spirit-soothing place, that venerable old town.",
+      "language": "en",
+      "author": "edgar-allan-poe",
+      "theme": "nature",
+      "translations": {
+        "en": "In truth, it was a dream-like and spirit-soothing place, that venerable old town.",
+        "fr": "En v?rit?, cette vieille ville v?n?rable avait quelque chose d?un r?ve, et apaisait l??me.",
+        "es": "En verdad, aquella venerable ciudad antigua parec?a un sue?o y serenaba el esp?ritu.",
+        "pt": "Na verdade, aquela vener?vel cidade antiga parecia um sonho e acalmava o esp?rito.",
+        "de": "Wahrhaftig, diese ehrw?rdige alte Stadt wirkte traumhaft und beruhigte die Seele.",
+        "it": "In verit?, quella venerabile citt? antica sembrava un sogno e rasserenava lo spirito.",
+        "ar": "حقًا، كانت تلك البلدة القديمة العريقة أشبه بالحلم ومهدئة للروح.",
+        "zh": "的确，那座古老而庄严的小镇如梦似幻，令人心神安宁。"
+      },
+      "source": {
+        "title": {
+          "en": "The Works of Edgar Allan Poe, Volume 2"
+        },
+        "reference": "Paragraph 842 in the Project Gutenberg plain text, ebook #2148. Book page: https://www.gutenberg.org/ebooks/2148; source edition: https://raw.githubusercontent.com/GITenberg/The-Works-of-Edgar-Allan-Poe---Volume-2_2148/master/2148-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "Every succeeding wave of thought overwhelmed me with new terror, for, alas!",
+      "language": "en",
+      "author": "edgar-allan-poe",
+      "theme": "courage",
+      "translations": {
+        "en": "Every succeeding wave of thought overwhelmed me with new terror, for, alas!",
+        "fr": "Chaque nouvelle vague de pens?es m?accablait d?une terreur nouvelle, h?las !",
+        "es": "Cada nueva oleada de pensamientos me abrumaba con un terror distinto, ?ay!",
+        "pt": "Cada nova onda de pensamentos me dominava com um novo terror, ai de mim!",
+        "de": "Jede neue Gedankenwelle ?berw?ltigte mich mit neuem Schrecken, ach!",
+        "it": "Ogni nuova ondata di pensieri mi travolgeva con un nuovo terrore, ahim?!",
+        "ar": "كانت كل موجة جديدة من الأفكار تغمرني برعب جديد، يا للأسف!",
+        "zh": "每一波新的思绪都让我陷入更深的恐惧，唉！"
+      },
+      "source": {
+        "title": {
+          "en": "The Works of Edgar Allan Poe, Volume 2"
+        },
+        "reference": "Paragraph 621 in the Project Gutenberg plain text, ebook #2148. Book page: https://www.gutenberg.org/ebooks/2148; source edition: https://raw.githubusercontent.com/GITenberg/The-Works-of-Edgar-Allan-Poe---Volume-2_2148/master/2148-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "The original beauty is never so great as that which may be introduced.",
+      "language": "en",
+      "author": "edgar-allan-poe",
+      "theme": "nature",
+      "translations": {
+        "en": "The original beauty is never so great as that which may be introduced.",
+        "fr": "La beaut? naturelle n??gale jamais celle qu?on peut cr?er.",
+        "es": "La belleza original nunca es tan grande como la que puede a?adirse.",
+        "pt": "A beleza original nunca ? t?o grandiosa quanto aquela que se pode acrescentar.",
+        "de": "Die urspr?ngliche Sch?nheit ist nie so gro? wie die, die man hinzuf?gen kann.",
+        "it": "La bellezza originaria non ? mai pari a quella che si pu? introdurre.",
+        "ar": "لا يبلغ الجمال الأصلي أبدًا عظمة الجمال الذي يمكن إضافته.",
+        "zh": "原有的美，永远不及后来增添的美。"
+      },
+      "source": {
+        "title": {
+          "en": "The Works of Edgar Allan Poe, Volume 2"
+        },
+        "reference": "Paragraph 782 in the Project Gutenberg plain text, ebook #2148. Book page: https://www.gutenberg.org/ebooks/2148; source edition: https://raw.githubusercontent.com/GITenberg/The-Works-of-Edgar-Allan-Poe---Volume-2_2148/master/2148-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "The pain of the primitive life of Earth, is the sole basis of the bliss of the ultimate life in Heaven.",
+      "language": "en",
+      "author": "edgar-allan-poe",
+      "theme": "life",
+      "translations": {
+        "en": "The pain of the primitive life of Earth, is the sole basis of the bliss of the ultimate life in Heaven.",
+        "fr": "La douleur de la vie primitive sur Terre est le seul fondement de la f?licit? de la vie ultime au Ciel.",
+        "es": "El dolor de la vida primitiva en la Tierra es la ?nica base de la dicha de la vida final en el Cielo.",
+        "pt": "A dor da vida primitiva na Terra ? a ?nica base da bem-aventuran?a da vida derradeira no C?u.",
+        "de": "Der Schmerz des urspr?nglichen Lebens auf Erden ist die einzige Grundlage der Seligkeit des endg?ltigen Lebens im Himmel.",
+        "it": "Il dolore della vita primitiva sulla Terra ? l?unico fondamento della beatitudine della vita eterna in Cielo.",
+        "ar": "إن ألم الحياة الأولى على الأرض هو الأساس الوحيد لنعيم الحياة النهائية في السماء.",
+        "zh": "地球原初生命的痛苦，是天堂终极生命福乐的唯一根基。"
+      },
+      "source": {
+        "title": {
+          "en": "The Works of Edgar Allan Poe, Volume 2"
+        },
+        "reference": "Paragraph 353 in the Project Gutenberg plain text, ebook #2148. Book page: https://www.gutenberg.org/ebooks/2148; source edition: https://raw.githubusercontent.com/GITenberg/The-Works-of-Edgar-Allan-Poe---Volume-2_2148/master/2148-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "It was, indeed, a tempestuous yet sternly beautiful night, and one wildly singular in its terror and its beauty.",
+      "language": "en",
+      "author": "edgar-allan-poe",
+      "theme": "nature",
+      "translations": {
+        "en": "It was, indeed, a tempestuous yet sternly beautiful night, and one wildly singular in its terror and its beauty.",
+        "fr": "C??tait une nuit orageuse, d?une beaut? aust?re, singuli?rement sauvage par sa terreur comme par sa beaut?.",
+        "es": "Era, en efecto, una noche tempestuosa y de austera belleza, singularmente salvaje en su terror y hermosura.",
+        "pt": "Era, de fato, uma noite tempestuosa e de beleza austera, singularmente selvagem tanto no terror quanto na beleza.",
+        "de": "Es war eine st?rmische, doch streng sch?ne Nacht, einzigartig wild in ihrem Schrecken wie in ihrer Sch?nheit.",
+        "it": "Era davvero una notte tempestosa e di austera bellezza, selvaggiamente singolare nel terrore e nella bellezza.",
+        "ar": "كانت ليلة عاصفة ذات جمال مهيب، متفردة في رعبها وجمالها على نحو جامح.",
+        "zh": "那确是一夜风暴交加，却有着庄严之美；恐怖与美丽都狂野而独特。"
+      },
+      "source": {
+        "title": {
+          "en": "The Works of Edgar Allan Poe, Volume 2"
+        },
+        "reference": "Paragraph 472 in the Project Gutenberg plain text, ebook #2148. Book page: https://www.gutenberg.org/ebooks/2148; source edition: https://raw.githubusercontent.com/GITenberg/The-Works-of-Edgar-Allan-Poe---Volume-2_2148/master/2148-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "The boundaries which divide Life from Death are at best shadowy and vague.",
+      "language": "en",
+      "author": "edgar-allan-poe",
+      "theme": "life",
+      "translations": {
+        "en": "The boundaries which divide Life from Death are at best shadowy and vague.",
+        "fr": "Les fronti?res qui s?parent la vie de la mort sont tout au plus vagues et indistinctes.",
+        "es": "Los l?mites que separan la vida de la muerte son, en el mejor de los casos, imprecisos y confusos.",
+        "pt": "As fronteiras que separam a vida da morte s?o, na melhor das hip?teses, vagas e indefinidas.",
+        "de": "Die Grenzen zwischen Leben und Tod sind bestenfalls schemenhaft und unbestimmt.",
+        "it": "I confini tra la vita e la morte sono, tutt?al pi?, incerti e sfumati.",
+        "ar": "إن الحدود الفاصلة بين الحياة والموت غامضة وغير واضحة في أحسن الأحوال.",
+        "zh": "生与死之间的界限，充其量也只是模糊难辨。"
+      },
+      "source": {
+        "title": {
+          "en": "The Works of Edgar Allan Poe, Volume 2"
+        },
+        "reference": "Paragraph 723 in the Project Gutenberg plain text, ebook #2148. Book page: https://www.gutenberg.org/ebooks/2148; source edition: https://raw.githubusercontent.com/GITenberg/The-Works-of-Edgar-Allan-Poe---Volume-2_2148/master/2148-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "In all that I endured there was no physical suffering but of moral distress an infinitude.",
+      "language": "en",
+      "author": "edgar-allan-poe",
+      "theme": "life",
+      "translations": {
+        "en": "In all that I endured there was no physical suffering but of moral distress an infinitude.",
+        "fr": "Dans tout ce que j?ai endur?, la souffrance physique ?tait minime, mais la d?tresse morale, infinie.",
+        "es": "En todo lo que soport?, apenas hubo sufrimiento f?sico, pero s? una angustia moral infinita.",
+        "pt": "Em tudo o que suportei, houve pouca dor f?sica, mas uma ang?stia moral sem fim.",
+        "de": "Bei allem, was ich ertrug, gab es kaum k?rperliches Leiden, doch unermessliche seelische Qual.",
+        "it": "In tutto ci? che sopportai vi fu poca sofferenza fisica, ma un?infinita angoscia morale.",
+        "ar": "في كل ما عانيته، كان الألم الجسدي ضئيلًا، أما الكرب النفسي فكان بلا حد.",
+        "zh": "我所承受的一切中，肉体痛苦并不多，精神上的煎熬却无穷无尽。"
+      },
+      "source": {
+        "title": {
+          "en": "The Works of Edgar Allan Poe, Volume 2"
+        },
+        "reference": "Paragraph 745 in the Project Gutenberg plain text, ebook #2148. Book page: https://www.gutenberg.org/ebooks/2148; source edition: https://raw.githubusercontent.com/GITenberg/The-Works-of-Edgar-Allan-Poe---Volume-2_2148/master/2148-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "A panorama more deplorably desolate no human imagination can conceive.",
+      "language": "en",
+      "author": "edgar-allan-poe",
+      "theme": "life",
+      "translations": {
+        "en": "A panorama more deplorably desolate no human imagination can conceive.",
+        "fr": "L?imagination humaine ne saurait concevoir un panorama plus d?solant et plus d?sert.",
+        "es": "La imaginaci?n humana no puede concebir un panorama m?s desolador y desierto.",
+        "pt": "A imagina??o humana n?o consegue conceber um panorama mais desolador e deserto.",
+        "de": "Die menschliche Vorstellungskraft kann sich kein trostloseres, ?deres Panorama ausmalen.",
+        "it": "L?immaginazione umana non pu? concepire un panorama pi? desolato e deserto.",
+        "ar": "لا يستطيع الخيال البشري تصور مشهد أشد كآبة ووحشة.",
+        "zh": "人类的想象力也无法构想出比这更荒凉凄惨的景象。"
+      },
+      "source": {
+        "title": {
+          "en": "The Works of Edgar Allan Poe, Volume 2"
+        },
+        "reference": "Paragraph 217 in the Project Gutenberg plain text, ebook #2148. Book page: https://www.gutenberg.org/ebooks/2148; source edition: https://raw.githubusercontent.com/GITenberg/The-Works-of-Edgar-Allan-Poe---Volume-2_2148/master/2148-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "The truth is, it is impossible to conceive spirit, since it is impossible to imagine what is not.",
+      "language": "en",
+      "author": "edgar-allan-poe",
+      "theme": "wisdom",
+      "translations": {
+        "en": "The truth is, it is impossible to conceive spirit, since it is impossible to imagine what is not.",
+        "fr": "En v?rit?, il est impossible de concevoir l?esprit, puisqu?on ne peut imaginer ce qui n?existe pas.",
+        "es": "Lo cierto es que es imposible concebir el esp?ritu, pues es imposible imaginar lo que no existe.",
+        "pt": "A verdade ? que ? imposs?vel conceber o esp?rito, pois n?o se pode imaginar o que n?o existe.",
+        "de": "Tats?chlich ist es unm?glich, Geist zu begreifen, denn man kann sich nicht vorstellen, was nicht existiert.",
+        "it": "In realt? ? impossibile concepire lo spirito, poich? non si pu? immaginare ci? che non esiste.",
+        "ar": "والحقيقة أنه يستحيل تصور الروح، إذ يستحيل تخيل ما ليس موجودًا.",
+        "zh": "事实上，精神无法被构想，因为人不可能想象不存在之物。"
+      },
+      "source": {
+        "title": {
+          "en": "The Works of Edgar Allan Poe, Volume 2"
+        },
+        "reference": "Paragraph 319 in the Project Gutenberg plain text, ebook #2148. Book page: https://www.gutenberg.org/ebooks/2148; source edition: https://raw.githubusercontent.com/GITenberg/The-Works-of-Edgar-Allan-Poe---Volume-2_2148/master/2148-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "Even amid the agonies of that period, the human nature craved food.",
+      "language": "en",
+      "author": "edgar-allan-poe",
+      "theme": "life",
+      "translations": {
+        "en": "Even amid the agonies of that period, the human nature craved food.",
+        "fr": "M?me au milieu des souffrances de cette p?riode, la nature humaine r?clamait de la nourriture.",
+        "es": "Incluso en medio de las agon?as de aquel tiempo, la naturaleza humana ansiaba alimento.",
+        "pt": "Mesmo em meio ?s agonias daquele per?odo, a natureza humana ansiava por comida.",
+        "de": "Selbst inmitten der Qualen jener Zeit verlangte die menschliche Natur nach Nahrung.",
+        "it": "Anche in mezzo alle agonie di quel periodo, la natura umana reclamava cibo.",
+        "ar": "حتى وسط عذابات تلك الفترة، ظلت الطبيعة البشرية تطلب الطعام.",
+        "zh": "即使在那段时期的苦难中，人性仍渴望食物。"
+      },
+      "source": {
+        "title": {
+          "en": "The Works of Edgar Allan Poe, Volume 2"
+        },
+        "reference": "Paragraph 704 in the Project Gutenberg plain text, ebook #2148. Book page: https://www.gutenberg.org/ebooks/2148; source edition: https://raw.githubusercontent.com/GITenberg/The-Works-of-Edgar-Allan-Poe---Volume-2_2148/master/2148-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "A mixture of pure art in a garden scene adds to it a great beauty.",
+      "language": "en",
+      "author": "edgar-allan-poe",
+      "theme": "nature",
+      "translations": {
+        "en": "A mixture of pure art in a garden scene adds to it a great beauty.",
+        "fr": "Une touche d?art pur dans un d?cor de jardin lui conf?re une grande beaut?.",
+        "es": "Una mezcla de arte puro en un jard?n le a?ade gran belleza.",
+        "pt": "Um toque de arte puro numa cena de jardim acrescenta-lhe grande beleza.",
+        "de": "Ein Hauch reiner Kunst in einer Gartenszene verleiht ihr gro?e Sch?nheit.",
+        "it": "Un tocco di arte pura in una scena di giardino le conferisce grande bellezza.",
+        "ar": "إن امتزاج الفن الخالص بمشهد الحديقة يضفي عليه جمالًا عظيمًا.",
+        "zh": "花园景致中融入纯粹的艺术，更添几分美感。"
+      },
+      "source": {
+        "title": {
+          "en": "The Works of Edgar Allan Poe, Volume 2"
+        },
+        "reference": "Paragraph 783 in the Project Gutenberg plain text, ebook #2148. Book page: https://www.gutenberg.org/ebooks/2148; source edition: https://raw.githubusercontent.com/GITenberg/The-Works-of-Edgar-Allan-Poe---Volume-2_2148/master/2148-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "Nothing can surpass in beauty the form, or the glossy, vivid green of the leaves of the tulip-tree.",
+      "language": "en",
+      "author": "edgar-allan-poe",
+      "theme": "nature",
+      "translations": {
+        "en": "Nothing can surpass in beauty the form, or the glossy, vivid green of the leaves of the tulip-tree.",
+        "fr": "Rien n??gale la beaut? de sa forme ni le vert ?clatant et lustr? des feuilles du tulipier.",
+        "es": "Nada supera la belleza de su forma ni el verde brillante y lustroso de las hojas del tul?pero.",
+        "pt": "Nada supera a beleza de sua forma nem o verde vivo e brilhante das folhas da tulipeira.",
+        "de": "Nichts ?bertrifft die Sch?nheit seiner Gestalt oder das gl?nzende, leuchtende Gr?n der Tulpenbaumbl?tter.",
+        "it": "Nulla supera la bellezza della sua forma o il verde lucido e vivace delle foglie del tulipifero.",
+        "ar": "لا شيء يضاهي جمال شكله أو خضرة أوراق شجرة التوليب اللامعة والزاهية.",
+        "zh": "无论树形还是郁金香树叶光亮鲜活的绿色，都美得无可比拟。"
+      },
+      "source": {
+        "title": {
+          "en": "The Works of Edgar Allan Poe, Volume 2"
+        },
+        "reference": "Paragraph 807 in the Project Gutenberg plain text, ebook #2148. Book page: https://www.gutenberg.org/ebooks/2148; source edition: https://raw.githubusercontent.com/GITenberg/The-Works-of-Edgar-Allan-Poe---Volume-2_2148/master/2148-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "It was long before I could reason myself into sufficient courage to sit up and look out into the distance.",
+      "language": "en",
+      "author": "edgar-allan-poe",
+      "theme": "courage",
+      "translations": {
+        "en": "It was long before I could reason myself into sufficient courage to sit up and look out into the distance.",
+        "fr": "Il me fallut longtemps pour trouver, par la raison, assez de courage pour me redresser et regarder au loin.",
+        "es": "Tard? mucho en convencerme de que ten?a valor suficiente para incorporarme y mirar a lo lejos.",
+        "pt": "Demorei muito at? reunir, pela raz?o, coragem suficiente para me sentar e olhar ao longe.",
+        "de": "Es dauerte lange, bis ich mir genug Mut zusprechen konnte, mich aufzusetzen und in die Ferne zu blicken.",
+        "it": "Ci volle molto prima che riuscissi a trovare il coraggio di sollevarmi e guardare in lontananza.",
+        "ar": "استغرق الأمر طويلًا حتى أقنعت نفسي بالشجاعة الكافية لأجلس وأنظر إلى البعيد.",
+        "zh": "过了很久，我才说服自己鼓起勇气坐起身，向远处望去。"
+      },
+      "source": {
+        "title": {
+          "en": "The Works of Edgar Allan Poe, Volume 2"
+        },
+        "reference": "Paragraph 214 in the Project Gutenberg plain text, ebook #2148. Book page: https://www.gutenberg.org/ebooks/2148; source edition: https://raw.githubusercontent.com/GITenberg/The-Works-of-Edgar-Allan-Poe---Volume-2_2148/master/2148-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "It is the nature of thought to be irrevocable.",
+      "language": "en",
+      "author": "edgar-allan-poe",
+      "theme": "wisdom",
+      "translations": {
+        "en": "It is the nature of thought to be irrevocable.",
+        "fr": "La pens?e a ceci de propre qu?elle est irr?vocable.",
+        "es": "La naturaleza del pensamiento es que no puede revocarse.",
+        "pt": "? da natureza do pensamento ser irrevog?vel.",
+        "de": "Es liegt im Wesen des Gedankens, unwiderruflich zu sein.",
+        "it": "? proprio della natura del pensiero essere irrevocabile.",
+        "ar": "من طبيعة الفكر أنه لا رجعة فيه.",
+        "zh": "思想的本性，就是一旦形成便不可撤回。"
+      },
+      "source": {
+        "title": {
+          "en": "The Works of Edgar Allan Poe, Volume 2"
+        },
+        "reference": "Paragraph 335 in the Project Gutenberg plain text, ebook #2148. Book page: https://www.gutenberg.org/ebooks/2148; source edition: https://raw.githubusercontent.com/GITenberg/The-Works-of-Edgar-Allan-Poe---Volume-2_2148/master/2148-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "It was evident that, so far, death (or what is usually termed death) had been arrested by the mesmeric process.",
+      "language": "en",
+      "author": "edgar-allan-poe",
+      "theme": "life",
+      "translations": {
+        "en": "It was evident that, so far, death (or what is usually termed death) had been arrested by the mesmeric process.",
+        "fr": "Il ?tait ?vident que le proc?d? magn?tique avait jusque-l? suspendu la mort, ou ce qu?on appelle habituellement ainsi.",
+        "es": "Era evidente que, hasta entonces, el proceso mesmeriano hab?a detenido la muerte, o lo que suele llamarse muerte.",
+        "pt": "Era evidente que, at? ent?o, o processo mesmeriano havia suspendido a morte, ou o que normalmente se chama assim.",
+        "de": "Offenbar hatte das mesmerische Verfahren den Tod ? oder das, was man gew?hnlich so nennt ? bis dahin aufgehalten.",
+        "it": "Era evidente che, fino a quel momento, il procedimento mesmerico aveva arrestato la morte, o ci? che si suole chiamare cos?.",
+        "ar": "كان واضحًا أن الإجراء المغناطيسي أوقف الموت حتى تلك اللحظة، أو ما يُسمّى عادةً بالموت.",
+        "zh": "显然，催眠术过程截至当时阻止了死亡，或人们通常所称的死亡。"
+      },
+      "source": {
+        "title": {
+          "en": "The Works of Edgar Allan Poe, Volume 2"
+        },
+        "reference": "Paragraph 398 in the Project Gutenberg plain text, ebook #2148. Book page: https://www.gutenberg.org/ebooks/2148; source edition: https://raw.githubusercontent.com/GITenberg/The-Works-of-Edgar-Allan-Poe---Volume-2_2148/master/2148-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "Never to suffer would have been never to have been blessed.",
+      "language": "en",
+      "author": "edgar-allan-poe",
+      "theme": "life",
+      "translations": {
+        "en": "Never to suffer would have been never to have been blessed.",
+        "fr": "N?avoir jamais souffert, c?est n?avoir jamais connu la f?licit?.",
+        "es": "No haber sufrido nunca habr?a significado no haber conocido jam?s la dicha.",
+        "pt": "Nunca ter sofrido teria sido nunca ter conhecido a bem-aventuran?a.",
+        "de": "Nie zu leiden h?tte bedeutet, nie gesegnet worden zu sein.",
+        "it": "Non aver mai sofferto avrebbe significato non aver mai conosciuto la beatitudine.",
+        "ar": "لو لم نعانِ قط، لما عرفنا النعيم قط.",
+        "zh": "从未受过苦，也就从未蒙受过福。"
+      },
+      "source": {
+        "title": {
+          "en": "The Works of Edgar Allan Poe, Volume 2"
+        },
+        "reference": "Paragraph 353 in the Project Gutenberg plain text, ebook #2148. Book page: https://www.gutenberg.org/ebooks/2148; source edition: https://raw.githubusercontent.com/GITenberg/The-Works-of-Edgar-Allan-Poe---Volume-2_2148/master/2148-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "The worldly reason, however, assigned for this singular proceeding, was one which I did not feel at liberty to dispute.",
+      "language": "en",
+      "author": "edgar-allan-poe",
+      "theme": "wisdom",
+      "translations": {
+        "en": "The worldly reason, however, assigned for this singular proceeding, was one which I did not feel at liberty to dispute.",
+        "fr": "La raison pratique avanc?e pour cette conduite singuli?re ?tait toutefois une raison que je ne me sentais pas libre de contester.",
+        "es": "Sin embargo, la raz?n mundana alegada para aquel proceder singular era una que no me sent?a libre de cuestionar.",
+        "pt": "A raz?o pr?tica apresentada para aquela conduta singular, por?m, era algo que eu n?o me sentia livre para contestar.",
+        "de": "Der weltliche Grund f?r dieses ungew?hnliche Vorgehen war jedoch einer, den ich nicht zu bestreiten wagte.",
+        "it": "La ragione pratica addotta per quel comportamento insolito era per? una che non mi sentivo libero di contestare.",
+        "ar": "لكن السبب الدنيوي المقدم لهذا التصرف الغريب لم أشعر بأنني أستطيع الاعتراض عليه.",
+        "zh": "不过，为这种特别做法提出的世俗理由，让我觉得不便质疑。"
+      },
+      "source": {
+        "title": {
+          "en": "The Works of Edgar Allan Poe, Volume 2"
+        },
+        "reference": "Paragraph 465 in the Project Gutenberg plain text, ebook #2148. Book page: https://www.gutenberg.org/ebooks/2148; source edition: https://raw.githubusercontent.com/GITenberg/The-Works-of-Edgar-Allan-Poe---Volume-2_2148/master/2148-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "The motion of this latter is thought, of which perception is the first undulation.",
+      "language": "en",
+      "author": "edgar-allan-poe",
+      "theme": "wisdom",
+      "translations": {
+        "en": "The motion of this latter is thought, of which perception is the first undulation.",
+        "fr": "Le mouvement de cette derni?re est la pens?e, dont la perception constitue la premi?re ondulation.",
+        "es": "El movimiento de esta ?ltima es el pensamiento, cuya primera ondulaci?n es la percepci?n.",
+        "pt": "O movimento desta ?ltima ? o pensamento, cuja primeira ondula??o ? a percep??o.",
+        "de": "Die Bewegung dieses Letzteren ist der Gedanke, dessen erste Welle die Wahrnehmung bildet.",
+        "it": "Il movimento di quest?ultima ? il pensiero, la cui prima increspatura ? la percezione.",
+        "ar": "حركة هذا الأخير هي الفكر، والإدراك هو تموجه الأول.",
+        "zh": "后者的运动便是思想，而感知是它最初的波动。"
+      },
+      "source": {
+        "title": {
+          "en": "The Works of Edgar Allan Poe, Volume 2"
+        },
+        "reference": "Paragraph 345 in the Project Gutenberg plain text, ebook #2148. Book page: https://www.gutenberg.org/ebooks/2148; source edition: https://raw.githubusercontent.com/GITenberg/The-Works-of-Edgar-Allan-Poe---Volume-2_2148/master/2148-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "No one suspected, indeed, or had reason to suspect, that she was not actually dead.",
+      "language": "en",
+      "author": "edgar-allan-poe",
+      "theme": "life",
+      "translations": {
+        "en": "No one suspected, indeed, or had reason to suspect, that she was not actually dead.",
+        "fr": "Personne ne soup?onnait, ni n?avait de raison de soup?onner, qu?elle ne f?t pas r?ellement morte.",
+        "es": "Nadie sospechaba, ni ten?a motivos para sospechar, que en realidad no estuviera muerta.",
+        "pt": "Ningu?m suspeitava, nem tinha motivo para suspeitar, que ela n?o estivesse realmente morta.",
+        "de": "Niemand vermutete oder hatte Grund zu vermuten, dass sie nicht wirklich tot war.",
+        "it": "Nessuno sospettava, n? aveva motivo di sospettare, che non fosse davvero morta.",
+        "ar": "لم يشك أحد، ولم يكن لديه سبب للشك، في أنها لم تكن ميتة حقًا.",
+        "zh": "没人怀疑，也没有理由怀疑，她其实并没有死。"
+      },
+      "source": {
+        "title": {
+          "en": "The Works of Edgar Allan Poe, Volume 2"
+        },
+        "reference": "Paragraph 724 in the Project Gutenberg plain text, ebook #2148. Book page: https://www.gutenberg.org/ebooks/2148; source edition: https://raw.githubusercontent.com/GITenberg/The-Works-of-Edgar-Allan-Poe---Volume-2_2148/master/2148-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "It increased my fury, as the beating of a drum stimulates the soldier into courage.",
+      "language": "en",
+      "author": "edgar-allan-poe",
+      "theme": "courage",
+      "translations": {
+        "en": "It increased my fury, as the beating of a drum stimulates the soldier into courage.",
+        "fr": "Cela attisait ma fureur, comme le roulement du tambour exalte le courage du soldat.",
+        "es": "Eso aumentaba mi furia, como el redoble de un tambor infunde valor al soldado.",
+        "pt": "Aquilo aumentava minha f?ria, como o rufar do tambor incita o soldado ? coragem.",
+        "de": "Es steigerte meine Wut, wie Trommelschl?ge den Soldaten zum Mut anspornen.",
+        "it": "Accresceva la mia furia, come il rullo di un tamburo infonde coraggio al soldato.",
+        "ar": "زاد ذلك من غضبي، كما تحفّز دقات الطبل الجندي على الشجاعة.",
+        "zh": "这愈发激起我的怒火，正如鼓声激励士兵奋勇向前。"
+      },
+      "source": {
+        "title": {
+          "en": "The Works of Edgar Allan Poe, Volume 2"
+        },
+        "reference": "Paragraph 903 in the Project Gutenberg plain text, ebook #2148. Book page: https://www.gutenberg.org/ebooks/2148; source edition: https://raw.githubusercontent.com/GITenberg/The-Works-of-Edgar-Allan-Poe---Volume-2_2148/master/2148-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "No sooner had I spoken these words, than I felt an icy chill creep to my heart.",
+      "language": "en",
+      "author": "edgar-allan-poe",
+      "theme": "courage",
+      "translations": {
+        "en": "No sooner had I spoken these words, than I felt an icy chill creep to my heart.",
+        "fr": "? peine eus-je prononc? ces mots qu?un froid glacial me gagna le c?ur.",
+        "es": "Apenas pronunci? esas palabras, sent? que un fr?o helado me invad?a el coraz?n.",
+        "pt": "Mal pronunciei essas palavras, senti um frio gelado invadir meu cora??o.",
+        "de": "Kaum hatte ich diese Worte gesprochen, kroch mir eisige K?lte ins Herz.",
+        "it": "Non appena ebbi pronunciato quelle parole, un gelo mi penetr? nel cuore.",
+        "ar": "ما إن نطقت بهذه الكلمات حتى تسلل برد جليدي إلى قلبي.",
+        "zh": "话音刚落，一股冰冷的寒意便侵入我的心头。"
+      },
+      "source": {
+        "title": {
+          "en": "The Works of Edgar Allan Poe, Volume 2"
+        },
+        "reference": "Paragraph 620 in the Project Gutenberg plain text, ebook #2148. Book page: https://www.gutenberg.org/ebooks/2148; source edition: https://raw.githubusercontent.com/GITenberg/The-Works-of-Edgar-Allan-Poe---Volume-2_2148/master/2148-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "To the left the character of the scene is softer and more obviously artificial.",
+      "language": "en",
+      "author": "edgar-allan-poe",
+      "theme": "nature",
+      "translations": {
+        "en": "To the left the character of the scene is softer and more obviously artificial.",
+        "fr": "? gauche, le paysage est plus doux et son caract?re artificiel plus manifeste.",
+        "es": "A la izquierda, el paisaje es m?s suave y su car?cter artificial resulta m?s evidente.",
+        "pt": "? esquerda, a paisagem ? mais suave e seu car?ter artificial fica mais evidente.",
+        "de": "Links wirkt die Szenerie sanfter und deutlich k?nstlicher.",
+        "it": "A sinistra, il paesaggio ? pi? delicato e il suo carattere artificiale pi? evidente.",
+        "ar": "إلى اليسار، يبدو المشهد أكثر لطفًا واصطناعًا بوضوح.",
+        "zh": "左侧景致更柔和，其人工雕琢的痕迹也更明显。"
+      },
+      "source": {
+        "title": {
+          "en": "The Works of Edgar Allan Poe, Volume 2"
+        },
+        "reference": "Paragraph 794 in the Project Gutenberg plain text, ebook #2148. Book page: https://www.gutenberg.org/ebooks/2148; source edition: https://raw.githubusercontent.com/GITenberg/The-Works-of-Edgar-Allan-Poe---Volume-2_2148/master/2148-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "There must remain with me a certain control over the extent and duration of my repose.",
+      "language": "en",
+      "author": "edgar-allan-poe",
+      "theme": "wisdom",
+      "translations": {
+        "en": "There must remain with me a certain control over the extent and duration of my repose.",
+        "fr": "Je dois conserver un certain contr?le sur la dur?e et l??tendue de mon repos.",
+        "es": "Debo conservar cierto control sobre la duraci?n y el alcance de mi descanso.",
+        "pt": "Devo manter algum controle sobre a dura??o e a extens?o do meu repouso.",
+        "de": "Ich muss eine gewisse Kontrolle ?ber Ausma? und Dauer meiner Ruhe bewahren.",
+        "it": "Devo mantenere un certo controllo sull?entit? e sulla durata del mio riposo.",
+        "ar": "يجب أن أحتفظ بقدر من السيطرة على مدى راحتي ومدتها.",
+        "zh": "我必须对休息的程度和时长保留一定的掌控。"
+      },
+      "source": {
+        "title": {
+          "en": "The Works of Edgar Allan Poe, Volume 2"
+        },
+        "reference": "Paragraph 786 in the Project Gutenberg plain text, ebook #2148. Book page: https://www.gutenberg.org/ebooks/2148; source edition: https://raw.githubusercontent.com/GITenberg/The-Works-of-Edgar-Allan-Poe---Volume-2_2148/master/2148-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "In theory, no reason can be more unreasonable, but, in fact, there is none more strong.",
+      "language": "en",
+      "author": "edgar-allan-poe",
+      "theme": "wisdom",
+      "translations": {
+        "en": "In theory, no reason can be more unreasonable, but, in fact, there is none more strong.",
+        "fr": "En th?orie, aucun argument ne peut ?tre plus d?raisonnable ; en pratique, pourtant, aucun n?est plus convaincant.",
+        "es": "En teor?a, ning?n argumento puede ser m?s irrazonable; en la pr?ctica, ninguno resulta m?s s?lido.",
+        "pt": "Em teoria, nenhum argumento pode ser mais absurdo; na pr?tica, por?m, nenhum ? mais forte.",
+        "de": "Theoretisch kann kein Grund unvern?nftiger sein; tats?chlich aber ist keiner ?berzeugender.",
+        "it": "In teoria, nessuna ragione pu? essere pi? irragionevole; nei fatti, per?, nessuna ? pi? forte.",
+        "ar": "نظريًا لا يوجد سبب أشد لا معقولية، لكن عمليًا لا يوجد أقوى منه.",
+        "zh": "理论上，没有理由会更荒谬；但事实上，没有理由比它更有力。"
+      },
+      "source": {
+        "title": {
+          "en": "The Works of Edgar Allan Poe, Volume 2"
+        },
+        "reference": "Paragraph 611 in the Project Gutenberg plain text, ebook #2148. Book page: https://www.gutenberg.org/ebooks/2148; source edition: https://raw.githubusercontent.com/GITenberg/The-Works-of-Edgar-Allan-Poe---Volume-2_2148/master/2148-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "It was almost impossible to believe that they were not absolutely suspended in the air.",
+      "language": "en",
+      "author": "edgar-allan-poe",
+      "theme": "wisdom",
+      "translations": {
+        "en": "It was almost impossible to believe that they were not absolutely suspended in the air.",
+        "fr": "Il était presque impossible de croire qu’ils n’étaient pas réellement suspendus dans les airs.",
+        "es": "Era casi imposible creer que no estuvieran completamente suspendidos en el aire.",
+        "pt": "Era quase impossível acreditar que não estivessem totalmente suspensos no ar.",
+        "de": "Es war kaum zu glauben, dass sie nicht völlig in der Luft schwebten.",
+        "it": "Era quasi impossibile credere che non fossero completamente sospesi nell’aria.",
+        "ar": "كان من شبه المستحيل تصديق أنهم لم يكونوا معلقين تمامًا في الهواء.",
+        "zh": "几乎无法相信他们并非完全悬浮在空中。"
+      },
+      "source": {
+        "title": {
+          "en": "The Works of Edgar Allan Poe, Volume 2"
+        },
+        "reference": "Paragraph 809 in the Project Gutenberg plain text, ebook #2148. Book page: https://www.gutenberg.org/ebooks/2148; source edition: https://raw.githubusercontent.com/GITenberg/The-Works-of-Edgar-Allan-Poe---Volume-2_2148/master/2148-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "There was a sharp turn at every twenty or thirty yards, and at each turn a novel effect.",
+      "language": "en",
+      "author": "edgar-allan-poe",
+      "theme": "life",
+      "translations": {
+        "en": "There was a sharp turn at every twenty or thirty yards, and at each turn a novel effect.",
+        "fr": "Tous les vingt ou trente mètres, un virage brusque révélait un nouvel effet.",
+        "es": "Cada veinte o treinta yardas había un giro brusco, y cada giro ofrecía un efecto distinto.",
+        "pt": "A cada vinte ou trinta jardas havia uma curva acentuada, e cada curva trazia um novo efeito.",
+        "de": "Alle zwanzig oder dreißig Yards gab es eine scharfe Biegung, und jede brachte einen neuen Eindruck.",
+        "it": "Ogni venti o trenta iarde c’era una svolta brusca, e ciascuna offriva un effetto nuovo.",
+        "ar": "كان هناك منعطف حاد كل عشرين أو ثلاثين ياردة، وعند كل منعطف يظهر مشهد جديد.",
+        "zh": "每隔二三十码便有一个急转弯，每个转弯都会带来新的景象。"
+      },
+      "source": {
+        "title": {
+          "en": "The Works of Edgar Allan Poe, Volume 2"
+        },
+        "reference": "Paragraph 507 in the Project Gutenberg plain text, ebook #2148. Book page: https://www.gutenberg.org/ebooks/2148; source edition: https://raw.githubusercontent.com/GITenberg/The-Works-of-Edgar-Allan-Poe---Volume-2_2148/master/2148-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "There were no attendants at home; they had absconded to make merry in honor of the time.",
+      "language": "en",
+      "author": "edgar-allan-poe",
+      "theme": "life",
+      "translations": {
+        "en": "There were no attendants at home; they had absconded to make merry in honor of the time.",
+        "fr": "Il n’y avait aucun domestique à la maison ; ils s’étaient enfuis pour festoyer à l’occasion.",
+        "es": "No había criados en casa; se habían marchado a celebrar la ocasión.",
+        "pt": "Não havia criados em casa; tinham saído às escondidas para festejar a ocasião.",
+        "de": "Zu Hause war kein Dienstpersonal; es war davongelaufen, um den Anlass zu feiern.",
+        "it": "Non c’erano domestici in casa: erano sgattaiolati via per festeggiare l’occasione.",
+        "ar": "لم يكن في المنزل خدم؛ فقد تسللوا للاحتفال بالمناسبة.",
+        "zh": "家里没有仆人；他们溜出去庆祝这个时刻了。"
+      },
+      "source": {
+        "title": {
+          "en": "The Works of Edgar Allan Poe, Volume 2"
+        },
+        "reference": "Paragraph 542 in the Project Gutenberg plain text, ebook #2148. Book page: https://www.gutenberg.org/ebooks/2148; source edition: https://raw.githubusercontent.com/GITenberg/The-Works-of-Edgar-Allan-Poe---Volume-2_2148/master/2148-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "An appeal to one’s own heart is, after all, the best reply to the sophistry just noticed.",
+      "language": "en",
+      "author": "edgar-allan-poe",
+      "theme": "wisdom",
+      "translations": {
+        "en": "An appeal to one’s own heart is, after all, the best reply to the sophistry just noticed.",
+        "fr": "Après tout, écouter son propre cœur est la meilleure réponse au sophisme évoqué.",
+        "es": "Al fin y al cabo, apelar al propio corazón es la mejor respuesta a la sofistería recién señalada.",
+        "pt": "Afinal, recorrer ao próprio coração é a melhor resposta à falácia mencionada.",
+        "de": "Letztlich ist ein Appell an das eigene Herz die beste Antwort auf den eben erwähnten Trugschluss.",
+        "it": "In fondo, appellarsi al proprio cuore è la risposta migliore al sofisma appena menzionato.",
+        "ar": "في نهاية المطاف، الاحتكام إلى القلب هو أفضل رد على المغالطة المذكورة.",
+        "zh": "说到底，倾听自己的内心，是回应刚才那番诡辩的最好方式。"
+      },
+      "source": {
+        "title": {
+          "en": "The Works of Edgar Allan Poe, Volume 2"
+        },
+        "reference": "Paragraph 612 in the Project Gutenberg plain text, ebook #2148. Book page: https://www.gutenberg.org/ebooks/2148; source edition: https://raw.githubusercontent.com/GITenberg/The-Works-of-Edgar-Allan-Poe---Volume-2_2148/master/2148-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "It must have been drugged; for scarcely had I drunk, before I became irresistibly drowsy.",
+      "language": "en",
+      "author": "edgar-allan-poe",
+      "theme": "life",
+      "translations": {
+        "en": "It must have been drugged; for scarcely had I drunk, before I became irresistibly drowsy.",
+        "fr": "La boisson devait être droguée, car je fus irrésistiblement pris de sommeil presque aussitôt après l’avoir bue.",
+        "es": "Debía de estar drogado, pues apenas bebí me invadió un sueño irresistible.",
+        "pt": "Devia estar adulterado, pois mal bebi e fui tomado por um sono irresistível.",
+        "de": "Es musste betäubt gewesen sein, denn kaum hatte ich getrunken, wurde ich unwiderstehlich schläfrig.",
+        "it": "Doveva essere drogato, perché appena bevvi fui preso da una sonnolenza irresistibile.",
+        "ar": "لا بد أنه كان مخدرًا؛ فما إن شربت حتى غلبني النعاس.",
+        "zh": "那东西一定被下了药；我刚喝下去，便困得无法抗拒。"
+      },
+      "source": {
+        "title": {
+          "en": "The Works of Edgar Allan Poe, Volume 2"
+        },
+        "reference": "Paragraph 695 in the Project Gutenberg plain text, ebook #2148. Book page: https://www.gutenberg.org/ebooks/2148; source edition: https://raw.githubusercontent.com/GITenberg/The-Works-of-Edgar-Allan-Poe---Volume-2_2148/master/2148-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "It is with a confused recollection that I bring to mind the circumstances of that meeting.",
+      "language": "en",
+      "author": "edgar-allan-poe",
+      "theme": "time",
+      "translations": {
+        "en": "It is with a confused recollection that I bring to mind the circumstances of that meeting.",
+        "fr": "C’est avec des souvenirs confus que je me rappelle les circonstances de cette rencontre.",
+        "es": "Recuerdo las circunstancias de aquel encuentro de manera confusa.",
+        "pt": "É com lembranças confusas que recordo as circunstâncias daquele encontro.",
+        "de": "Nur undeutlich erinnere ich mich an die Umstände jener Begegnung.",
+        "it": "Ricordo in modo confuso le circostanze di quell’incontro.",
+        "ar": "لا أستحضر ظروف ذلك اللقاء إلا بذاكرة مشوشة.",
+        "zh": "我只能带着模糊的记忆回想那次会面的情形。"
+      },
+      "source": {
+        "title": {
+          "en": "The Works of Edgar Allan Poe, Volume 2"
+        },
+        "reference": "Paragraph 644 in the Project Gutenberg plain text, ebook #2148. Book page: https://www.gutenberg.org/ebooks/2148; source edition: https://raw.githubusercontent.com/GITenberg/The-Works-of-Edgar-Allan-Poe---Volume-2_2148/master/2148-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "In all other matters we are justly instructed to regard nature as supreme.",
+      "language": "en",
+      "author": "edgar-allan-poe",
+      "theme": "nature",
+      "translations": {
+        "en": "In all other matters we are justly instructed to regard nature as supreme.",
+        "fr": "Pour tout le reste, on nous enseigne à juste titre à tenir la nature pour souveraine.",
+        "es": "En todo lo demás, se nos enseña con razón a considerar suprema a la naturaleza.",
+        "pt": "Em todos os outros aspectos, somos corretamente ensinados a considerar a natureza soberana.",
+        "de": "In allen anderen Dingen lehrt man uns zu Recht, die Natur als höchste Instanz anzusehen.",
+        "it": "In ogni altro ambito ci viene giustamente insegnato a considerare suprema la natura.",
+        "ar": "في سائر الأمور، من الصواب أن نعدّ الطبيعة صاحبة السلطان الأعلى.",
+        "zh": "在其他一切事情上，我们理应把自然视为至高无上的。"
+      },
+      "source": {
+        "title": {
+          "en": "The Works of Edgar Allan Poe, Volume 2"
+        },
+        "reference": "Paragraph 777 in the Project Gutenberg plain text, ebook #2148. Book page: https://www.gutenberg.org/ebooks/2148; source edition: https://raw.githubusercontent.com/GITenberg/The-Works-of-Edgar-Allan-Poe---Volume-2_2148/master/2148-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "There are chords in the hearts of the most reckless which cannot be touched without emotion.",
+      "language": "en",
+      "author": "edgar-allan-poe",
+      "theme": "love",
+      "translations": {
+        "en": "There are chords in the hearts of the most reckless which cannot be touched without emotion.",
+        "fr": "Même les cœurs les plus téméraires recèlent des cordes qu’on ne peut toucher sans émotion.",
+        "es": "Hasta los corazones más temerarios tienen fibras que no pueden tocarse sin emoción.",
+        "pt": "Até os corações mais imprudentes têm cordas que não podem ser tocadas sem emoção.",
+        "de": "Selbst in den unerschrockensten Herzen gibt es Saiten, die man nicht ohne Rührung berühren kann.",
+        "it": "Anche nei cuori più temerari ci sono corde che non si possono toccare senza commozione.",
+        "ar": "حتى في أشد القلوب تهورًا أوتار لا تُمسّ من دون أن تهتز المشاعر.",
+        "zh": "即使最鲁莽的人心中，也有无法触碰而不动情的柔软之处。"
+      },
+      "source": {
+        "title": {
+          "en": "The Works of Edgar Allan Poe, Volume 2"
+        },
+        "reference": "Paragraph 512 in the Project Gutenberg plain text, ebook #2148. Book page: https://www.gutenberg.org/ebooks/2148; source edition: https://raw.githubusercontent.com/GITenberg/The-Works-of-Edgar-Allan-Poe---Volume-2_2148/master/2148-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "It seemed that I had newly awakened from a confused and exciting dream.",
+      "language": "en",
+      "author": "edgar-allan-poe",
+      "theme": "life",
+      "translations": {
+        "en": "It seemed that I had newly awakened from a confused and exciting dream.",
+        "fr": "J’avais l’impression de sortir d’un rêve confus et troublant.",
+        "es": "Me parecía haber despertado hacía poco de un sueño confuso y agitado.",
+        "pt": "Parecia que eu acabara de despertar de um sonho confuso e perturbador.",
+        "de": "Es schien, als wäre ich gerade aus einem verwirrenden und aufregenden Traum erwacht.",
+        "it": "Mi sembrava di essermi appena svegliato da un sogno confuso e inquietante.",
+        "ar": "بدا لي أنني استيقظت للتو من حلم مضطرب ومثير.",
+        "zh": "我仿佛刚从一场混乱而惊心动魄的梦中醒来。"
+      },
+      "source": {
+        "title": {
+          "en": "The Works of Edgar Allan Poe, Volume 2"
+        },
+        "reference": "Paragraph 934 in the Project Gutenberg plain text, ebook #2148. Book page: https://www.gutenberg.org/ebooks/2148; source edition: https://raw.githubusercontent.com/GITenberg/The-Works-of-Edgar-Allan-Poe---Volume-2_2148/master/2148-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "The most important crisis of our life calls, trumpet-tongued, for immediate energy and action.",
+      "language": "en",
+      "author": "edgar-allan-poe",
+      "theme": "courage",
+      "translations": {
+        "en": "The most important crisis of our life calls, trumpet-tongued, for immediate energy and action.",
+        "fr": "La crise la plus importante de notre vie réclame à grands cris une énergie et une action immédiates.",
+        "es": "La crisis más importante de nuestra vida exige a voz en cuello energía y acción inmediatas.",
+        "pt": "A crise mais importante de nossa vida exige, com um chamado estridente, energia e ação imediatas.",
+        "de": "Die wichtigste Krise unseres Lebens verlangt mit lautem Ruf nach sofortiger Tatkraft und entschlossenem Handeln.",
+        "it": "La crisi più importante della nostra vita reclama a gran voce energia e azione immediate.",
+        "ar": "أخطر أزمات حياتنا تنادي بصوت مدوٍّ إلى التحرك الفوري وبذل الطاقة.",
+        "zh": "人生中最重要的危机，会高声催促我们立即振作并采取行动。"
+      },
+      "source": {
+        "title": {
+          "en": "The Works of Edgar Allan Poe, Volume 2"
+        },
+        "reference": "Paragraph 613 in the Project Gutenberg plain text, ebook #2148. Book page: https://www.gutenberg.org/ebooks/2148; source edition: https://raw.githubusercontent.com/GITenberg/The-Works-of-Edgar-Allan-Poe---Volume-2_2148/master/2148-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "In my natural state, the cause vanishing, the effect only, and perhaps only partially, remains.",
+      "language": "en",
+      "author": "edgar-allan-poe",
+      "theme": "wisdom",
+      "translations": {
+        "en": "In my natural state, the cause vanishing, the effect only, and perhaps only partially, remains.",
+        "fr": "Dans mon état naturel, la cause disparaît ; seul subsiste l’effet, peut-être de façon incomplète.",
+        "es": "En mi estado natural, desaparece la causa y solo queda el efecto, quizá de forma incompleta.",
+        "pt": "Em meu estado natural, a causa desaparece; resta apenas o efeito, talvez só em parte.",
+        "de": "In meinem natürlichen Zustand verschwindet die Ursache; nur die Wirkung bleibt, vielleicht auch nur teilweise.",
+        "it": "Nel mio stato naturale la causa svanisce; resta soltanto l’effetto, forse solo in parte.",
+        "ar": "في حالتي الطبيعية، يختفي السبب ولا يبقى إلا الأثر، وربما لا يبقى كاملًا.",
+        "zh": "在我的自然状态下，原因消失了，只剩下结果，而且可能只剩一部分。"
+      },
+      "source": {
+        "title": {
+          "en": "The Works of Edgar Allan Poe, Volume 2"
+        },
+        "reference": "Paragraph 287 in the Project Gutenberg plain text, ebook #2148. Book page: https://www.gutenberg.org/ebooks/2148; source edition: https://raw.githubusercontent.com/GITenberg/The-Works-of-Edgar-Allan-Poe---Volume-2_2148/master/2148-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "The darkness, however, was now total; and we could only feel that he was standing in our midst.",
+      "language": "en",
+      "author": "edgar-allan-poe",
+      "theme": "life",
+      "translations": {
+        "en": "The darkness, however, was now total; and we could only feel that he was standing in our midst.",
+        "fr": "L’obscurité était désormais totale ; nous pouvions seulement sentir qu’il se tenait parmi nous.",
+        "es": "La oscuridad era ya total; solo podíamos sentir que él estaba entre nosotros.",
+        "pt": "A escuridão agora era total; só podíamos sentir que ele estava entre nós.",
+        "de": "Die Dunkelheit war nun vollkommen; wir konnten nur spüren, dass er mitten unter uns stand.",
+        "it": "L’oscurità era ormai totale; potevamo solo percepire che lui era in mezzo a noi.",
+        "ar": "كان الظلام قد اشتد تمامًا، ولم نعد إلا نشعر بوجوده بيننا.",
+        "zh": "此时四周一片漆黑，我们只能感觉到他就站在我们中间。"
+      },
+      "source": {
+        "title": {
+          "en": "The Works of Edgar Allan Poe, Volume 2"
+        },
+        "reference": "Paragraph 874 in the Project Gutenberg plain text, ebook #2148. Book page: https://www.gutenberg.org/ebooks/2148; source edition: https://raw.githubusercontent.com/GITenberg/The-Works-of-Edgar-Allan-Poe---Volume-2_2148/master/2148-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "To create individual, thinking beings, it was necessary to incarnate portions of the divine mind.",
+      "language": "en",
+      "author": "edgar-allan-poe",
+      "theme": "wisdom",
+      "translations": {
+        "en": "To create individual, thinking beings, it was necessary to incarnate portions of the divine mind.",
+        "fr": "Pour créer des êtres pensants et individuels, il fallait incarner des parcelles de l’esprit divin.",
+        "es": "Para crear seres individuales y pensantes, fue necesario encarnar partes de la mente divina.",
+        "pt": "Para criar seres individuais e pensantes, foi necessário encarnar partes da mente divina.",
+        "de": "Um individuelle, denkende Wesen zu schaffen, mussten Teile des göttlichen Geistes verkörpert werden.",
+        "it": "Per creare esseri individuali e pensanti, fu necessario incarnare parti della mente divina.",
+        "ar": "لخلق كائنات مفردة مفكرة، كان لا بد من تجسيد أجزاء من العقل الإلهي.",
+        "zh": "要创造独立而有思想的生命，就必须让神圣心智的一部分化为实体。"
+      },
+      "source": {
+        "title": {
+          "en": "The Works of Edgar Allan Poe, Volume 2"
+        },
+        "reference": "Paragraph 331 in the Project Gutenberg plain text, ebook #2148. Book page: https://www.gutenberg.org/ebooks/2148; source edition: https://raw.githubusercontent.com/GITenberg/The-Works-of-Edgar-Allan-Poe---Volume-2_2148/master/2148-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "There are some subjects upon which I take pleasure in being minute.",
+      "language": "en",
+      "author": "edgar-allan-poe",
+      "theme": "knowledge",
+      "translations": {
+        "en": "There are some subjects upon which I take pleasure in being minute.",
+        "fr": "Il est certains sujets pour lesquels j’aime entrer dans les moindres détails.",
+        "es": "Hay temas en los que disfruto siendo minucioso.",
+        "pt": "Há assuntos nos quais gosto de ser minucioso.",
+        "de": "Bei manchen Themen gehe ich gern bis ins kleinste Detail.",
+        "it": "Ci sono argomenti sui quali mi piace essere minuzioso.",
+        "ar": "هناك موضوعات أستمتع بالتفصيل الدقيق فيها.",
+        "zh": "有些话题，我乐于细细道来。"
+      },
+      "source": {
+        "title": {
+          "en": "The Works of Edgar Allan Poe, Volume 2"
+        },
+        "reference": "Paragraph 654 in the Project Gutenberg plain text, ebook #2148. Book page: https://www.gutenberg.org/ebooks/2148; source edition: https://raw.githubusercontent.com/GITenberg/The-Works-of-Edgar-Allan-Poe---Volume-2_2148/master/2148-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "But as, in ethics, evil is a consequence of good, so, in fact, out of joy is sorrow born.",
+      "language": "en",
+      "author": "edgar-allan-poe",
+      "theme": "wisdom",
+      "translations": {
+        "en": "But as, in ethics, evil is a consequence of good, so, in fact, out of joy is sorrow born.",
+        "fr": "Mais, comme en morale le mal découle du bien, la tristesse naît en réalité de la joie.",
+        "es": "Pero, así como en la ética el mal es consecuencia del bien, también de la alegría nace la tristeza.",
+        "pt": "Mas, assim como na ética o mal decorre do bem, também da alegria nasce a tristeza.",
+        "de": "Wie in der Ethik das Böse aus dem Guten folgt, so entsteht tatsächlich aus Freude auch Kummer.",
+        "it": "Ma, come nell’etica il male è conseguenza del bene, così dalla gioia nasce il dolore.",
+        "ar": "وكما ينتج الشر عن الخير في الأخلاق، تولد الأحزان في الواقع من الأفراح.",
+        "zh": "正如伦理中的恶源于善，悲伤实际上也由喜悦而生。"
+      },
+      "source": {
+        "title": {
+          "en": "The Works of Edgar Allan Poe, Volume 2"
+        },
+        "reference": "Paragraph 915 in the Project Gutenberg plain text, ebook #2148. Book page: https://www.gutenberg.org/ebooks/2148; source edition: https://raw.githubusercontent.com/GITenberg/The-Works-of-Edgar-Allan-Poe---Volume-2_2148/master/2148-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "In snatches, they learn something of the wisdom which is of good, and more of the mere knowledge which is of evil.",
+      "language": "en",
+      "author": "edgar-allan-poe",
+      "theme": "knowledge",
+      "translations": {
+        "en": "In snatches, they learn something of the wisdom which is of good, and more of the mere knowledge which is of evil.",
+        "fr": "Par bribes, ils acquièrent un peu de la sagesse qui relève du bien, et davantage du simple savoir qui relève du mal.",
+        "es": "A ratos aprenden algo de la sabiduría vinculada al bien, y más del mero conocimiento ligado al mal.",
+        "pt": "Aos poucos, aprendem algo da sabedoria ligada ao bem e mais do simples conhecimento ligado ao mal.",
+        "de": "In einzelnen Augenblicken lernen sie etwas von der Weisheit des Guten und mehr vom bloßen Wissen des Bösen.",
+        "it": "A tratti apprendono qualcosa della saggezza legata al bene e molto più della semplice conoscenza legata al male.",
+        "ar": "يتعلمون لمحات من حكمة الخير، ويكتسبون أكثر من مجرد معرفة الشر.",
+        "zh": "他们断断续续地领会一些向善的智慧，却更多地获得了属于恶的纯粹知识。"
+      },
+      "source": {
+        "title": {
+          "en": "The Works of Edgar Allan Poe, Volume 2"
+        },
+        "reference": "Paragraph 941 in the Project Gutenberg plain text, ebook #2148. Book page: https://www.gutenberg.org/ebooks/2148; source edition: https://raw.githubusercontent.com/GITenberg/The-Works-of-Edgar-Allan-Poe---Volume-2_2148/master/2148-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "We know of nothing so agonizing upon Earth--we can dream of nothing half so hideous in the realms of the nethermost Hell.",
+      "language": "en",
+      "author": "edgar-allan-poe",
+      "theme": "courage",
+      "translations": {
+        "en": "We know of nothing so agonizing upon Earth--we can dream of nothing half so hideous in the realms of the nethermost Hell.",
+        "fr": "Nous ne connaissons rien de si atroce sur Terre ; même l’enfer le plus profond ne saurait en rêver de moitié aussi horrible.",
+        "es": "No conocemos nada tan angustioso en la Tierra; ni siquiera en el infierno más profundo podríamos imaginar algo tan horrible.",
+        "pt": "Nada na Terra é tão angustiante; nem nos recônditos do inferno poderíamos sonhar com algo tão terrível.",
+        "de": "Nichts auf Erden ist so qualvoll; selbst in den tiefsten Höllenreichen könnten wir uns nichts halb so Schreckliches ausmalen.",
+        "it": "Non conosciamo nulla di così straziante sulla Terra; neppure negli abissi infernali potremmo immaginare qualcosa di tanto orribile.",
+        "ar": "لا نعرف على الأرض ما هو أشد عذابًا؛ ولا نتخيل في أعماق الجحيم شيئًا بهذه البشاعة.",
+        "zh": "人世间没有如此痛苦之事；即使在最深的地狱，也难以想象一半这般可怖的景象。"
+      },
+      "source": {
+        "title": {
+          "en": "The Works of Edgar Allan Poe, Volume 2"
+        },
+        "reference": "Paragraph 741 in the Project Gutenberg plain text, ebook #2148. Book page: https://www.gutenberg.org/ebooks/2148; source edition: https://raw.githubusercontent.com/GITenberg/The-Works-of-Edgar-Allan-Poe---Volume-2_2148/master/2148-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "For the first time during many hours--or perhaps days--I thought.",
+      "language": "en",
+      "author": "edgar-allan-poe",
+      "theme": "wisdom",
+      "translations": {
+        "en": "For the first time during many hours--or perhaps days--I thought.",
+        "fr": "Pour la première fois depuis des heures — peut-être des jours —, je réfléchis.",
+        "es": "Por primera vez en muchas horas —o quizá días—, pensé.",
+        "pt": "Pela primeira vez em muitas horas — talvez dias —, pensei.",
+        "de": "Zum ersten Mal seit vielen Stunden – vielleicht Tagen – dachte ich nach.",
+        "it": "Per la prima volta dopo molte ore — forse giorni — pensai.",
+        "ar": "لأول مرة منذ ساعات كثيرة، أو ربما أيام، أعملت فكري.",
+        "zh": "许多小时——也许许多天——以来，我第一次开始思考。"
+      },
+      "source": {
+        "title": {
+          "en": "The Works of Edgar Allan Poe, Volume 2"
+        },
+        "reference": "Paragraph 709 in the Project Gutenberg plain text, ebook #2148. Book page: https://www.gutenberg.org/ebooks/2148; source edition: https://raw.githubusercontent.com/GITenberg/The-Works-of-Edgar-Allan-Poe---Volume-2_2148/master/2148-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "It was hope--the hope that triumphs on the rack--that whispers to the death-condemned even in the dungeons of the Inquisition.",
+      "language": "en",
+      "author": "edgar-allan-poe",
+      "theme": "hope",
+      "translations": {
+        "en": "It was hope--the hope that triumphs on the rack--that whispers to the death-condemned even in the dungeons of the Inquisition.",
+        "fr": "C’était l’espoir — celui qui triomphe même sur le chevalet — qui murmure au condamné à mort jusque dans les cachots de l’Inquisition.",
+        "es": "Era la esperanza —la que vence incluso en el potro— la que susurra al condenado a muerte hasta en las mazmorras de la Inquisición.",
+        "pt": "Era a esperança —aquela que vence até no cavalete de tortura— que sussurra ao condenado à morte até nos cárceres da Inquisição.",
+        "de": "Es war die Hoffnung – jene, die selbst auf der Folterbank siegt –, die dem Todgeweihten sogar in den Kerkern der Inquisition zuflüstert.",
+        "it": "Era la speranza —quella che trionfa anche sul tormento— a sussurrare al condannato a morte persino nelle segrete dell’Inquisizione.",
+        "ar": "كان الأمل، الأمل الذي ينتصر حتى على آلة التعذيب، يهمس للمحكوم عليه بالموت حتى في زنازين محاكم التفتيش.",
+        "zh": "正是希望——那种在刑架上也能取胜的希望——在宗教裁判所的地牢里仍向死囚低语。"
+      },
+      "source": {
+        "title": {
+          "en": "The Works of Edgar Allan Poe, Volume 2"
+        },
+        "reference": "Paragraph 708 in the Project Gutenberg plain text, ebook #2148. Book page: https://www.gutenberg.org/ebooks/2148; source edition: https://raw.githubusercontent.com/GITenberg/The-Works-of-Edgar-Allan-Poe---Volume-2_2148/master/2148-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "I cannot rest for the cry of these great agonies.",
+      "language": "en",
+      "author": "edgar-allan-poe",
+      "theme": "courage",
+      "translations": {
+        "en": "I cannot rest for the cry of these great agonies.",
+        "fr": "Je ne peux trouver le repos devant les cris de ces terribles souffrances.",
+        "es": "No puedo descansar al oír los gritos de tan grandes sufrimientos.",
+        "pt": "Não consigo descansar diante dos gritos dessas terríveis agonias.",
+        "de": "Angesichts der Schreie dieser entsetzlichen Qualen finde ich keine Ruhe.",
+        "it": "Non riesco a riposare udendo le grida di queste terribili sofferenze.",
+        "ar": "لا أستطيع الراحة من صرخات هذه الآلام العظيمة.",
+        "zh": "这些巨大痛苦的呼喊让我无法安歇。"
+      },
+      "source": {
+        "title": {
+          "en": "The Works of Edgar Allan Poe, Volume 2"
+        },
+        "reference": "Paragraph 750 in the Project Gutenberg plain text, ebook #2148. Book page: https://www.gutenberg.org/ebooks/2148; source edition: https://raw.githubusercontent.com/GITenberg/The-Works-of-Edgar-Allan-Poe---Volume-2_2148/master/2148-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "A wrong is unredressed when retribution overtakes its redresser.",
+      "language": "en",
+      "author": "edgar-allan-poe",
+      "theme": "wisdom",
+      "translations": {
+        "en": "A wrong is unredressed when retribution overtakes its redresser.",
+        "fr": "Un tort reste impuni lorsque le châtiment frappe celui qui devait le réparer.",
+        "es": "Una ofensa queda sin reparar cuando el castigo alcanza a quien debía repararla.",
+        "pt": "Uma injustiça permanece sem reparação quando a punição alcança quem deveria repará-la.",
+        "de": "Ein Unrecht bleibt ungesühnt, wenn die Vergeltung denjenigen ereilt, der es wiedergutmachen sollte.",
+        "it": "Un torto resta senza riparazione quando la punizione colpisce chi avrebbe dovuto ripararlo.",
+        "ar": "يبقى الظلم بلا إنصاف حين ينال القصاص ممن كان عليه أن يردعه.",
+        "zh": "当报复降临到本该伸张正义的人身上时，冤屈仍未得到平反。"
+      },
+      "source": {
+        "title": {
+          "en": "The Works of Edgar Allan Poe, Volume 2"
+        },
+        "reference": "Paragraph 519 in the Project Gutenberg plain text, ebook #2148. Book page: https://www.gutenberg.org/ebooks/2148; source edition: https://raw.githubusercontent.com/GITenberg/The-Works-of-Edgar-Allan-Poe---Volume-2_2148/master/2148-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "I must not only punish, but punish with impunity.",
+      "language": "en",
+      "author": "edgar-allan-poe",
+      "theme": "courage",
+      "translations": {
+        "en": "I must not only punish, but punish with impunity.",
+        "fr": "Je dois non seulement le punir, mais le faire sans être puni à mon tour.",
+        "es": "No solo debo castigarlo; debo hacerlo sin sufrir castigo alguno.",
+        "pt": "Não basta puni-lo; devo fazê-lo sem ser punido.",
+        "de": "Ich muss ihn nicht nur bestrafen, sondern ungestraft davonkommen.",
+        "it": "Non devo soltanto punirlo, ma farlo senza subire conseguenze.",
+        "ar": "لا يكفيني أن أعاقبه؛ بل يجب أن أفعل ذلك دون أن أُعاقب.",
+        "zh": "我不仅要惩罚他，还必须逍遥法外。"
+      },
+      "source": {
+        "title": {
+          "en": "The Works of Edgar Allan Poe, Volume 2"
+        },
+        "reference": "Paragraph 519 in the Project Gutenberg plain text, ebook #2148. Book page: https://www.gutenberg.org/ebooks/2148; source edition: https://raw.githubusercontent.com/GITenberg/The-Works-of-Edgar-Allan-Poe---Volume-2_2148/master/2148-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "I was never kinder to the old man than during the whole week before I killed him.",
+      "language": "en",
+      "author": "edgar-allan-poe",
+      "theme": "life",
+      "translations": {
+        "en": "I was never kinder to the old man than during the whole week before I killed him.",
+        "fr": "Je n’avais jamais été aussi aimable envers le vieil homme que durant la semaine précédant son meurtre.",
+        "es": "Nunca había sido tan amable con el anciano como durante la semana anterior a matarlo.",
+        "pt": "Nunca fui tão gentil com o velho quanto na semana inteira antes de matá-lo.",
+        "de": "Nie war ich gütiger zu dem alten Mann als in der Woche vor seiner Ermordung.",
+        "it": "Non ero mai stato così gentile con il vecchio come nella settimana prima di ucciderlo.",
+        "ar": "لم أكن قط ألطف مع الرجل العجوز مما كنت عليه في الأسبوع الذي سبق قتله.",
+        "zh": "在杀死老人前的整整一周里，我从未对他如此和善。"
+      },
+      "source": {
+        "title": {
+          "en": "The Works of Edgar Allan Poe, Volume 2"
+        },
+        "reference": "Paragraph 896 in the Project Gutenberg plain text, ebook #2148. Book page: https://www.gutenberg.org/ebooks/2148; source edition: https://raw.githubusercontent.com/GITenberg/The-Works-of-Edgar-Allan-Poe---Volume-2_2148/master/2148-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "I heard all things in the heaven and in the earth. I heard many things in hell.",
+      "language": "en",
+      "author": "edgar-allan-poe",
+      "theme": "life",
+      "translations": {
+        "en": "I heard all things in the heaven and in the earth. I heard many things in hell.",
+        "fr": "J’entendis tout ce qui se trouvait au ciel et sur la terre. J’entendis bien des choses en enfer.",
+        "es": "Oí todo lo que había en el cielo y en la tierra. Oí muchas cosas en el infierno.",
+        "pt": "Ouvi tudo o que havia no céu e na Terra. Ouvi muitas coisas no inferno.",
+        "de": "Ich hörte alles im Himmel und auf Erden. Ich hörte vieles in der Hölle.",
+        "it": "Udii ogni cosa in cielo e sulla terra. Udii molte cose all’inferno.",
+        "ar": "سمعت كل شيء في السماء وعلى الأرض. وسمعت أشياء كثيرة في الجحيم.",
+        "zh": "我听见了天上和地上的一切，也听见了地狱里的许多事。"
+      },
+      "source": {
+        "title": {
+          "en": "The Works of Edgar Allan Poe, Volume 2"
+        },
+        "reference": "Paragraph 894 in the Project Gutenberg plain text, ebook #2148. Book page: https://www.gutenberg.org/ebooks/2148; source edition: https://raw.githubusercontent.com/GITenberg/The-Works-of-Edgar-Allan-Poe---Volume-2_2148/master/2148-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "It is impossible to say how first the idea entered my brain; but once conceived, it haunted me day and night.",
+      "language": "en",
+      "author": "edgar-allan-poe",
+      "theme": "mind",
+      "translations": {
+        "en": "It is impossible to say how first the idea entered my brain; but once conceived, it haunted me day and night.",
+        "fr": "Il est impossible de dire comment cette idée m’est venue ; mais, une fois conçue, elle m’obséda jour et nuit.",
+        "es": "Es imposible decir cómo surgió la idea en mi mente; pero, una vez concebida, me persiguió día y noche.",
+        "pt": "É impossível dizer como a ideia me ocorreu; mas, depois de concebida, perseguiu-me dia e noite.",
+        "de": "Es ist unmöglich zu sagen, wie mir der Gedanke zuerst kam; doch einmal gefasst, verfolgte er mich Tag und Nacht.",
+        "it": "È impossibile dire come mi venne l’idea; ma, una volta concepita, mi perseguitò giorno e notte.",
+        "ar": "يستحيل القول كيف خطرت الفكرة ببالي أول مرة؛ لكنها ما إن وُلدت حتى طاردتني ليلًا ونهارًا.",
+        "zh": "很难说这个念头最初如何进入我的脑海；但一旦形成，便日夜纠缠着我。"
+      },
+      "source": {
+        "title": {
+          "en": "The Works of Edgar Allan Poe, Volume 2"
+        },
+        "reference": "Paragraph 895 in the Project Gutenberg plain text, ebook #2148. Book page: https://www.gutenberg.org/ebooks/2148; source edition: https://raw.githubusercontent.com/GITenberg/The-Works-of-Edgar-Allan-Poe---Volume-2_2148/master/2148-0.txt"
+      },
+      "status": "published"
+    }
+  ]
+}

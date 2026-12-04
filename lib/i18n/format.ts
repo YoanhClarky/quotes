@@ -32,6 +32,11 @@ export function formatDate(isoDate: string, locale: Locale): string {
   return new Intl.DateTimeFormat(LOCALE_INFO[locale].intl, { dateStyle: "long", timeZone: "UTC" }).format(date);
 }
 
+/** A localized item count with a leading plus sign. */
+export function formatCount(value: number, locale: Locale): string {
+  return new Intl.NumberFormat(LOCALE_INFO[locale].intl, { signDisplay: "always", maximumFractionDigits: 0 }).format(value);
+}
+
 /**
  * Names of languages that some engines' locale data lacks. ICU is not the same everywhere: Node
  * names "lzh" in French, Chrome answers with the bare code. A name that differs between the server

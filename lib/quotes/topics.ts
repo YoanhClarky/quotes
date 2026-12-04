@@ -1,5 +1,6 @@
-import { getQuoteRepository, type QuoteRepository } from "./repository.ts";
-import { QUOTE_THEMES, type Quote, type QuoteTheme } from "./types.ts";
+import { getQuoteRepository, type QuoteRepository, type ThemeCatalogueEntry } from "./repository.ts";
+import { LOCALE_INFO, type Locale } from "../i18n/config.ts";
+import { pickLocalized, type LocalizedText, type Quote, type QuoteTheme, type ThemeCategory } from "./types.ts";
 
 /**
  * How many quotes a topic page shows. There is no paging yet: with two demo quotes there is nothing
@@ -7,28 +8,58 @@ import { QUOTE_THEMES, type Quote, type QuoteTheme } from "./types.ts";
  * lib/security/validate.ts) rather than raising the number.
  */
 export const TOPIC_PAGE_SIZE = 50;
+export const TOPIC_CATALOGUE_PAGE_SIZE = 48;
 
 export interface Topic {
   theme: QuoteTheme;
+  name: LocalizedText;
+  description: LocalizedText;
+  category: ThemeCategory;
   /** The published quotes of the topic, in the order the repository returns them. */
   quotes: Quote[];
 }
 
-export async function loadTopic(theme: QuoteTheme, repository: QuoteRepository = getQuoteRepository()): Promise<Topic> {
+export async function loadTopic(theme: QuoteTheme, repository: QuoteRepository = getQuoteRepository()): Promise<Topic | null> {
+  const registered = await repository.findTheme(theme);
+  if (registered === null) return null;
   const { items } = await repository.list({ theme, limit: TOPIC_PAGE_SIZE, page: 1 });
-  return { theme, quotes: items };
+  return { theme, name: registered.name, description: registered.description, category: registered.category, quotes: items };
 }
 
-/** The topics that hold at least one published quote, in the order of QUOTE_THEMES. An empty topic is not listed. */
-export async function loadTopics(repository: QuoteRepository = getQuoteRepository()): Promise<Topic[]> {
-  const topics = await Promise.all(QUOTE_THEMES.map((theme) => loadTopic(theme, repository)));
-  return topics.filter((topic) => topic.quotes.length > 0);
+/** All registered topics and their publication state, loaded with one catalogue query. */
+export async function loadTopics(repository: QuoteRepository = getQuoteRepository()): Promise<ThemeCatalogueEntry[]> {
+  return repository.themeCatalogue();
+}
+
+export function filterTopics(
+  topics: ThemeCatalogueEntry[],
+  search: string,
+  category: ThemeCategory | undefined,
+  locale: Locale,
+  categoryNames: Record<ThemeCategory, string>,
+): ThemeCatalogueEntry[] {
+  const normalize = (value: string) => value.normalize("NFD").replace(/\p{M}/gu, "").toLocaleLowerCase(LOCALE_INFO[locale].intl);
+  const searchKey = normalize(search.trim());
+
+  return topics
+    .filter((topic) => {
+      if (category && topic.category !== category) return false;
+      if (!searchKey) return true;
+      const searchable = [
+        pickLocalized(topic.name, locale),
+        topic.name.en,
+        pickLocalized(topic.description, locale),
+        topic.description.en,
+        categoryNames[topic.category],
+      ].join(" ");
+      return normalize(searchable).includes(searchKey);
+    })
+    .sort((left, right) => pickLocalized(left.name, locale).localeCompare(pickLocalized(right.name, locale), LOCALE_INFO[locale].intl));
 }
 
 /**
- * Whether a page of quotes is worth a place in search results. Sample content alone is thin, so
- * the pages that only hold demo quotes are kept out of the index (and the sitemap) and come in by
- * themselves as soon as one real quote is published.
+ * Whether a page of quotes is worth a place in search results. Empty or demo-only pages stay out
+ * of the index and sitemap until one real quote is published.
  */
 export function holdsRealQuotes(quotes: readonly Quote[]): boolean {
   return quotes.some((quote) => !quote.isDemo);

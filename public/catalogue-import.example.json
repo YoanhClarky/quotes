@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "themes": [
+    {
+      "slug": "curiosity",
+      "name": {
+        "en": "Curiosity",
+        "fr": "Curiosité"
+      },
+      "category": "science-and-learning",
+      "description": {
+        "en": "Questions, learning and the desire to understand.",
+        "fr": "Questions, apprentissage et désir de comprendre."
+      }
+    }
+  ],
+  "authors": [
+    {
+      "slug": "example-author",
+      "name": {
+        "en": "Example Author",
+        "fr": "Auteur exemple"
+      },
+      "years": {
+        "en": "1900 to 1980",
+        "fr": "1900 à 1980"
+      },
+      "description": {
+        "en": "Replace this sample with a verified author biography.",
+        "fr": "Remplacez cet exemple par une biographie vérifiée."
+      },
+      "category": "literature"
+    }
+  ],
+  "quotes": [
+    {
+      "text": "A good question opens the door to learning.",
+      "language": "en",
+      "author": "example-author",
+      "theme": "curiosity",
+      "translations": {
+        "fr": "Une bonne question ouvre la voie à l’apprentissage."
+      },
+      "source": null,
+      "status": "draft"
+    }
+  ]
+}

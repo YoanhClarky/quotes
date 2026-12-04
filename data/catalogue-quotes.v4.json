@@ -1,0 +1,467 @@
+{
+  "version": 1,
+  "themes": [],
+  "authors": [],
+  "quotes": [
+    {
+      "text": "Every one, as he is bound to preserve himself, and not to quit his station wilfully, so by the like reason, when his own preservation comes not in competition, ought he, as much as he can, to preserve the rest of mankind, and may not, unless it be to do justice on an offender, take away, or impair the life, or what tends to the preservation of the life, the liberty, health, limb, or goods of another.",
+      "language": "en",
+      "author": "john-locke",
+      "theme": "freedom",
+      "translations": {
+        "en": "Every one, as he is bound to preserve himself, and not to quit his station wilfully, so by the like reason, when his own preservation comes not in competition, ought he, as much as he can, to preserve the rest of mankind, and may not, unless it be to do justice on an offender, take away, or impair the life, or what tends to the preservation of the life, the liberty, health, limb, or goods of another.",
+        "fr": "Chacun, puisqu'il est tenu de se préserver lui-même et de ne pas abandonner volontairement sa place, doit, pour la même raison, lorsque sa propre conservation n'est pas en jeu, préserver autant qu'il le peut le reste de l'humanité ; il ne peut, sauf pour rendre justice à un délinquant, ôter ou diminuer la vie, ou ce qui la préserve, la liberté, la santé, un membre ou les biens d'autrui.",
+        "es": "Cada persona, obligada a preservarse y a no abandonar voluntariamente su lugar, debe por la misma razón, cuando su propia conservación no está en juego, preservar cuanto pueda al resto de la humanidad; salvo para hacer justicia a un infractor, no puede quitar ni menoscabar la vida, ni aquello que la preserva, la libertad, la salud, un miembro o los bienes de otra persona.",
+        "pt": "Cada pessoa, obrigada a preservar a si mesma e a não abandonar voluntariamente seu lugar, deve, pela mesma razão, quando sua própria preservação não estiver em jogo, preservar tanto quanto puder o restante da humanidade; salvo para fazer justiça a um infrator, não pode tirar nem prejudicar a vida, ou aquilo que a preserva, a liberdade, a saúde, um membro ou os bens de outra pessoa.",
+        "de": "Jeder, der sich selbst erhalten und seinen Platz nicht willentlich verlassen soll, muss aus demselben Grund, wenn die eigene Erhaltung nicht auf dem Spiel steht, so weit wie möglich die übrige Menschheit bewahren; außer um an einem Täter Recht zu üben, darf er weder das Leben noch das beeinträchtigen, was es erhält, noch Freiheit, Gesundheit, Gliedmaßen oder Besitz eines anderen.",
+        "it": "Ognuno, tenuto a preservare se stesso e a non abbandonare volontariamente la propria condizione, deve per la stessa ragione, quando la propria conservazione non è in gioco, preservare per quanto può il resto dell’umanità; salvo che per fare giustizia a un trasgressore, non può togliere né danneggiare la vita, ciò che la preserva, la libertà, la salute, un arto o i beni altrui.",
+        "ar": "كل إنسان، ما دام ملزمًا بالحفاظ على نفسه وألا يتخلى طوعًا عن مكانته، فعليه للسبب نفسه، حين لا يكون بقاؤه هو معرضًا للخطر، أن يحافظ قدر استطاعته على سائر البشر؛ ولا يجوز له، إلا لإقامة العدل على معتدٍ، أن يسلب حياة غيره أو يضر بها، أو بما يحفظها، أو بحريته أو صحته أو أحد أعضائه أو ممتلكاته.",
+        "zh": "每个人既有义务保全自己，也不应任意放弃自己的处境；同样，当自身的生存不受威胁时，他应尽可能保全其余人类；除非为了惩治违法者，不得剥夺或损害他人的生命、维系生命之物、自由、健康、肢体或财产。"
+      },
+      "source": {
+        "title": {
+          "en": "Second Treatise of Government"
+        },
+        "reference": "Paragraph 37 in the Project Gutenberg plain text, ebook #7370. Book page: https://www.gutenberg.org/ebooks/7370; source edition: https://raw.githubusercontent.com/GITenberg/Second-Treatise-of-Government_7370/master/7370.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "I do not wish them to have power over men; but over themselves.",
+      "language": "en",
+      "author": "mary-wollstonecraft",
+      "theme": "freedom",
+      "translations": {
+        "en": "I do not wish them to have power over men; but over themselves.",
+        "fr": "Je ne souhaite pas qu’elles aient pouvoir sur les hommes, mais sur elles-mêmes.",
+        "es": "No deseo que tengan poder sobre los hombres, sino sobre sí mismas.",
+        "pt": "Não desejo que tenham poder sobre os homens, mas sobre si mesmas.",
+        "de": "Ich wünsche nicht, dass sie Macht über Männer haben, sondern über sich selbst.",
+        "it": "Non desidero che abbiano potere sugli uomini, ma su se stesse.",
+        "ar": "لا أتمنى أن تكون لهن سلطة على الرجال، بل على أنفسهن.",
+        "zh": "我不希望她们拥有支配男人的权力，而是拥有支配自己的权力。"
+      },
+      "source": {
+        "title": {
+          "en": "A Vindication of the Rights of Woman"
+        },
+        "reference": "Paragraph 358 in the Project Gutenberg plain text, ebook #3420. Book page: https://www.gutenberg.org/ebooks/3420; source edition: https://raw.githubusercontent.com/GITenberg/A-Vindication-of-the-Rights-of-Woman-With-Strictures-on-Political-and-Moral-Subjects_3420/master/3420.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "Until philosophers are kings, or the kings and princes of this world have the spirit and power of philosophy, and political greatness and wisdom meet in one, and those commoner natures who pursue either to the exclusion of the other are compelled to stand aside, cities will never have rest from their evils,--nor the human race, as I believe,--and then only will this our State have a possibility of life and behold the light of day.",
+      "language": "en",
+      "author": "plato",
+      "theme": "wisdom",
+      "translations": {
+        "en": "Until philosophers are kings, or the kings and princes of this world have the spirit and power of philosophy, and political greatness and wisdom meet in one, and those commoner natures who pursue either to the exclusion of the other are compelled to stand aside, cities will never have rest from their evils,--nor the human race, as I believe,--and then only will this our State have a possibility of life and behold the light of day.",
+        "fr": "Tant que les philosophes ne seront pas rois, ou que les rois et les princes de ce monde n’auront pas l’esprit et la puissance de la philosophie, que grandeur politique et sagesse ne se rencontreront pas en une même personne, et que les natures plus ordinaires qui poursuivent l’une à l’exclusion de l’autre ne seront pas contraintes de s’effacer, les cités ne trouveront jamais de repos face à leurs maux — ni, je le crois, le genre humain — et alors seulement notre État pourra vivre et voir la lumière du jour.",
+        "es": "Hasta que los filósofos sean reyes, o los reyes y príncipes de este mundo posean el espíritu y el poder de la filosofía, la grandeza política y la sabiduría coincidan en una misma persona, y quienes persiguen una excluyendo la otra se vean obligados a apartarse, las ciudades no hallarán descanso de sus males —ni, creo, la humanidad—; solo entonces nuestro Estado podrá vivir y ver la luz del día.",
+        "pt": "Até que os filósofos sejam reis, ou os reis e príncipes deste mundo tenham o espírito e o poder da filosofia, a grandeza política e a sabedoria se encontrem numa só pessoa, e as naturezas mais comuns que buscam uma excluindo a outra sejam obrigadas a ceder, as cidades nunca terão descanso de seus males —nem, creio eu, a humanidade—; só então nosso Estado poderá viver e ver a luz do dia.",
+        "de": "Solange Philosophen nicht Könige sind oder die Könige und Fürsten dieser Welt Geist und Macht der Philosophie besitzen, politische Größe und Weisheit in einer Person vereint sind und gewöhnlichere Naturen, die das eine unter Ausschluss des anderen verfolgen, zurücktreten müssen, werden die Städte niemals von ihren Übeln ruhen — und, wie ich glaube, auch nicht die Menschheit —; erst dann kann unser Staat leben und das Licht des Tages erblicken.",
+        "it": "Finché i filosofi non saranno re, o i re e i principi di questo mondo non avranno lo spirito e la forza della filosofia, la grandezza politica e la saggezza non si incontreranno in una sola persona e le nature più comuni, che perseguono l’una escludendo l’altra, non saranno costrette a farsi da parte, le città non avranno mai tregua dai loro mali — né, credo, il genere umano —; solo allora il nostro Stato potrà vivere e vedere la luce del giorno.",
+        "ar": "ما لم يصبح الفلاسفة ملوكًا، أو يمتلك ملوك هذا العالم وأمراؤه روح الفلسفة وقوتها، وتجتمع العظمة السياسية والحكمة في شخص واحد، وتتنحى الطبائع العادية التي تسعى إلى إحداهما دون الأخرى، فلن تجد المدن راحة من شرورها — ولا، كما أعتقد، البشرية — وعندها فقط يمكن لدولتنا أن تحيا وترى نور النهار.",
+        "zh": "除非哲学家成为国王，或这个世界的国王与王子拥有哲学的精神与力量，政治伟大与智慧汇于一人之身，而那些只求其一、排斥其另一面的平常之人被迫退让，否则城邦永远无法摆脱祸患——我相信，人类也一样——只有到那时，我们的国家才可能生存并见到天日。"
+      },
+      "source": {
+        "title": {
+          "en": "The Republic"
+        },
+        "reference": "Paragraph 2627 in the Project Gutenberg plain text, ebook #1497. Book page: https://www.gutenberg.org/ebooks/1497; source edition: https://raw.githubusercontent.com/GITenberg/The-Republic_1497/master/1497.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "Happiness is just the exercise or putting forth of these in actual living, everything else is secondary and subordinate.",
+      "language": "en",
+      "author": "aristotle",
+      "theme": "happiness",
+      "translations": {
+        "en": "Happiness is just the exercise or putting forth of these in actual living, everything else is secondary and subordinate.",
+        "fr": "Le bonheur consiste simplement à exercer ces facultés dans la vie réelle ; tout le reste est secondaire et subordonné.",
+        "es": "La felicidad consiste simplemente en ejercitar estas capacidades en la vida real; todo lo demás es secundario y subordinado.",
+        "pt": "A felicidade consiste simplesmente em exercer essas capacidades na vida real; todo o resto é secundário e subordinado.",
+        "de": "Glück besteht schlicht darin, diese Fähigkeiten im wirklichen Leben auszuüben; alles andere ist zweitrangig und untergeordnet.",
+        "it": "La felicità consiste semplicemente nell’esercitare queste facoltà nella vita concreta; tutto il resto è secondario e subordinato.",
+        "ar": "السعادة هي ببساطة ممارسة هذه القدرات في الحياة الفعلية؛ وكل ما عدا ذلك ثانوي وتابع.",
+        "zh": "幸福就是在真实生活中运用这些能力；其他一切都是次要的、从属的。"
+      },
+      "source": {
+        "title": {
+          "en": "The Ethics of Aristotle"
+        },
+        "reference": "Paragraph 18 in the Project Gutenberg plain text, ebook #8438. Book page: https://www.gutenberg.org/ebooks/8438; source edition: https://raw.githubusercontent.com/GITenberg/The-Ethics-of-Aristotle_8438/master/8438-8.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "To communicate what I have tried, and leave the rest to others for farther Enquiry, is all my Design in publishing these Papers.",
+      "language": "en",
+      "author": "isaac-newton",
+      "theme": "knowledge",
+      "translations": {
+        "en": "To communicate what I have tried, and leave the rest to others for farther Enquiry, is all my Design in publishing these Papers.",
+        "fr": "Communiquer ce que j’ai essayé et laisser le reste à d’autres pour qu’ils poursuivent l’enquête, tel est tout mon dessein en publiant ces écrits.",
+        "es": "Comunicar lo que he probado y dejar el resto a otros para que sigan investigando: ese es todo mi propósito al publicar estos escritos.",
+        "pt": "Comunicar o que experimentei e deixar o restante para que outros prossigam a investigação: esse é todo o meu propósito ao publicar estes escritos.",
+        "de": "Mitteilungen über meine Versuche zu machen und das Weitere anderen zur Untersuchung zu überlassen, ist mein einziger Zweck bei der Veröffentlichung dieser Schriften.",
+        "it": "Comunicare ciò che ho sperimentato e lasciare il resto ad altri perché proseguano l’indagine è tutto il mio intento nel pubblicare questi scritti.",
+        "ar": "إن إبلاغ ما جرّبته وترك الباقي للآخرين كي يواصلوا البحث هو كل غايتي من نشر هذه الأوراق.",
+        "zh": "我发表这些文章的全部目的，就是传达我所做的实验，并把其余的探究留给别人继续。"
+      },
+      "source": {
+        "title": {
+          "en": "Opticks"
+        },
+        "reference": "Paragraph 18 in the Project Gutenberg plain text, ebook #33504. Book page: https://www.gutenberg.org/ebooks/33504; source edition: https://raw.githubusercontent.com/GITenberg/Opticks--13-Or-A-Treatise-of-the-Reflections-Refractions-Inflections-and-Colours-of-Light_33504/master/33504-8.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "It is therefore decidedly a great feat to add to their number, and to set distinctly before the eyes other stars in myriads, which have never been seen before, and which surpass the old, previously known, stars in number more than ten times.",
+      "language": "en",
+      "author": "galileo-galilei",
+      "theme": "knowledge",
+      "translations": {
+        "en": "It is therefore decidedly a great feat to add to their number, and to set distinctly before the eyes other stars in myriads, which have never been seen before, and which surpass the old, previously known, stars in number more than ten times.",
+        "fr": "C’est donc une prouesse remarquable que d’en augmenter le nombre et de faire apparaître clairement aux yeux des myriades d’autres étoiles, jamais vues auparavant, qui sont plus de dix fois plus nombreuses que les étoiles déjà connues.",
+        "es": "Por tanto, es una hazaña notable aumentar su número y mostrar con claridad a la vista miríadas de otras estrellas nunca antes vistas, que superan en más de diez veces el número de las estrellas conocidas hasta ahora.",
+        "pt": "É, portanto, um feito notável aumentar seu número e mostrar claramente aos olhos miríades de outras estrelas nunca antes vistas, que superam em mais de dez vezes o número das estrelas conhecidas até então.",
+        "de": "Es ist daher eine bemerkenswerte Leistung, ihre Zahl zu vergrößern und dem Auge deutlich Myriaden anderer Sterne vorzuführen, die noch nie zuvor gesehen wurden und die Zahl der bisher bekannten Sterne um mehr als das Zehnfache übertreffen.",
+        "it": "È dunque una grande impresa accrescerne il numero e mostrare distintamente agli occhi miriadi di altre stelle mai viste prima, che superano di oltre dieci volte il numero delle stelle note fino ad allora.",
+        "ar": "ومن ثم فإن زيادة عددها وإظهار آلاف مؤلفة من النجوم الأخرى للعيان، وهي نجوم لم تُرَ من قبل وتفوق النجوم المعروفة سابقًا بأكثر من عشرة أضعاف، لهو إنجاز عظيم بلا شك.",
+        "zh": "因此，增加它们的数量，并让人们清楚看见成千上万颗从未见过的新星——其数量是此前已知恒星的十倍以上——无疑是一项伟大成就。"
+      },
+      "source": {
+        "title": {
+          "en": "The Sidereal Messenger of Galileo Galilei"
+        },
+        "reference": "Paragraph 75 in the Project Gutenberg plain text, ebook #46036. Book page: https://www.gutenberg.org/ebooks/46036; source edition: https://raw.githubusercontent.com/GITenberg/The-Sidereal-Messenger-of-Galileo-Galilei--13-and-a-Part-of-the-Preface-to-Kepler-s-Dioptrics__46036/master/46036-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "endless forms most beautiful and most wonderful have been, and are being, evolved.",
+      "language": "en",
+      "author": "charles-darwin",
+      "theme": "nature",
+      "translations": {
+        "en": "endless forms most beautiful and most wonderful have been, and are being, evolved.",
+        "fr": "des formes innombrables, les plus belles et les plus merveilleuses, ont évolué et continuent d’évoluer.",
+        "es": "innumerables formas, las más hermosas y maravillosas, han evolucionado y siguen evolucionando.",
+        "pt": "inúmeras formas, as mais belas e maravilhosas, evoluíram e continuam a evoluir.",
+        "de": "Unzählige Formen, die schönsten und wunderbarsten, haben sich entwickelt und entwickeln sich weiterhin.",
+        "it": "innumerevoli forme, le più belle e meravigliose, si sono evolute e continuano a evolversi.",
+        "ar": "تطورت أشكال لا حصر لها، هي الأجمل والأروع، وما زالت تتطور.",
+        "zh": "无数最美丽、最奇妙的形态已经演化而来，并且仍在不断演化。"
+      },
+      "source": {
+        "title": {
+          "en": "On the Origin of Species"
+        },
+        "reference": "Paragraph 804 in the Project Gutenberg plain text, ebook #1228. Book page: https://www.gutenberg.org/ebooks/1228; source edition: https://raw.githubusercontent.com/GITenberg/On-the-Origin-of-Species-By-Means-of-Natural-Selection--13-Or-the-Preservation-of-Favoured-Rac__1228/master/1228.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "The doctrine of Christ, which has entered into the consciousness of men, not by force or by the sword, as they say, but by non-resistance to evil, by humility, meekness, and the love of peace, can only be propagated among men by the example of peace, love, and concord given by its followers.",
+      "language": "en",
+      "author": "leo-tolstoy",
+      "theme": "love",
+      "translations": {
+        "en": "The doctrine of Christ, which has entered into the consciousness of men, not by force or by the sword, as they say, but by non-resistance to evil, by humility, meekness, and the love of peace, can only be propagated among men by the example of peace, love, and concord given by its followers.",
+        "fr": "La doctrine du Christ, entrée dans la conscience des hommes non par la force ni par l’épée, comme on le prétend, mais par la non-résistance au mal, l’humilité, la douceur et l’amour de la paix, ne peut se propager parmi les hommes que par l’exemple de paix, d’amour et de concorde donné par ses disciples.",
+        "es": "La doctrina de Cristo, que ha entrado en la conciencia de las personas no por la fuerza ni por la espada, como dicen, sino por la no resistencia al mal, la humildad, la mansedumbre y el amor a la paz, solo puede propagarse mediante el ejemplo de paz, amor y concordia que den sus seguidores.",
+        "pt": "A doutrina de Cristo, que entrou na consciência das pessoas não pela força nem pela espada, como dizem, mas pela não resistência ao mal, pela humildade, mansidão e amor à paz, só pode se propagar entre elas pelo exemplo de paz, amor e concórdia dado por seus seguidores.",
+        "de": "Die Lehre Christi, die nicht durch Gewalt oder das Schwert, wie man sagt, sondern durch Nichtwiderstand gegen das Böse, durch Demut, Sanftmut und Friedensliebe in das Bewusstsein der Menschen eingegangen ist, kann sich unter den Menschen nur durch das Beispiel des Friedens, der Liebe und der Eintracht verbreiten, das ihre Anhänger geben.",
+        "it": "La dottrina di Cristo, entrata nella coscienza degli uomini non con la forza o con la spada, come si dice, ma con la non-resistenza al male, l’umiltà, la mitezza e l’amore della pace, può diffondersi tra gli uomini soltanto attraverso l’esempio di pace, amore e concordia offerto dai suoi seguaci.",
+        "ar": "إن تعاليم المسيح، التي دخلت ضمير الناس لا بالقوة أو بالسيف كما يقولون، بل بمقاومة الشر دون عنف، وبالتواضع والوداعة وحب السلام، لا يمكن أن تنتشر بينهم إلا بقدوة أتباعها في السلام والمحبة والوئام.",
+        "zh": "基督的教义进入人们的意识，并非靠武力或刀剑，而是靠不以暴力抗恶、谦卑、温和与热爱和平；它只能通过信徒所展现的和平、爱与和睦的榜样在人群中传播。"
+      },
+      "source": {
+        "title": {
+          "en": "The Kingdom of God Is Within You"
+        },
+        "reference": "Paragraph 122 in the Project Gutenberg plain text, ebook #43409. Book page: https://www.gutenberg.org/ebooks/43409; source edition: https://raw.githubusercontent.com/GITenberg/The-Kingdom-of-God-is-Within-You-What-is-Art_43409/master/43409-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "Pain and suffering are always inevitable for a large intelligence and a deep heart.",
+      "language": "en",
+      "author": "fyodor-dostoevsky",
+      "theme": "courage",
+      "translations": {
+        "en": "Pain and suffering are always inevitable for a large intelligence and a deep heart.",
+        "fr": "La douleur et la souffrance sont toujours inévitables pour une intelligence vaste et un cœur profond.",
+        "es": "El dolor y el sufrimiento son siempre inevitables para una inteligencia amplia y un corazón profundo.",
+        "pt": "A dor e o sofrimento são sempre inevitáveis para uma inteligência ampla e um coração profundo.",
+        "de": "Schmerz und Leid sind für einen großen Verstand und ein tiefes Herz immer unvermeidlich.",
+        "it": "Il dolore e la sofferenza sono sempre inevitabili per un’intelligenza vasta e un cuore profondo.",
+        "ar": "الألم والمعاناة حتميان دائمًا لصاحب العقل الواسع والقلب العميق.",
+        "zh": "对于思想深邃、心灵宽广的人来说，痛苦与苦难总是不可避免的。"
+      },
+      "source": {
+        "title": {
+          "en": "Crime and Punishment"
+        },
+        "reference": "Paragraph 1967 in the Project Gutenberg plain text, ebook #2554. Book page: https://www.gutenberg.org/ebooks/2554; source edition: https://raw.githubusercontent.com/GITenberg/Crime-and-Punishment_2554/master/2554-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "Death belongs to God alone.",
+      "language": "en",
+      "author": "victor-hugo",
+      "theme": "life",
+      "translations": {
+        "en": "Death belongs to God alone.",
+        "fr": "La mort n’appartient qu’à Dieu.",
+        "es": "La muerte pertenece solo a Dios.",
+        "pt": "A morte pertence somente a Deus.",
+        "de": "Der Tod gehört allein Gott.",
+        "it": "La morte appartiene soltanto a Dio.",
+        "ar": "الموت لله وحده.",
+        "zh": "死亡只属于上帝。"
+      },
+      "source": {
+        "title": {
+          "en": "Les Misérables"
+        },
+        "reference": "Paragraph 228 in the Project Gutenberg plain text, ebook #135. Book page: https://www.gutenberg.org/ebooks/135; source edition: https://raw.githubusercontent.com/GITenberg/Les-Mis-rables_135/master/135-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "Four score and seven years ago, our fathers brought forth upon this continent a new nation: conceived in liberty, and dedicated to the proposition that all men are created equal.",
+      "language": "en",
+      "author": "abraham-lincoln",
+      "theme": "freedom",
+      "translations": {
+        "en": "Four score and seven years ago, our fathers brought forth upon this continent a new nation: conceived in liberty, and dedicated to the proposition that all men are created equal.",
+        "fr": "Il y a quatre-vingt-sept ans, nos pères firent naître sur ce continent une nouvelle nation, conçue dans la liberté et vouée au principe que tous les hommes sont créés égaux.",
+        "es": "Hace ochenta y siete años, nuestros padres hicieron surgir en este continente una nueva nación, concebida en libertad y consagrada al principio de que todos los hombres son creados iguales.",
+        "pt": "Há oitenta e sete anos, nossos pais fizeram surgir neste continente uma nova nação, concebida em liberdade e dedicada ao princípio de que todos os homens são criados iguais.",
+        "de": "Vor siebenundachtzig Jahren brachten unsere Väter auf diesem Kontinent eine neue Nation hervor, in Freiheit gegründet und dem Grundsatz gewidmet, dass alle Menschen gleich geschaffen sind.",
+        "it": "Ottantasette anni fa, i nostri padri diedero vita su questo continente a una nuova nazione, concepita nella libertà e consacrata al principio che tutti gli uomini sono creati uguali.",
+        "ar": "قبل سبعة وثمانين عامًا، أقام آباؤنا على هذه القارة أمة جديدة، وُلدت في الحرية ومكرسة لمبدأ أن جميع الناس خُلقوا متساوين.",
+        "zh": "八十七年前，我们的先辈在这片大陆上建立了一个新国家；它诞生于自由，并献身于人人生而平等这一信念。"
+      },
+      "source": {
+        "title": {
+          "en": "Gettysburg Address"
+        },
+        "reference": "Paragraph 30 in the Project Gutenberg plain text, ebook #4. Book page: https://www.gutenberg.org/ebooks/4; source edition: https://raw.githubusercontent.com/GITenberg/Gettysburg-Address_4/master/4-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "Ah God! well, art is long! And life is short and fleeting.",
+      "language": "en",
+      "author": "johann-wolfgang-von-goethe",
+      "theme": "life",
+      "translations": {
+        "en": "Ah God! well, art is long! And life is short and fleeting.",
+        "fr": "Ah Dieu ! l’art est long ! Et la vie est courte et fugitive.",
+        "es": "¡Ah, Dios! ¡El arte es largo! Y la vida es breve y fugaz.",
+        "pt": "Ah, Deus! A arte é longa! E a vida é breve e passageira.",
+        "de": "Ach Gott! Die Kunst ist lang! Und kurz und flüchtig ist das Leben.",
+        "it": "Ah, Dio! L’arte è lunga! E la vita è breve e fugace.",
+        "ar": "آه يا إلهي! الفن طويل، والحياة قصيرة وعابرة.",
+        "zh": "啊，天哪！艺术漫长，而人生短暂易逝。"
+      },
+      "source": {
+        "title": {
+          "en": "Faust"
+        },
+        "reference": "Paragraph 86 in the Project Gutenberg plain text, ebook #14460. Book page: https://www.gutenberg.org/ebooks/14460; source edition: https://raw.githubusercontent.com/GITenberg/Faust--a-Tragedy-Translated-from-the-German-of-Goethe_14460/master/14460-8.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "we must cultivate our garden.",
+      "language": "en",
+      "author": "voltaire",
+      "theme": "wisdom",
+      "translations": {
+        "en": "we must cultivate our garden.",
+        "fr": "nous devons cultiver notre jardin.",
+        "es": "debemos cultivar nuestro jardín.",
+        "pt": "devemos cultivar nosso jardim.",
+        "de": "wir müssen unseren Garten bestellen.",
+        "it": "dobbiamo coltivare il nostro giardino.",
+        "ar": "علينا أن نزرع حديقتنا.",
+        "zh": "我们必须耕耘自己的花园。"
+      },
+      "source": {
+        "title": {
+          "en": "Candide"
+        },
+        "reference": "Paragraph 824 in the Project Gutenberg plain text, ebook #19942. Book page: https://www.gutenberg.org/ebooks/19942; source edition: https://raw.githubusercontent.com/GITenberg/Candide_19942/master/19942-8.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "Nobody ever saw a dog make a fair and deliberate exchange of one bone for another with another dog.",
+      "language": "en",
+      "author": "adam-smith",
+      "theme": "wisdom",
+      "translations": {
+        "en": "Nobody ever saw a dog make a fair and deliberate exchange of one bone for another with another dog.",
+        "fr": "Personne n’a jamais vu un chien échanger équitablement et délibérément un os contre un autre avec un autre chien.",
+        "es": "Nadie ha visto jamás a un perro intercambiar de manera justa y deliberada un hueso por otro con otro perro.",
+        "pt": "Ninguém jamais viu um cão trocar, de modo justo e deliberado, um osso por outro com outro cão.",
+        "de": "Noch nie hat jemand gesehen, dass ein Hund mit einem anderen Hund einen Knochen fair und überlegt gegen einen anderen eintauscht.",
+        "it": "Nessuno ha mai visto un cane scambiare equamente e deliberatamente un osso con un altro cane in cambio di un altro.",
+        "ar": "لم يرَ أحد قط كلبًا يعقد مع كلب آخر مبادلة عادلة ومدروسة لعظمة مقابل عظمة أخرى.",
+        "zh": "从来没人见过一只狗与另一只狗公平而审慎地以一根骨头换另一根骨头。"
+      },
+      "source": {
+        "title": {
+          "en": "An Inquiry into the Nature and Causes of the Wealth of Nations"
+        },
+        "reference": "Paragraph 30 in the Project Gutenberg plain text, ebook #3300. Book page: https://www.gutenberg.org/ebooks/3300; source edition: https://raw.githubusercontent.com/GITenberg/An-Inquiry-into-the-Nature-and-Causes-of-the-Wealth-of-Nations_3300/master/3300-8.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "We hold these truths to be self-evident, that all men are created equal, that they are endowed by their Creator with certain unalienable Rights, that among these are Life, Liberty, and the pursuit of Happiness.",
+      "language": "en",
+      "author": "thomas-jefferson",
+      "theme": "freedom",
+      "translations": {
+        "en": "We hold these truths to be self-evident, that all men are created equal, that they are endowed by their Creator with certain unalienable Rights, that among these are Life, Liberty, and the pursuit of Happiness.",
+        "fr": "Nous tenons ces vérités pour évidentes par elles-mêmes : tous les hommes sont créés égaux et dotés par leur Créateur de certains droits inaliénables, parmi lesquels la Vie, la Liberté et la recherche du Bonheur.",
+        "es": "Sostenemos que estas verdades son evidentes por sí mismas: que todos los hombres son creados iguales y que su Creador los ha dotado de ciertos derechos inalienables, entre ellos la vida, la libertad y la búsqueda de la felicidad.",
+        "pt": "Consideramos evidentes por si mesmas estas verdades: que todos os homens são criados iguais e dotados pelo Criador de certos direitos inalienáveis, entre os quais estão a Vida, a Liberdade e a busca da Felicidade.",
+        "de": "Wir halten diese Wahrheiten für selbstverständlich: dass alle Menschen gleich geschaffen und von ihrem Schöpfer mit bestimmten unveräußerlichen Rechten ausgestattet sind, darunter Leben, Freiheit und das Streben nach Glück.",
+        "it": "Riteniamo di per sé evidenti queste verità: che tutti gli uomini sono creati uguali e dotati dal loro Creatore di certi diritti inalienabili, tra i quali la Vita, la Libertà e la ricerca della Felicità.",
+        "ar": "نعدّ هذه الحقائق بديهية بذاتها: أن جميع البشر خُلقوا متساوين، وأن خالقهم منحهم حقوقًا غير قابلة للتصرف، منها الحياة والحرية والسعي إلى السعادة.",
+        "zh": "我们认为这些真理不言而喻：人人生而平等，造物主赋予他们某些不可剥夺的权利，其中包括生命、自由和追求幸福。"
+      },
+      "source": {
+        "title": {
+          "en": "United States Declaration of Independence"
+        },
+        "reference": "Paragraph 39 in the Project Gutenberg plain text, ebook #1. Book page: https://www.gutenberg.org/ebooks/1; source edition: https://raw.githubusercontent.com/GITenberg/United-States-Declaration-of-Independence_1/master/1-0.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "I look upon my life as having been a happy one because I have spent it with Scipio.",
+      "language": "en",
+      "author": "cicero",
+      "theme": "friendship",
+      "translations": {
+        "en": "I look upon my life as having been a happy one because I have spent it with Scipio.",
+        "fr": "Je considère ma vie comme heureuse, car je l’ai passée avec Scipion.",
+        "es": "Considero que mi vida ha sido feliz porque la he pasado con Escipión.",
+        "pt": "Considero minha vida feliz porque a passei com Cipião.",
+        "de": "Ich betrachte mein Leben als glücklich, weil ich es mit Scipio verbracht habe.",
+        "it": "Considero felice la mia vita perché l’ho trascorsa con Scipione.",
+        "ar": "أرى أن حياتي كانت سعيدة لأنني قضيتها مع سكيبيو.",
+        "zh": "我认为自己的一生是幸福的，因为我与西庇阿共度了这一生。"
+      },
+      "source": {
+        "title": {
+          "en": "Treatises on Friendship and Old Age"
+        },
+        "reference": "Paragraph 24 in the Project Gutenberg plain text, ebook #2808. Book page: https://www.gutenberg.org/ebooks/2808; source edition: https://raw.githubusercontent.com/GITenberg/Treatises-on-Friendship-and-Old-Age_2808/master/2808.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "There is in human nature generally, more of the fool than of the wise; and therefore those faculties, by which the foolish part of men's minds is taken, are most potent.",
+      "language": "en",
+      "author": "francis-bacon",
+      "theme": "knowledge",
+      "translations": {
+        "en": "There is in human nature generally, more of the fool than of the wise; and therefore those faculties, by which the foolish part of men's minds is taken, are most potent.",
+        "fr": "Dans la nature humaine, il y a généralement plus de folie que de sagesse ; aussi les facultés qui captivent la part insensée de l’esprit humain sont-elles les plus puissantes.",
+        "es": "En la naturaleza humana suele haber más necedad que sabiduría; por eso son más poderosas las facultades que cautivan la parte necia de la mente.",
+        "pt": "Na natureza humana, em geral, há mais tolice do que sabedoria; por isso, são mais poderosas as faculdades que cativam a parte tola da mente.",
+        "de": "Im Allgemeinen gibt es in der menschlichen Natur mehr Torheit als Weisheit; deshalb sind jene Fähigkeiten am mächtigsten, die den törichten Teil des menschlichen Geistes fesseln.",
+        "it": "Nella natura umana c’è in genere più stoltezza che saggezza; perciò sono più potenti le facoltà che catturano la parte stolta della mente.",
+        "ar": "في الطبيعة البشرية عمومًا نصيب من الحماقة أكبر من نصيب الحكمة؛ ولذلك تكون القدرات التي تأسر الجانب الأحمق من عقول الناس أشد تأثيرًا.",
+        "zh": "人性中通常愚昧多于智慧；因此，那些能吸引人心中愚昧一面的能力最为强大。"
+      },
+      "source": {
+        "title": {
+          "en": "The Essays or Counsels, Civil and Moral"
+        },
+        "reference": "Paragraph 72 in the Project Gutenberg plain text, ebook #575. Book page: https://www.gutenberg.org/ebooks/575; source edition: https://raw.githubusercontent.com/GITenberg/The-Essays-or-Counsels-Civil-and-Moral_575/master/575.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "And the life of man, solitary, poore, nasty, brutish, and short.",
+      "language": "en",
+      "author": "thomas-hobbes",
+      "theme": "life",
+      "translations": {
+        "en": "And the life of man, solitary, poore, nasty, brutish, and short.",
+        "fr": "Et la vie de l’homme est solitaire, pauvre, déplaisante, brutale et brève.",
+        "es": "Y la vida del hombre es solitaria, pobre, desagradable, brutal y breve.",
+        "pt": "E a vida do homem é solitária, pobre, desagradável, brutal e breve.",
+        "de": "Und das Leben des Menschen ist einsam, arm, unerfreulich, brutal und kurz.",
+        "it": "E la vita dell’uomo è solitaria, povera, sgradevole, brutale e breve.",
+        "ar": "وحياة الإنسان منعزلة، فقيرة، كريهة، وحشية وقصيرة.",
+        "zh": "人的生活是孤独、贫穷、令人厌恶、野蛮而短暂的。"
+      },
+      "source": {
+        "title": {
+          "en": "Leviathan"
+        },
+        "reference": "Paragraph 554 in the Project Gutenberg plain text, ebook #3207. Book page: https://www.gutenberg.org/ebooks/3207; source edition: https://raw.githubusercontent.com/GITenberg/Leviathan_3207/master/3207.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "That the only purpose for which power can be rightfully exercised over any member of a civilised community, against his will, is to prevent harm to others.",
+      "language": "en",
+      "author": "john-stuart-mill",
+      "theme": "freedom",
+      "translations": {
+        "en": "That the only purpose for which power can be rightfully exercised over any member of a civilised community, against his will, is to prevent harm to others.",
+        "fr": "Le seul motif qui autorise à exercer légitimement un pouvoir sur un membre d’une communauté civilisée, contre sa volonté, est d’empêcher qu’il ne nuise à autrui.",
+        "es": "El único propósito que justifica ejercer legítimamente poder sobre un miembro de una comunidad civilizada, contra su voluntad, es impedir que perjudique a los demás.",
+        "pt": "O único propósito que justifica exercer legitimamente poder sobre um membro de uma comunidade civilizada, contra a vontade dele, é impedir que cause dano aos outros.",
+        "de": "Der einzige Zweck, zu dem über ein Mitglied einer zivilisierten Gemeinschaft gegen dessen Willen rechtmäßig Macht ausgeübt werden darf, ist, Schaden von anderen abzuwenden.",
+        "it": "Il solo scopo per cui si può esercitare legittimamente un potere su un membro di una comunità civile contro la sua volontà è impedire che danneggi gli altri.",
+        "ar": "الغاية الوحيدة التي تبرر ممارسة السلطة على أي فرد من مجتمع متحضر رغم إرادته هي منع إلحاق الضرر بالآخرين.",
+        "zh": "违背个人意愿而对文明社会成员正当地行使权力，唯一正当的目的就是防止其伤害他人。"
+      },
+      "source": {
+        "title": {
+          "en": "On Liberty"
+        },
+        "reference": "Paragraph 53 in the Project Gutenberg plain text, ebook #34901. Book page: https://www.gutenberg.org/ebooks/34901; source edition: https://raw.githubusercontent.com/GITenberg/On-Liberty_34901/master/34901-8.txt"
+      },
+      "status": "published"
+    },
+    {
+      "text": "Time makes more converts than reason.",
+      "language": "en",
+      "author": "thomas-paine",
+      "theme": "wisdom",
+      "translations": {
+        "en": "Time makes more converts than reason.",
+        "fr": "Le temps fait plus de convertis que la raison.",
+        "es": "El tiempo consigue más adeptos que la razón.",
+        "pt": "O tempo conquista mais adeptos do que a razão.",
+        "de": "Die Zeit gewinnt mehr Anhänger als die Vernunft.",
+        "it": "Il tempo conquista più seguaci della ragione.",
+        "ar": "الزمن يكسب أتباعًا أكثر مما يكسبه العقل.",
+        "zh": "时间比理性更能使人信服。"
+      },
+      "source": {
+        "title": {
+          "en": "Common Sense"
+        },
+        "reference": "Paragraph 18 in the Project Gutenberg plain text, ebook #147. Book page: https://www.gutenberg.org/ebooks/147; source edition: https://raw.githubusercontent.com/GITenberg/Common-Sense_147/master/147-0.txt"
+      },
+      "status": "published"
+    }
+  ]
+}

@@ -87,9 +87,10 @@ describe("structured data", () => {
 
 describe("pages", () => {
   it("lists the home page, the visual creator, the topics, one page per topic and the authors, and refuses anything else", () => {
-    assert.deepEqual([...PAGE_PATHS], ["", "/create", "/topics", ...QUOTE_THEMES.map((theme) => `/topics/${theme}`), "/authors"]);
-    assert.ok(isPagePath("") && isPagePath("/create") && isPagePath("/topics") && isPagePath("/topics/mind") && isPagePath("/authors"));
-    for (const bad of ["/", "create", "/Create", "/admin", "/create/", "/topics/", "/topics/nope", "/topics/Mind", "/topics/mind/x", "/authors/", "/authors/nobody", "/authors/Seneca", "/authors/seneca/x", "/authors/seneca/", null, undefined, 3]) {
+    assert.deepEqual([...PAGE_PATHS], ["", "/create", "/quotes", "/topics", ...QUOTE_THEMES.map((theme) => `/topics/${theme}`), "/authors"]);
+    assert.ok(isPagePath("") && isPagePath("/create") && isPagePath("/quotes") && isPagePath("/topics") && isPagePath("/topics/mind") && isPagePath("/authors"));
+    assert.ok(isPagePath("/topics/stoicism") && isPagePath("/authors/new-author"), "valid database slugs reach the route-level lookup");
+    for (const bad of ["/", "create", "/Create", "/admin", "/create/", "/quotes/", "/topics/", "/topics/Bad Slug", "/topics/nope/", "/topics/mind/x", "/authors/", "/authors/Bad Slug", "/authors/seneca/x", "/authors/seneca/", null, undefined, 3]) {
       assert.ok(!isPagePath(bad), String(bad));
     }
     for (const author of DEMO_AUTHORS) assert.ok(isPagePath(authorPath(author.slug)), author.slug);

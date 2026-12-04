@@ -29,8 +29,9 @@ describe("parseListQuery", () => {
     }
   });
 
-  it("refuses a topic that does not exist", () => {
-    for (const theme of ["nope", "", "MIND", "mind,ethics", "__proto__", "constructor"]) {
+  it("accepts valid database theme slugs and refuses invalid syntax", () => {
+    assert.equal(parse("theme=stoicism").ok, true);
+    for (const theme of ["", "MIND", "mind,ethics", "__proto__", "constructor", "bad slug", "two--words"]) {
       assert.equal(parse(`theme=${encodeURIComponent(theme)}`).ok, false, theme);
     }
   });

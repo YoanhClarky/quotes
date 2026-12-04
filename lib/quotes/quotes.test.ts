@@ -17,7 +17,7 @@ describe("the demo quotes", () => {
     for (const quote of DEMO_QUOTES) {
       assert.ok(quote.text.length > 0, "original text");
       assert.ok(quote.author.name.en.length > 0, "author");
-      assert.ok(QUOTE_THEMES.includes(quote.theme), "topic");
+      assert.ok(QUOTE_THEMES.some((theme) => theme === quote.theme), "topic");
       assert.ok(/^[a-z]{2,3}$/.test(quote.originalLanguage), "original language");
       assert.ok(Object.keys(quote.translations).length > 0, "translations");
       assert.ok(quote.source && quote.source.title.en.length > 0, "source");
@@ -60,6 +60,21 @@ describe("the quote repository", () => {
     assert.notEqual(first.items[0].id, second.items[0].id);
     assert.equal((await localQuoteRepository.list({ limit: 10, page: 2 })).items.length, 0);
     assert.deepEqual(Object.keys(first).sort(), ["hasMore", "items"]);
+  });
+
+  it("randomizes quotes only when requested", async () => {
+    const ordered = await localQuoteRepository.list({ limit: 10, page: 1 });
+    const originalRandom = Math.random;
+    Math.random = () => 0;
+    try {
+      const randomized = await localQuoteRepository.list({ limit: 10, page: 1, random: true });
+      assert.deepEqual(
+        randomized.items.map((quote) => quote.id),
+        ordered.items.map((quote) => quote.id).reverse(),
+      );
+    } finally {
+      Math.random = originalRandom;
+    }
   });
 
   it("filters by topic", async () => {
