@@ -416,24 +416,28 @@ Behind Cloudflare, `cf-connecting-ip` is used first. After a deploy, check: `cur
 
 ### First deploy with a database (once)
 
-A site without `DATABASE_URL` shows the bundled demo data. To move to PostgreSQL and bring the catalogue from another database (your machine, say):
+A site without `DATABASE_URL` shows the bundled demo data. To move to PostgreSQL, run these on the server, as the user that owns the site (not root, or the files it writes belong to root):
 
-1. **On the machine that has the catalogue**, dump the three tables, data only (the schema comes from the migrations):
+1. Create an empty database and an owner role for it (`sudo -u postgres psql`, then `CREATE ROLE quotes_owner LOGIN PASSWORD '...'; CREATE DATABASE quotes OWNER quotes_owner;`), and put the owner's URL in `.env.migration` as `MIGRATION_DATABASE_URL` (edit the file, do not type the password in a command: it would stay in the shell history).
+2. `git pull && npm install && npm run db:migrate` creates the tables.
+3. `npm run db:roles -- setup` makes the limited role and prints its URL once: put it in `DATABASE_URL` (`.env`).
+4. In `.env` also: `AUTH_SECRET` (at least 32 random characters, or the visitor accounts stay off), the `MAIL_*` variables (without them the accounts are off in production), and a new `DATA_ENCRYPTION_KEY` (`npm run admin -- key`). Never copy a key or a password from one machine to another through the repository.
+5. **The catalogue comes from the repository**, no file to transfer: the files in `data/` are the catalogue, and the importer is idempotent.
 
    ```bash
-   pg_dump --data-only --no-owner --no-privileges --no-comments --table=public.themes --table=public.authors --table=public.quotes --file quotes-catalogue.sql "<url of the source database>"
+   npm run db:import -- data/catalogue-themes.v1.json
+   npm run db:import -- data/catalogue-authors.v1.json
+   npm run db:import -- data/catalogue-quotes.v1.json
+   npm run db:import -- data/catalogue-quotes.v2.json
+   npm run db:import -- data/catalogue-quotes.v3.json
+   npm run db:import -- data/catalogue-quotes.v4.json   # 20 more quotes
    ```
 
-   The file is plain SQL. Remove the lines `SET transaction_timeout ...`, `\restrict ...` and `\unrestrict ...` that a recent `pg_dump` adds if the server's PostgreSQL or `psql` is older (they are unknown to it). Copy the file to the server (`scp`); it is not part of the repository.
-2. **On the server**, create an empty database and an owner role for it (`CREATE ROLE quotes_owner LOGIN PASSWORD '...'; CREATE DATABASE quotes OWNER quotes_owner;`), and put the owner's URL in `.env.migration` as `MIGRATION_DATABASE_URL`.
-3. `git pull && npm install && npm run db:migrate` creates the tables.
-4. Load the catalogue into the empty tables, in one transaction that stops at the first error: `psql -v ON_ERROR_STOP=1 --single-transaction -f quotes-catalogue.sql "$MIGRATION_DATABASE_URL"`. Check with `psql ... -c "select (select count(*) from themes), (select count(*) from authors), (select count(*) from quotes)"`.
-5. `npm run db:roles -- setup` makes the limited role and prints its URL once: put it in `DATABASE_URL` (`.env`).
-6. In `.env` also: `AUTH_SECRET` (at least 32 random characters, or the visitor accounts stay off), the `MAIL_*` variables (without them the accounts are off in production), and a new `DATA_ENCRYPTION_KEY` (`npm run admin -- key`). Never copy a key or a password from one machine to another through the repository.
-7. `npm run admin -- create you@example.com` makes the administrator on the server, with its own password and its own second factor.
-8. `npm run build && pm2 restart quotes`, then `npm run db:roles -- check`.
+   That gives 512 themes, 2,808 authors and 349 quotes (329 without the last file), all published. Loading the first five files into an empty database gives exactly the catalogue that was built from them on the development machine (same themes, authors and quotes, content for content; only the `added_at` day differs). Add `--dry-run` to any of them to see what would happen.
+6. `npm run admin -- create you@example.com` makes the administrator on the server, with its own password and its own second factor.
+7. `npm run build && pm2 restart quotes`, then `npm run db:roles -- check`.
 
-The visitors' accounts, their creations and the audit trail of a test database are not carried over: they belong to that database.
+The visitors' accounts, their creations and the audit trail of a test database are not carried over: they belong to that database. If the catalogue was **edited in the back office** and the changes are not in `data/`, copy it with `pg_dump --data-only --no-owner --no-privileges --no-comments --table=public.themes --table=public.authors --table=public.quotes` and load the file with `psql -v ON_ERROR_STOP=1 --single-transaction -f file.sql` into the empty tables instead of step 5 (remove the `SET transaction_timeout`, `\restrict` and `\unrestrict` lines a recent `pg_dump` writes if the server's PostgreSQL or `psql` is older).
 
 ## Structure
 
