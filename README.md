@@ -71,6 +71,12 @@ The second batch is in `data/catalogue-quotes.v2.json`: 200 excerpts from 18 pub
 
 The third batch is in `data/catalogue-quotes.v3.json`: 100 additional sourced excerpts from Jane Austen and Edgar Allan Poe, translated into all eight site languages. These quotes are published and appear in the public catalogue. Import it with `npm run db:import -- data/catalogue-quotes.v3.json`; re-imports safely skip duplicates.
 
+The fourth batch is in `data/catalogue-quotes.v4.json`: 20 published excerpts from the Second Treatise of Government, Plato, Aristotle, Newton, Darwin, Tolstoy, Dostoevsky, Hugo, Lincoln, Goethe, Voltaire, Adam Smith, Jefferson, Cicero, Bacon, Hobbes, Mill, Paine and others. Import it with `npm run db:import -- data/catalogue-quotes.v4.json`.
+
+The fifth batch is in `data/catalogue-quotes.v5.json`: **156 published quotes from 132 authors who had none**, spread over 19 of the 23 author categories (philosophy, religion, psychology, education, fiction, mythology, literature, history, exploration, activism, leadership, art, science, technology, architecture, business, music, culinary, journalism), each translated into the eight site languages. Every quote was found word for word in a Project Gutenberg plain text and carries a reference of the form "Paragraph N in the Project Gutenberg plain text, ebook #ID. Book page: ...; plain text: ..." (nine are quoted in their original French, Spanish or German, with the English in `translations.en`; a translator is named in the source title when the ebook is a translation). A line spoken by a fictional or mythological character is attributed to that character (Sherlock Holmes, Achilles, Dracula...), never to the novelist. Sports, comics and manga have none: their authors are living people and characters whose texts are still protected, and no quote was added where no public-domain text could be checked. Import it with `npm run db:import -- data/catalogue-quotes.v5.json`; `lib/db/catalogue-v5.test.ts` checks its shape.
+
+**Checking a quote against its source:** `npm run quotes:verify` (or `-- data/catalogue-quotes.v5.json`) downloads each cited Project Gutenberg text and checks that paragraph N holds the words of the quote (`lib/db/gutenberg.ts`; paragraphs are counted from the "*** START OF ..." line, which is paragraph 1; line wrapping, curly quotes, dash styles and `_emphasis_` marks are ignored, nothing else). It needs the network and no database. All 476 quotes of the batches v2 to v5 that carry a Gutenberg reference are found in the cited text. The numbers of the third batch (100 quotes) and of 22 in the second are one paragraph lower than the convention above (the words are in the paragraph that follows): the script reports them as "one paragraph away" and does not count them as failures. v1 uses another kind of reference (a work and a passage) and is not checked.
+
 **SEO:** authors and topics are looked up dynamically by slug; quote and category counts come from SQL aggregates rather than loading the full library. Drafts never appear in public pages, the API or sitemap. Publish only verified citations with reliable sourcing.
 
 ## Topics
@@ -469,13 +475,13 @@ lib/visual/                 The creator's logic: formats, line breaking, options
 lib/security/               Client address, rate limit, abuse score, log, validation, CSP, Turnstile, the vault that encrypts secrets (vault.ts)
 lib/admin/                  Passwords, second factor, sessions, sign-in, the catalogue queries, forms, CSV reader and import (and the variant index), what the dashboard says about the setup (security.ts)
 lib/account/                Visitors: sign-up, codes, sessions, e-mail, creations, collections, public links (service.ts and creations.ts are plain functions over a pool), image-safety.ts (rebuilds every image sent)
-lib/db/                     Pool (and the owner's), migrations list, repository, JSON import, field checks shared by every way of writing, the two roles (roles.ts)
-scripts/                    db:migrate, db:roles (the application's role), db:import, admin (accounts and the encryption key), test-db (tests that need PostgreSQL)
+lib/db/                     Pool (and the owner's), migrations list, repository, JSON import, field checks shared by every way of writing, the two roles (roles.ts), checking a quote against its Project Gutenberg text (gutenberg.ts)
+scripts/                    db:migrate, db:roles (the application's role), db:import, quotes:verify (checks quotes against Project Gutenberg), admin (accounts and the encryption key), test-db (tests that need PostgreSQL)
 db/migrations/              The schema, one file per step; applied once each and recorded in `schema_migrations` (lib/db/migrate.ts)
 lib/{seo,site,analytics,theme}.ts
 ```
 
-Logic lives in `lib/` as plain TypeScript with unit tests (499, `npm test`), and `proxy.ts` only wires it together. A further 184 tests need a PostgreSQL server (`npm run test:db`): each file creates a schema of its own (`qtest_...`), runs the migrations in it and drops it, so real rows are never read or written. Creating a schema is what the application's role cannot do, so these tests connect as the owner: `TEST_DATABASE_URL`, else `MIGRATION_DATABASE_URL` (the shell or `.env.migration`), else `DATABASE_URL`.
+Logic lives in `lib/` as plain TypeScript with unit tests (507, `npm test`), and `proxy.ts` only wires it together. A further 184 tests need a PostgreSQL server (`npm run test:db`): each file creates a schema of its own (`qtest_...`), runs the migrations in it and drops it, so real rows are never read or written. Creating a schema is what the application's role cannot do, so these tests connect as the owner: `TEST_DATABASE_URL`, else `MIGRATION_DATABASE_URL` (the shell or `.env.migration`), else `DATABASE_URL`.
 
 ## Things worth knowing
 

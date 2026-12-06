@@ -12,6 +12,7 @@
     "test:db": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/test-db.ts",
     "db:migrate": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/db-migrate.ts",
     "db:roles": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/db-roles.ts",
+    "quotes:verify": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/verify-quote-sources.ts",
     "db:import": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/import-catalogue.ts",
     "admin": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/admin.ts"
   },
