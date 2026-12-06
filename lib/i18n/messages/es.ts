@@ -50,6 +50,8 @@ export const es: Messages = {
     source: "Fuente",
     addedOn: "Añadida el {date}",
     createFrom: "Crear una imagen con esta cita",
+    readAll: "Leer todo",
+    readLess: "Mostrar menos",
   },
   preview: {
     title: "De una cita a una imagen",

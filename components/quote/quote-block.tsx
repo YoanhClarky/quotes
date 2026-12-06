@@ -7,6 +7,8 @@ import type { QuoteView } from "@/lib/quotes/present";
 import { pickLocalized, type LocalizedText } from "@/lib/quotes/types";
 import { authorPath, localePath, topicPath } from "@/lib/site";
 
+import { SourceNote } from "./source-note";
+
 /**
  * One quote, set as a page of a book: the text large, then who said it and where, then the
  * original wording when the text above is a translation.
@@ -38,7 +40,7 @@ export function QuoteBlock({
   const [topicBefore, topicAfter] = demo.topicLine.split("{topic}");
 
   return (
-    <figure data-nosnippet className="flex h-full flex-col bg-bg px-6 py-9 sm:px-10 sm:py-11">
+    <figure data-nosnippet className="flex h-full min-w-0 flex-col bg-bg px-6 py-9 sm:px-10 sm:py-11">
       <div className="flex items-center justify-between gap-4 text-sm text-muted">
         <LogoMark className="h-6 w-6 text-accent" />
         <span>
@@ -65,7 +67,7 @@ export function QuoteBlock({
         {wrapQuote(view.text, locale)}
       </blockquote>
 
-      <figcaption className="mt-8 border-t border-line pt-5">
+      <figcaption className="mt-8 border-t border-line pt-5 [overflow-wrap:anywhere]">
         <p className="text-lg font-semibold">
           {authorLink ? (
             <a
@@ -78,7 +80,7 @@ export function QuoteBlock({
             view.author
           )}
         </p>
-        {view.source ? <p className="text-base text-muted">{view.source}</p> : null}
+        {view.source ? <SourceNote text={view.source} readAll={demo.readAll} readLess={demo.readLess} /> : null}
       </figcaption>
 
       {view.original ? (

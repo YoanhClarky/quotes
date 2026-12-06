@@ -56,6 +56,8 @@ export const en = {
     source: "Source",
     addedOn: "Added on {date}",
     createFrom: "Create a visual from this quote",
+    readAll: "Read all",
+    readLess: "Show less",
   },
   preview: {
     title: "From a quote to an image",

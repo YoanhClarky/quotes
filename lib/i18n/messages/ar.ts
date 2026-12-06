@@ -50,6 +50,8 @@ export const ar: Messages = {
     source: "المصدر",
     addedOn: "أُضيف في {date}",
     createFrom: "أنشئ صورة من هذا الاقتباس",
+    readAll: "قراءة الكل",
+    readLess: "عرض أقل",
   },
   preview: {
     title: "من اقتباس إلى صورة",

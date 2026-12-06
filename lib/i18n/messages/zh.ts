@@ -49,6 +49,8 @@ export const zh: Messages = {
     source: "出处",
     addedOn: "添加于 {date}",
     createFrom: "用这条名言制作图片",
+    readAll: "阅读全部",
+    readLess: "收起",
   },
   preview: {
     title: "从名言到图片",
