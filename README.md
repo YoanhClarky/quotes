@@ -420,7 +420,7 @@ A site without `DATABASE_URL` shows the bundled demo data. To move to PostgreSQL
 
 1. Create an empty database and an owner role for it (`sudo -u postgres psql`, then `CREATE ROLE quotes_owner LOGIN PASSWORD '...'; CREATE DATABASE quotes OWNER quotes_owner;`), and put the owner's URL in `.env.migration` as `MIGRATION_DATABASE_URL` (edit the file, do not type the password in a command: it would stay in the shell history).
 2. `git pull && npm install && npm run db:migrate` creates the tables.
-3. `npm run db:roles -- setup` makes the limited role and prints its URL once: put it in `DATABASE_URL` (`.env`).
+3. `npm run db:roles -- setup` makes the limited role and prints its URL once: put it in `DATABASE_URL` (`.env`). The owner above cannot create roles, so give it that power for this one step and take it back after, whatever the result: `sudo -u postgres psql -c "ALTER ROLE quotes_owner CREATEROLE;"`, then the command, then `sudo -u postgres psql -c "ALTER ROLE quotes_owner NOCREATEROLE;"`. (`db:roles -- rotate` needs the same two lines around it.)
 4. In `.env` also: `AUTH_SECRET` (at least 32 random characters, or the visitor accounts stay off), the `MAIL_*` variables (without them the accounts are off in production), and a new `DATA_ENCRYPTION_KEY` (`npm run admin -- key`). Never copy a key or a password from one machine to another through the repository.
 5. **The catalogue comes from the repository**, no file to transfer: the files in `data/` are the catalogue, and the importer is idempotent.
 
