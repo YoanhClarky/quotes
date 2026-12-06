@@ -28,9 +28,6 @@ export default async function LoginPage() {
         </p>
       )}
       {ready && <LoginForm />}
-      <p className="mt-8 text-sm text-muted">
-        Les comptes se créent sur le serveur, avec la commande <code>npm run admin -- create</code>. Il n’y a pas d’inscription.
-      </p>
     </div>
   );
 }
