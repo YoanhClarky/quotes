@@ -117,19 +117,20 @@ export default async function TopicsPage({ params, searchParams }: PageProps<"/[
         </p>
 
         {pageTopics.length > 0 ? (
-          <ul aria-label={topics.listLabel} className="mt-5 grid max-w-5xl grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
+          <ul aria-label={topics.listLabel} className="mt-5 grid max-w-5xl grid-cols-1 gap-3 min-[380px]:grid-cols-2 sm:grid-cols-3 xl:grid-cols-4">
             {pageTopics.map((topic) => (
-              <li key={topic.slug} className="h-full">
+              <li key={topic.slug} className="h-full min-w-0">
                 <a
                   href={localePath(lang, topicPath(topic.slug))}
-                  className="group flex h-full min-h-40 flex-col border border-line p-5 hover:border-accent hover:bg-sunken"
+                  className="group flex h-full min-h-32 min-w-0 flex-col border border-line p-4 hover:border-accent hover:bg-sunken sm:min-h-40 sm:p-5"
                 >
+                  {/* Long names (German compounds, "Responsabilidade") must wrap inside the card: the flex children may shrink, and a word that still does not fit is hyphenated or broken. */}
                   <span className="flex items-center justify-between gap-3">
-                    <span className="font-serif text-xl font-medium leading-tight">{pickLocalized(topic.name, lang)}</span>
+                    <span className="min-w-0 font-serif text-lg font-medium leading-tight hyphens-auto [overflow-wrap:anywhere] sm:text-xl">{pickLocalized(topic.name, lang)}</span>
                     <TopicIcon theme={topic.slug} width={24} height={24} className="shrink-0 text-accent" />
                   </span>
                   <span className="mt-4 flex flex-1 items-end justify-between gap-3 text-sm leading-relaxed text-muted">
-                    <span>{pickLocalized(topic.description, lang)}</span>
+                    <span className="min-w-0 hyphens-auto [overflow-wrap:anywhere]">{pickLocalized(topic.description, lang)}</span>
                     <ArrowIcon width={18} height={18} className="shrink-0 text-accent rtl:-scale-x-100" />
                   </span>
                 </a>
