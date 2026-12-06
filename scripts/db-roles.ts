@@ -123,7 +123,9 @@ async function main(): Promise<number> {
       await client.query("ROLLBACK");
       if ((error as { code?: string }).code === "42501") {
         throw new Error(
-          "Ce propriétaire n'a pas le droit de créer des rôles ni de donner des droits. Lancez la commande avec un accès administrateur de PostgreSQL (par exemple postgres) :\n  MIGRATION_DATABASE_URL=<url administrateur> npm run db:roles -- " + command,
+          "Ce propriétaire n'a pas le droit de créer des rôles ni de donner des droits. Donnez-lui CREATEROLE pour cette commande seulement (ALTER ROLE <propriétaire> CREATEROLE, puis NOCREATEROLE après), ou lancez-la avec un accès administrateur de PostgreSQL (par exemple postgres) :\n  MIGRATION_DATABASE_URL=<url administrateur> npm run db:roles -- " +
+            command +
+            `\n\nRéponse de PostgreSQL : ${(error as Error).message}`,
         );
       }
       throw error;

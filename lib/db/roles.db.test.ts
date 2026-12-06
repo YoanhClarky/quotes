@@ -8,7 +8,7 @@ import { hashPassword } from "../admin/password.ts";
 import { adminSchemaReady, createAdminAccount, recordAudit } from "../admin/store.ts";
 import { deleteMyReview, listPublishedReviews, saveReview } from "../account/reviews.ts";
 import { activityReady, markEventsSeen, recentEvents, recordVisualEvent, unseenCount } from "../visual/activity.ts";
-import { applyGrants, createRole, inspectRole, newPassword, roleProblems, scramVerifier } from "./roles.ts";
+import { applyGrants, createRole, inspectRole, newPassword, roleProblems, scramVerifier, setRolePassword } from "./roles.ts";
 import { createTestSchema, TEST_DATABASE_URL, type TestSchema } from "./testing.ts";
 
 const skip = TEST_DATABASE_URL === undefined;
@@ -99,6 +99,28 @@ describe("the application's database role", { skip }, () => {
     const parts = /^SCRAM-SHA-256\$(\d+):([^$]+)\$/.exec(made);
     if (!parts) return t.skip("this server does not hash passwords with SCRAM-SHA-256");
     assert.equal(scramVerifier(password, Buffer.from(parts[2], "base64"), Number(parts[1])), made);
+  });
+
+  it("can be made, and given a new password, by an owner that only holds CREATEROLE: the usual server setup, no superuser", async (t) => {
+    if (!allowed) return t.skip(NO_ROLES);
+    const creator = `${role}_owner`;
+    await client.query(`CREATE ROLE ${creator} LOGIN CREATEROLE`);
+    try {
+      await client.query("SAVEPOINT switching");
+      await client.query(`SET LOCAL ROLE ${creator}`);
+    } catch {
+      await client.query("ROLLBACK TO SAVEPOINT switching");
+      await client.query(`GRANT ${creator} TO CURRENT_USER`);
+      await client.query(`SET LOCAL ROLE ${creator}`);
+    }
+    assert.equal((await client.query("SELECT rolsuper FROM pg_roles WHERE rolname = current_user")).rows[0].rolsuper, false, "really not a superuser");
+
+    const made = `${role}_c`;
+    await createRole(client, made, newPassword());
+    await setRolePassword(client, made, newPassword()); // the step that used to be refused: "permission denied to alter role"
+    await setRolePassword(client, made, newPassword());
+    const row = (await client.query("SELECT rolcanlogin, rolsuper, rolcreaterole, rolcreatedb, rolreplication, rolbypassrls FROM pg_roles WHERE rolname = $1", [made])).rows[0];
+    assert.deepEqual(row, { rolcanlogin: true, rolsuper: false, rolcreaterole: false, rolcreatedb: false, rolreplication: false, rolbypassrls: false }, "still limited after the new password");
   });
 
   it("reads and writes rows through the application's own functions", async (t) => {

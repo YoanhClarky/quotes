@@ -4,7 +4,7 @@ import { describe, it } from "node:test";
 import type { RoleFacts } from "../db/roles.ts";
 import { securityNotices, type SecurityFacts } from "./security.ts";
 
-const limited: RoleFacts = { user: "quotes_app", superuser: false, createRole: false, createDb: false, canCreateInSchema: false, ownedTables: 0, canChangeMigrations: false, canEditAppendOnly: [] };
+const limited: RoleFacts = { user: "quotes_app", superuser: false, createRole: false, createDb: false, replication: false, bypassRls: false, canCreateInSchema: false, ownedTables: 0, canChangeMigrations: false, canEditAppendOnly: [] };
 const owner: RoleFacts = { ...limited, user: "quotes", ownedTables: 14, canCreateInSchema: true, canChangeMigrations: true, canEditAppendOnly: ["admin_audit_log"] };
 const ids = (facts: SecurityFacts) => securityNotices(facts).map((notice) => notice.id);
 

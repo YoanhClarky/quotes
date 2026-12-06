@@ -89,7 +89,7 @@ describe("the URL of the application role", () => {
 });
 
 describe("what is wrong with a connection that should be the application's", () => {
-  const clean: RoleFacts = { user: "quotes_app", superuser: false, createRole: false, createDb: false, canCreateInSchema: false, ownedTables: 0, canChangeMigrations: false, canEditAppendOnly: [] };
+  const clean: RoleFacts = { user: "quotes_app", superuser: false, createRole: false, createDb: false, replication: false, bypassRls: false, canCreateInSchema: false, ownedTables: 0, canChangeMigrations: false, canEditAppendOnly: [] };
 
   it("is nothing for a role that only reads and writes rows", () => {
     assert.deepEqual(roleProblems(clean), []);
@@ -102,7 +102,9 @@ describe("what is wrong with a connection that should be the application's", () 
     assert.match(roleProblems({ ...clean, canCreateInSchema: true })[0], /créer des objets/);
     assert.match(roleProblems({ ...clean, canChangeMigrations: true })[0], /registre des migrations/);
     assert.match(roleProblems({ ...clean, canEditAppendOnly: ["admin_audit_log", "visual_events"] })[0], /admin_audit_log, visual_events/);
-    assert.equal(roleProblems({ ...clean, superuser: true, createRole: true, createDb: true, ownedTables: 1, canCreateInSchema: true, canChangeMigrations: true, canEditAppendOnly: ["x"] }).length, 7);
+    assert.match(roleProblems({ ...clean, replication: true })[0], /réplication/);
+    assert.match(roleProblems({ ...clean, bypassRls: true })[0], /par ligne/);
+    assert.equal(roleProblems({ ...clean, superuser: true, createRole: true, createDb: true, replication: true, bypassRls: true, ownedTables: 1, canCreateInSchema: true, canChangeMigrations: true, canEditAppendOnly: ["x"] }).length, 9);
   });
 });
 

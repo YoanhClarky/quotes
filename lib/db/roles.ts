@@ -93,10 +93,15 @@ export async function createRole(db: Db, role: string, password: string): Promis
   await db.query(`CREATE ROLE ${quoteIdentifier(role)} ${LIMITS} PASSWORD ${quoteLiteral(scramVerifier(password))}`);
 }
 
-/** A new password for an existing role, and its limits asserted again in case someone loosened them. */
+/**
+ * A new password for an existing role, and nothing else. Naming SUPERUSER, REPLICATION, BYPASSRLS or CREATEDB in an ALTER
+ * ROLE, even to switch it off, is refused to an owner that is not a superuser and only holds CREATEROLE (the usual setup:
+ * `permission denied to alter role`), whereas CREATE ROLE with all of them switched off is allowed. The limits are therefore
+ * set when the role is created, and checked afterwards from the database's own answer (`inspectRole`) instead of asserted again.
+ */
 export async function setRolePassword(db: Db, role: string, password: string): Promise<void> {
   if (!validRoleName(role)) throw new Error("Invalid role name.");
-  await db.query(`ALTER ROLE ${quoteIdentifier(role)} ${LIMITS} PASSWORD ${quoteLiteral(scramVerifier(password))}`);
+  await db.query(`ALTER ROLE ${quoteIdentifier(role)} PASSWORD ${quoteLiteral(scramVerifier(password))}`);
 }
 
 export interface GrantReport {
@@ -165,6 +170,8 @@ export interface RoleFacts {
   superuser: boolean;
   createRole: boolean;
   createDb: boolean;
+  replication: boolean;
+  bypassRls: boolean;
   canCreateInSchema: boolean;
   ownedTables: number;
   canChangeMigrations: boolean;
@@ -179,12 +186,15 @@ export async function inspectRole(db: Db): Promise<RoleFacts> {
     superuser: boolean;
     create_role: boolean;
     create_db: boolean;
+    replication: boolean;
+    bypass_rls: boolean;
     can_create: boolean;
     owned: number;
     migrations: boolean | null;
     editable: string[];
   }>(
     `SELECT current_user::text AS name, r.rolsuper AS superuser, r.rolcreaterole AS create_role, r.rolcreatedb AS create_db,
+            r.rolreplication AS replication, r.rolbypassrls AS bypass_rls,
             has_schema_privilege(current_user, current_schema(), 'CREATE') AS can_create,
             (SELECT count(*) FROM pg_tables WHERE schemaname = current_schema() AND tableowner = current_user)::int AS owned,
             has_table_privilege(current_user, to_regclass('schema_migrations'), 'SELECT, INSERT, UPDATE, DELETE, TRUNCATE') AS migrations,
@@ -199,6 +209,8 @@ export async function inspectRole(db: Db): Promise<RoleFacts> {
     superuser: row.superuser,
     createRole: row.create_role,
     createDb: row.create_db,
+    replication: row.replication,
+    bypassRls: row.bypass_rls,
     canCreateInSchema: row.can_create,
     ownedTables: row.owned,
     canChangeMigrations: row.migrations === true,
@@ -212,6 +224,8 @@ export function roleProblems(facts: RoleFacts): string[] {
   if (facts.superuser) problems.push(`« ${facts.user} » est super-utilisateur : il passe outre toutes les protections de PostgreSQL.`);
   if (facts.createRole) problems.push(`« ${facts.user} » peut créer des rôles.`);
   if (facts.createDb) problems.push(`« ${facts.user} » peut créer des bases de données.`);
+  if (facts.replication) problems.push(`« ${facts.user} » peut répliquer la base (droit de réplication).`);
+  if (facts.bypassRls) problems.push(`« ${facts.user} » ignore les règles de sécurité par ligne.`);
   if (facts.ownedTables > 0) problems.push(`« ${facts.user} » possède ${facts.ownedTables} table(s) : il peut les modifier, les vider ou les supprimer.`);
   if (facts.canCreateInSchema) problems.push(`« ${facts.user} » peut créer des objets dans le schéma de l'application.`);
   if (facts.canChangeMigrations) problems.push(`« ${facts.user} » peut modifier le registre des migrations.`);
