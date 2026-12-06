@@ -14,7 +14,7 @@ import {
   isVisualStyle,
   visualFileName,
 } from "./formats.ts";
-import { fitText, segments, wrapLines, type Measure } from "./layout.ts";
+import { fitSmallText, fitText, segments, wrapLines, type Measure } from "./layout.ts";
 
 /** Every character is half a font size wide: simple, and the same in every script. */
 const measureAt = (size: number): Measure => (text) => Array.from(text).length * size * 0.5;
@@ -165,6 +165,66 @@ describe("fitting text to a box", () => {
     const latin = fitText({ ...base, maxWidth: 400, maxHeight: 200, minSize: 10, maxSize: 200 });
     const tall = fitText({ ...base, lineHeight: 1.6, maxWidth: 400, maxHeight: 200, minSize: 10, maxSize: 200 });
     assert.ok(tall.size <= latin.size);
+  });
+});
+
+describe("small text on the image (author, source, address)", () => {
+  const fit = (text: string, size = 40, maxLines = 2, maxWidth = 400, locale = "en") => fitSmallText({ text, locale, size, maxLines, maxWidth, measureAt });
+  const widest = (result: { size: number; lines: string[] }) => Math.max(...result.lines.map((line) => measureAt(result.size)(line)));
+
+  it("leaves a line that fits alone", () => {
+    assert.deepEqual(fit("Letters to Lucilius"), { size: 40, lines: ["Letters to Lucilius"] });
+  });
+
+  it("makes a line that is a little too long a little smaller, on one line", () => {
+    const result = fit("A".repeat(24)); // 480 px at 40, 360 px at 30
+    assert.equal(result.lines.length, 1);
+    assert.ok(result.size < 40 && result.size >= 30, `size ${result.size}`);
+    assert.ok(widest(result) <= 400);
+  });
+
+  it("puts a line that is much too long on two lines at the full size, rather than shrinking it to nothing", () => {
+    const result = fit("Meditations Book IV shortness of life"); // 37 characters: 740 px at 40, 555 px at 30, so one line is out
+    assert.equal(result.lines.length, 2);
+    assert.equal(result.size, 40);
+    assert.ok(widest(result) <= 400);
+    assert.equal(result.lines.join(" "), "Meditations Book IV shortness of life", "nothing is lost");
+  });
+
+  it("cuts what does not fit even on two lines at the smallest size, and says so with an ellipsis", () => {
+    const text = "word ".repeat(60).trim();
+    const result = fit(text);
+    assert.equal(result.lines.length, 2);
+    assert.equal(result.size, 30);
+    assert.ok(result.lines[1].endsWith("…"));
+    assert.ok(widest(result) <= 400, `${widest(result)} px`);
+  });
+
+  it("never lets one very long word, or Chinese with no spaces, run past the width", () => {
+    for (const text of ["N".repeat(300), "论语为政篇第二子曰吾十有五而志于学三十而立四十而不惑五十而知天命六十而耳顺七十而从心所欲不逾矩".repeat(3)]) {
+      for (const maxLines of [1, 2, 3]) {
+        const result = fit(text, 40, maxLines, 400, "zh");
+        assert.ok(result.lines.length >= 1 && result.lines.length <= maxLines, `${maxLines} lines allowed, ${result.lines.length} used`);
+        assert.ok(widest(result) <= 400, `${widest(result)} px for ${text.slice(0, 10)}`);
+        assert.ok(result.lines.at(-1)?.endsWith("…"));
+      }
+    }
+  });
+
+  it("with one line allowed, shrinks and then cuts", () => {
+    const result = fit("Jean-Baptiste Poquelin, called Moliere, playwright and actor of the troupe", 40, 1);
+    assert.equal(result.lines.length, 1);
+    assert.equal(result.size, 30);
+    assert.ok(result.lines[0].endsWith("…") && widest(result) <= 400);
+  });
+
+  it("ignores blank text and runs of spaces", () => {
+    assert.deepEqual(fit("   ").lines, []);
+    assert.deepEqual(fit("a    b\n c").lines, ["a b c"]);
+  });
+
+  it("is exact at the edge: a line exactly as wide as the space still fits at full size", () => {
+    assert.deepEqual(fit("A".repeat(20)), { size: 40, lines: ["A".repeat(20)] }); // 20 * 20 px = 400 px
   });
 });
 

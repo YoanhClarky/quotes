@@ -1,5 +1,5 @@
 import { LOGO_MARK_BOUNDS, LOGO_MARK_PATHS } from "../brand.ts";
-import { fitText, layoutText } from "./layout.ts";
+import { fitSmallText, fitText, layoutText } from "./layout.ts";
 import { VISUAL_FORMATS, type VisualFormat, type VisualStyle } from "./formats.ts";
 import { clamp, type Alignment } from "./options.ts";
 
@@ -150,41 +150,50 @@ export function drawPoster(canvas: HTMLCanvasElement, spec: PosterSpec): PosterR
     ctx.restore();
   }
 
-  // One line of small text that shrinks to fit the width instead of running off the image.
+  // Small text (the web address, the author, the source) is fitted to the width of the image: a little
+  // smaller first, then over two lines, then cut with an ellipsis. It never runs off the picture.
   const maxLineWidth = width - 2 * pad;
-  const drawSmall = (text: string, size: number, weight: number, y: number): void => {
-    let fitted = size;
-    ctx.font = `${weight} ${fitted}px ${spec.fonts.ui}`;
-    while (fitted > size * 0.6 && ctx.measureText(text).width > maxLineWidth) {
-      fitted -= 1;
-      ctx.font = `${weight} ${fitted}px ${spec.fonts.ui}`;
-    }
-    ctx.fillText(text, anchorX, y);
+  const smallBlock = (text: string, size: number, weight: number, maxLines: number, lineStep: number) => {
+    const fitted = fitSmallText({
+      text,
+      locale: spec.lang,
+      size,
+      maxLines,
+      maxWidth: maxLineWidth,
+      measureAt: (candidate) => (line: string) => {
+        ctx.font = `${weight} ${candidate}px ${spec.fonts.ui}`;
+        return ctx.measureText(line).width;
+      },
+    });
+    const step = fitted.size * lineStep;
+    return { ...fitted, weight, step, height: fitted.lines.length * step };
+  };
+  const drawSmall = (block: ReturnType<typeof smallBlock>, top: number): void => {
+    ctx.font = `${block.weight} ${block.size}px ${spec.fonts.ui}`;
+    block.lines.forEach((line, index) => ctx.fillText(line, anchorX, top + (index + 0.5) * block.step));
   };
 
   // Bottom of the image, from the bottom up: the brand line, then the credit.
   const gap = Math.round(pad * 0.7);
   let contentBottom = height - pad;
   if (spec.brand) {
-    const brandSize = Math.round(side * 0.027);
-    const brandY = height - pad - brandSize / 2;
+    const brand = smallBlock(spec.brand, Math.round(side * 0.027), 600, 1, 1);
+    const brandY = height - pad - brand.height / 2;
     ctx.globalAlpha = 0.8;
-    drawSmall(spec.brand, brandSize, 600, brandY);
+    drawSmall(brand, height - pad - brand.height);
     ctx.globalAlpha = 1;
-    contentBottom = brandY - brandSize / 2 - gap;
+    contentBottom = brandY - brand.height / 2 - gap;
   }
 
   const { author, source } = spec.credit;
   if (author || source) {
-    const authorSize = Math.round(side * 0.042);
-    const sourceSize = Math.round(side * 0.032);
-    const authorHeight = author ? authorSize * 1.3 : 0;
-    const sourceHeight = source ? sourceSize * 1.35 : 0;
-    const top = contentBottom - authorHeight - sourceHeight;
-    if (author) drawSmall(author, authorSize, 600, top + authorHeight / 2);
-    if (source) {
+    const authorBlock = author ? smallBlock(author, Math.round(side * 0.042), 600, 2, 1.3) : null;
+    const sourceBlock = source ? smallBlock(source, Math.round(side * 0.032), 400, 2, 1.35) : null;
+    const top = contentBottom - (authorBlock?.height ?? 0) - (sourceBlock?.height ?? 0);
+    if (authorBlock) drawSmall(authorBlock, top);
+    if (sourceBlock) {
       ctx.globalAlpha = 0.85;
-      drawSmall(source, sourceSize, 400, top + authorHeight + sourceHeight / 2);
+      drawSmall(sourceBlock, top + (authorBlock?.height ?? 0));
       ctx.globalAlpha = 1;
     }
     contentBottom = top - gap;

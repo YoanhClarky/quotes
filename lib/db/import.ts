@@ -4,16 +4,15 @@ import type { Pool, PoolClient } from "pg";
 import { LOCALES, type Locale } from "../i18n/config.ts";
 import {
   AUTHOR_CATEGORIES,
-  AUTHOR_SLUG_PATTERN,
   isQuoteTheme,
   THEME_CATEGORIES,
   type AuthorCategory,
   type LocalizedText,
   type ThemeCategory,
 } from "../quotes/types.ts";
+import { exactKeys, isoDate, LANGUAGE_TAG, localized, record, slug, text, unique } from "./fields.ts";
 
 const MAX_RECORDS_PER_KIND = 100_000;
-const MAX_FIELD_LENGTH = 10_000;
 const locales = new Set<string>(LOCALES);
 const categories = new Set<string>(AUTHOR_CATEGORIES);
 const themeCategories = new Set<string>(THEME_CATEGORIES);
@@ -39,51 +38,6 @@ export interface ImportResult {
   themes: { inserted: number; skipped: number };
   authors: { inserted: number; skipped: number };
   quotes: { inserted: number; skipped: number };
-}
-
-function record(value: unknown, path: string): Record<string, unknown> {
-  if (value === null || typeof value !== "object" || Array.isArray(value)) throw new Error(`${path} must be an object.`);
-  return value as Record<string, unknown>;
-}
-
-function exactKeys(value: Record<string, unknown>, allowed: string[], path: string): void {
-  const unexpected = Object.keys(value).filter((key) => !allowed.includes(key));
-  if (unexpected.length > 0) throw new Error(`${path} contains unsupported field(s): ${unexpected.join(", ")}.`);
-}
-
-function text(value: unknown, path: string, maximum = MAX_FIELD_LENGTH): string {
-  if (typeof value !== "string" || value.trim().length === 0 || value.length > maximum) {
-    throw new Error(`${path} must be a non-empty string of at most ${maximum} characters.`);
-  }
-  return value.trim();
-}
-
-function localized(value: unknown, path: string): LocalizedText {
-  const input = record(value, path);
-  const output: Record<string, string> = {};
-  for (const [locale, entry] of Object.entries(input)) {
-    if (!locales.has(locale)) throw new Error(`${path}.${locale} is not a supported site locale.`);
-    output[locale] = text(entry, `${path}.${locale}`);
-  }
-  if (!output.en) throw new Error(`${path}.en is required as the fallback language.`);
-  return output as LocalizedText;
-}
-
-function slug(value: unknown, path: string): string {
-  const result = text(value, path, 60);
-  if (!AUTHOR_SLUG_PATTERN.test(result) || result === "__proto__") {
-    throw new Error(`${path} must be a lowercase slug using letters, numbers and single hyphens.`);
-  }
-  return result;
-}
-
-function unique<T>(items: T[], key: (item: T) => string, path: string): void {
-  const seen = new Set<string>();
-  for (const item of items) {
-    const value = key(item);
-    if (seen.has(value)) throw new Error(`${path} contains duplicate entry "${value}".`);
-    seen.add(value);
-  }
 }
 
 export function parseCatalogueImport(value: unknown): CatalogueImport {
@@ -128,7 +82,7 @@ export function parseCatalogueImport(value: unknown): CatalogueImport {
     const item = record(entry, path);
     exactKeys(item, ["text", "language", "author", "theme", "translations", "source", "addedAt", "status"], path);
     const language = text(item.language, `${path}.language`, 35);
-    if (!/^[a-z]{2,3}(-[A-Za-z0-9]+)*$/.test(language)) throw new Error(`${path}.language must be a BCP 47 language tag.`);
+    if (!LANGUAGE_TAG.test(language)) throw new Error(`${path}.language must be a BCP 47 language tag.`);
     const translationInput = item.translations === undefined ? {} : record(item.translations, `${path}.translations`);
     const translations: Partial<Record<Locale, string>> = {};
     for (const [locale, translation] of Object.entries(translationInput)) {
@@ -147,10 +101,7 @@ export function parseCatalogueImport(value: unknown): CatalogueImport {
     let addedAt: string | undefined;
     if (item.addedAt !== undefined) {
       addedAt = text(item.addedAt, `${path}.addedAt`, 10);
-      const date = new Date(`${addedAt}T00:00:00.000Z`);
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(addedAt) || Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== addedAt) {
-        throw new Error(`${path}.addedAt must be a real YYYY-MM-DD date.`);
-      }
+      if (!isoDate(addedAt)) throw new Error(`${path}.addedAt must be a real YYYY-MM-DD date.`);
     }
     const rawStatus = item.status === undefined ? "draft" : item.status;
     if (rawStatus !== "draft" && rawStatus !== "published") throw new Error(`${path}.status must be draft or published.`);
@@ -173,12 +124,13 @@ export function parseCatalogueImport(value: unknown): CatalogueImport {
   return { version: 1, themes, authors, quotes };
 }
 
-function quoteHash(quote: CatalogueImport["quotes"][number]): string {
+/** What makes two quotes "the same": author, original language and text, ignoring case, spacing and Unicode form. */
+export function quoteHash(quote: Pick<CatalogueImport["quotes"][number], "author" | "language" | "text">): string {
   const identity = [quote.author, quote.language, quote.text.normalize("NFKC").replace(/\s+/g, " ").trim().toLowerCase()].join("\u0000");
   return createHash("sha256").update(identity).digest("hex");
 }
 
-function newQuoteId(): string {
+export function newQuoteId(): string {
   let suffix = "";
   while (suffix.length < 10) {
     for (const byte of randomBytes(16)) {
@@ -189,33 +141,49 @@ function newQuoteId(): string {
   return `q_${suffix}`;
 }
 
+/**
+ * Inserts rows in batches of 2,000 with `unnest`: each column travels as one array parameter, so a
+ * statement has as many parameters as the table has columns, however many rows it carries. A
+ * `VALUES (a1, a2, ... a10000)` list of the same rows must be parsed by PostgreSQL one parameter at
+ * a time on every statement, which measured several times slower on 20,000 quotes.
+ *
+ * `expressions` say how each column is built from its text value, `?` standing for it (`?::jsonb`).
+ * `conflict` is the column whose duplicates are skipped: naming it matters, because an unnamed
+ * ON CONFLICT would also swallow a collision on the primary key, which must fail loudly instead.
+ */
 async function insertBatches(
   client: PoolClient,
   table: string,
   columns: string[],
   expressions: string[],
   rows: unknown[][],
+  conflict: string,
 ): Promise<number> {
   if (rows.length === 0) return 0;
-  const batchSize = 500;
+  // Names go into the SQL text (they cannot be parameters): these are constants of this file, and they are checked to be plain names all the same.
+  for (const name of [table, conflict, ...columns]) if (!/^[a-z_]+$/.test(name)) throw new Error(`insertBatches: "${name}" is not a plain name`);
+  const batchSize = 2000;
+  const selected = expressions.map((expression, index) => expression.replaceAll("?", `t.${columns[index]}`)).join(", ");
+  const arrays = columns.map((_, index) => `$${index + 1}::text[]`).join(", ");
+  const sql = `INSERT INTO ${table} (${columns.join(", ")})
+    SELECT ${selected} FROM unnest(${arrays}) AS t(${columns.join(", ")})
+    ON CONFLICT (${conflict}) DO NOTHING RETURNING 1`;
   let inserted = 0;
   for (let start = 0; start < rows.length; start += batchSize) {
     const batch = rows.slice(start, start + batchSize);
-    const values = batch.flat();
-    const placeholders = batch.map((_, rowIndex) => {
-      const base = rowIndex * columns.length;
-      return `(${expressions.map((expression, columnIndex) => expression.replaceAll("?", `$${base + columnIndex + 1}`)).join(", ")})`;
-    });
-    const result = await client.query(
-      `INSERT INTO ${table} (${columns.join(", ")}) VALUES ${placeholders.join(", ")} ON CONFLICT DO NOTHING RETURNING 1`,
-      values,
-    );
+    const values = columns.map((_, index) => batch.map((row) => row[index] ?? null));
+    const result = await client.query(sql, values);
     inserted += result.rowCount ?? 0;
   }
   return inserted;
 }
 
-export async function importCatalogue(pool: Pool, input: unknown): Promise<ImportResult> {
+export interface ImportOptions {
+  /** Do everything, count everything, then roll back: the report is exactly what a real import would give. */
+  dryRun?: boolean;
+}
+
+export async function importCatalogue(pool: Pool, input: unknown, { dryRun = false }: ImportOptions = {}): Promise<ImportResult> {
   const document = parseCatalogueImport(input);
   const result: ImportResult = {
     themes: { inserted: 0, skipped: 0 },
@@ -238,6 +206,7 @@ export async function importCatalogue(pool: Pool, input: unknown): Promise<Impor
       ["slug", "name", "description", "category"],
       ["?", "?::jsonb", "?::jsonb", "?"],
       themeRows,
+      "slug",
     );
     result.themes.skipped = document.themes.length - result.themes.inserted;
 
@@ -254,6 +223,7 @@ export async function importCatalogue(pool: Pool, input: unknown): Promise<Impor
       ["slug", "name", "years", "description", "category"],
       ["?", "?::jsonb", "?::jsonb", "?::jsonb", "?"],
       authorRows,
+      "slug",
     );
     result.authors.skipped = document.authors.length - result.authors.inserted;
 
@@ -286,9 +256,10 @@ export async function importCatalogue(pool: Pool, input: unknown): Promise<Impor
       ["id", "original_text", "original_language", "author_slug", "theme_slug", "translations", "source", "added_at", "status", "content_hash"],
       ["?", "?", "?", "?", "?", "?::jsonb", "?::jsonb", "COALESCE(?::date, CURRENT_DATE)", "?", "?"],
       quoteRows,
+      "content_hash",
     );
     result.quotes.skipped = document.quotes.length - result.quotes.inserted;
-    await client.query("COMMIT");
+    await client.query(dryRun ? "ROLLBACK" : "COMMIT");
     return result;
   } catch (error) {
     await client.query("ROLLBACK");

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import { AbuseLogger, loggablePath, maskIp } from "./log.ts";
-import { DEFAULT_GUARD_CONFIG, Guard, bucketFor, getGuard, type GuardConfig } from "./guard.ts";
+import { DEFAULT_GUARD_CONFIG, Guard, bucketFor, getGuard, isApiPath, type GuardConfig } from "./guard.ts";
 
 function makeGuard(overrides: Partial<GuardConfig> = {}) {
   const lines: string[] = [];
@@ -13,7 +13,7 @@ function makeGuard(overrides: Partial<GuardConfig> = {}) {
 }
 
 const small: GuardConfig = {
-  limits: { page: { limit: 5, windowMs: 60_000 }, api: { limit: 2, windowMs: 60_000 } },
+  limits: { page: { limit: 5, windowMs: 60_000 }, api: { limit: 2, windowMs: 60_000 }, admin: { limit: 4, windowMs: 60_000 }, account: { limit: 3, windowMs: 60_000 } },
   abuse: { threshold: 40, windowMs: 600_000, blockMs: 300_000 },
 };
 
@@ -24,6 +24,38 @@ describe("Guard", () => {
     assert.equal(bucketFor("/api"), "api");
     assert.equal(bucketFor("/apiary"), "page");
     assert.equal(bucketFor("/fr"), "page");
+  });
+
+  it("gives the back office a bucket of its own, pages and endpoints alike", () => {
+    for (const path of ["/admin", "/admin/login", "/admin/quotes/q_abc1234567", "/api/admin/import", "/api/admin/lookup"]) {
+      assert.equal(bucketFor(path), "admin", path);
+    }
+    // Not the back office: a path that merely starts with the same letters, and the bare /api/admin.
+    assert.equal(bucketFor("/administrator"), "page");
+    assert.equal(bucketFor("/api/admin"), "api");
+    assert.equal(isApiPath("/api/admin/import"), false);
+    assert.equal(isApiPath("/api/quotes"), true);
+    assert.equal(isApiPath("/api/admin"), true);
+  });
+
+  it("gives a visitor's account images a bucket of their own, so a gallery is not held by the API's limit", () => {
+    const uuid = "0b9c2a3e-5a63-4f6e-9d4f-1a2b3c4d5e6f";
+    assert.equal(bucketFor(`/api/account/thumb/${uuid}`), "account");
+    assert.equal(isApiPath(`/api/account/thumb/${uuid}`), false);
+    assert.equal(bucketFor("/api/accounts"), "api", "only the exact prefix");
+    const { guard } = makeGuard(small);
+    for (let hit = 0; hit < 3; hit++) assert.equal(guard.check("8.8.8.8", `/api/account/thumb/${uuid}`).action, "allow");
+    assert.equal(guard.check("8.8.8.8", `/api/account/thumb/${uuid}`).action, "reject");
+    assert.equal(guard.check("8.8.8.8", "/api/quotes").action, "allow", "the public API is counted apart");
+    assert.equal(DEFAULT_GUARD_CONFIG.limits.account.limit >= 24 * 5, true, "a few pages of 24 thumbnails in a minute");
+  });
+
+  it("limits the back office on its own count, apart from pages and the API", () => {
+    const { guard } = makeGuard(small);
+    for (let hit = 0; hit < 4; hit++) assert.equal(guard.check("9.9.9.9", "/admin/quotes").action, "allow");
+    assert.equal(guard.check("9.9.9.9", "/admin/quotes").action, "reject");
+    assert.equal(guard.check("9.9.9.9", "/en").action, "allow");
+    assert.equal(guard.check("9.9.9.9", "/api/quotes").action, "allow");
   });
 
   it("allows normal traffic and refuses the request past the limit, with a Retry-After", () => {

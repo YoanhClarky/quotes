@@ -1,0 +1,87 @@
+/* The page shown when there is no network. Plain CSS in a file of its own: the site's policy allows no inline style, and the web fonts are not available offline, so system faces. */
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --fg: #0a0a0a;
+  --muted: #52525b;
+  --accent: #d61f4b;
+  --on-accent: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0a0a0a;
+    --fg: #fafafa;
+    --muted: #a1a1aa;
+    --accent: #fb7185;
+    --on-accent: #0a0a0a;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(1.5rem, env(safe-area-inset-top)) max(1.5rem, env(safe-area-inset-right)) max(1.5rem, env(safe-area-inset-bottom)) max(1.5rem, env(safe-area-inset-left));
+  background: var(--bg);
+  color: var(--fg);
+  font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+main {
+  width: 100%;
+  max-width: 26rem;
+  text-align: start;
+}
+
+.mark {
+  width: 3rem;
+  height: 3rem;
+  color: var(--accent);
+}
+
+h1 {
+  margin: 1rem 0 0.5rem;
+  font-family: Georgia, "Songti SC", "Noto Serif CJK SC", serif;
+  font-size: 2rem;
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0 0 1.5rem;
+  color: var(--muted);
+}
+
+button {
+  min-height: 3rem;
+  padding: 0 1.5rem;
+  border: 0;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}

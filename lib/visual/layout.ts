@@ -145,3 +145,45 @@ export function fitText(options: FitOptions): FitResult {
   }
   return best;
 }
+
+export interface SmallTextOptions {
+  text: string;
+  locale: string;
+  /** The size the line is drawn at when it fits as it is, in pixels. */
+  size: number;
+  /** How much smaller than `size` it may get before it wraps or is cut. */
+  minScale?: number;
+  maxLines: number;
+  maxWidth: number;
+  measureAt: (size: number) => Measure;
+}
+
+/**
+ * A short line of small text (the author, the source, the web address) fitted to the width of the
+ * image, in the order that reads best: first the same line a little smaller, then the text over
+ * more lines at the full size and a little smaller, and only then cut, with an ellipsis. Whatever
+ * the text (a long title, one word with no spaces, Chinese with no spaces at all) no line is ever
+ * wider than `maxWidth`, so nothing is drawn outside the image.
+ */
+export function fitSmallText({ text, locale, size, minScale = 0.75, maxLines, maxWidth, measureAt }: SmallTextOptions): { size: number; lines: string[] } {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (clean === "") return { size, lines: [] };
+  const smallest = Math.max(1, Math.floor(size * minScale));
+
+  for (let allowed = 1; allowed <= maxLines; allowed++) {
+    for (let candidate = Math.round(size); candidate >= smallest; candidate--) {
+      const measure = measureAt(candidate);
+      const lines = allowed === 1 ? (measure(clean) <= maxWidth ? [clean] : []) : wrapLines(clean, maxWidth, measure, locale);
+      if (lines.length > 0 && lines.length <= allowed) return { size: candidate, lines };
+    }
+  }
+
+  // Still too long at the smallest size: keep what fits on the allowed lines and end with an ellipsis.
+  const measure = measureAt(smallest);
+  const wrapped = wrapLines(clean, maxWidth, measure, locale);
+  const lines = wrapped.slice(0, maxLines);
+  const pieces = segments(lines[lines.length - 1], locale, "grapheme");
+  while (pieces.length > 1 && measure(`${pieces.join("").trimEnd()}…`) > maxWidth) pieces.pop();
+  lines[lines.length - 1] = `${pieces.join("").trimEnd()}…`;
+  return { size: smallest, lines };
+}

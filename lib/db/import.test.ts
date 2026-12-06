@@ -169,7 +169,7 @@ describe("catalogue import format", () => {
       assert.equal(Object.keys(quote.translations).length, quoteLocales.length);
       assert.equal(quote.translations.en, quote.text);
       for (const locale of quoteLocales) {
-        const value = quote.translations[locale];
+        const value = quote.translations[locale] ?? "";
         assert.ok(value.trim().length > 0, `${quote.author} quote translation.${locale}`);
         assert.doesNotMatch(value, /\?{2,}/, `${quote.author} translation.${locale} has replacement placeholders`);
         localizedText[locale].push(value);

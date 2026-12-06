@@ -33,6 +33,15 @@ export function GlobeIcon(props: IconProps) {
   );
 }
 
+export function UserIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
+    </Icon>
+  );
+}
+
 export function ChevronIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -162,6 +171,55 @@ export function ScalesIcon(props: IconProps) {
       <path d="M12 4v16M7 20h10M5 7h14" />
       <path d="m5 7-3 7a3.2 3.2 0 0 0 6 0L5 7Z" />
       <path d="m19 7-3 7a3.2 3.2 0 0 0 6 0l-3-7Z" />
+    </Icon>
+  );
+}
+
+/** The quotation mark: the quotes themselves. */
+export function QuoteIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M6 17c-1.7-1-2.5-2.6-2.5-5V7h5v5H6c0 1.2.5 2 1.5 2.5Z" />
+      <path d="M15.5 17c-1.7-1-2.5-2.6-2.5-5V7h5v5h-2.5c0 1.2.5 2 1.5 2.5Z" />
+    </Icon>
+  );
+}
+
+/** A pen: the people who wrote the quotes. */
+export function PenIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4.5 1L4.5 14.5Z" />
+      <path d="M14.5 5.5 18.5 9.5" />
+    </Icon>
+  );
+}
+
+/** A label: the topics. */
+export function TagIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z" />
+      <circle cx="7.5" cy="7.5" r="1.2" />
+    </Icon>
+  );
+}
+
+/** A plus in a frame: make a new visual. */
+export function CreateIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="3" y="3" width="18" height="18" rx="2" />
+      <path d="M12 8v8M8 12h8" />
+    </Icon>
+  );
+}
+
+/** A five-pointed star. Filled when `filled`, an outline otherwise: the stars of a rating. */
+export function StarIcon({ filled = false, ...props }: IconProps & { filled?: boolean }) {
+  return (
+    <Icon {...props} fill={filled ? "currentColor" : "none"}>
+      <path d="m12 3.2 2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.5l6-.8Z" />
     </Icon>
   );
 }

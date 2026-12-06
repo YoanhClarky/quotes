@@ -32,7 +32,23 @@ export function absoluteUrl(path: string): string {
  * per topic (`/topics/mind`) and one per author (`/authors/seneca`). Author and topic slugs are
  * syntax-checked here and looked up against the database in their route.
  */
-export type PagePath = "" | "/create" | "/quotes" | "/topics" | `/topics/${string}` | "/authors" | `/authors/${string}`;
+export type PagePath =
+  | ""
+  | "/create"
+  | "/quotes"
+  | "/topics"
+  | `/topics/${string}`
+  | "/authors"
+  | `/authors/${string}`
+  | AccountPage
+  | `/c/${string}`;
+
+/**
+ * The pages of the visitor accounts. They exist in every language but are private: never in the
+ * sitemap, never indexed, never cached (see `isPrivatePage`).
+ */
+export const ACCOUNT_PAGES = ["/login", "/register", "/verify", "/forgot-password", "/reset-password", "/account", "/account/settings", "/account/review"] as const;
+export type AccountPage = (typeof ACCOUNT_PAGES)[number];
 
 /** The pages every language has, whatever the library holds. */
 export const PAGE_PATHS: readonly PagePath[] = [
@@ -42,16 +58,32 @@ export const PAGE_PATHS: readonly PagePath[] = [
   "/topics",
   ...QUOTE_THEMES.map((theme): PagePath => `/topics/${theme}`),
   "/authors",
+  ...ACCOUNT_PAGES,
 ];
 
 const AUTHOR_PREFIX = "/authors/";
+const PUBLIC_CREATION_PREFIX = "/c/";
+
+/** The address of a public creation ends in this: ten random lowercase letters and digits. */
+export const PUBLIC_CREATION_SLUG = /^[a-z0-9]{10}$/;
 
 export function isPagePath(value: unknown): value is PagePath {
   if (typeof value !== "string") return false;
   if ((PAGE_PATHS as readonly string[]).includes(value)) return true;
   if (value.startsWith(AUTHOR_PREFIX)) return AUTHOR_SLUG_PATTERN.test(value.slice(AUTHOR_PREFIX.length));
+  if (value.startsWith(PUBLIC_CREATION_PREFIX)) return PUBLIC_CREATION_SLUG.test(value.slice(PUBLIC_CREATION_PREFIX.length));
   const topic = value.startsWith("/topics/") ? value.slice("/topics/".length) : "";
   return isQuoteTheme(topic);
+}
+
+/** Pages that must never be indexed or cached: the account pages, and the public pages of creations (shared by link, not listed). */
+export function isPrivatePage(page: PagePath): boolean {
+  return (ACCOUNT_PAGES as readonly string[]).includes(page) || page.startsWith(PUBLIC_CREATION_PREFIX);
+}
+
+/** The public page of a creation. */
+export function publicCreationPath(slug: string): PagePath {
+  return `${PUBLIC_CREATION_PREFIX}${slug}`;
 }
 
 /** The page of one topic. */
@@ -66,6 +98,12 @@ export function authorPath(slug: string): PagePath {
 
 /** Request header the proxy sets so the layout knows which page it is for (the language menu stays on it). */
 export const PAGE_HEADER = "x-quotes-page";
+
+/**
+ * Request header the proxy always sets, to "admin" for the back office and "site" for the rest. The
+ * root layout reads it to leave the visitor-facing extras (Analytics) out of the back office.
+ */
+export const AREA_HEADER = "x-quotes-area";
 
 /** The path of a page in a language. Every language has its own prefix, English included. */
 export function localePath(locale: Locale, page: PagePath = ""): string {

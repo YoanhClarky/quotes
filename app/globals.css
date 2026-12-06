@@ -26,6 +26,11 @@
   --accent: #d61f4b;
   --on-accent: #ffffff;
 
+  /* The two series of the back office's activity chart. Validated (scripts/validate_palette.js of the dataviz
+     skill: lightness band, chroma, colour-blind and normal-vision separation, contrast on the surface). */
+  --chart-download: #d61f4b;
+  --chart-save: #2563eb;
+
   /* The three sample images in the visual creator preview look the same in both themes. */
   --tile-paper-bg: #f4f4f5;
   --tile-paper-fg: #0a0a0a;
@@ -46,6 +51,8 @@
     --line: #27272a;
     --accent: #fb7185;
     --on-accent: #0a0a0a;
+    --chart-download: #f43f5e;
+    --chart-save: #3b82f6;
   }
 }
 
@@ -58,6 +65,8 @@
   --line: #27272a;
   --accent: #fb7185;
   --on-accent: #0a0a0a;
+  --chart-download: #f43f5e;
+  --chart-save: #3b82f6;
 }
 
 @theme inline {
@@ -177,9 +186,12 @@ html[lang="ar"] [lang="la"] {
   margin-inline: auto;
   width: 100%;
   max-width: 72rem;
-  padding-inline: 1.25rem;
+  /* Physical sides, because the notch of a phone held sideways is on a physical side whatever the language. */
+  padding-left: max(1.25rem, env(safe-area-inset-left));
+  padding-right: max(1.25rem, env(safe-area-inset-right));
   @media (min-width: 40rem) {
-    padding-inline: 2rem;
+    padding-left: max(2rem, env(safe-area-inset-left));
+    padding-right: max(2rem, env(safe-area-inset-right));
   }
 }
 
@@ -219,4 +231,28 @@ html[lang="ar"] [lang="la"] {
 }
 .skip-link:focus {
   top: 1rem;
+}
+
+/*
+ * The navigation bar of a phone (components/site/mobile-nav.tsx). The space after the page is as tall as the
+ * bar, so the footer is never hidden behind it. While a text field is being typed in the bar is hidden: on
+ * most phones it would otherwise ride up on the keyboard and cover what is being written.
+ */
+.mobile-nav-space {
+  height: calc(3.5rem + env(safe-area-inset-bottom));
+}
+
+body:has(
+    input:is([type="text"], [type="email"], [type="password"], [type="search"], [type="url"], [type="tel"], [type="number"], :not([type])):focus,
+    textarea:focus,
+    select:focus
+  )
+  .mobile-nav {
+  display: none;
+}
+
+/* An app opened from the home screen has no browser around it: no rubber-band scroll that exposes a blank edge, no grey flash on a tap. */
+html {
+  overscroll-behavior-y: none;
+  -webkit-tap-highlight-color: transparent;
 }

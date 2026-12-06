@@ -9,7 +9,7 @@ An international quotes platform at https://quotes.codigone.com, part of the Cod
 | Languages | English (reference, default), French, Spanish, Portuguese, German, Italian, Arabic (right to left), Simplified Chinese |
 | Stack | Next.js 16 (App Router), React 19, TypeScript (strict), Tailwind CSS 4 |
 | Persistence | PostgreSQL when `DATABASE_URL` is set; otherwise the local demo repository |
-| Admin | Local-only JSON import UI at `/admin` in development. It is intentionally unavailable in production until authentication is implemented. |
+| Admin | Back office at `/admin` (French), behind a password and an optional authenticator code: add and edit quotes, authors and themes, review drafts, import CSV. See Back office. |
 | Rendering | Every page is rendered on request (a per-request CSP nonce needs it, see below) |
 
 ## Getting started
@@ -57,9 +57,9 @@ There are exactly two quotes, both ancient and well attributed (Seneca, Confuciu
 
 **PostgreSQL:** set `DATABASE_URL`, then run `npm run db:migrate`. The app uses PostgreSQL automatically when configured and retains the local demo data otherwise. The schema is in `db/migrations/`; it stores themes, categories, authors, translations and quotes with foreign-key relations.
 
-**Import format:** `npm run db:import -- path/to/catalogue.json` imports from the command line. In development, `/admin` offers the same import from a JSON file. The document must have `version: 1` and `themes`, `authors`, `quotes` arrays. Every localized field is an object keyed by supported locale (`en` is required as the fallback). Theme category is optional and defaults to `general`; supported theme categories are listed in `lib/quotes/types.ts`. Quotes refer to authors and themes by slug. Supported author categories are listed in `AUTHOR_CATEGORIES` in `lib/quotes/types.ts`. Quote status defaults to `draft`; only explicitly published quotes appear publicly.
+**JSON import format:** `npm run db:import -- path/to/catalogue.json` (or a `.json` file in the back office, see Back office). The document must have `version: 1` and `themes`, `authors`, `quotes` arrays. Every localized field is an object keyed by supported locale (`en` is required as the fallback). Theme category is optional and defaults to `general`; supported theme categories are listed in `lib/quotes/types.ts`. Quotes refer to authors and themes by slug. Supported author categories are listed in `AUTHOR_CATEGORIES` in `lib/quotes/types.ts`. Quote status defaults to `draft`; only explicitly published quotes appear publicly. A complete example is at `public/catalogue-import.example.json`.
 
-Imports are transactional and non-destructive: existing theme/author slugs are not overwritten, and a normalized author + original-language + quote-text fingerprint prevents duplicate citations even if the same file is imported again. A missing author or theme reference rejects the entire file. Imports are limited to 100,000 rows per array and the browser admin accepts files up to 5 MiB. The unauthenticated UI and endpoint run only outside production; use the local CLI for production database imports until an authenticated admin is added. A complete example is at `public/catalogue-import.example.json`.
+Imports are transactional and non-destructive: existing theme/author slugs are not overwritten, and a normalized author + original-language + quote-text fingerprint prevents duplicate citations even if the same file is imported again. A missing author or theme reference rejects the entire file. A JSON document is limited to 100,000 rows per array. `--dry-run` does everything and rolls back. For anything written by hand, the **CSV** import (see Back office) is easier: it takes names instead of slugs.
 
 The initial catalogue contains 512 themes across 16 categories, localized in all eight site languages in `data/catalogue-themes.v1.json`. Load it with `npm run db:import -- data/catalogue-themes.v1.json`; re-importing skips existing slugs without overwriting them.
 
@@ -95,13 +95,71 @@ The third batch is in `data/catalogue-quotes.v3.json`: 100 additional sourced ex
 - **Links.** The name of the author on every quote leads to their page (not on their own page), the header, the footer and the home page lead to the list, and the creator is one tap from each quote.
 - **API.** A quote now carries `author.slug` next to the name (additive). There is no author filter in the API yet.
 
+## Back office
+
+An administrator signs in at `/admin` to add and edit quotes, authors and themes, to review and publish drafts in bulk, and to import files. It is written in French. There is no sign-up: an account can only be created by a command run on the server.
+
+**First time (once per database):**
+
+```bash
+npm run db:migrate                          # applies the migrations the database has not recorded yet (here: 005 the admin tables, 006 the visitor accounts, 007 the image guards, 008 the accents repair, 009 the reviews, 010 the visual events)
+npm run admin -- key                        # prints an encryption key: put it in DATA_ENCRYPTION_KEY (the server's environment), then restart
+npm run admin -- create you@example.com     # asks for a password, then shows a key for your authenticator app
+```
+
+The password is typed at the prompt (never as an argument, so never in the shell history), 12 characters at least. By default the account gets a **second factor**: add the key shown to an authenticator app (Google Authenticator, Aegis, 1Password...), type the code it shows to confirm, and the account is created. `--no-2fa` skips it (not advised). Creating a second factor needs `DATA_ENCRYPTION_KEY` (the secret is stored encrypted, see "Encrypted secrets" below); the command says so before asking anything. Other commands: `password`, `2fa`, `disable`, `enable`, `revoke`, `list` (which says whether each second factor is encrypted), `key` and `encrypt-secrets` (`npm run admin` alone prints them).
+
+**Pages:** the dashboard (counts, drafts waiting, recent activity), quotes (search, filters by status, author and topic, bulk publish, archive or delete), authors and themes (search, add, edit, delete when unused), import, and **Liens publics** (the images that visitors made public, which can be withdrawn; see Visitor accounts). The dashboard also counts registered visitors, saved creations and public links.
+
+**How it is protected**
+
+- Passwords are hashed with scrypt (memory-hard, 64 MiB, a salt each); only the hash is stored. At most two checks run at once, so a flood of attempts cannot exhaust the server's memory.
+- A session is a random 256-bit token in a cookie that is `HttpOnly`, `Secure`, `SameSite=Strict` and named `__Host-quotes_admin` (the browser then refuses it for any other host or path). Only its SHA-256 is stored, so a copy of the database cannot be used to sign in. A session ends after 12 hours, or 2 hours without a request, and signing out ends it on the server. A new password or second factor ends every session of the account.
+- Signing in is limited to 8 attempts in 15 minutes per address, and 10 wrong attempts in a row lock the account for 15 minutes. Every refusal says the same thing ("Identifiants invalides"), and an unknown e-mail takes as long as a wrong password.
+- The second factor is a standard time-based code (RFC 6238, checked against its test vectors); a code that was used cannot be used again. Its secret is encrypted in the database (AES-256-GCM, a key that stays on the server), and a secret the server cannot read refuses the sign-in: it never falls back to the password alone.
+- Every page, Server Action and endpoint asks who is calling itself (`requireAdmin` in `lib/admin/auth.ts`); nothing relies on the layout or the proxy for that. Server Actions are refused by Next.js when the request does not come from this site's own pages, and the JSON endpoints do the same check (`Origin` and `Sec-Fetch-Site`, `lib/admin/origin.ts`).
+- The back office is never cached or indexed, loads no Analytics, and has its own rate-limit bucket in the abuse guard (300 requests a minute). Any other address under `/admin` is a plain 404 and counts as a probe.
+- Who did what is kept in `admin_audit_log` (sign-ins, refusals, every change, every import) and shown on the dashboard.
+
+Needs from the server: HTTPS (a `__Host-` cookie is refused over plain HTTP), `proxy_set_header Host $host;` in nginx (Next.js compares it with the page's origin, see Deploying), and `DATABASE_URL`. Without the admin tables the sign-in page says to run `npm run db:migrate`.
+
+### Importing a file
+
+`/admin/import` (or `npm run db:import -- file.csv` on the server) reads a **CSV** and does **Verify** first: the same import, rolled back at the end, so what it reports is exactly what the real one would do. Nothing is written until the file is fully good, unless "ignore lines in error" is ticked. A line the database refuses writes none.
+
+The first row names the columns. Commas, semicolons (Excel in French) and tabs are recognised; save as "CSV UTF-8". English or French names work (`text` or `citation`, `author` or `auteur`...), in any case and with or without accents.
+
+| Quotes | |
+| --- | --- |
+| `text`, `author`, `theme` | required. The author and the theme are written as a slug (`seneca`) **or** a name in any language, without regard to case or accents ("Sénèque", "Amitié"). |
+| `language` | the language of the text (`en`, `fr`... or a name such as "français"); defaults to the form's setting |
+| `status` | `draft` or `published` (`brouillon`, `publié`); defaults to the form's setting, draft |
+| `added_at` | `YYYY-MM-DD` or `DD/MM/YYYY`; defaults to today |
+| `translation_fr`, `translation_es`... | one column per site language |
+| `source`, `source_reference`, `source_title_fr`... | the work, the place in it, the work's title in other languages |
+
+Authors: `name_en`, `years_en`, `description_en`, `category` required; `slug` (derived from the name), and `name_fr`, `years_fr`, `description_fr`... optional. Themes: `name_en`, `description_en` required; `slug`, `category` (default `general`) and the per-language columns optional. A file of authors or themes is told apart from quotes by its columns. Sample files can be downloaded from the import page.
+
+What it does for you:
+
+- An unknown author or theme is listed once with its number of lines and **"did you mean"** suggestions (a missing accent, a swapped letter: the right one is proposed for 58 of 60 typos on the real catalogue).
+- A name shared by several authors is read as the one whose slug is that name's slug ("Voltaire" is `voltaire`, not `aurelio-voltaire`), with a warning naming the others. If none qualifies, the line asks for the slug.
+- A line with too many columns (an unquoted comma in a quote) says so, with its number.
+- **Text that lost its accents is refused**, by the CSV import, the JSON import and the forms alike (`encodingProblem` in `lib/db/fields.ts`): a `?` stuck right before a letter (`Gl?ck`, `C?est`, `n?o`: what a tool that cannot write accents leaves) or the replacement character (a file saved in Excel's ANSI "CSV" and read as UTF-8). The message says to save the file as UTF-8. A damaged word that ends in the question mark (`caf? `) cannot be told from a real question and is not caught, so a file is still worth reading once.
+- The same quote (author, language and text, ignoring case and spacing) is never added twice, in the file or against the database, so a file can be imported again safely. Nothing is ever overwritten or deleted. A new author that has the name or slug of an existing one is refused.
+- **Variants are caught too.** Two lines of one author that differ only by punctuation, accents or capitals ("Know thyself." and "know thyself") are the same quote, and so is a line whose text already exists as the *translation* of another quote of that author (the French text of an English quote, imported as a quote of its own). They are skipped and listed under "Variantes ignorées", each with a link to the quote it matches, so that a mistake can be corrected by hand. Tick "allow variants" (`--allow-variants` on the command line) to add them anyway. The check reads at most 300,000 quotes of the authors in the file.
+
+Speed: the file is read as a stream and written in batches with `unnest`. About 10,000 quotes verify in 1.6 seconds and verify-and-import in 3.5; 60,000 lines (12 MB) take 10 seconds from the command line. The web upload stops at 10 MiB (about 40,000 quotes); the command line has no size limit and takes up to 100,000 lines per file (`--dry-run`, `--kind`, `--language`, `--status` and `--skip-invalid` are explained by `npm run db:import -- --help`).
+
+The JSON format below is still accepted, in the web form (a `.json` file) and on the command line.
+
 ## Visual creator
 
 `/<lang>/create`: turn a quote, or your own text, into an image to download (PNG). Everything happens in the visitor's browser: the image is drawn in a `<canvas>`, a photo chosen as background is read in place and never uploaded, and the server only sends the page. That is a design choice with three consequences worth knowing:
 
 - **Arabic and Chinese come out right.** The browser's own text engine shapes Arabic, writes it right to left and uses the visitor's fonts for Chinese; a server-side image generator would need every font shipped with it. (The site's share image has no translated text for exactly that reason.)
 - **What you see is what you download.** The preview and the file come from the same function (`drawPoster`), at 1080 px or 1920 px, and are only scaled for display.
-- **No load, no privacy question.** Nothing to rate limit or store.
+- **Nothing to rate limit or store for an anonymous visitor.** Saving is optional and needs an account (next section).
 
 **What can be changed:** the quote (a library one in any of its 8 translations or its original, or your own text), five elements (logo, quotation marks, author, source, web address), the background (three ready-made styles, a colour, or your own photo that can be darkened), the typeface (five, the extra three load only when chosen), the size, the alignment, the text colour (automatic: black or white, whichever reads better on the background; or your own) and the format (square, portrait, story, landscape).
 
@@ -112,9 +170,150 @@ How it is built, for whoever changes it:
 - `lib/visual/spec.ts` turns the visitor's choices into what is drawn. It is pure and has its own tests (which text, which language and direction, which colour, which font). `components/create/visual-creator.tsx` only holds the state and the canvas.
 - `lib/visual/layout.ts` breaks lines with `Intl.Segmenter`, which knows where words end in every script, and fits the text to its box with a binary search on the font size. `lib/visual/options.ts` holds the limits, the script guess for own text and the black-or-white text colour choice.
 - **Limits** (all in `LIMITS`): 600 characters of text, 80 for an author, 120 for a source, an image of 15 MB at most and reduced to 3000 px on its longer side before drawing. A colour that is not `#rrggbb` is refused before it reaches the canvas.
+- **Small text never leaves the image.** The author, the source and the web address are fitted to the width by `fitSmallText` (`lib/visual/layout.ts`): first the same line a little smaller (down to 75 %), then over two lines at the full size and a little smaller, and only then cut with an ellipsis; one very long word, or Chinese with no spaces, is cut between characters. The quote's box is computed after them, so a long credit takes room from the quote instead of running over it or off the picture. Before this the line shrank to 60 % and was then drawn at that width however long it was, so a long source ran out of the image on the square, portrait and story formats.
 - **Fonts.** The text field is never smaller than 16 px on screen, or a phone zooms the page when it is focused (so a very long text is slightly larger while being typed than on the image). Probes that read the font stacks are `display: none`: an empty element still makes the browser download the first web font of its stack, which once loaded five font files at every visit.
 - **Loading a font is never a requirement.** `loadPosterFonts` swallows every failure (a phone that rejects the font list, a slow or offline network, no `document.fonts`), and the image waits at most 2.5 s for its fonts before drawing with what is there, then draws again when they arrive. Before this, a single rejected font request showed "The image could not be created" and left the picture blank (seen on phones). When an image really cannot be made, the message shows the browser's own reason under it, so a problem on one device can be reported and found.
 - **Leaving the field** works with Escape and with the Done button, not only on blur: on iOS, touching something that is not a control does not remove the focus.
+
+## Visitor accounts, saved creations and sharing
+
+A visitor does not import anything: they make images with the creator, and an account lets them **keep** them. Everything is modelled on DocDoc (same cookies and e-mail variables, same one-time codes, same answers that never say whether an address exists). The pages exist in the 8 languages: `/<lang>/register`, `login`, `verify`, `forgot-password`, `reset-password`, `account` (the gallery) and `account/settings`. Without an account the creator works exactly as before; pressing Save sends the person to register or sign in and brings them back to the same image, restored from the browser's `sessionStorage`.
+
+**What a creation is.** The *settings* that draw the image (quote or own text, colours, font, format, elements), as versioned JSON (`lib/account/design.ts`, `parseDesign` refuses anything unknown), plus a small JPEG thumbnail (360 px, at most 80 KB). It is not a picture: opening a creation redraws it, in any language, at any size. A **photo background is never uploaded**; it is saved as "a photo was used" and the creation opens with the clay background and says so. Each person has up to 500 creations and 50 **collections** (their own categories: create, rename, delete, move a creation into one; deleting a collection keeps its creations).
+
+**Signing up and in** (`lib/account/service.ts`)
+
+- Registration asks for a name, an e-mail address and a password, then a **6-digit code sent by e-mail** (10 minutes, 5 attempts, one new code a minute and 5 an hour). Nobody can sign in before verifying. The code is stored only as an HMAC with `AUTH_SECRET`.
+- The password is hashed with scrypt (the admin's setting, 64 MiB; at most two hashes at once). Same rule as the admin's: 12 characters at least, 256 at most, refused when too repetitive or when it contains the e-mail address (the messages come in the visitor's language).
+- A visitor's session is a random token in `__Host-quotes_session` (`HttpOnly`, `Secure`, `SameSite=Lax`, so a link from an e-mail still opens signed in); only its SHA-256 is stored. 30 days at most, 14 without a visit. **Changing or resetting the password ends every other session**, on every device (tested with a second browser profile). Settings also has "sign out everywhere", and deleting the account needs the password and removes every creation, collection and session.
+- After 5 wrong passwords an account waits 60 seconds, then twice as long each time up to 30 minutes; an unknown address is slowed the same way, in memory. Per address and per hour: 5 registrations, 5 reset requests, 20 code checks, 5 resends, 10 sign-ins per 15 minutes, 240 writes, 20 publications.
+- **Nothing says whether an address is registered.** Registering with an existing address and asking to reset an unknown one give the same page; the real owner gets an e-mail that explains (the unknown address gets nothing). The hash is computed in every case, and the mail is queued, not awaited, so the response time does not tell either.
+- `SIGNUPS=closed` stops new registrations without redeploying; people with an account still sign in.
+
+**Sharing** (`components/create/share-panel.tsx`). The default text is English in every language: `Made with quotes.codigone.com` (the host is the site's own, `SITE.url`, from `NEXT_PUBLIC_SITE_URL`), editable before sharing. What each network allows is not the same, and the page says so rather than pretend:
+
+| Button | What happens |
+| --- | --- |
+| Share (phones and some browsers) | The system share sheet with the **image file** and the text, when the browser can share files. Hidden otherwise. |
+| Facebook | Opens Facebook's sharer with the creation's **public link** if it has one (Facebook shows the image from the link's Open Graph tags), else with the site's address. A picture cannot be posted to Facebook from a web page. |
+| TikTok, YouTube | Neither accepts a post from another site. The button **copies the text, opens the network's upload page and downloads the image**, ready to attach. The text is copied *before* the tab opens: once the new tab has focus the browser refuses the clipboard. |
+| Download, copy text | As before. |
+
+**Public link.** A signed-in person can publish a creation: it gets an address of 10 random characters, `/<lang>/c/<slug>`, and a PNG (at most 1.5 MB, drawn without any photo) stored with it, at most 50 public links at once per person. The page shows the image, the text and "Create your own"; it is `noindex`, so search engines do not list it, and the image has its own cache address (`?v=<publication time>`, immutable) so "update the image" is seen at once by Facebook and browsers. **Stop sharing** turns the address into a plain "no longer available" page; the creation stays in the gallery. Only verified accounts can publish, and every public image is listed in the back office at `/admin/creations` with the owner's e-mail and a **Retirer** button.
+
+**What happens to an image a visitor sends.** The creator sends two files, a thumbnail (JPEG) and, for a public link, a PNG. The browser is the visitor's, so the server treats both as anything at all: not the file name, not the type the browser claims, not even the first bytes decide. `lib/account/image-safety.ts` does not *check* the file, it **rebuilds** it, and stores only the rebuilt one:
+
+- **A PNG** is read chunk by chunk with every checksum verified; the pixels are unpacked with a hard ceiling (exactly what the header says the picture is, so a 100 KB file that unpacks to 100 MB is refused without being unpacked); then a new PNG is written: one header, one compressed stream made here, one end. Text, EXIF, profiles, animation, private chunks and anything after the end are gone. Only what a canvas makes is accepted (8-bit RGB or RGBA, not interlaced, at most 2560 px on a side and 4.2 million pixels; the creator draws 1920 at most).
+- **A JPEG** thumbnail is read segment by segment and rewritten with the tables, the frame and the scans only (baseline or progressive, Huffman, 8 bits, at most 1024 px). EXIF with a position, comments, profiles, vendor segments and anything after the end are dropped. The compressed scan itself cannot be checked without decoding it, which only the browser that shows it does.
+- Anything else is refused whatever it looks like: HTML or PHP behind a PNG signature, an SVG, a damaged checksum, a file cut short, a picture that announces 65535 by 65535 pixels, a 16-bit or palette PNG, arithmetic or lossless JPEG. The visitor sees "the image could not be used"; the log has a line with the reason (`image_refused`) and nothing from the file.
+- At most two images are worked on at once (unpacking runs on the thread pool that also hashes passwords) and eight wait; the rest are told the server is busy.
+- Served as an image and nothing else: a fixed `Content-Type` that never comes from the file, `nosniff`, `Content-Security-Policy: default-src 'none'; sandbox`, an `inline` download name. Under that, **migration 007** makes the database refuse anything in `thumbnail` that is not a JPEG of at most 80 KB, and in `public_image` anything that is not a PNG of at most 2 MB, whichever code writes there in future.
+- **The photo a visitor chooses as a background** is never sent anywhere, but a hostile file can still crash their tab: a 1 MB PNG can announce 40,000 by 40,000 pixels. `lib/visual/image-header.ts` reads the size from the file's header before anything is decoded and refuses a photo of more than 80 million pixels, an SVG, and anything that is not a PNG, JPEG, GIF or WebP.
+
+What this does **not** do: it cannot say whether a picture is one that should be public (that is what `/admin/creations` is for), and it cannot see data hidden in the pixels themselves. It keeps a file from being anything other than a picture.
+
+Those are images made by strangers, served from codigone.com. Before opening registration to the public: the legal pages (terms, privacy, a contact for reports) must say so, someone must look at `/admin/creations` now and then, and the mail account in the variables below must be able to take a few hundred codes a day.
+
+**Variables** (`.env.example` lists the names): `AUTH_SECRET` (at least 32 characters, required in production; without it codes cannot be issued), `MAIL_HOST`, `MAIL_PORT`, `MAIL_SECURE`, `MAIL_USER`, `MAIL_PASSWORD`, `MAIL_FROM`, `EMAIL_FROM` (the sender's name), the same names as DocDoc, so one mailbox serves both. In development with no mail variables the codes are printed in the server's console; in production without them the pages say accounts are unavailable instead of failing later. `npm run db:migrate` applies 006 (users, user_sessions, user_codes, collections, creations) and 007 (the image constraints below); until then the account pages say the same and the rest of the site is untouched.
+
+**What is tested.** `lib/account/*.test.ts` (design validation, redirects, and the image rebuilding against crafted files: bombs, polyglots, hidden chunks, damaged checksums) and `*.db.test.ts` (the whole service and the creations against PostgreSQL: lock-out, code reuse, cross-account access, publication). The browser path was run in Chrome with a small SMTP server standing in for the mailbox, so nodemailer, the cookies and the headers were real: registration in two languages, verification, the lock, reset, settings, two devices, saving, collections, reopening, each share button, the public page and its image, withdrawal from the back office, hostile files sent through the real form (a PNG hiding a script, a position and an archive; a web page behind a PNG signature; a decompression bomb; an SVG; a web page sent as a thumbnail), deleting the account, and no sideways scrolling at 375 px (also in Arabic).
+
+## Phones and the app
+
+The site is built phone first, and can be installed on a home screen and opened like an app (a PWA).
+
+**Reaching things on a phone.** Below 768 px the header's own navigation is hidden (it would need a row), and `components/site/mobile-nav.tsx` puts five places along the bottom edge, where a thumb reaches: Quotes, Authors, Topics, Create, Account. The bar sits above a phone's home indicator (`env(safe-area-inset-bottom)`), the end of every page leaves room for it, and while a text field is being typed in it is hidden (`globals.css`), so on a phone it never rides up on the keyboard. From 768 px it does not exist. Every control is at least 44 px high there. The header on a phone is the logo, the account button, the language (two letters) and one theme button that goes round system, light and dark, and it stays on one row down to 320 px.
+
+**Profile and signing out.** A signed-in visitor has, in the header on every page, a button with their initial that opens a menu: who they are, their creations, their profile, installing the app where the browser can, and **Sign out**. On a phone the panel spans the screen under the header; from `sm` up it hangs from the button. Both account pages begin with the same two tabs (My creations, Profile) and a Sign out button (`components/account/account-nav.tsx`), so none of this is hidden. The profile page (`/account/settings`) shows the person's initial, name and e-mail, then the name and password forms, "sign out everywhere", the app block and, last, deleting the account.
+
+**The app.** `app/manifest.ts` is the manifest (`/manifest.webmanifest`): its own window (`standalone`), the name, the colours, a 192 and a 512 px icon and a maskable one (`public/icons/`, drawn from the logo mark of `lib/brand.ts`). It opens `/`, which sends the visitor to the language they chose last, so installing does not freeze a language. The pages set `viewport-fit=cover`, the theme colours, the Apple home-screen title and `app/apple-icon.tsx`. Chrome's own check finds nothing in the way of installing it (`Page.getInstallabilityErrors` in the end-to-end test).
+
+- **Installing.** Where the browser offers it (Chrome and Edge, Android and desktop) the menu and the profile page have an "Install the app" button; on an iPhone or iPad, where Safari has none, they say what to do (Share, then Add to Home Screen); once installed they say so, and a browser that cannot install the site shows nothing. `components/site/pwa.tsx`.
+- **The service worker** (`public/sw.js`, registered in production only) does three things. It gives the site a page for when there is no network (`public/offline.html`, `offline.css`, `offline.js`: in the language the visitor chose, else the browser's, else English, and styled, because the worker serves those files from what the install kept), instead of the browser's error page. It keeps the build's static files (`/_next/static/`, named by their content) and the icons. And it leaves everything else alone: **a page is never kept**. Accounts, creations and the back office are private, and a page kept on a shared phone would still be there after somebody signed out. Nothing that is not a GET, nothing from another site, nothing under `/api/` goes through it, and a "no" from the server (a 404, a 429) is shown as it is, not mistaken for being offline. Change `VERSION` in it when old caches must not survive.
+- **The proxy skips these files** (`matcher` in `proxy.ts`): the worker, the manifest, the icons and the offline page are the same for everybody, and the worker's own requests would otherwise count as page views toward the rate limit. They still get the static security headers; `/sw.js` is sent `no-cache` so a browser always asks for a new worker.
+- The offline page has no inline script or style, because the Content Security Policy forbids them.
+
+**Tested** (`lib/pwa.test.ts`, and a Chrome run against a production build): the manifest and its icons, Chrome's installability check, the worker registering and controlling the page, what its caches hold (and that no page, account page or API answer is among it), the offline page in three languages, styled, with the network cut for the page and for the worker, a 404 and a back-online page shown normally, the menu (initial, details, Escape, a tap outside, tap targets, inside the screen), the profile, signing out from the page and from the menu (session gone on the server and the cookie in the browser), the bar of a phone (five places, marked, tap size, clearing the footer, hidden while typing, absent from 768 px), no sideways scroll at 320, 360, 390, 414, 600, 768, 1024 and 1280 px in English, Arabic, Chinese and German, the bar mirrored in Arabic, all eight languages' labels fitting at 320 px, the iPhone instruction, and the installed state.
+
+## Reviews of the site
+
+A signed-in visitor can rate Quotes, with stars and an optional comment, at `/<lang>/account/review` (reached from the account menu and the profile page). **It is private**: the review reaches the back office first and is shown nowhere until an administrator publishes it, and then only on the home page.
+
+- **One review per person**, which they can change or delete. Changing a published review (its stars, its words or the name it shows) puts it **back to "to read"**, so a review cannot be swapped for other words after it was approved; sending the same thing again changes nothing. The person is told "we have your review" whether it is waiting or was not published: they cannot tell the two apart. Deleting the account deletes the review.
+- **Back office, `/admin/reviews`** (menu item "Avis"): the reviews by status (to read, published, hidden, all) with the stars, the words as plain text, the name, the address and the language of the page, and the actions *Publier sur l'accueil*, *Ne pas publier*, *Retirer de l'accueil*, *Remettre à traiter*, *Supprimer* (each change is in the audit log). Stars alone cannot be published: there is nothing to show. The dashboard counts the reviews waiting and gives the real average of all of them.
+- **Home page**: a section of the published reviews (six at most, in the visitor's language first), each with its stars read out to screen readers, the words as text only (never markup, any language, any direction, a 600-letter word cannot widen a phone) and the name. The section is left out entirely while there is nothing to show, and never takes the page down (no database, migration not run, database not answering: the page is shown without it).
+- **No average and no count are shown to the public, and no rating markup for search engines.** The administrators choose which reviews to show, so a score made of the chosen ones would say more than the truth, and search engines do not accept rating markup for a site's own reviews of itself. The real figure (of all reviews) is in the back office.
+- Comments are cleaned of control characters and of the marks that hide or reverse writing, at most 600 characters (counted as characters, an emoji is one). Migration `009_reviews.sql`; the database also refuses a rating outside 1 to 5 and a published review without words.
+
+## Activity of the visual creator
+
+Each time a visual is **downloaded** (the Download button, and the TikTok and YouTube buttons, which download the image) or **saved to an account for the first time** (changing a visual already saved is not a new visual), the back office counts it and tells the administrator. Migration `010_visual_events.sql`, `lib/visual/activity.ts`.
+
+- **What is kept, and what is not.** One anonymous row: when, the kind, and the settings of the visual (format, background, typeface, a library quote or the person's own words, the language of the page, whether they had an account). **Nothing says who**: no user id, no address, no browser, no text, no image. That is why it is a count and not a record of a person. A download is reported by the creator with a Server Action (`app/track-actions.ts`): the action takes five checked settings and nothing else, a value the creator cannot produce is not counted (replayed requests with a format, a font, a language or a source that does not exist were tested), one address can report 120 an hour, a refusal is silent, and it never delays or fails the download. A save is counted on the server from the design it was sent. The creator's page still says "nothing is uploaded": that is true of the image, the text and the photo; the privacy policy must mention these anonymous counts.
+- **Notification.** "Activité" in the back office menu shows how many are new since that administrator last looked (each administrator has their own place, `admin_users.events_seen_id`). It asks the server when the page opens, at every change of page, and every 45 seconds while the tab is in view, so an open back office tells of new visuals without a reload; opening the activity page marks them seen. The dashboard shows today's downloads and saves and what is new.
+- **`/admin/activity`**: the filters are one row above everything they scope. The period: today, 7, 30 (the default), 90 days, 12 months, all, or two days of your choice; the size of the columns (day, week starting Monday, month; left to itself it follows the length, and a choice that would make an unreadable chart is made coarser); and what the breakdowns count (both, downloads, saves). Then three figures (downloaded, saved, total) each **compared with the period of the same length just before** with a signed percentage (not offered for "all"), a **stacked column chart** with a legend, the peak named and a **table with the same values** under it, six **ranked bars** saying how the visuals are made (format, background, typeface, library quote or own words, account or not, language of the page), and the 30 latest visuals with the new ones marked. Days start at midnight in `STATS_TIME_ZONE` (default Europe/Paris), daylight saving included; a hand-made address with nonsense falls back to the last 30 days.
+- **The chart** (`app/admin/activity/activity-chart.tsx`) follows the method of the dataviz guide: two series whose colours were validated (coral `#d61f4b` and blue `#2563eb` on white, `#f43f5e` and `#3b82f6` on the dark surface: lightness band, chroma, colour-blind and normal-vision separation, contrast), columns at most 24 px with a 4 px rounded top and a square foot, a 2 px gap of the surface between the two segments, hairline grid, one axis, a tooltip with every series at the column under the pointer, the same by keyboard (arrow keys, Home, End, Escape, announced to screen readers), and the table. It is drawn in SVG at the real width of its box with the geometry in attributes and the colours in classes, because the site's policy allows no inline style.
+
+## Data and the database
+
+**How it is done.** There is no ORM and no query builder: PostgreSQL through the `pg` driver, with the SQL written by hand (about 150 queries in `lib/db`, `lib/admin`, `lib/account` and `lib/visual/activity.ts`). The code stays small and explicit, every query can be read, and each is run against a real PostgreSQL by the tests (`npm run test:db`, each file in a throw-away schema).
+
+**The rule: every value is a parameter** (`$1`, `$2`...), never text pasted into the SQL. What a visitor or an administrator types, a CSV cell, an address of a page, a JSON field: all of it reaches the database as a parameter, so it is data and cannot become SQL. The few places where SQL text is assembled hold nothing but constants of the code or names checked against a list:
+
+- the `WHERE` of a list is made of fixed fragments with `$n` placeholders (`lib/admin/catalogue.ts`, `lib/account/creations.ts`, `lib/account/reviews.ts`); `LIMIT` and `OFFSET` are parameters too;
+- the table name in `lookup`, `homonym` (`catalogue.ts`) and `insertBatches` (`lib/db/import.ts`), which a parameter cannot stand for: each of the three checks it itself (a list of two names, or `[a-z_]+`), not only its callers;
+- the boundaries of a period in `lib/visual/activity.ts`: SQL fragments chosen by a `switch` over a fixed list; the days of a custom period are parameters, and are first read as real calendar days;
+- `ORDER BY` is one of two constants chosen by a boolean; the migration helper's `LIKE` holds two constants.
+
+A search text has `\`, `%` and `_` made literal before it goes into a `LIKE` (`likePattern`), so a search for `%` finds a percent sign and not everything.
+
+**Who can read what.** Every query a visitor can trigger carries that person's id (`WHERE user_id = $1`): somebody else's creation, collection or review is "not found", never "forbidden", so it cannot be told apart from one that does not exist. The functions only the back office may use (reviews, activity, public links, visitor figures) are imported only by pages and Server Actions of `app/admin`, and each starts with `requireAdmin()`. Public pages read only published rows. The public API takes three parameters (`theme`, `page`, `limit`), each strictly validated: an unknown or repeated one is refused.
+
+**The database is a second lock.** The code checks what it is given, and the schema refuses what should never be stored, whatever code writes there in future: `CHECK` constraints (ratings 1 to 5, the lists of values, the first bytes and the size of an image, slugs, a review needs words to be published), unique keys (one review per person, one account per address, one quote per content hash), and `ON DELETE CASCADE` for personal data (deleting an account deletes its creations, collections, sessions and review).
+
+**What is stored.** Passwords are hashed with scrypt; session tokens are kept as a SHA-256 and one-time codes as an HMAC, so a copy of the database signs nobody in. The administrator's two-factor secret is encrypted with a key that is not in the database (see "Encrypted secrets" below), so a copy of the database together with a leaked password hash is not enough to sign in as an administrator either.
+
+**Text is cleaned before it reaches the database.** PostgreSQL refuses a NUL byte in text with an error, and an unauthenticated person can send one (an address in the sign-in form, say). Control characters are therefore removed or refused where text enters: names, titles, reviews, the words of a creation, the back office's forms and searches (`withoutControls`, `lib/db/fields.ts`), an address with one is no address (`looksLikeEmail`, and the account lookups themselves), and a CSV or JSON file that holds one is refused with a message that says the file is probably not UTF-8 (an Excel "Unicode" or UTF-16 CSV, typically).
+
+**The connection.** `DATABASE_SSL=true` turns on TLS with the certificate checked. At most 10 connections; a statement that runs for more than 30 seconds is stopped by the database, and a connection left in the middle of a transaction is closed after a minute (`lib/db/pool.ts`), so a slow or hostile query cannot hold the pool.
+
+**Tested, not only said** (`lib/security/sql-injection.db.test.ts`): 17 classic payloads (`'; DROP TABLE users; --`, `' OR '1'='1`, `' UNION SELECT password_hash FROM admin_users --`, a `pg_sleep`, `$$` quoting, `%`, `_`, a backslash...) are sent through every place where a visitor or an administrator writes or searches (reviews, creation titles and words, collection names, accounts, sign-in lookups, the back office's searches and filters, the CSV import, the period of the statistics). Afterwards no table has changed, the administrator's and the visitor's hash are unchanged, no quote was deleted, nothing ran longer than it should, each payload was stored as the text it is, and a search for `%` or `_` finds only what contains it. A second test sends a NUL byte through the sign-in, registration, forgotten-password, confirmation and reset steps, the back office sign-in, the forms, the searches and both imports. `lib/source-hygiene.test.ts` refuses invisible characters (NUL, zero-width spaces, text-direction overrides, byte order marks) in the code, which would make a file say one thing to a reader and another to the machine.
+
+### Two database roles
+
+The site and the commands that change the database use two different PostgreSQL roles, so that a flaw in the site (an injection, a wrong statement) can damage rows at worst, never the structure, and cannot cover its tracks.
+
+- **The owner** creates and changes tables. Only `npm run db:migrate` and `npm run db:roles` use it, through `MIGRATION_DATABASE_URL`, which the running site never reads.
+- **The application role** (`quotes_app`, or `APP_DB_ROLE`) is `DATABASE_URL`. It can `SELECT`, `INSERT`, `UPDATE` and `DELETE` rows and use the sequences. It cannot create, alter, drop or truncate a table, create an index, a function, a schema or a role, or touch `schema_migrations` at all. It can only read and add to `admin_audit_log` and `visual_events`: nothing the site runs can edit or erase the trail of what the administrators did or the statistics.
+
+**Setting it up (once, on the server):**
+
+1. Put the current `DATABASE_URL` (the owner's) in `.env.migration` as `MIGRATION_DATABASE_URL=...`. Not in `.env`: Next loads `.env` into the running site, which would then hold the very credentials this exists to keep from it. `.env.migration` is read only by the two commands, and ignored by git (`.env*`).
+2. `npm run db:roles -- setup` creates the role with a random password, gives it exactly the rights above, connects as it to prove that it works and what it can do, and prints the new `DATABASE_URL` once. It needs the owner to be allowed to create roles; otherwise run it with an administrator's URL (`postgres`) in `MIGRATION_DATABASE_URL` for that one command.
+3. Put that line in `DATABASE_URL` and restart the site.
+4. `npm run db:roles -- check` connects with `DATABASE_URL` and lists anything it can do that it should not (super-user, owning tables, creating objects, editing the audit trail). The dashboard of the back office shows the same warning, from the database's own answer, until the connection is the limited one.
+
+After that, `npm run db:migrate` uses the owner and ends by giving the role its rights again, so a table created by a migration is reachable and a rule that changed still applies (a table is closed to the role until then: a new table is never exposed by accident). Also: `db:roles -- rotate` for a new password, `db:roles -- grants` to give the rights again without changing it. The password is sent to PostgreSQL as a SCRAM-SHA-256 verifier made by the command, so a server that logs its statements never sees it. The setup works without any of this (with a single role everything still runs), which is why the dashboard asks instead of the site refusing to start.
+
+On PostgreSQL 14 and earlier, everybody could create objects in the `public` schema; the grants step withdraws that from `PUBLIC` when it finds the role could still create (PostgreSQL 15 and later do not give it).
+
+`lib/db/roles.db.test.ts` proves it on a real PostgreSQL, inside a transaction that is rolled back (nothing is left in the cluster): the role connects and does the site's real work (reviews, statistics, the audit trail, administrator sign-in), and is refused with `42501` on creating, altering, dropping and truncating tables, on the record of migrations, on editing or erasing the audit trail, on creating roles or schemas; a table made later is closed until the grants are applied again; and extra rights given by hand are taken back. A second test checks that the password verifier is byte for byte what PostgreSQL itself makes from the same password and salt.
+
+### Encrypted secrets
+
+An administrator's two-factor secret is the one secret the database has to be able to give back, so it cannot be hashed. It is encrypted instead (`lib/security/vault.ts`): AES-256-GCM with `DATA_ENCRYPTION_KEY`, a key that lives in the server's environment and not in the database. A copy of the database, or an injection that reads the table, gives `enc:v1:...`, which is useless without the key.
+
+- **Bound to its row.** The account's address is authenticated with the secret: a sealed secret copied into another account (by someone who can write to the table, say) is refused, not accepted.
+- **A secret the server cannot open is a refusal**, never "no second factor": signing in is refused after the right password with a message that says why (and the server logs it), and it is not counted as a failed attempt, so a missing key cannot lock the administrator out.
+- **The key**: `npm run admin -- key` makes one (32 random bytes). Keep a copy in a password manager: without it, encrypted secrets cannot be read and each second factor has to be set up again (`npm run admin -- 2fa <email>`). A key that is not a valid key is an error, never ignored.
+- **Turning it on**: set `DATA_ENCRYPTION_KEY`, restart, run `npm run admin -- encrypt-secrets`. Secrets already stored in the clear keep working until then (so deploying locks nobody out); the command encrypts them, and running it again does nothing. `npm run admin -- list` says which accounts are encrypted, and the dashboard warns while one is not.
+- **Changing the key**: put the new one in `DATA_ENCRYPTION_KEY` and the old one in `DATA_ENCRYPTION_KEY_PREVIOUS` (several, comma separated, are allowed), restart, run `npm run admin -- encrypt-secrets` (it encrypts again what the old key sealed, and reports any secret no listed key can open, leaving it untouched), then drop the old key.
+- Without a key, creating or changing a second factor is refused with the instruction to make one; removing one needs none.
+
+**Still not done, and worth doing on the server:**
+
+- No expiry yet for `admin_audit_log` and `visual_events`, which only grow (slowly). The sessions and codes are cleared when somebody signs in.
+- The database's own protections are the server's: TLS between the application and the database when they are not on one machine, encrypted backups, `npm audit` now and then for the four runtime dependencies (`next`, `react`, `pg`, `nodemailer`).
 
 ## Protection against scraping and abuse
 
@@ -187,9 +386,11 @@ How the page is organised, and why:
 ## Deploying
 
 ```bash
-git pull && npm install && npm run build
+git pull && npm install && npm run db:migrate && npm run build
 pm2 start ecosystem.config.js      # or: pm2 restart quotes
 ```
+
+`db:migrate` runs as the owner (`MIGRATION_DATABASE_URL` in the shell or in `.env.migration`, see "Two database roles"); the site runs as the limited role in `DATABASE_URL`. With a single role, `DATABASE_URL` serves both and nothing else changes.
 
 `ecosystem.config.js` runs `next start -p 3031`, **one instance**. Ports taken by the other sites on the same server: 3014 to 3030 (3016 and 3024 are free).
 
@@ -214,13 +415,20 @@ Behind Cloudflare, `cf-connecting-ip` is used first. After a deploy, check: `cur
 ## Structure
 
 ```
-proxy.ts                    Abuse guard, / redirect, 404 rewrite, CSP nonce and language for the page
+proxy.ts                    Abuse guard, / redirect, 404 rewrite, CSP nonce and language for the page; back office headers
 app/layout.tsx              <html lang dir>, fonts, theme script, optional Analytics
 app/[lang]/                 Language layout (header, footer) and the home page
 app/not-found.tsx           The only 404 page, in the visitor's language
 app/api/quotes/             List and by-id routes, validated and rate limited
+app/admin/                  The back office: sign-in, dashboard, quotes, authors, themes, import, public links, reviews, activity (Server Actions in actions.ts)
+app/api/admin/              Import, author/theme lookup and sample files, for the back office only
+app/api/account/thumb/      A creation's thumbnail, only to its owner
+app/c/[slug]/image/         The public image of a published creation (cached, never indexed)
+app/[lang]/{login,register,verify,forgot-password,reset-password,account,c}/   The visitor pages; Server Actions in app/account-actions.ts
+components/account/         Forms, shell and settings for those pages, and the two-tab navigation with Sign out
+public/                     sw.js, offline.html/css/js, icons/ (the app); catalogue-import.example.json
 app/{robots,sitemap}.ts     SEO files; icon.svg, favicon.ico, apple-icon, opengraph-image
-components/site/            Notice banner, header, footer, logo, language menu, theme toggle, Analytics
+components/site/            Notice banner, header, footer, logo, language menu, theme toggle, account menu, phone bar, install/PWA, Analytics
 components/home/            The sections of the home page
 components/quote/           A quote as text (QuoteBlock) and as a poster (QuoteTile)
 components/create/          The visual creator: state and canvas, tabs and controls
@@ -230,12 +438,17 @@ app/[lang]/topics/          The topics list and one page per topic
 app/[lang]/authors/         The authors list and one page per author
 lib/i18n/                   Languages, negotiation, typography, dictionaries
 lib/quotes/                 Quote and author shape, demo data, repository (the PostgreSQL seam), topics, authors
-lib/visual/                 The creator's logic: formats, line breaking, options, the pure image spec, the canvas drawing
-lib/security/               Client address, rate limit, abuse score, log, validation, CSP, Turnstile
+lib/visual/                 The creator's logic: formats, line breaking, options, the pure image spec, the canvas drawing, the size of a photo read from its header, the activity figures (activity.ts) and the chart arithmetic (chart.ts)
+lib/security/               Client address, rate limit, abuse score, log, validation, CSP, Turnstile, the vault that encrypts secrets (vault.ts)
+lib/admin/                  Passwords, second factor, sessions, sign-in, the catalogue queries, forms, CSV reader and import (and the variant index), what the dashboard says about the setup (security.ts)
+lib/account/                Visitors: sign-up, codes, sessions, e-mail, creations, collections, public links (service.ts and creations.ts are plain functions over a pool), image-safety.ts (rebuilds every image sent)
+lib/db/                     Pool (and the owner's), migrations list, repository, JSON import, field checks shared by every way of writing, the two roles (roles.ts)
+scripts/                    db:migrate, db:roles (the application's role), db:import, admin (accounts and the encryption key), test-db (tests that need PostgreSQL)
+db/migrations/              The schema, one file per step; applied once each and recorded in `schema_migrations` (lib/db/migrate.ts)
 lib/{seo,site,analytics,theme}.ts
 ```
 
-Logic lives in `lib/` as plain TypeScript with unit tests (233), and `proxy.ts` only wires it together.
+Logic lives in `lib/` as plain TypeScript with unit tests (499, `npm test`), and `proxy.ts` only wires it together. A further 184 tests need a PostgreSQL server (`npm run test:db`): each file creates a schema of its own (`qtest_...`), runs the migrations in it and drops it, so real rows are never read or written.
 
 ## Things worth knowing
 
@@ -245,7 +458,17 @@ Logic lives in `lib/` as plain TypeScript with unit tests (233), and `proxy.ts` 
 - **Tests run on Node's type stripping**, which only supports erasable syntax: no constructor parameter properties, no `enum`.
 - **Turbopack's build cache is off** (`turbopackFileSystemCacheForBuild: false` in `next.config.ts`). It once served a stylesheet without the Tailwind classes that a build had just added, which would have shipped a page missing part of its styling; `.next/cache` persists between deploys on the server. The site builds in about ten seconds anyway.
 - **An unknown or new page needs three places.** Add it to `PAGE_PATHS` in `lib/site.ts` and the abuse guard, the sitemap, the language menu and the hreflang all follow. Without it, each visit would count as a probe and a visitor would be put on hold after about thirty.
+- **Migrations are recorded, not replayed.** `npm run db:migrate` used to run every file each time. That fails on a database with data: 003 narrows the category check of `authors` to eleven values, and an author in one of the twelve that 004 added then breaks it. `lib/db/migrate.ts` keeps the names it has run in `schema_migrations`, runs each file and its record in one transaction, and takes an advisory lock so two deploys cannot overlap. A database from before the table existed is recognised by what its schema really has (the column added by 002, the words `manga` and `mythology` in the check) and those files are recorded, not run. Never edit a migration that has been applied somewhere: add the next one.
+- **A `date` column is read as text.** The driver would build a JavaScript `Date` at local midnight, and `toISOString()` (UTC) then gives the day before on any server east of Greenwich: every quote showed one day early. `lib/db/pool.ts` keeps dates as `YYYY-MM-DD`.
+- **A `__Host-` cookie can only be removed with its attributes.** `cookies().delete()` sends no `Secure`, and the browser ignores a change to such a cookie that lacks it, so the cookie survived sign-out. `endSession` sets it again, empty and expired, with the same attributes.
+- **The proxy keeps a copy of each request body, silently cut at `proxyClientMaxBodySize`** (10 MB by default): a longer upload would arrive truncated. It is set to 12 MB and the import endpoint refuses anything over 10 MiB, so a file is read whole or refused.
+- **`ON DELETE RESTRICT` is error 23001, not 23503** (foreign-key violation, which `NO ACTION` gives). Deleting an author who still has quotes is caught on both.
 - **The same text must come out on the server and in the browser.** Wherever a client component prints something computed from locale data, the two must agree or React reports a hydration mismatch (#418). ICU is not identical everywhere: Node names "lzh" in French, Chrome answers with the bare code. `languageName` therefore has a written table (`WRITTEN_NAMES` in `lib/i18n/format.ts`) that wins over ICU; add a language there when a quote is added in one that an engine may not know.
+- **Copy to the clipboard before opening a tab.** After `window.open` the page no longer has focus and `navigator.clipboard.writeText` is refused, so the TikTok and YouTube buttons copy first, with `document.execCommand("copy")` (synchronous, inside the click) and the async API as a second try.
+- **React 19 resets a form after its action, even when the server refused it.** The visitor forms therefore get the non-secret values back from the action (`state.values`: name, e-mail) and use them as `defaultValue`, so a mistyped password does not empty the name and address. Passwords are always retyped.
+- **A Server Action body is limited to 1 MB by default.** Publishing sends a PNG, so `serverActions.bodySizeLimit` is 3 MB (`next.config.ts`); the route that serves a public image replaces nothing of the proxy's headers (an early return in `proxy.ts`), or its own cache headers would be overwritten.
+- **A `next` address after sign-in is checked twice** (`safeNext`): it must start with a language and, after the URL is normalised, still start with it. `/en/../../evil` is `/evil` once normalised.
+- **Accents that became `?` in the third catalogue file.** `data/catalogue-quotes.v3.json` was written through a channel that replaced every non-ASCII letter of its French, Spanish, German, Italian and Portuguese translations by `?` (`Gl?ck`, `n?o`, `C?est`; Arabic and Chinese were fine), and the rows imported from it carried the damage into the library and onto every image made from them: 303 translations in 75 quotes. The file is repaired (word by word from a written table, each `?` replaced by exactly one character of that language, and the result read through), and **migration 008** repairs the rows already imported: a translation is replaced only while it is still exactly the damaged text of that quote, so nothing edited since is touched, a database that never had the file is left alone, and running it again does nothing. Rehearsed on an exact copy of the real catalogue: 303 strings changed, no other column. Never edit a migration that has been applied: this one carries the damaged texts on purpose, they are what it looks for.
 - **`next dev` rewrites `AGENTS.md`** from the scaffold (the `agentFeedback` option was removed from `next.config.ts`). Leave the file as committed.
 
 ## Before the site opens to the public
@@ -255,4 +478,8 @@ Logic lives in `lib/` as plain TypeScript with unit tests (233), and `proxy.ts` 
 - [ ] Create Quotes' GA4 property and set `NEXT_PUBLIC_GA_MEASUREMENT_ID`; decide on consent.
 - [ ] Put real quotes in the library. Until then the site stays a presentation page.
 - [ ] Set up the real search. The visual creator is an early version: it works with two demo quotes and any text a visitor writes, and gets the library when it exists.
-- [ ] Consider what happens to a visitor's own text: today nothing is kept or sent. If saving or sharing images is added, it needs a privacy policy and a moderation answer first.
+- [ ] The privacy policy must also say that the creator counts, anonymously, each download and each first save (their settings, never the text, the image or who: no cookie, no address), and that a visitor's review is private until published and shown with the name they gave. Set `STATS_TIME_ZONE` to the time zone the figures should use.
+- [ ] Visitor accounts hold e-mail addresses, names and what people create; public links publish images made by strangers. The privacy policy and terms must say so, with a contact for reports (the back office can withdraw a link, but someone has to be reading `/admin/creations`).
+- [ ] Set `AUTH_SECRET` and the `MAIL_*` variables on the server, run `npm run db:migrate` (006 and 007), and check a real registration end to end with a real mailbox (the tests used a stand-in SMTP server).
+- [ ] On the server: `npm run admin -- key` and put the result in `DATA_ENCRYPTION_KEY` (keep a copy in a password manager), then `npm run admin -- encrypt-secrets`; and `npm run db:roles -- setup` with the owner's URL in `.env.migration`, then the printed URL in `DATABASE_URL`. The dashboard of the back office keeps warning until both are done. Neither has been run against the real database yet: the tests prove the behaviour on a throw-away copy, not on the server.
+- [ ] Have the account pages' translations read too: they were written for this feature and checked only by the dictionary tests (same keys, placeholders, punctuation rules).

@@ -58,21 +58,37 @@ export function ThemeToggle({ labels }: { labels: ThemeToggleLabels }) {
     { value: "dark", label: labels.dark, icon: <MoonIcon width={18} height={18} /> },
   ];
 
+  // On a phone the three buttons would take a third of the header: one button shows the choice and goes to the next.
+  const index = options.findIndex((option) => option.value === choice);
+  const now = options[index];
+  const next = options[(index + 1) % options.length];
+
   return (
-    <div role="group" aria-label={labels.group} className="flex h-10 items-stretch border border-line">
-      {options.map((option) => (
-        <button
-          key={option.value}
-          type="button"
-          aria-pressed={choice === option.value}
-          aria-label={option.label}
-          title={option.label}
-          onClick={() => choose(option.value)}
-          className="flex w-9 items-center justify-center text-muted hover:text-fg aria-pressed:bg-fg aria-pressed:text-bg sm:w-10"
-        >
-          {option.icon}
-        </button>
-      ))}
-    </div>
+    <>
+      <button
+        type="button"
+        aria-label={`${labels.group}: ${now.label}`}
+        title={`${labels.group}: ${now.label}`}
+        onClick={() => choose(next.value)}
+        className="flex size-10 items-center justify-center border border-line text-fg hover:border-fg sm:hidden"
+      >
+        {now.icon}
+      </button>
+      <div role="group" aria-label={labels.group} className="hidden h-10 items-stretch border border-line sm:flex">
+        {options.map((option) => (
+          <button
+            key={option.value}
+            type="button"
+            aria-pressed={choice === option.value}
+            aria-label={option.label}
+            title={option.label}
+            onClick={() => choose(option.value)}
+            className="flex w-10 items-center justify-center text-muted hover:text-fg aria-pressed:bg-fg aria-pressed:text-bg"
+          >
+            {option.icon}
+          </button>
+        ))}
+      </div>
+    </>
   );
 }

@@ -2,12 +2,16 @@
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 
+import type { CollectionSummary } from "@/lib/account/creations";
+import { designFromSettings, parseDesign, settingsFromDesign, type CreationDesign } from "@/lib/account/design";
 import { LOCALE_INFO, type Locale } from "@/lib/i18n/config";
 import { interpolate, languageName } from "@/lib/i18n/format";
 import type { Messages } from "@/lib/i18n/messages";
 import { pickLocalized, type PublicQuote } from "@/lib/quotes/types";
 import { availableTextChoices, creditFor, isTextChoice, resolveVisualText, type TextChoice } from "@/lib/visual/choice";
 import { drawPoster, loadPosterFonts, readPosterColors, sampleLuminance, type PosterResult } from "@/lib/visual/draw";
+import { trackDownloadAction } from "@/app/track-actions";
+import { HEADER_BYTES, isUsableSize, readImageSize } from "@/lib/visual/image-header";
 import {
   VISUAL_FORMATS,
   VISUAL_FORMAT_KEYS,
@@ -35,6 +39,8 @@ import { hasNothingToDraw, makeSpec, type CreatorState, type DrawEnvironment, ty
 
 import { PaletteIcon, PhotoIcon } from "@/components/site/icons";
 import { Choice, ColourField, Field, Slider, Tabs, Toggle, inputClass, panelId, tabId } from "./controls";
+import { PENDING_DESIGN_KEY, SavePanel, type SavedCreation } from "./save-panel";
+import { SharePanel, type RenderOptions } from "./share-panel";
 
 export type CreatorLabels = Messages["create"] & {
   styles: Record<VisualStyle, string>;
@@ -44,7 +50,7 @@ export type CreatorLabels = Messages["create"] & {
 /** The value of the quote list's last entry: the visitor's own text. */
 const OWN = "__own__";
 
-type TabKey = "content" | "elements" | "background" | "style" | "format";
+type TabKey = "content" | "elements" | "background" | "style" | "format" | "save" | "share";
 
 /** How long the image waits for its fonts before it is drawn with what is already there (then redrawn). */
 const FONT_WAIT_MS = 2500;
@@ -132,6 +138,11 @@ export function VisualCreator({
   labels,
   brand,
   initialQuoteId,
+  initialDesign = null,
+  initialCreation = null,
+  account,
+  accountLabels,
+  accountFailure,
 }: {
   quotes: PublicQuote[];
   locale: Locale;
@@ -139,34 +150,51 @@ export function VisualCreator({
   brand: string;
   /** The quote to start with, when the visitor comes from one ("Create a visual from this quote"). Ignored if it is not in `quotes`. */
   initialQuoteId?: string;
+  /** A saved creation being reopened: its settings. */
+  initialDesign?: CreationDesign | null;
+  /** The same creation as a record (id, title, collection, public link), so saving updates it. */
+  initialCreation?: SavedCreation | null;
+  /** Who is making this: signed in or not, and the collections they can put a creation in. */
+  account: { signedIn: boolean; collections: CollectionSummary[] };
+  accountLabels: { save: Messages["account"]["save"]; share: Messages["account"]["share"] };
+  /** What to say when saving or sharing fails in a way the person can only retry. */
+  accountFailure: string;
 }) {
+  // A reopened creation starts the creator on its settings; otherwise on the defaults below.
+  const start = initialDesign ? settingsFromDesign(initialDesign, quotes.map((candidate) => candidate.id)) : null;
   // ---- content
-  const [source, setSource] = useState<string>(quotes.find((candidate) => candidate.id === initialQuoteId)?.id ?? quotes[0]?.id ?? OWN);
+  const [source, setSource] = useState<string>(
+    start ? (start.quoteId ?? OWN) : (quotes.find((candidate) => candidate.id === initialQuoteId)?.id ?? quotes[0]?.id ?? OWN),
+  );
   const quote = source === OWN ? null : (quotes.find((candidate) => candidate.id === source) ?? quotes[0] ?? null);
   const choices = quote ? availableTextChoices(quote) : [];
-  const [wanted, setWanted] = useState<TextChoice>(locale);
+  const [wanted, setWanted] = useState<TextChoice>(start?.choice ?? locale);
   // Keep the wanted language when the quote has it, else the quote's original.
   const choice: TextChoice = choices.includes(wanted) ? wanted : "original";
-  const [ownText, setOwnText] = useState("");
-  const [ownAuthor, setOwnAuthor] = useState("");
-  const [ownSource, setOwnSource] = useState("");
-  const [elements, setElements] = useState({ logo: true, quoteMarks: true, author: true, source: true, address: true });
+  const [ownText, setOwnText] = useState(start?.ownText ?? "");
+  const [ownAuthor, setOwnAuthor] = useState(start?.ownAuthor ?? "");
+  const [ownSource, setOwnSource] = useState(start?.ownSource ?? "");
+  const [elements, setElements] = useState(start?.elements ?? { logo: true, quoteMarks: true, author: true, source: true, address: true });
 
   // ---- look
-  const [background, setBackground] = useState<BackgroundChoice>("clay");
-  const [customBackground, setCustomBackground] = useState("#d61f4b");
+  const [background, setBackground] = useState<BackgroundChoice>(start?.background ?? "clay");
+  const [customBackground, setCustomBackground] = useState(start?.customBackground ?? "#d61f4b");
   const [image, setImage] = useState<LoadedImage | null>(null);
   const [imageFailed, setImageFailed] = useState(false);
-  const [dim, setDim] = useState<number>(DIM_RANGE.initial);
-  const [customText, setCustomText] = useState(false);
-  const [textColour, setTextColour] = useState("#ffffff");
-  const [font, setFont] = useState<FontChoice>("serif");
-  const [size, setSize] = useState<number>(SIZE_RANGE.initial);
-  const [align, setAlign] = useState<Alignment>("start");
-  const [format, setFormat] = useState<VisualFormat>("square");
+  const [dim, setDim] = useState<number>(start?.dim ?? DIM_RANGE.initial);
+  const [customText, setCustomText] = useState(start?.customText ?? false);
+  const [textColour, setTextColour] = useState(start?.textColour ?? "#ffffff");
+  const [font, setFont] = useState<FontChoice>(start?.font ?? "serif");
+  const [size, setSize] = useState<number>(start?.size ?? SIZE_RANGE.initial);
+  const [align, setAlign] = useState<Alignment>(start?.align ?? "start");
+  const [format, setFormat] = useState<VisualFormat>(start?.format ?? "square");
 
   // ---- the editor itself
   const [tab, setTab] = useState<TabKey>("content");
+  // The creation being worked on, once it is saved, and the collections to put it in.
+  const [creation, setCreation] = useState<SavedCreation | null>(initialCreation);
+  const [collections, setCollections] = useState<CollectionSummary[]>(account.collections);
+  const [photoLost, setPhotoLost] = useState(start?.photoLost ?? false);
   const [editing, setEditing] = useState(false);
   const [metrics, setMetrics] = useState<Metrics | null>(null);
   const [scale, setScale] = useState(0);
@@ -306,6 +334,13 @@ export function VisualCreator({
       return;
     }
     try {
+      // The file's header says how many pixels it holds: a few kilobytes can announce a picture that
+      // would take gigabytes to decode. The type the browser reports is not what decides it.
+      const size = readImageSize(new Uint8Array(await file.slice(0, HEADER_BYTES).arrayBuffer()));
+      if (!isUsableSize(size, LIMITS.imagePixels)) {
+        setImageFailed(true);
+        return;
+      }
       let bitmap = await createImageBitmap(file);
       const longest = Math.max(bitmap.width, bitmap.height);
       if (longest > LIMITS.imageSide) {
@@ -361,8 +396,116 @@ export function VisualCreator({
       link.click();
       link.remove();
       window.setTimeout(() => URL.revokeObjectURL(url), 10_000);
+      reportDownload();
     }, "image/png");
   }
+
+  /**
+   * Tells the back office's figures that a visual was downloaded: the settings of the visual (format,
+   * background, typeface, library quote or own words, language of the page), never its text nor its image.
+   * The download is done and does not wait for this; a refusal or a failure is of no interest to the visitor.
+   */
+  function reportDownload() {
+    const design = getDesign();
+    const report = new FormData();
+    report.set("format", design.format);
+    report.set("background", design.background);
+    report.set("font", design.font);
+    report.set("textSource", design.quoteId === null ? "own" : "library");
+    report.set("locale", locale);
+    void trackDownloadAction(report).catch(() => undefined);
+  }
+
+  /** What is on the image now, as a design that can be saved. */
+  function getDesign(): CreationDesign {
+    return designFromSettings({
+      quoteId: quote ? quote.id : null,
+      choice,
+      ownText,
+      ownAuthor,
+      ownSource,
+      elements,
+      background,
+      customBackground,
+      dim,
+      customText,
+      textColour,
+      font,
+      size,
+      align,
+      format,
+    });
+  }
+
+  /** Puts a saved design on the creator, for a creation that was waiting while its maker signed in. */
+  function applyDesign(design: CreationDesign) {
+    const next = settingsFromDesign(design, quotes.map((candidate) => candidate.id));
+    setSource(next.quoteId ?? OWN);
+    setWanted(next.choice);
+    setOwnText(next.ownText);
+    setOwnAuthor(next.ownAuthor);
+    setOwnSource(next.ownSource);
+    setElements(next.elements);
+    setBackground(next.background);
+    setCustomBackground(next.customBackground);
+    setDim(next.dim);
+    setCustomText(next.customText);
+    setTextColour(next.textColour);
+    setFont(next.font);
+    setSize(next.size);
+    setAlign(next.align);
+    setFormat(next.format);
+    setPhotoLost(next.photoLost);
+  }
+
+  /**
+   * Draws the image off screen and returns it as a file, for saving a thumbnail, sharing it or making
+   * a public link. `photo: false` leaves the person's own photo out: nothing that is uploaded ever
+   * has it, because a photo chosen here never leaves the device.
+   */
+  async function renderBlob({ photo, type, quality, maxWidth }: RenderOptions): Promise<Blob | null> {
+    const current = stateRef.current;
+    if (!current || hasNothingToDraw(current)) return null;
+    const environment = readEnvironment(probes.current);
+    if (!environment) return null;
+    const spec = makeSpec(photo ? current : { ...current, image: null }, environment, false);
+    // The same wait as for the picture on screen: fonts first, but never leave a blank image behind.
+    await Promise.race([loadPosterFonts(spec).catch(() => undefined), wait(FONT_WAIT_MS)]);
+    const canvas = document.createElement("canvas");
+    drawPoster(canvas, spec);
+    let target = canvas;
+    if (maxWidth !== undefined && canvas.width > maxWidth) {
+      target = document.createElement("canvas");
+      target.width = maxWidth;
+      target.height = Math.max(1, Math.round((canvas.height * maxWidth) / canvas.width));
+      target.getContext("2d")?.drawImage(canvas, 0, 0, target.width, target.height);
+    }
+    return new Promise((resolve) => target.toBlob(resolve, type, quality));
+  }
+
+  // Somebody who left to sign in or sign up comes back to the creation they were making.
+  useEffect(() => {
+    if (!account.signedIn || initialDesign) return;
+    // Read and applied in a timer callback, not in the effect body: the storage is an outside system
+    // that answers later, and a cleanup that runs first (development re-runs effects) cancels it
+    // before anything was taken out of storage.
+    const timer = window.setTimeout(() => {
+      try {
+        const pending = window.sessionStorage.getItem(PENDING_DESIGN_KEY);
+        window.sessionStorage.removeItem(PENDING_DESIGN_KEY);
+        const design = pending ? parseDesign(JSON.parse(pending)) : null;
+        if (design) {
+          applyDesign(design);
+          setTab("save");
+        }
+      } catch {
+        // Storage refused, or not a design: nothing to restore.
+      }
+    }, 0);
+    return () => window.clearTimeout(timer);
+    // Once, when the creator appears: the design it restores is the one read from storage then.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const { width, height } = VISUAL_FORMATS[format];
   const fontLabels: Record<FontChoice, string> = {
@@ -380,6 +523,8 @@ export function VisualCreator({
     { id: "background", label: labels.tabBackground },
     { id: "style", label: labels.tabStyle },
     { id: "format", label: labels.tabFormat },
+    { id: "save", label: accountLabels.save.button },
+    { id: "share", label: accountLabels.share.button },
   ];
 
   // The text field and the tap target are laid exactly over the quote's place on the image.
@@ -668,6 +813,41 @@ export function VisualCreator({
             value={format}
             onChange={(next) => isVisualFormat(next) && setFormat(next)}
             options={VISUAL_FORMAT_KEYS.map((value) => ({ value, label: `${labels.formats[value]} ${VISUAL_FORMATS[value].ratio}` }))}
+          />
+        </div>
+
+        <div role="tabpanel" id={panelId(base, "save")} aria-labelledby={tabId(base, "save")} hidden={tab !== "save"} className="py-6">
+          <SavePanel
+            lang={locale}
+            labels={accountLabels.save}
+            signedIn={account.signedIn}
+            collections={collections}
+            creation={creation}
+            photoInUse={background === "image" && image !== null}
+            photoLost={photoLost && !(background === "image" && image !== null)}
+            disabled={empty}
+            getDesign={getDesign}
+            renderThumbnail={() => renderBlob({ photo: false, type: "image/jpeg", quality: 0.82, maxWidth: 360 })}
+            onSaved={(saved, updated) => {
+              setCreation(saved);
+              setCollections(updated);
+            }}
+          />
+        </div>
+
+        <div role="tabpanel" id={panelId(base, "share")} aria-labelledby={tabId(base, "share")} hidden={tab !== "share"} className="py-6">
+          <SharePanel
+            lang={locale}
+            labels={accountLabels.share}
+            host={brand}
+            signedIn={account.signedIn}
+            creation={creation}
+            disabled={empty}
+            failure={accountFailure}
+            fileName={visualFileName(quote?.id ?? "own", background, format)}
+            renderBlob={renderBlob}
+            download={download}
+            onPublicChange={(slug) => setCreation((current) => (current ? { ...current, publicSlug: slug } : current))}
           />
         </div>
       </div>

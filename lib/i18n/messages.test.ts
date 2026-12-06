@@ -35,6 +35,7 @@ const MAY_EQUAL_ENGLISH = new Set([
   "preview.formats.story",
   "preview.formats.portrait",
   "controls.themeSystem",
+  "header.nav.account",
   "demo.source",
   "demo.originalIn",
   "customize.formats.title",
@@ -62,6 +63,10 @@ const MAY_EQUAL_ENGLISH = new Set([
   "create.formatLabel",
   "create.sizeNote",
   "header.homeLabel", // "Quotes, home": Italian says "home" too
+  // Brand names are written the same in every language.
+  "account.share.facebook",
+  "account.share.tiktok",
+  "account.share.youtube",
 ]);
 
 describe("dictionaries", async () => {

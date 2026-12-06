@@ -9,12 +9,16 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test \"lib/**/*.test.ts\"",
+    "test:db": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/test-db.ts",
     "db:migrate": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/db-migrate.ts",
-    "db:import": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/import-catalogue.ts"
+    "db:roles": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/db-roles.ts",
+    "db:import": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/import-catalogue.ts",
+    "admin": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/admin.ts"
   },
   "dependencies": {
     "@next/env": "16.4.6",
     "next": "16.4.6",
+    "nodemailer": "^10.6.3",
     "pg": "^8.23.1",
     "react": "19.3.0",
     "react-dom": "19.3.0"
@@ -22,6 +26,7 @@
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
+    "@types/nodemailer": "^8.0.2",
     "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",

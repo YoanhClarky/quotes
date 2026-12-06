@@ -73,9 +73,24 @@ describe("known paths", () => {
     for (const path of ["/", "/fr", "/en", "/zh", "/robots.txt", "/sitemap.xml", "/opengraph-image", "/icon.svg", "/favicon.ico", "/api/quotes", "/api/quotes/q_4h8w2nzk6e", "/_next/image", "/en/create", "/zh/create", "/ar/create", "/en/quotes", "/ar/quotes", "/en/topics", "/ar/topics", "/en/topics/mind", "/en/topics/stoicism", "/zh/topics/ethics", "/en/authors", "/ar/authors", "/en/authors/seneca", "/en/authors/new-author", "/zh/authors/confucius"]) {
       assert.ok(isKnownPath(path), path);
     }
-    if (process.env.NODE_ENV !== "production") {
-      assert.ok(isKnownPath("/admin"));
-      assert.ok(isKnownPath("/api/admin/import"));
+  });
+
+  it("recognises the pages of the accounts, a public creation and its image, and only exact ones", () => {
+    const uuid = "0b9c2a3e-5a63-4f6e-9d4f-1a2b3c4d5e6f";
+    for (const path of ["/en/login", "/fr/register", "/ar/verify", "/de/forgot-password", "/it/reset-password", "/es/account", "/pt/account/settings", "/en/account/review", "/fr/account/review", "/zh/c/abcdefghij", `/api/account/thumb/${uuid}`, "/c/abcdefghij/image", "/admin/creations", "/admin/reviews"]) {
+      assert.ok(isKnownPath(path), path);
+    }
+    for (const path of ["/login", "/account", "/c/abcdefghij", "/c/abcdefghij/image/x", "/c/short/image", "/c/ABCDEFGHIJ/image", "/c/abcdefghij/IMAGE", "/account/review", "/en/account/review/x", "/admin/reviews/x", "/en/c/short", "/en/c/abcdefghij/image", "/en/account/other", "/api/account", "/api/account/", "/api/account/thumb/not-a-uuid", `/api/account/thumb/${uuid}/x`, `/api/account/thumb/${uuid.toUpperCase()}`, "/admin/creations/x"]) {
+      assert.ok(!isKnownPath(path), path);
+    }
+  });
+
+  it("recognises the back office's own addresses, and only those", () => {
+    for (const path of ["/admin", "/admin/login", "/admin/import", "/admin/quotes", "/admin/quotes/new", "/admin/quotes/q_4h8w2nzk6e", "/admin/authors", "/admin/authors/new", "/admin/authors/seneca", "/admin/themes", "/admin/themes/new", "/admin/themes/stoicism", "/api/admin/import", "/api/admin/lookup", "/api/admin/example"]) {
+      assert.ok(isKnownPath(path), path);
+    }
+    for (const path of ["/admin/", "/admin/config.php", "/admin/login/x", "/admin/quotes/new/x", "/admin/quotes/Bad%20Slug", "/admin/quotes/UPPER", "/admin/..", "/admin/quotes/..", "/api/admin/export", "/api/admin/import/x", "/administrator"]) {
+      assert.ok(!isKnownPath(path), path);
     }
   });
 

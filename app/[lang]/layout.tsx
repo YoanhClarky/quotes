@@ -2,6 +2,7 @@ import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 
 import { PageShell } from "@/components/site/page-shell";
+import { currentUser } from "@/lib/account/auth";
 import { isLocale } from "@/lib/i18n/config";
 import { getMessages } from "@/lib/i18n/messages";
 import { PAGE_HEADER, isPagePath } from "@/lib/site";
@@ -19,9 +20,15 @@ export default async function LanguageLayout({ children, params }: LayoutProps<"
   if (!isLocale(lang)) notFound();
 
   const requested = (await headers()).get(PAGE_HEADER);
+  const user = await currentUser();
 
   return (
-    <PageShell locale={lang} messages={await getMessages(lang)} pagePath={isPagePath(requested) ? requested : ""}>
+    <PageShell
+      locale={lang}
+      messages={await getMessages(lang)}
+      pagePath={isPagePath(requested) ? requested : ""}
+      account={user === null ? null : { name: user.displayName, email: user.email }}
+    >
       {children}
     </PageShell>
   );

@@ -6,7 +6,7 @@ import { getMessages } from "./i18n/messages.ts";
 import { DEMO_AUTHORS } from "./quotes/data.ts";
 import { QUOTE_THEMES, pickLocalized } from "./quotes/types.ts";
 import { OG_HEIGHT, OG_IMAGE_PATH, OG_WIDTH, alternatePaths, alternateUrls, authorMetadata, authorsBreadcrumbJsonLd, authorsMetadata, createMetadata, creatorJsonLd, homeMetadata, topicMetadata, topicsBreadcrumbJsonLd, topicsMetadata, websiteJsonLd } from "./seo.ts";
-import { DEFAULT_SITE_URL, PAGE_PATHS, SITE, absoluteUrl, isPagePath, localePath, resolveSiteUrl, topicPath, authorPath } from "./site.ts";
+import { ACCOUNT_PAGES, DEFAULT_SITE_URL, PAGE_PATHS, SITE, absoluteUrl, isPagePath, isPrivatePage, localePath, publicCreationPath, resolveSiteUrl, topicPath, authorPath } from "./site.ts";
 
 describe("site address", () => {
   it("defaults to the address that serves the pages, never to a www address", () => {
@@ -87,7 +87,7 @@ describe("structured data", () => {
 
 describe("pages", () => {
   it("lists the home page, the visual creator, the topics, one page per topic and the authors, and refuses anything else", () => {
-    assert.deepEqual([...PAGE_PATHS], ["", "/create", "/quotes", "/topics", ...QUOTE_THEMES.map((theme) => `/topics/${theme}`), "/authors"]);
+    assert.deepEqual([...PAGE_PATHS], ["", "/create", "/quotes", "/topics", ...QUOTE_THEMES.map((theme) => `/topics/${theme}`), "/authors", ...ACCOUNT_PAGES]);
     assert.ok(isPagePath("") && isPagePath("/create") && isPagePath("/quotes") && isPagePath("/topics") && isPagePath("/topics/mind") && isPagePath("/authors"));
     assert.ok(isPagePath("/topics/stoicism") && isPagePath("/authors/new-author"), "valid database slugs reach the route-level lookup");
     for (const bad of ["/", "create", "/Create", "/admin", "/create/", "/quotes/", "/topics/", "/topics/Bad Slug", "/topics/nope/", "/topics/mind/x", "/authors/", "/authors/Bad Slug", "/authors/seneca/x", "/authors/seneca/", null, undefined, 3]) {
@@ -99,6 +99,19 @@ describe("pages", () => {
     assert.equal(localePath("fr", topicPath("ethics")), "/fr/topics/ethics");
     assert.equal(localePath("fr", "/create"), "/fr/create");
     assert.equal(localePath("fr"), "/fr");
+  });
+
+  it("knows the account pages and the public address of a creation, and keeps them out of any listing", () => {
+    for (const page of ACCOUNT_PAGES) {
+      assert.ok(isPagePath(page), page);
+      assert.ok(isPrivatePage(page), page);
+    }
+    assert.ok(isPagePath("/c/abcdefghij") && isPrivatePage("/c/abcdefghij"));
+    assert.equal(publicCreationPath("abcdefghij"), "/c/abcdefghij");
+    for (const bad of ["/c/", "/c/short", "/c/ABCDEFGHIJ", "/c/abcdefghij/", "/c/abcdefghij/image", "/c/abcdefghi!", "/account/", "/account/settings/", "/account/other", "/login/x"]) {
+      assert.ok(!isPagePath(bad), bad);
+    }
+    for (const page of ["", "/create", "/quotes", "/topics", "/topics/mind", "/authors", "/authors/seneca"] as const) assert.ok(!isPrivatePage(page), page);
   });
 
   it("gives the creator its own hreflang alternates, one per language plus x-default", () => {

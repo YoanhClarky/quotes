@@ -40,6 +40,12 @@ export const LIMITS = {
   imageBytes: 15 * 1024 * 1024,
   /** Longer side, in pixels, an image is reduced to: more would only slow the drawing down. */
   imageSide: 3000,
+  /**
+   * Most pixels a photo may have before it is decoded (its header says, see lib/visual/image-header.ts). A
+   * phone's biggest camera makes about 50 million; a file that announces more is refused rather than
+   * decoded, which would ask the browser for gigabytes.
+   */
+  imagePixels: 80_000_000,
 } as const;
 
 /** The text size as a share of the largest size that fits: from small to filling the space. */
@@ -95,10 +101,10 @@ export interface InferredText {
   dir: "ltr" | "rtl";
 }
 
-const ARABIC = /[؀-ۿݐ-ݿࢠ-ࣿﭐ-﷿ﹰ-﻿]/g;
-const HEBREW = /[֐-׿יִ-ﭏ]/g;
-const KANA = /[぀-ヿ]/g;
-const HAN = /[㐀-䶿一-鿿豈-﫿]/g;
+const ARABIC = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/g;
+const HEBREW = /[\u0590-\u05FF\uFB1D-\uFB4F]/g;
+const KANA = /[\u3040-\u30FF]/g;
+const HAN = /[\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF]/g;
 
 /**
  * Guesses the script of a text the visitor wrote, so it is drawn with the right fonts, line height

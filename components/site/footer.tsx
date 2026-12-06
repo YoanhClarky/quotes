@@ -10,7 +10,7 @@ import { Logo } from "./logo";
  * Navigation to the sections of this page, the legal pages that are still to be written (plain
  * text with a note saying so: no link to a page that does not exist) and the language list.
  */
-export function Footer({ locale, messages, pagePath = "" }: { locale: Locale; messages: Messages; pagePath?: PagePath }) {
+export function Footer({ locale, messages, pagePath = "", signedIn = false }: { locale: Locale; messages: Messages; pagePath?: PagePath; signedIn?: boolean }) {
   const { footer, header } = messages;
   // Absolute, so they work from the creator page as well as from the home page.
   const home = localePath(locale);
@@ -31,6 +31,22 @@ export function Footer({ locale, messages, pagePath = "" }: { locale: Locale; me
           <div>
             <Logo href={localePath(locale)} label={header.homeLabel} />
             <p className="mt-4 max-w-xs text-sm text-muted">{footer.tagline}</p>
+            <h2 className="eyebrow mt-8">{footer.account.title}</h2>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              {(signedIn
+                ? [{ href: localePath(locale, "/account"), label: footer.account.creations }]
+                : [
+                    { href: localePath(locale, "/login"), label: footer.account.signIn },
+                    { href: localePath(locale, "/register"), label: footer.account.register },
+                  ]
+              ).map((item) => (
+                <li key={item.href}>
+                  <a href={item.href} className="text-fg underline-offset-4 hover:underline">
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <nav aria-labelledby="footer-explore">
