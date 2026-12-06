@@ -163,8 +163,10 @@ export function VisualCreator({
   // A reopened creation starts the creator on its settings; otherwise on the defaults below.
   const start = initialDesign ? settingsFromDesign(initialDesign, quotes.map((candidate) => candidate.id)) : null;
   // ---- content
+  // The creator starts on "write my own text". It starts on a library quote only when the visitor came from one
+  // ("Create a visual from this quote"), and a reopened creation on whatever it was made from.
   const [source, setSource] = useState<string>(
-    start ? (start.quoteId ?? OWN) : (quotes.find((candidate) => candidate.id === initialQuoteId)?.id ?? quotes[0]?.id ?? OWN),
+    start ? (start.quoteId ?? OWN) : (quotes.find((candidate) => candidate.id === initialQuoteId)?.id ?? OWN),
   );
   const quote = source === OWN ? null : (quotes.find((candidate) => candidate.id === source) ?? quotes[0] ?? null);
   const choices = quote ? availableTextChoices(quote) : [];

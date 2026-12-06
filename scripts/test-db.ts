@@ -1,13 +1,20 @@
 import { spawnSync } from "node:child_process";
 import nextEnv from "@next/env";
 
-// Runs the tests that need PostgreSQL (lib/**/*.db.test.ts) against DATABASE_URL, each in a
-// throw-away schema of its own (lib/db/testing.ts). Real rows are never read or written.
-nextEnv.loadEnvConfig(process.cwd());
+import { migrationDatabaseUrl } from "../lib/db/pool.ts";
+import { loadMigrationEnv } from "./load-migration-env.ts";
 
-const url = process.env.DATABASE_URL?.trim();
+// Runs the tests that need PostgreSQL (lib/**/*.db.test.ts), each in a throw-away schema of its own
+// (lib/db/testing.ts). Real rows are never read or written.
+//
+// Creating a schema and its tables is exactly what the application's role cannot do, so these tests use the owner:
+// TEST_DATABASE_URL if set, else MIGRATION_DATABASE_URL (the shell or .env.migration), else DATABASE_URL (a single role).
+nextEnv.loadEnvConfig(process.cwd());
+loadMigrationEnv();
+
+const url = process.env.TEST_DATABASE_URL?.trim() || migrationDatabaseUrl();
 if (!url) {
-  console.error("Set DATABASE_URL first: these tests need a PostgreSQL server.");
+  console.error("Set DATABASE_URL (or MIGRATION_DATABASE_URL) first: these tests need a PostgreSQL server.");
   process.exit(2);
 }
 

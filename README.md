@@ -161,6 +161,8 @@ The JSON format below is still accepted, in the web form (a `.json` file) and on
 - **What you see is what you download.** The preview and the file come from the same function (`drawPoster`), at 1080 px or 1920 px, and are only scaled for display.
 - **Nothing to rate limit or store for an anonymous visitor.** Saving is optional and needs an account (next section).
 
+The creator opens on **"Write my own text"** (with its author and source fields), not on a library quote. It opens on a quote only when the visitor comes from one ("Create a visual from this quote": `?quote=<id>`), and a reopened creation opens on what it was made from.
+
 **What can be changed:** the quote (a library one in any of its 8 translations or its original, or your own text), five elements (logo, quotation marks, author, source, web address), the background (three ready-made styles, a colour, or your own photo that can be darkened), the typeface (five, the extra three load only when chosen), the size, the alignment, the text colour (automatic: black or white, whichever reads better on the background; or your own) and the format (square, portrait, story, landscape).
 
 **The image is the editor.** Tapping the text on the image opens a text field laid exactly over it, with the same typeface, size, alignment and colour, so the text does not move when you leave it. A library quote becomes an editable copy. Line breaks are kept (a poem stays a poem). Below the image, the settings are in five tabs, so a phone never has to scroll through a long form; on a phone the image stays in view while the tabs scroll, and the Download button is right under it, on the first screen from 320 px wide.
@@ -448,7 +450,7 @@ db/migrations/              The schema, one file per step; applied once each and
 lib/{seo,site,analytics,theme}.ts
 ```
 
-Logic lives in `lib/` as plain TypeScript with unit tests (499, `npm test`), and `proxy.ts` only wires it together. A further 184 tests need a PostgreSQL server (`npm run test:db`): each file creates a schema of its own (`qtest_...`), runs the migrations in it and drops it, so real rows are never read or written.
+Logic lives in `lib/` as plain TypeScript with unit tests (499, `npm test`), and `proxy.ts` only wires it together. A further 184 tests need a PostgreSQL server (`npm run test:db`): each file creates a schema of its own (`qtest_...`), runs the migrations in it and drops it, so real rows are never read or written. Creating a schema is what the application's role cannot do, so these tests connect as the owner: `TEST_DATABASE_URL`, else `MIGRATION_DATABASE_URL` (the shell or `.env.migration`), else `DATABASE_URL`.
 
 ## Things worth knowing
 
