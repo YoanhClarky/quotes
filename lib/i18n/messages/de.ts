@@ -4,7 +4,7 @@ export const de: Messages = {
   meta: {
     title: "Quotes: Zitate aus der ganzen Welt entdecken",
     description:
-      "Entdecken Sie Zitate aus der ganzen Welt und verwandeln Sie sie bald in schöne Bilder für soziale Netzwerke. Die Bibliothek ist in Vorbereitung.",
+      "Lesen Sie Zitate mit Quellenangabe von Autoren aus aller Welt in acht Sprachen und verwandeln Sie Ihre liebsten in Bilder zum Teilen. Kostenlos, im Browser.",
   },
   skip: "Zum Inhalt springen",
   header: {
@@ -50,6 +50,7 @@ export const de: Messages = {
     source: "Quelle",
     addedOn: "Hinzugefügt am {date}",
     createFrom: "Bild mit diesem Zitat erstellen",
+    openQuote: "Dieses Zitat öffnen",
     readAll: "Alles lesen",
     readLess: "Weniger anzeigen",
   },
@@ -139,12 +140,27 @@ export const de: Messages = {
   quotes: {
     metaTitle: "Zitate: Entdecken Sie Sprüche aus aller Welt",
     metaDescription:
-      "Durchsuchen Sie die Bibliothek, lesen Sie Zitate in Ihrer Sprache und verwandeln Sie Lieblingszitate in Bilder. Aktuell enthält die Sammlung nur Demo-Zitate.",
+      "Entdecken Sie Zitate von Autoren aus aller Welt, jeweils mit Quelle, in acht Sprachen. Lesen Sie sie in Ihrer Sprache und verwandeln Sie Lieblingszitate in Bilder.",
     title: "Zitate",
     lead: "Entdecken Sie Worte, die es wert sind, behalten zu werden, in Ihrer Lesesprache.",
     listLabel: "Alle Zitate",
     demoNotice: "Diese Sammlung enthält derzeit nur Demo-Zitate. Die ersten veröffentlichten Zitate öffnen die Bibliothek.",
     empty: "Es wurde noch kein Zitat veröffentlicht.",
+  },
+  quotePage: {
+    heading: "Ein Zitat von {author}",
+    backToAuthor: "Alle Zitate von {author}",
+    moreByAuthor: "Weitere Zitate von {author}",
+    moreOnTopic: "Weitere Zitate zum Thema {topic}",
+    metaTitle: "{author}: {quote}",
+    metaDescription: "{quote} Ein Zitat von {author}, zum Lesen in Ihrer Sprache und zum Verwandeln in ein Bild.",
+  },
+  pager: {
+    label: "Zitatseiten",
+    previous: "Vorherige Seite",
+    next: "Nächste Seite",
+    current: "Seite {page}",
+    titleSuffix: "{title} (Seite {page})",
   },
   topics: {
     metaTitle: "Themen: Zitate nach Thema entdecken",
@@ -192,12 +208,13 @@ export const de: Messages = {
     back: "Alle Themen",
     empty: "In diesem Thema gibt es noch kein Zitat.",
     themeMetaTitle: "{topic}: Zitate nach Thema",
-    themeMetaDescription: "{topic}: Zitate zum Lesen in Ihrer Sprache und zum Verwandeln in Bilder. {description}",
+    themeMetaDescription:
+      "{topic}: Zitate zum Lesen in Ihrer Sprache und zum Verwandeln in Bilder. {quote}",
   },
   authors: {
     metaTitle: "Autoren: Zitate nach Autor entdecken",
     metaDescription:
-      "Entdecken Sie Zitate nach Autor, in Ihrer Sprache, und verwandeln Sie Ihre liebsten in Bilder. Die Bibliothek entsteht noch: Vorerst hat jeder Autor nur Demo-Zitate.",
+      "Entdecken Sie Zitate nach Autor, von Philosophen bis Romanautoren, in Ihrer Sprache, und verwandeln Sie die schönsten in Bilder.",
     title: "Autoren",
     lead: "Stöbern Sie in Zitaten nach denen, die sie gesagt oder geschrieben haben.",
     listLabel: "Alle Autoren",
@@ -206,7 +223,8 @@ export const de: Messages = {
     back: "Alle Autoren",
     empty: "Von diesem Autor gibt es noch kein Zitat.",
     authorMetaTitle: "{author}: Zitate und Sprüche",
-    authorMetaDescription: "{author}: Zitate zum Lesen in Ihrer Sprache und zum Verwandeln in Bilder. {description}",
+    authorMetaDescription:
+      "Zitate von {author} zum Lesen in Ihrer Sprache und zum Verwandeln in Bilder: {quote}",
     categoryCount: "{authors} Autoren · {quotes} Zitate",
     catalogueCount: "{authors} Autoren · {quotes} Zitate im Katalog",
     previous: "Zurück",
@@ -245,7 +263,7 @@ export const de: Messages = {
     cta: "Quotes bewerten",
   },
   footer: {
-    tagline: "Zitate aus der ganzen Welt, bald als Bilder zum Teilen bereit.",
+    tagline: "Zitate aus der ganzen Welt, bereit zum Teilen als Bilder.",
     exploreTitle: "Entdecken",
     explore: {
       quotes: "Zitate",

@@ -51,6 +51,9 @@ function repositoryOf(quotes: Quote[], registered: Author[] = DEMO_AUTHORS.slice
     async findTheme() {
       return null;
     },
+    async catalogueIndex() {
+      return { quotes: [], authors: [], themes: [] };
+    },
   };
 }
 

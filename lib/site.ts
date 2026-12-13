@@ -1,5 +1,5 @@
 import type { Locale } from "./i18n/config.ts";
-import { AUTHOR_SLUG_PATTERN, QUOTE_THEMES, isQuoteTheme, type QuoteTheme } from "./quotes/types.ts";
+import { AUTHOR_SLUG_PATTERN, QUOTE_ID_PATTERN, QUOTE_THEMES, isQuoteTheme, type QuoteTheme } from "./quotes/types.ts";
 
 /**
  * The address that serves the pages. Search engines get it as the canonical host, in every
@@ -29,13 +29,15 @@ export function absoluteUrl(path: string): string {
 /**
  * The pages a language has, as the path that follows its prefix: "" is the home page. Add a page
  * here and the abuse guard, the sitemap and the language menu all know about it. There is one page
- * per topic (`/topics/mind`) and one per author (`/authors/seneca`). Author and topic slugs are
- * syntax-checked here and looked up against the database in their route.
+ * per topic (`/topics/mind`), one per author (`/authors/seneca`) and one per quote
+ * (`/quotes/q_4h8w2nzk6e`). Their slugs and ids are syntax-checked here and looked up against the
+ * database in their route.
  */
 export type PagePath =
   | ""
   | "/create"
   | "/quotes"
+  | `/quotes/${string}`
   | "/topics"
   | `/topics/${string}`
   | "/authors"
@@ -62,6 +64,7 @@ export const PAGE_PATHS: readonly PagePath[] = [
 ];
 
 const AUTHOR_PREFIX = "/authors/";
+const QUOTE_PREFIX = "/quotes/";
 const PUBLIC_CREATION_PREFIX = "/c/";
 
 /** The address of a public creation ends in this: ten random lowercase letters and digits. */
@@ -71,6 +74,7 @@ export function isPagePath(value: unknown): value is PagePath {
   if (typeof value !== "string") return false;
   if ((PAGE_PATHS as readonly string[]).includes(value)) return true;
   if (value.startsWith(AUTHOR_PREFIX)) return AUTHOR_SLUG_PATTERN.test(value.slice(AUTHOR_PREFIX.length));
+  if (value.startsWith(QUOTE_PREFIX)) return QUOTE_ID_PATTERN.test(value.slice(QUOTE_PREFIX.length));
   if (value.startsWith(PUBLIC_CREATION_PREFIX)) return PUBLIC_CREATION_SLUG.test(value.slice(PUBLIC_CREATION_PREFIX.length));
   const topic = value.startsWith("/topics/") ? value.slice("/topics/".length) : "";
   return isQuoteTheme(topic);
@@ -94,6 +98,11 @@ export function topicPath(theme: QuoteTheme): PagePath {
 /** The page of one author, by slug. Only an address for a known slug is ever served (see isPagePath). */
 export function authorPath(slug: string): PagePath {
   return `${AUTHOR_PREFIX}${slug}`;
+}
+
+/** The page of one quote, by its opaque id (`q_` and ten letters or digits). */
+export function quotePath(id: string): PagePath {
+  return `${QUOTE_PREFIX}${id}`;
 }
 
 /** Request header the proxy sets so the layout knows which page it is for (the language menu stays on it). */

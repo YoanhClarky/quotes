@@ -5,7 +5,7 @@ export const fr: Messages = {
   meta: {
     title: "Quotes : découvrez des citations du monde entier",
     description:
-      "Découvrez des citations du monde entier et, bientôt, transformez-les en belles images prêtes pour les réseaux sociaux. La bibliothèque est en préparation.",
+      "Lisez des citations sourcées d’auteurs du monde entier, en huit langues, puis transformez vos préférées en images prêtes à partager. Gratuit, dans votre navigateur.",
   },
   skip: "Aller au contenu",
   header: {
@@ -51,6 +51,7 @@ export const fr: Messages = {
     source: "Source",
     addedOn: "Ajoutée le {date}",
     createFrom: "Créer un visuel avec cette citation",
+    openQuote: "Ouvrir cette citation",
     readAll: "Tout lire",
     readLess: "Réduire",
   },
@@ -140,12 +141,27 @@ export const fr: Messages = {
   quotes: {
     metaTitle: "Citations : découvrez des mots du monde entier",
     metaDescription:
-      "Parcourez la bibliothèque, lisez les citations dans votre langue et transformez vos préférées en images. Cette collection ne contient que des démonstrations.",
+      "Parcourez des citations d’auteurs du monde entier, chacune avec sa source, en huit langues. Lisez-les dans votre langue et transformez vos préférées en images.",
     title: "Citations",
     lead: "Découvrez des mots à garder, dans la langue que vous lisez.",
     listLabel: "Toutes les citations",
     demoNotice: "Cette collection ne contient actuellement que des citations de démonstration. Les premières citations publiées ouvriront la bibliothèque.",
     empty: "Aucune citation n’a encore été publiée.",
+  },
+  quotePage: {
+    heading: "Une citation de {author}",
+    backToAuthor: "Toutes les citations de {author}",
+    moreByAuthor: "Plus de citations de {author}",
+    moreOnTopic: "Plus de citations du thème {topic}",
+    metaTitle: "{author} : {quote}",
+    metaDescription: "{quote} Une citation de {author}, à lire dans votre langue et à transformer en image.",
+  },
+  pager: {
+    label: "Pages de citations",
+    previous: "Page précédente",
+    next: "Page suivante",
+    current: "Page {page}",
+    titleSuffix: "{title} (page {page})",
   },
   topics: {
     metaTitle: "Thèmes : parcourir les citations par sujet",
@@ -193,12 +209,13 @@ export const fr: Messages = {
     back: "Tous les thèmes",
     empty: "Aucune citation dans ce thème pour l’instant.",
     themeMetaTitle: "{topic} : citations par thème",
-    themeMetaDescription: "{topic} : des citations à lire dans votre langue et à transformer en images. {description}",
+    themeMetaDescription:
+      "{topic} : des citations à lire dans votre langue et à transformer en images. {quote}",
   },
   authors: {
     metaTitle: "Auteurs : parcourir les citations par auteur",
     metaDescription:
-      "Parcourez les citations par auteur et transformez vos préférées en images. La bibliothèque se prépare : chaque auteur n’a que des citations de démonstration.",
+      "Parcourez les citations par auteur, des philosophes aux romanciers, dans votre langue, puis transformez celles que vous aimez en images.",
     title: "Auteurs",
     lead: "Parcourez les citations selon ceux qui les ont dites ou écrites.",
     listLabel: "Tous les auteurs",
@@ -207,7 +224,8 @@ export const fr: Messages = {
     back: "Tous les auteurs",
     empty: "Aucune citation de cet auteur pour l’instant.",
     authorMetaTitle: "{author} : citations et maximes",
-    authorMetaDescription: "{author} : des citations à lire dans votre langue et à transformer en images. {description}",
+    authorMetaDescription:
+      "Citations de {author}, à lire dans votre langue et à transformer en images : {quote}",
     categoryCount: "{authors} auteurs · {quotes} citations",
     catalogueCount: "{authors} auteurs · {quotes} citations au catalogue",
     previous: "Précédent",
@@ -246,7 +264,7 @@ export const fr: Messages = {
     cta: "Donner mon avis",
   },
   footer: {
-    tagline: "Des citations du monde entier, bientôt prêtes à être partagées en images.",
+    tagline: "Des citations du monde entier, prêtes à être partagées en images.",
     exploreTitle: "Explorer",
     explore: {
       quotes: "Citations",

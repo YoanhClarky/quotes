@@ -4,7 +4,7 @@ export const it: Messages = {
   meta: {
     title: "Quotes: scopri citazioni da tutto il mondo",
     description:
-      "Scopri citazioni da tutto il mondo e, presto, trasformale in belle immagini pronte per i social network. La libreria è in preparazione.",
+      "Leggi citazioni con la loro fonte di autori di tutto il mondo, in otto lingue, e trasforma le tue preferite in immagini pronte da condividere. Gratis, nel tuo browser.",
   },
   skip: "Vai al contenuto",
   header: {
@@ -50,6 +50,7 @@ export const it: Messages = {
     source: "Fonte",
     addedOn: "Aggiunta il {date}",
     createFrom: "Crea un’immagine con questa citazione",
+    openQuote: "Apri questa citazione",
     readAll: "Leggi tutto",
     readLess: "Mostra meno",
   },
@@ -139,12 +140,27 @@ export const it: Messages = {
   quotes: {
     metaTitle: "Citazioni: scopri frasi da tutto il mondo",
     metaDescription:
-      "Sfoglia la biblioteca, leggi le citazioni nella tua lingua e trasforma le preferite in immagini. Per ora questa raccolta contiene solo citazioni dimostrative.",
+      "Sfoglia citazioni di autori di tutto il mondo, ciascuna con la sua fonte, in otto lingue. Leggile nella tua lingua e trasforma le preferite in immagini.",
     title: "Citazioni",
     lead: "Scopri parole da conservare, nella lingua che leggi.",
     listLabel: "Tutte le citazioni",
     demoNotice: "Questa raccolta contiene al momento solo citazioni dimostrative. Le prime citazioni pubblicate apriranno la biblioteca.",
     empty: "Non è stata ancora pubblicata nessuna citazione.",
+  },
+  quotePage: {
+    heading: "Una citazione di {author}",
+    backToAuthor: "Tutte le citazioni di {author}",
+    moreByAuthor: "Altre citazioni di {author}",
+    moreOnTopic: "Altre citazioni su {topic}",
+    metaTitle: "{author}: {quote}",
+    metaDescription: "{quote} Una citazione di {author}, da leggere nella tua lingua e trasformare in immagine.",
+  },
+  pager: {
+    label: "Pagine di citazioni",
+    previous: "Pagina precedente",
+    next: "Pagina successiva",
+    current: "Pagina {page}",
+    titleSuffix: "{title} (pagina {page})",
   },
   topics: {
     metaTitle: "Temi: sfoglia le citazioni per argomento",
@@ -192,12 +208,13 @@ export const it: Messages = {
     back: "Tutti i temi",
     empty: "Non c’è ancora nessuna citazione in questo tema.",
     themeMetaTitle: "{topic}: citazioni per tema",
-    themeMetaDescription: "{topic}: citazioni da leggere nella tua lingua e trasformare in immagini. {description}",
+    themeMetaDescription:
+      "{topic}: citazioni da leggere nella tua lingua e trasformare in immagini. {quote}",
   },
   authors: {
     metaTitle: "Autori: sfoglia le citazioni per autore",
     metaDescription:
-      "Sfoglia le citazioni per autore, nella tua lingua, e trasforma le preferite in immagini. La biblioteca è in preparazione: per ora ogni autore ha solo citazioni dimostrative.",
+      "Sfoglia le citazioni per autore, dai filosofi ai romanzieri, nella tua lingua, e trasforma quelle che ti piacciono in immagini.",
     title: "Autori",
     lead: "Sfoglia le citazioni in base a chi le ha dette o scritte.",
     listLabel: "Tutti gli autori",
@@ -206,7 +223,8 @@ export const it: Messages = {
     back: "Tutti gli autori",
     empty: "Non c’è ancora nessuna citazione di questo autore.",
     authorMetaTitle: "{author}: citazioni e massime",
-    authorMetaDescription: "{author}: citazioni da leggere nella tua lingua e trasformare in immagini. {description}",
+    authorMetaDescription:
+      "Citazioni di {author}, da leggere nella tua lingua e trasformare in immagini: {quote}",
     categoryCount: "{authors} autori · {quotes} citazioni",
     catalogueCount: "{authors} autori · {quotes} citazioni nel catalogo",
     previous: "Precedente",
@@ -245,7 +263,7 @@ export const it: Messages = {
     cta: "Dai la tua opinione",
   },
   footer: {
-    tagline: "Citazioni da tutto il mondo, presto pronte da condividere come immagini.",
+    tagline: "Citazioni da tutto il mondo, pronte da condividere come immagini.",
     exploreTitle: "Esplora",
     explore: {
       quotes: "Citazioni",

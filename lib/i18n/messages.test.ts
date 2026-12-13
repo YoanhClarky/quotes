@@ -63,6 +63,10 @@ const MAY_EQUAL_ENGLISH = new Set([
   "create.formatLabel",
   "create.sizeNote",
   "header.homeLabel", // "Quotes, home": Italian says "home" too
+  // Patterns made of placeholders and punctuation only, or that read the same in several languages.
+  "quotePage.metaTitle",
+  "pager.titleSuffix",
+  "pager.current",
   // Brand names are written the same in every language.
   "account.share.facebook",
   "account.share.tiktok",
@@ -116,7 +120,7 @@ describe("dictionaries", async () => {
   it("keeps every page title and description within what a search result shows", async () => {
     for (const locale of LOCALES) {
       const messages = await load(locale);
-      for (const [title, description] of [["meta.title", "meta.description"], ["create.metaTitle", "create.metaDescription"], ["topics.metaTitle", "topics.metaDescription"], ["authors.metaTitle", "authors.metaDescription"]]) {
+      for (const [title, description] of [["meta.title", "meta.description"], ["create.metaTitle", "create.metaDescription"], ["quotes.metaTitle", "quotes.metaDescription"], ["topics.metaTitle", "topics.metaDescription"], ["authors.metaTitle", "authors.metaDescription"]]) {
         assert.ok(messages[title].length <= 60, `${locale} ${title} is ${messages[title].length} characters`);
         assert.ok(messages[description].length <= 175, `${locale} ${description} is ${messages[description].length} characters`);
         if (locale === "zh") continue; // a Chinese character carries much more than a Latin one
@@ -130,11 +134,21 @@ describe("dictionaries", async () => {
     const descriptions = new Set<string>();
     for (const locale of LOCALES) {
       const messages = await load(locale);
-      for (const key of ["meta.title", "create.metaTitle", "topics.metaTitle", "authors.metaTitle"]) titles.add(messages[key]);
-      for (const key of ["meta.description", "create.metaDescription", "topics.metaDescription", "authors.metaDescription"]) descriptions.add(messages[key]);
+      for (const key of ["meta.title", "create.metaTitle", "quotes.metaTitle", "topics.metaTitle", "authors.metaTitle"]) titles.add(messages[key]);
+      for (const key of ["meta.description", "create.metaDescription", "quotes.metaDescription", "topics.metaDescription", "authors.metaDescription"]) descriptions.add(messages[key]);
     }
-    assert.equal(titles.size, LOCALES.length * 4);
-    assert.equal(descriptions.size, LOCALES.length * 4);
+    assert.equal(titles.size, LOCALES.length * 5);
+    assert.equal(descriptions.size, LOCALES.length * 5);
+  });
+
+  it("no longer presents the library as being prepared, or its quotes as demonstrations", async () => {
+    const stale = /bientôt|en préparation|démonstration|demo|soon|prepar|prontas? em breve|em breve|in Vorbereitung|bald|presto|muy pronto|pronto listas|قريبًا|قيد الإعداد|تجريبي|很快|筹备|演示/i;
+    for (const locale of LOCALES) {
+      const messages = await load(locale);
+      for (const key of ["meta.description", "quotes.metaDescription", "authors.metaDescription", "topics.metaDescription", "footer.tagline"]) {
+        assert.doesNotMatch(messages[key], stale, `${locale} ${key}: ${messages[key]}`);
+      }
+    }
   });
 
   it("describes every quote topic in one line, in every language", async () => {
@@ -147,16 +161,16 @@ describe("dictionaries", async () => {
     }
   });
 
-  it("gives each topic page a title and a description that fit a search result, whatever the topic", async () => {
+  it("gives each topic page a title that fits a search result and a description that leaves room for a quote, whatever the topic", async () => {
     for (const locale of LOCALES) {
       const messages = await load(locale);
       for (const theme of QUOTE_THEMES) {
-        const values = { topic: messages[`themes.${theme}`], description: messages[`topics.descriptions.${theme}`] };
+        const values = { topic: messages[`themes.${theme}`], quote: "" };
         const title = interpolate(messages["topics.themeMetaTitle"], values);
-        const description = interpolate(messages["topics.themeMetaDescription"], values);
+        const sentence = interpolate(messages["topics.themeMetaDescription"], values).trim();
         assert.ok(title.length <= 60, `${locale} ${theme} title is ${title.length} characters: ${title}`);
-        assert.ok(description.length <= 175, `${locale} ${theme} description is ${description.length} characters`);
-        if (locale !== "zh") assert.ok(description.length >= 70, `${locale} ${theme} description is short (${description.length})`);
+        // The quote takes what is left of 160 characters (seo.ts keeps at least 40 for it).
+        assert.ok(sentence.length <= 120, `${locale} ${theme} the sentence around the quote is ${sentence.length} characters`);
       }
     }
   });
@@ -172,17 +186,27 @@ describe("dictionaries", async () => {
     assert.equal(titles.size, LOCALES.length * QUOTE_THEMES.length);
   });
 
-  it("gives each author page a title and a description that fit a search result, whoever the author", async () => {
+  it("gives each author page a title that fits a search result and a description that leaves room for a quote, whoever the author", async () => {
     for (const locale of LOCALES) {
       const messages = await load(locale);
       for (const author of DEMO_AUTHORS) {
-        const values = { author: pickLocalized(author.name, locale), description: pickLocalized(author.description, locale) };
+        const values = { author: pickLocalized(author.name, locale), quote: "" };
         const title = interpolate(messages["authors.authorMetaTitle"], values);
-        const description = interpolate(messages["authors.authorMetaDescription"], values);
+        const sentence = interpolate(messages["authors.authorMetaDescription"], values).trim();
         assert.ok(title.length <= 60, `${locale} ${author.slug} title is ${title.length} characters: ${title}`);
-        assert.ok(description.length <= 175, `${locale} ${author.slug} description is ${description.length} characters`);
-        if (locale !== "zh") assert.ok(description.length >= 40, `${locale} ${author.slug} description is short (${description.length})`);
+        assert.ok(sentence.length <= 120, `${locale} ${author.slug} the sentence around the quote is ${sentence.length} characters`);
       }
+    }
+  });
+
+  it("gives the page of a quote a title and a description with room for its words, in every language", async () => {
+    for (const locale of LOCALES) {
+      const messages = await load(locale);
+      const title = interpolate(messages["quotePage.metaTitle"], { author: "Marcus Aurelius", quote: "" });
+      const sentence = interpolate(messages["quotePage.metaDescription"], { author: "Marcus Aurelius", quote: "" }).trim();
+      assert.ok(title.length <= 30, `${locale} quotePage.metaTitle leaves too little room: ${title}`);
+      assert.ok(sentence.length <= 110, `${locale} quotePage.metaDescription leaves too little room: ${sentence.length} characters`);
+      assert.ok(messages["quotePage.metaTitle"].includes("{quote}") && messages["quotePage.metaDescription"].includes("{quote}"), locale);
     }
   });
 

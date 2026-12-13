@@ -73,6 +73,17 @@ export const AUTHOR_CATEGORIES = [
 export type AuthorCategory = (typeof AUTHOR_CATEGORIES)[number];
 
 /**
+ * Categories whose "authors" are characters, not the people who wrote the words: a line spoken by
+ * Sherlock Holmes or Achilles is attributed to the character. Structured data says so with
+ * `spokenByCharacter` instead of naming a real person as the `creator`.
+ */
+const CHARACTER_CATEGORIES: ReadonlySet<AuthorCategory> = new Set(["fiction", "manga", "comics", "mythology"]);
+
+export function isCharacterCategory(category: AuthorCategory): boolean {
+  return CHARACTER_CATEGORIES.has(category);
+}
+
+/**
  * Who said or wrote a quote. The `slug` is readable on purpose (`seneca`): it is in the address of
  * the author's page, which is meant to be found and shared, unlike a quote's id, which is random so
  * that quotes cannot be counted through.

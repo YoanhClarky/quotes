@@ -65,6 +65,9 @@ function repositoryOf(quotes: readonly Quote[]): QuoteRepository & { asked: Arra
         ? { slug, name: { en: slug }, description: { en: `About ${slug}` }, category: "philosophy-and-ethics" }
         : null;
     },
+    async catalogueIndex() {
+      return { quotes: [], authors: [], themes: [] };
+    },
   };
 }
 

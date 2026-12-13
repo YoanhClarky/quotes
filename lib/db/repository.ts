@@ -1,7 +1,7 @@
 import type { QueryResultRow } from "pg";
 
 import { getPool } from "./pool.ts";
-import type { AuthorCatalogueEntry, CatalogueStats, QuotePage, QuoteQuery, QuoteRepository } from "../quotes/repository.ts";
+import type { AuthorCatalogueEntry, CatalogueIndex, CatalogueStats, QuotePage, QuoteQuery, QuoteRepository } from "../quotes/repository.ts";
 import type { Author, AuthorCategory, Quote, Theme } from "../quotes/types.ts";
 import type { Locale } from "../i18n/config.ts";
 
@@ -167,5 +167,25 @@ export const postgresQuoteRepository: QuoteRepository = {
     return result.rows[0]
       ? { slug: result.rows[0].slug, name: result.rows[0].name, description: result.rows[0].description, category: result.rows[0].category }
       : null;
+  },
+  async catalogueIndex(): Promise<CatalogueIndex> {
+    const pool = getPool();
+    const real = "status = 'published' AND is_demo = false";
+    const [quotes, authors, themes] = await Promise.all([
+      pool.query(`SELECT id, to_char(added_at, 'YYYY-MM-DD') AS added_at FROM quotes WHERE ${real} ORDER BY added_at DESC, id`),
+      pool.query(
+        `SELECT author_slug AS slug, count(*)::int AS quote_count, to_char(max(added_at), 'YYYY-MM-DD') AS last_added
+         FROM quotes WHERE ${real} GROUP BY author_slug ORDER BY author_slug`,
+      ),
+      pool.query(
+        `SELECT theme_slug AS slug, count(*)::int AS quote_count, to_char(max(added_at), 'YYYY-MM-DD') AS last_added
+         FROM quotes WHERE ${real} GROUP BY theme_slug ORDER BY theme_slug`,
+      ),
+    ]);
+    return {
+      quotes: quotes.rows.map((row) => ({ id: row.id, addedAt: row.added_at })),
+      authors: authors.rows.map((row) => ({ slug: row.slug, quoteCount: row.quote_count, lastAdded: row.last_added })),
+      themes: themes.rows.map((row) => ({ slug: row.slug, quoteCount: row.quote_count, lastAdded: row.last_added })),
+    };
   },
 };

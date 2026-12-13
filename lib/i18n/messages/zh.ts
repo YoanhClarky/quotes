@@ -4,7 +4,8 @@ import type { Messages } from "./en.ts";
 export const zh: Messages = {
   meta: {
     title: "Quotes：探索世界各地的名言",
-    description: "探索世界各地的名言，并很快可将它们制作成适合社交网络分享的精美图片。名言库正在筹备中。",
+    description:
+      "阅读来自世界各地作者、附有出处的名言，支持八种语言，并把喜爱的名言做成可分享的图片。免费，在浏览器中完成。",
   },
   skip: "跳到主要内容",
   header: {
@@ -49,6 +50,7 @@ export const zh: Messages = {
     source: "出处",
     addedOn: "添加于 {date}",
     createFrom: "用这条名言制作图片",
+    openQuote: "打开这条名言",
     readAll: "阅读全部",
     readLess: "收起",
   },
@@ -138,12 +140,27 @@ export const zh: Messages = {
   quotes: {
     metaTitle: "名言：探索世界各地的箴言",
     metaDescription:
-      "浏览图书馆，用您的语言阅读名言，并将喜爱的内容制成图片。目前此合集只包含演示名言。",
+      "浏览来自世界各地作者的名言，每条都附有出处，提供八种语言。用你的语言阅读，并把喜爱的名言制成图片。",
     title: "名言",
     lead: "用您阅读的语言，发现值得铭记的话语。",
     listLabel: "全部名言",
     demoNotice: "此合集目前只包含演示名言。第一批正式名言发布后，图书馆将正式开放。",
     empty: "目前还没有已发布的名言。",
+  },
+  quotePage: {
+    heading: "{author}的一条名言",
+    backToAuthor: "{author}的全部名言",
+    moreByAuthor: "{author}的更多名言",
+    moreOnTopic: "更多关于{topic}的名言",
+    metaTitle: "{author}：{quote}",
+    metaDescription: "{quote}{author}的名言，用你的语言阅读，并把它变成图片。",
+  },
+  pager: {
+    label: "名言分页",
+    previous: "上一页",
+    next: "下一页",
+    current: "第 {page} 页",
+    titleSuffix: "{title}（第 {page} 页）",
   },
   topics: {
     metaTitle: "主题：按主题浏览名言",
@@ -191,12 +208,13 @@ export const zh: Messages = {
     back: "全部主题",
     empty: "此主题下暂无名言。",
     themeMetaTitle: "{topic}：按主题浏览的名言",
-    themeMetaDescription: "{topic}：用你的语言阅读名言，并把它们变成图片。{description}",
+    themeMetaDescription:
+      "{topic}：用你的语言阅读名言，并把它们变成图片。{quote}",
   },
   authors: {
     metaTitle: "作者：按作者浏览名言",
     metaDescription:
-      "按作者浏览名言，用你的语言阅读，并把喜欢的变成图片。名言库正在筹备中，目前每位作者只有演示名言。",
+      "按作者浏览名言，从哲学家到小说家，用你的语言阅读，并把喜欢的名言变成图片。",
     title: "作者",
     lead: "按说出或写下名言的人来浏览。",
     listLabel: "全部作者",
@@ -205,7 +223,8 @@ export const zh: Messages = {
     back: "全部作者",
     empty: "这位作者暂无名言。",
     authorMetaTitle: "{author}：名言与语录",
-    authorMetaDescription: "{author}：用你的语言阅读名言，并把它们变成图片。{description}",
+    authorMetaDescription:
+      "{author}的名言，用你的语言阅读，并把它们变成图片：{quote}",
     categoryCount: "{authors} 位作者 · {quotes} 条名言",
     catalogueCount: "{authors} 位作者 · {quotes} 条名言",
     previous: "上一页",
@@ -244,7 +263,7 @@ export const zh: Messages = {
     cta: "为 Quotes 评分",
   },
   footer: {
-    tagline: "来自世界各地的名言，很快可做成图片分享。",
+    tagline: "来自世界各地的名言，可做成图片分享。",
     exploreTitle: "探索",
     explore: {
       quotes: "名言",

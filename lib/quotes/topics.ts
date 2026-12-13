@@ -1,13 +1,10 @@
+import { LIST_PAGE_SIZE } from "./paging.ts";
 import { getQuoteRepository, type QuoteRepository, type ThemeCatalogueEntry } from "./repository.ts";
 import { LOCALE_INFO, type Locale } from "../i18n/config.ts";
 import { pickLocalized, type LocalizedText, type Quote, type QuoteTheme, type ThemeCategory } from "./types.ts";
 
-/**
- * How many quotes a topic page shows. There is no paging yet: with two demo quotes there is nothing
- * to page. When a topic outgrows this, add `?page=` the way the API does (capped, see
- * lib/security/validate.ts) rather than raising the number.
- */
-export const TOPIC_PAGE_SIZE = 50;
+/** How many quotes one page of a topic shows; the rest is on `?page=2` and after (see paging.ts). */
+export const TOPIC_PAGE_SIZE = LIST_PAGE_SIZE;
 export const TOPIC_CATALOGUE_PAGE_SIZE = 48;
 
 export interface Topic {
@@ -15,15 +12,19 @@ export interface Topic {
   name: LocalizedText;
   description: LocalizedText;
   category: ThemeCategory;
-  /** The published quotes of the topic, in the order the repository returns them. */
+  /** The published quotes of this page of the topic, in the order the repository returns them. */
   quotes: Quote[];
+  /** Which page of the topic's quotes this is, from 1. */
+  page: number;
+  /** Whether a page after this one exists. */
+  hasMore: boolean;
 }
 
-export async function loadTopic(theme: QuoteTheme, repository: QuoteRepository = getQuoteRepository()): Promise<Topic | null> {
+export async function loadTopic(theme: QuoteTheme, repository: QuoteRepository = getQuoteRepository(), page = 1): Promise<Topic | null> {
   const registered = await repository.findTheme(theme);
   if (registered === null) return null;
-  const { items } = await repository.list({ theme, limit: TOPIC_PAGE_SIZE, page: 1 });
-  return { theme, name: registered.name, description: registered.description, category: registered.category, quotes: items };
+  const { items, hasMore } = await repository.list({ theme, limit: TOPIC_PAGE_SIZE, page });
+  return { theme, name: registered.name, description: registered.description, category: registered.category, quotes: items, page, hasMore };
 }
 
 /** All registered topics and their publication state, loaded with one catalogue query. */

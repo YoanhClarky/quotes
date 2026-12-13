@@ -4,7 +4,7 @@ export const es: Messages = {
   meta: {
     title: "Quotes: descubre citas de todo el mundo",
     description:
-      "Descubre citas de todo el mundo y, muy pronto, conviértelas en imágenes preciosas listas para las redes sociales. La biblioteca está en preparación.",
+      "Lee citas con su fuente de autores de todo el mundo, en ocho idiomas, y convierte tus favoritas en imágenes listas para compartir. Gratis, en tu navegador.",
   },
   skip: "Saltar al contenido",
   header: {
@@ -50,6 +50,7 @@ export const es: Messages = {
     source: "Fuente",
     addedOn: "Añadida el {date}",
     createFrom: "Crear una imagen con esta cita",
+    openQuote: "Abrir esta cita",
     readAll: "Leer todo",
     readLess: "Mostrar menos",
   },
@@ -139,12 +140,27 @@ export const es: Messages = {
   quotes: {
     metaTitle: "Citas: descubre frases de todo el mundo",
     metaDescription:
-      "Explora la biblioteca, lee citas en tu idioma y convierte las favoritas en imágenes. Por ahora, esta colección solo contiene citas de demostración.",
+      "Explora citas de autores de todo el mundo, cada una con su fuente, en ocho idiomas. Léelas en tu idioma y convierte tus favoritas en imágenes.",
     title: "Citas",
     lead: "Descubre palabras que vale la pena conservar, en el idioma que lees.",
     listLabel: "Todas las citas",
     demoNotice: "Esta colección solo contiene citas de demostración por ahora. Las primeras citas publicadas abrirán la biblioteca.",
     empty: "Todavía no se ha publicado ninguna cita.",
+  },
+  quotePage: {
+    heading: "Una cita de {author}",
+    backToAuthor: "Todas las citas de {author}",
+    moreByAuthor: "Más citas de {author}",
+    moreOnTopic: "Más citas sobre {topic}",
+    metaTitle: "{author}: {quote}",
+    metaDescription: "{quote} Una cita de {author}, para leer en tu idioma y convertir en imagen.",
+  },
+  pager: {
+    label: "Páginas de citas",
+    previous: "Página anterior",
+    next: "Página siguiente",
+    current: "Página {page}",
+    titleSuffix: "{title} (página {page})",
   },
   topics: {
     metaTitle: "Temas: explora las citas por categoría",
@@ -192,12 +208,13 @@ export const es: Messages = {
     back: "Todos los temas",
     empty: "Todavía no hay citas en este tema.",
     themeMetaTitle: "{topic}: citas por tema",
-    themeMetaDescription: "{topic}: citas para leer en tu idioma y convertir en imágenes. {description}",
+    themeMetaDescription:
+      "{topic}: citas para leer en tu idioma y convertir en imágenes. {quote}",
   },
   authors: {
     metaTitle: "Autores: explora las citas por autor",
     metaDescription:
-      "Explora las citas por autor, en tu idioma, y convierte tus favoritas en imágenes. La biblioteca está en preparación: por ahora cada autor solo tiene citas de demostración.",
+      "Explora las citas por autor, de filósofos a novelistas, en tu idioma, y convierte las que más te gusten en imágenes.",
     title: "Autores",
     lead: "Explora las citas según quién las dijo o las escribió.",
     listLabel: "Todos los autores",
@@ -206,7 +223,8 @@ export const es: Messages = {
     back: "Todos los autores",
     empty: "Todavía no hay citas de este autor.",
     authorMetaTitle: "{author}: citas y frases",
-    authorMetaDescription: "{author}: citas para leer en tu idioma y convertir en imágenes. {description}",
+    authorMetaDescription:
+      "Citas de {author}, para leer en tu idioma y convertir en imágenes: {quote}",
     categoryCount: "{authors} autores · {quotes} citas",
     catalogueCount: "{authors} autores · {quotes} citas en el catálogo",
     previous: "Anterior",
@@ -245,7 +263,7 @@ export const es: Messages = {
     cta: "Dar mi opinión",
   },
   footer: {
-    tagline: "Citas de todo el mundo, pronto listas para compartir como imágenes.",
+    tagline: "Citas de todo el mundo, listas para compartir como imágenes.",
     exploreTitle: "Explorar",
     explore: {
       quotes: "Citas",

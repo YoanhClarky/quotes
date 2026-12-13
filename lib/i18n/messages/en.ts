@@ -11,7 +11,7 @@ export const en = {
   meta: {
     title: "Quotes: discover quotes from around the world",
     description:
-      "Discover quotes from around the world and, soon, turn them into beautiful images ready for social networks. The library is being prepared.",
+      "Read sourced quotes from authors around the world in eight languages, then turn your favourites into images ready to share. Free, in your browser.",
   },
   skip: "Skip to content",
   header: {
@@ -56,6 +56,7 @@ export const en = {
     source: "Source",
     addedOn: "Added on {date}",
     createFrom: "Create a visual from this quote",
+    openQuote: "Open this quote",
     readAll: "Read all",
     readLess: "Show less",
   },
@@ -145,12 +146,27 @@ export const en = {
   quotes: {
     metaTitle: "Quotes: discover sayings from around the world",
     metaDescription:
-      "Browse the library, read quotes in your language and turn favourites into images. For now, this collection only contains demo quotes.",
+      "Browse quotes from authors around the world, each with its source, in eight languages. Read them in your language and turn favourites into images.",
     title: "Quotes",
     lead: "Discover words worth keeping, in the language you read.",
     listLabel: "All quotes",
     demoNotice: "This collection currently contains demo quotes only. The first published quotes will open the library.",
     empty: "No quote has been published yet.",
+  },
+  quotePage: {
+    heading: "A quote by {author}",
+    backToAuthor: "All quotes by {author}",
+    moreByAuthor: "More quotes by {author}",
+    moreOnTopic: "More quotes on {topic}",
+    metaTitle: "{author}: {quote}",
+    metaDescription: "{quote} A quote by {author}, to read in your language and turn into an image.",
+  },
+  pager: {
+    label: "Pages of quotes",
+    previous: "Previous page",
+    next: "Next page",
+    current: "Page {page}",
+    titleSuffix: "{title} (page {page})",
   },
   topics: {
     metaTitle: "Topics: browse quotes by theme",
@@ -198,12 +214,13 @@ export const en = {
     back: "All topics",
     empty: "No quote in this topic yet.",
     themeMetaTitle: "{topic}: quotes by topic",
-    themeMetaDescription: "{topic}: quotes to read in your language and turn into images. {description}",
+    themeMetaDescription:
+      "{topic}: quotes to read in your language and turn into images. {quote}",
   },
   authors: {
     metaTitle: "Authors: browse quotes by author",
     metaDescription:
-      "Browse quotes by author, in the language you read, then turn the ones you like into images. The library is being prepared: each author has demo quotes for now.",
+      "Browse quotes by author, from philosophers to novelists, in the language you read, then turn the ones you like into images.",
     title: "Authors",
     lead: "Browse quotes by the people who said or wrote them.",
     listLabel: "All authors",
@@ -212,7 +229,8 @@ export const en = {
     back: "All authors",
     empty: "No quote by this author yet.",
     authorMetaTitle: "{author}: quotes and sayings",
-    authorMetaDescription: "{author}: quotes to read in your language and turn into images. {description}",
+    authorMetaDescription:
+      "Quotes by {author}, to read in your language and turn into images: {quote}",
     categoryCount: "{authors} authors · {quotes} quotes",
     catalogueCount: "{authors} authors · {quotes} quotes in the catalogue",
     previous: "Previous",
@@ -251,7 +269,7 @@ export const en = {
     cta: "Rate Quotes",
   },
   footer: {
-    tagline: "Quotes from around the world, soon ready to share as images.",
+    tagline: "Quotes from around the world, ready to share as images.",
     exploreTitle: "Explore",
     explore: {
       quotes: "Quotes",

@@ -5,7 +5,7 @@ export const pt: Messages = {
   meta: {
     title: "Quotes: descubra citações de todo o mundo",
     description:
-      "Descubra citações de todo o mundo e, em breve, transforme-as em belas imagens prontas para as redes sociais. A biblioteca está em preparação.",
+      "Leia citações com fonte de autores de todo o mundo, em oito idiomas, e transforme as suas favoritas em imagens prontas para compartilhar. Grátis, no seu navegador.",
   },
   skip: "Ir para o conteúdo",
   header: {
@@ -51,6 +51,7 @@ export const pt: Messages = {
     source: "Fonte",
     addedOn: "Adicionada em {date}",
     createFrom: "Criar uma imagem com esta citação",
+    openQuote: "Abrir esta citação",
     readAll: "Ler tudo",
     readLess: "Mostrar menos",
   },
@@ -140,12 +141,27 @@ export const pt: Messages = {
   quotes: {
     metaTitle: "Citações: descubra frases de todo o mundo",
     metaDescription:
-      "Percorra a biblioteca, leia citações na sua língua e transforme as favoritas em imagens. Por enquanto, esta coleção contém apenas demonstrações.",
+      "Explore citações de autores de todo o mundo, cada uma com a sua fonte, em oito idiomas. Leia-as no seu idioma e transforme as favoritas em imagens.",
     title: "Citações",
     lead: "Descubra palavras que vale a pena guardar, na língua que lê.",
     listLabel: "Todas as citações",
     demoNotice: "Esta coleção contém apenas citações de demonstração por enquanto. As primeiras citações publicadas abrirão a biblioteca.",
     empty: "Ainda não foi publicada nenhuma citação.",
+  },
+  quotePage: {
+    heading: "Uma citação de {author}",
+    backToAuthor: "Todas as citações de {author}",
+    moreByAuthor: "Mais citações de {author}",
+    moreOnTopic: "Mais citações sobre {topic}",
+    metaTitle: "{author}: {quote}",
+    metaDescription: "{quote} Uma citação de {author}, para ler no seu idioma e transformar em imagem.",
+  },
+  pager: {
+    label: "Páginas de citações",
+    previous: "Página anterior",
+    next: "Próxima página",
+    current: "Página {page}",
+    titleSuffix: "{title} (página {page})",
   },
   topics: {
     metaTitle: "Temas: explore as citações por assunto",
@@ -193,12 +209,13 @@ export const pt: Messages = {
     back: "Todos os temas",
     empty: "Ainda não há citações neste tema.",
     themeMetaTitle: "{topic}: citações por tema",
-    themeMetaDescription: "{topic}: citações para ler no seu idioma e transformar em imagens. {description}",
+    themeMetaDescription:
+      "{topic}: citações para ler no seu idioma e transformar em imagens. {quote}",
   },
   authors: {
     metaTitle: "Autores: explore as citações por autor",
     metaDescription:
-      "Explore as citações por autor, no seu idioma, e transforme as suas preferidas em imagens. A biblioteca está em preparação: por ora, cada autor só tem citações de demonstração.",
+      "Explore as citações por autor, de filósofos a romancistas, no seu idioma, e transforme as que mais gostar em imagens.",
     title: "Autores",
     lead: "Explore as citações conforme quem as disse ou escreveu.",
     listLabel: "Todos os autores",
@@ -207,7 +224,8 @@ export const pt: Messages = {
     back: "Todos os autores",
     empty: "Ainda não há citações deste autor.",
     authorMetaTitle: "{author}: citações e frases",
-    authorMetaDescription: "{author}: citações para ler no seu idioma e transformar em imagens. {description}",
+    authorMetaDescription:
+      "Citações de {author}, para ler no seu idioma e transformar em imagens: {quote}",
     categoryCount: "{authors} autores · {quotes} citações",
     catalogueCount: "{authors} autores · {quotes} citações no catálogo",
     previous: "Anterior",
@@ -246,7 +264,7 @@ export const pt: Messages = {
     cta: "Dar minha opinião",
   },
   footer: {
-    tagline: "Citações de todo o mundo, em breve prontas para compartilhar como imagens.",
+    tagline: "Citações de todo o mundo, prontas para compartilhar como imagens.",
     exploreTitle: "Explorar",
     explore: {
       quotes: "Citações",

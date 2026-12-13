@@ -2,29 +2,36 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { DemoNote } from "@/components/quote/demo-note";
+import { Pager } from "@/components/quote/pager";
 import { QuoteBlock } from "@/components/quote/quote-block";
+import { JsonLd } from "@/components/seo/json-ld";
 import { ArrowIcon } from "@/components/site/icons";
 import { TopicIcon } from "@/components/topics/topic-icon";
 import { isLocale } from "@/lib/i18n/config";
 import { getMessages } from "@/lib/i18n/messages";
+import { pageWorthIndexing } from "@/lib/quotes/indexing";
+import { parsePageParam } from "@/lib/quotes/paging";
 import { presentQuote } from "@/lib/quotes/present";
-import { holdsRealQuotes, loadTopic } from "@/lib/quotes/topics";
+import { loadTopic } from "@/lib/quotes/topics";
 import { pickLocalized } from "@/lib/quotes/types";
 import { isQuoteTheme } from "@/lib/quotes/types";
-import { topicMetadata, topicsBreadcrumbJsonLd } from "@/lib/seo";
-import { localePath } from "@/lib/site";
+import { collectionJsonLd, topicMetadata, topicsBreadcrumbJsonLd } from "@/lib/seo";
+import { localePath, topicPath } from "@/lib/site";
 
-export async function generateMetadata({ params }: PageProps<"/[lang]/topics/[theme]">): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: PageProps<"/[lang]/topics/[theme]">): Promise<Metadata> {
   const { lang, theme } = await params;
   if (!isLocale(lang) || !isQuoteTheme(theme)) return {};
-  const topic = await loadTopic(theme);
+  const number = parsePageParam((await searchParams).page);
+  const topic = await loadTopic(theme, undefined, number);
   if (topic === null) return {};
+  const first = topic.quotes[0];
   return topicMetadata(
     lang,
     await getMessages(lang),
     theme,
-    holdsRealQuotes(topic.quotes),
+    pageWorthIndexing(topic.quotes, number),
     { slug: theme, name: topic.name, description: topic.description, category: topic.category },
+    { quote: first ? presentQuote(first, lang).text : undefined, pageNumber: number },
   );
 }
 
@@ -33,14 +40,17 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/topics/[th
  * topic that does not exist (it rewrites the address to the site's own 404 page); the check below
  * is only a safety net, because `notFound()` from here would give a bare error page, not the site's.
  */
-export default async function TopicPage({ params }: PageProps<"/[lang]/topics/[theme]">) {
+export default async function TopicPage({ params, searchParams }: PageProps<"/[lang]/topics/[theme]">) {
   const { lang, theme } = await params;
   if (!isLocale(lang) || !isQuoteTheme(theme)) notFound();
+  const number = parsePageParam((await searchParams).page);
 
   const messages = await getMessages(lang);
   const { topics, demo } = messages;
-  const topic = await loadTopic(theme);
+  const topic = await loadTopic(theme, undefined, number);
   if (topic === null) notFound();
+  // A page past the end of the list is an address that does not exist, not an empty page.
+  if (number > 1 && topic.quotes.length === 0) notFound();
   const { quotes } = topic;
   const views = quotes.map((quote) => presentQuote(quote, lang));
 
@@ -86,21 +96,31 @@ export default async function TopicPage({ params }: PageProps<"/[lang]/topics/[t
         ) : (
           <p className="mt-10 max-w-2xl text-lg text-muted">{topics.empty}</p>
         )}
+
+        <Pager locale={lang} page={topicPath(theme)} number={number} hasMore={topic.hasMore} messages={messages} />
       </div>
 
-      {/* JSON-LD is data, not script: the CSP does not apply. "<" is escaped so no value can close the tag. */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(
-            topicsBreadcrumbJsonLd(lang, messages, theme, {
-              slug: theme,
-              name: topic.name,
-              description: topic.description,
-              category: topic.category,
-            }),
-          ).replace(/</g, "\\u003c"),
-        }}
+      <JsonLd
+        data={[
+          topicsBreadcrumbJsonLd(lang, messages, theme, {
+            slug: theme,
+            name: topic.name,
+            description: topic.description,
+            category: topic.category,
+          }),
+          ...(quotes.some((quote) => !quote.isDemo)
+            ? [
+                collectionJsonLd(lang, {
+                  page: topicPath(theme),
+                  number,
+                  name: pickLocalized(topic.name, lang),
+                  description: pickLocalized(topic.description, lang),
+                  quoteIds: quotes.filter((quote) => !quote.isDemo).map((quote) => quote.id),
+                  about: { "@type": "Thing", name: pickLocalized(topic.name, lang) },
+                }),
+              ]
+            : []),
+        ]}
       />
     </section>
   );

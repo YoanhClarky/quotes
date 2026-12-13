@@ -49,6 +49,16 @@ export interface CatalogueStats {
   categories: Record<string, { authors: number; quotes: number }>;
 }
 
+/** What the sitemap needs, and nothing else: addresses and days, never the text of a quote. */
+export interface CatalogueIndex {
+  /** Every published, non-demo quote: its id and the day it was added, newest first. */
+  quotes: Array<{ id: string; addedAt: string }>;
+  /** The authors who hold at least one such quote: how many, and the day the newest was added. */
+  authors: Array<{ slug: string; quoteCount: number; lastAdded: string }>;
+  /** The same for topics. */
+  themes: Array<{ slug: string; quoteCount: number; lastAdded: string }>;
+}
+
 /**
  * Everything the app needs from the quote store. Today it reads a local file. To move to
  * PostgreSQL, write another object with these methods and return it from `getQuoteRepository`: no
@@ -72,6 +82,8 @@ export interface QuoteRepository {
   /** All themes and their published-quote counts, returned in one catalogue query. */
   themeCatalogue(): Promise<ThemeCatalogueEntry[]>;
   findTheme(slug: string): Promise<Theme | null>;
+  /** The real quotes, authors and topics with the day each last changed: the sitemap's whole input. */
+  catalogueIndex(): Promise<CatalogueIndex>;
 }
 
 function published(): Quote[] {
@@ -170,6 +182,28 @@ export const localQuoteRepository: QuoteRepository = {
   },
   async findTheme(slug) {
     return (await localThemes()).find((theme) => theme.slug === slug) ?? null;
+  },
+  async catalogueIndex() {
+    const real = published()
+      .filter((quote) => !quote.isDemo)
+      .sort((a, b) => (a.addedAt < b.addedAt ? 1 : a.addedAt > b.addedAt ? -1 : a.id.localeCompare(b.id)));
+    const group = (key: (quote: Quote) => string) => {
+      const groups = new Map<string, { quoteCount: number; lastAdded: string }>();
+      for (const quote of real) {
+        const found = groups.get(key(quote));
+        if (found === undefined) groups.set(key(quote), { quoteCount: 1, lastAdded: quote.addedAt });
+        else {
+          found.quoteCount++;
+          if (quote.addedAt > found.lastAdded) found.lastAdded = quote.addedAt;
+        }
+      }
+      return [...groups].map(([slug, value]) => ({ slug, ...value }));
+    };
+    return {
+      quotes: real.map((quote) => ({ id: quote.id, addedAt: quote.addedAt })),
+      authors: group((quote) => quote.author.slug),
+      themes: group((quote) => quote.theme),
+    };
   },
 };
 

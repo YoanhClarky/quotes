@@ -1,23 +1,28 @@
+import { LIST_PAGE_SIZE } from "./paging.ts";
 import { getQuoteRepository, type QuoteRepository } from "./repository.ts";
 import { AUTHOR_SLUG_PATTERN, type Author, type Quote } from "./types.ts";
 
-/** How many quotes an author's page shows. Same reasoning as TOPIC_PAGE_SIZE: no paging until an author needs it. */
-export const AUTHOR_PAGE_SIZE = 50;
+/** How many quotes one page of an author shows; the rest is on `?page=2` and after (see paging.ts). */
+export const AUTHOR_PAGE_SIZE = LIST_PAGE_SIZE;
 
 export interface AuthorPage {
   author: Author;
-  /** The author's published quotes, in the order the repository returns them. */
+  /** The published quotes of this page of the author, in the order the repository returns them. */
   quotes: Quote[];
+  /** Which page of the author's quotes this is, from 1. */
+  page: number;
+  /** Whether a page after this one exists. */
+  hasMore: boolean;
 }
 
 /** All registered authors, grouped by category in the UI. Unlike loadAuthors, this includes authors with no quote yet. */
 export async function loadAuthorCatalogue(repository: QuoteRepository = getQuoteRepository()): Promise<AuthorPage[]> {
   const authors = await repository.registeredAuthors();
   return Promise.all(
-    authors.map(async (author) => ({
-      author,
-      quotes: (await repository.list({ author: author.slug, limit: AUTHOR_PAGE_SIZE, page: 1 })).items,
-    })),
+    authors.map(async (author) => {
+      const { items, hasMore } = await repository.list({ author: author.slug, limit: AUTHOR_PAGE_SIZE, page: 1 });
+      return { author, quotes: items, page: 1, hasMore };
+    }),
   );
 }
 
@@ -31,11 +36,11 @@ export function isValidAuthorSlug(slug: string): boolean {
   return AUTHOR_SLUG_PATTERN.test(slug);
 }
 
-export async function loadAuthor(slug: string, repository: QuoteRepository = getQuoteRepository()): Promise<AuthorPage | null> {
+export async function loadAuthor(slug: string, repository: QuoteRepository = getQuoteRepository(), page = 1): Promise<AuthorPage | null> {
   const author = await repository.findAuthor(slug);
   if (author === null) return null;
-  const { items } = await repository.list({ author: slug, limit: AUTHOR_PAGE_SIZE, page: 1 });
-  return { author, quotes: items };
+  const { items, hasMore } = await repository.list({ author: slug, limit: AUTHOR_PAGE_SIZE, page });
+  return { author, quotes: items, page, hasMore };
 }
 
 /** The authors who have at least one published quote, with those quotes. An author with none is not listed. */

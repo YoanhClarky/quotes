@@ -2,24 +2,32 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { DemoNote } from "@/components/quote/demo-note";
+import { Pager } from "@/components/quote/pager";
 import { QuoteBlock } from "@/components/quote/quote-block";
+import { JsonLd } from "@/components/seo/json-ld";
 import { ArrowIcon, CreditIcon } from "@/components/site/icons";
 import { isLocale } from "@/lib/i18n/config";
 import { getMessages } from "@/lib/i18n/messages";
+import { pageWorthIndexing } from "@/lib/quotes/indexing";
+import { parsePageParam } from "@/lib/quotes/paging";
 import { presentQuote } from "@/lib/quotes/present";
 import { loadAuthor } from "@/lib/quotes/authors";
 import { getQuoteRepository } from "@/lib/quotes/repository";
-import { holdsRealQuotes } from "@/lib/quotes/topics";
 import { pickLocalized } from "@/lib/quotes/types";
-import { authorMetadata, authorsBreadcrumbJsonLd } from "@/lib/seo";
-import { localePath } from "@/lib/site";
+import { authorAbout, authorMetadata, authorsBreadcrumbJsonLd, collectionJsonLd } from "@/lib/seo";
+import { authorPath, localePath } from "@/lib/site";
 
-export async function generateMetadata({ params }: PageProps<"/[lang]/authors/[author]">): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: PageProps<"/[lang]/authors/[author]">): Promise<Metadata> {
   const { lang, author: slug } = await params;
   if (!isLocale(lang)) return {};
-  const page = await loadAuthor(slug);
+  const number = parsePageParam((await searchParams).page);
+  const page = await loadAuthor(slug, undefined, number);
   if (page === null) return {};
-  return authorMetadata(lang, await getMessages(lang), page.author, holdsRealQuotes(page.quotes));
+  const first = page.quotes[0];
+  return authorMetadata(lang, await getMessages(lang), page.author, pageWorthIndexing(page.quotes, number), {
+    quote: first ? presentQuote(first, lang).text : undefined,
+    pageNumber: number,
+  });
 }
 
 /**
@@ -27,11 +35,14 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/authors/[a
  * author that does not exist (it rewrites the address to the site's own 404 page); the check below
  * is only a safety net, because `notFound()` from here would give a bare error page, not the site's.
  */
-export default async function AuthorPage({ params }: PageProps<"/[lang]/authors/[author]">) {
+export default async function AuthorPage({ params, searchParams }: PageProps<"/[lang]/authors/[author]">) {
   const { lang, author: slug } = await params;
   if (!isLocale(lang)) notFound();
-  const page = await loadAuthor(slug);
+  const number = parsePageParam((await searchParams).page);
+  const page = await loadAuthor(slug, undefined, number);
   if (page === null) notFound();
+  // A page past the end of the list is an address that does not exist, not an empty page.
+  if (number > 1 && page.quotes.length === 0) notFound();
 
   const messages = await getMessages(lang);
   const { authors, demo } = messages;
@@ -76,12 +87,26 @@ export default async function AuthorPage({ params }: PageProps<"/[lang]/authors/
         ) : (
           <p className="mt-10 max-w-2xl text-lg text-muted">{authors.empty}</p>
         )}
+
+        <Pager locale={lang} page={authorPath(author.slug)} number={number} hasMore={page.hasMore} messages={messages} />
       </div>
 
-      {/* JSON-LD is data, not script: the CSP does not apply. "<" is escaped so no value can close the tag. */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(authorsBreadcrumbJsonLd(lang, messages, author)).replace(/</g, "\\u003c") }}
+      <JsonLd
+        data={[
+          authorsBreadcrumbJsonLd(lang, messages, author),
+          ...(quotes.some((quote) => !quote.isDemo)
+            ? [
+                collectionJsonLd(lang, {
+                  page: authorPath(author.slug),
+                  number,
+                  name: pickLocalized(author.name, lang),
+                  description: pickLocalized(author.description, lang),
+                  quoteIds: quotes.filter((quote) => !quote.isDemo).map((quote) => quote.id),
+                  about: authorAbout(lang, author),
+                }),
+              ]
+            : []),
+        ]}
       />
     </section>
   );

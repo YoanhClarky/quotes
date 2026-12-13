@@ -5,7 +5,7 @@ import { interpolate, textDirection, wrapQuote } from "@/lib/i18n/format";
 import type { Messages } from "@/lib/i18n/messages";
 import type { QuoteView } from "@/lib/quotes/present";
 import { pickLocalized, type LocalizedText } from "@/lib/quotes/types";
-import { authorPath, localePath, topicPath } from "@/lib/site";
+import { authorPath, localePath, quotePath, topicPath } from "@/lib/site";
 
 import { SourceNote } from "./source-note";
 
@@ -14,10 +14,11 @@ import { SourceNote } from "./source-note";
  * original wording when the text above is a translation.
  *
  * `data-nosnippet` keeps search engines from quoting demo text in a result: it is sample content.
+ * A real quote has none: its words are what a search result is meant to show.
  *
  * The topic and the author are links to their pages (`topicLink={false}` and `authorLink={false}` on
- * the page of that very topic or author, where they would link to themselves) and the quote leads
- * to the visual creator, opened on it.
+ * the page of that very topic or author, where they would link to themselves), the quote has a page
+ * of its own (`permalink={false}` on that page) and leads to the visual creator, opened on it.
  */
 export function QuoteBlock({
   view,
@@ -25,6 +26,7 @@ export function QuoteBlock({
   messages,
   topicLink = true,
   authorLink = true,
+  permalink = true,
   themeNames,
 }: {
   view: QuoteView;
@@ -32,6 +34,7 @@ export function QuoteBlock({
   messages: Messages;
   topicLink?: boolean;
   authorLink?: boolean;
+  permalink?: boolean;
   themeNames?: Readonly<Record<string, LocalizedText>>;
 }) {
   const { demo } = messages;
@@ -40,7 +43,7 @@ export function QuoteBlock({
   const [topicBefore, topicAfter] = demo.topicLine.split("{topic}");
 
   return (
-    <figure data-nosnippet className="flex h-full min-w-0 flex-col bg-bg px-6 py-9 sm:px-10 sm:py-11">
+    <figure data-nosnippet={view.isDemo ? true : undefined} className="flex h-full min-w-0 flex-col bg-bg px-6 py-9 sm:px-10 sm:py-11">
       <div className="flex items-center justify-between gap-4 text-sm text-muted">
         <LogoMark className="h-6 w-6 text-accent" />
         <span>
@@ -98,13 +101,23 @@ export function QuoteBlock({
 
       <div className="mt-auto flex flex-wrap items-center justify-between gap-x-6 gap-y-1 pt-8 text-sm text-muted">
         <p>{interpolate(demo.addedOn, { date: view.addedOn })}</p>
-        <a
-          href={`${localePath(locale, "/create")}?quote=${view.id}`}
-          className="inline-flex min-h-11 items-center gap-1.5 font-medium text-fg underline-offset-4 hover:text-accent hover:underline"
-        >
-          {demo.createFrom}
-          <ArrowIcon width={16} height={16} className="rtl:-scale-x-100" />
-        </a>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
+          {permalink ? (
+            <a
+              href={localePath(locale, quotePath(view.id))}
+              className="inline-flex min-h-11 items-center font-medium text-fg underline-offset-4 hover:text-accent hover:underline"
+            >
+              {demo.openQuote}
+            </a>
+          ) : null}
+          <a
+            href={`${localePath(locale, "/create")}?quote=${view.id}`}
+            className="inline-flex min-h-11 items-center gap-1.5 font-medium text-fg underline-offset-4 hover:text-accent hover:underline"
+          >
+            {demo.createFrom}
+            <ArrowIcon width={16} height={16} className="rtl:-scale-x-100" />
+          </a>
+        </div>
       </div>
     </figure>
   );
