@@ -72,7 +72,7 @@ describe("static security headers", () => {
 
 describe("known paths", () => {
   it("recognises what the site serves", () => {
-    for (const path of ["/", "/fr", "/en", "/zh", "/robots.txt", "/sitemap.xml", "/opengraph-image", "/icon.svg", "/favicon.ico", "/api/quotes", "/api/quotes/q_4h8w2nzk6e", "/_next/image", "/en/create", "/zh/create", "/ar/create", "/en/quotes", "/ar/quotes", "/en/topics", "/ar/topics", "/en/topics/mind", "/en/topics/stoicism", "/zh/topics/ethics", "/en/authors", "/ar/authors", "/en/authors/seneca", "/en/authors/new-author", "/zh/authors/confucius"]) {
+    for (const path of ["/", "/fr", "/en", "/zh", "/robots.txt", "/sitemap.xml", "/opengraph-image", "/icon.svg", "/favicon.ico", "/api/quotes", "/api/quotes/q_4h8w2nzk6e", "/_next/image", "/en/create", "/zh/create", "/ar/create", "/en/quotes", "/ar/quotes", "/en/topics", "/ar/topics", "/en/topics/mind", "/en/topics/stoicism", "/zh/topics/ethics", "/en/authors", "/ar/authors", "/en/authors/seneca", "/en/authors/new-author", "/zh/authors/confucius", "/en/search", "/ar/search", "/zh/search"]) {
       assert.ok(isKnownPath(path), path);
     }
   });
@@ -97,7 +97,7 @@ describe("known paths", () => {
   });
 
   it("does not recognise what scanners ask for", () => {
-    for (const path of ["/wp-login.php", "/.env", "/xmlrpc.php", "/fr/nope", "/api/admin", "/FR", "/..%2f", "/.git/config", "/phpmyadmin/", "/en/create/x", "/xx/create", "/en/Create", "/en/admin", "/create", "/en/create/../x", "/topics", "/en/topics/Bad%20Slug", "/en/topics/Mind", "/en/topics/mind/x", "/xx/topics", "/en/topics/..", "/en/topics/%6dind", "/authors", "/en/authors/Bad%20Slug", "/en/authors/Seneca", "/en/authors/SENECA", "/en/authors/seneca/x", "/en/authors/%73eneca", "/en/authors/..", "/xx/authors/seneca"]) {
+    for (const path of ["/wp-login.php", "/.env", "/xmlrpc.php", "/fr/nope", "/api/admin", "/FR", "/..%2f", "/.git/config", "/phpmyadmin/", "/en/create/x", "/xx/create", "/en/Create", "/en/admin", "/create", "/en/create/../x", "/topics", "/en/topics/Bad%20Slug", "/en/topics/Mind", "/en/topics/mind/x", "/xx/topics", "/en/topics/..", "/en/topics/%6dind", "/authors", "/en/authors/Bad%20Slug", "/en/authors/Seneca", "/en/authors/SENECA", "/en/authors/seneca/x", "/en/authors/%73eneca", "/en/authors/..", "/xx/authors/seneca", "/search", "/xx/search", "/en/Search", "/en/search/x"]) {
       assert.ok(!isKnownPath(path), path);
     }
   });

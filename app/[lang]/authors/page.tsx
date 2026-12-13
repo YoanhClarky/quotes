@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import { AuthorAvatar } from "@/components/author/avatar";
 import { DemoNote } from "@/components/quote/demo-note";
-import { ArrowIcon, CreditIcon } from "@/components/site/icons";
+import { ArrowIcon } from "@/components/site/icons";
 import { isLocale } from "@/lib/i18n/config";
 import { formatCount } from "@/lib/i18n/format";
 import { getMessages } from "@/lib/i18n/messages";
@@ -81,7 +82,7 @@ export default async function AuthorsPage({ params, searchParams }: PageProps<"/
                     href={localePath(lang, `/authors/${author.slug}`)}
                     className="group -mx-3 flex items-center gap-4 px-3 py-6 hover:bg-sunken sm:gap-6 sm:py-8"
                   >
-                    <CreditIcon width={28} height={28} className="shrink-0 text-accent" />
+                    <AuthorAvatar slug={author.slug} name={pickLocalized(author.name, lang)} locale={lang} size="lg" />
                     <span className="min-w-0 flex-1">
                       <span className="block font-serif text-2xl leading-tight sm:text-3xl">{pickLocalized(author.name, lang)}</span>
                       <span className="mt-1 block text-sm text-muted">{pickLocalized(author.years, lang)}</span>

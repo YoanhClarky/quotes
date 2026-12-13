@@ -20,6 +20,9 @@ function repositoryOf(quotes: Quote[], registered: Author[] = DEMO_AUTHORS.slice
     async findById(id) {
       return quotes.find((quote) => quote.id === id) ?? null;
     },
+    async publishedQuotes() {
+      return quotes.filter((quote) => quote.status === "published");
+    },
     async registeredAuthors() {
       return registered;
     },

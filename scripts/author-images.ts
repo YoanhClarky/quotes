@@ -36,7 +36,7 @@ import {
 //   npm run authors:images -- --publish [--approve-unverified] [--approve slug,slug] [--reject slug,slug]
 //
 // --publish takes report.json and the thumbnails of the last run, uploads them to the public folder of the S3 bucket and writes
-// data/author-portraits.json, which is what the site reads. A match that was not checked against years (the catalogue has none
+// data/author-portraits.json, which is what the site reads (then `npm run authors:avatars` cuts the small pictures for the lists). A match that was not checked against years (the catalogue has none
 // for the author) or that was ambiguous is left out until you approve it, after looking at index.html.
 //
 // Rules: people only (no fictional, manga, comics or mythological characters), deceased only, years must agree with Wikidata when
@@ -497,8 +497,10 @@ async function publish(): Promise<void> {
       failed.push(`${result.slug}: the record is not valid`);
       continue;
     }
-    if (stored.portraits[result.slug]?.key === portrait.key) {
-      stored.portraits[result.slug] = portrait;
+    const existing = stored.portraits[result.slug];
+    if (existing?.key === portrait.key) {
+      // The avatar was cut from this very picture: keep it (npm run authors:avatars makes the missing ones).
+      stored.portraits[result.slug] = existing.avatar ? { ...portrait, avatar: existing.avatar } : portrait;
       unchanged += 1;
       continue;
     }

@@ -11,7 +11,6 @@ export const zh: Messages = {
   header: {
     homeLabel: "Quotes，首页",
     navLabel: "主导航",
-    soon: "即将推出",
     nav: {
       quotes: "名言",
       authors: "作者",
@@ -39,7 +38,21 @@ export const zh: Messages = {
   search: {
     label: "搜索名言",
     placeholder: "按名言、作者或主题搜索",
-    note: "搜索功能尚未接通，将随首批正式发布的名言一起开放。",
+    submit: "搜索",
+    title: "搜索",
+    metaTitle: "搜索：{query}",
+    lead: "按字词查找名言，按姓名查找作者，按标题查找主题。",
+    hint: "试试一个词、一个名字或一个主题：爱、塞涅卡、勇气。",
+    resultsFor: "{query}的搜索结果",
+    quotesHeading: "名言（{count}）",
+    authorsHeading: "作者（{count}）",
+    topicsHeading: "主题（{count}）",
+    quotesLabel: "匹配的名言",
+    authorsLabel: "匹配的作者",
+    topicsLabel: "匹配的主题",
+    noResults: "没有找到与{query}相符的内容。请检查拼写，减少关键词，或浏览作者和主题。",
+    tooShort: "请输入至少两个字母或一个汉字。",
+    refine: "显示最匹配的 {shown} 项。添加一个词可缩小范围。",
   },
   demo: {
     title: "两条用来试排版的名言",

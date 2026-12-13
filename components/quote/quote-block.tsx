@@ -1,3 +1,4 @@
+import { AuthorAvatar } from "@/components/author/avatar";
 import { ArrowIcon } from "@/components/site/icons";
 import { LogoMark } from "@/components/site/logo";
 import { LOCALE_INFO, type Locale } from "@/lib/i18n/config";
@@ -17,7 +18,8 @@ import { SourceNote } from "./source-note";
  * A real quote has none: its words are what a search result is meant to show.
  *
  * The topic and the author are links to their pages (`topicLink={false}` and `authorLink={false}` on
- * the page of that very topic or author, where they would link to themselves), the quote has a page
+ * the page of that very topic or author, where they would link to themselves), the author's face (or monogram) sits beside
+ * the name wherever the name is a link, and links to the same page, where the credit of the portrait is; the quote has a page
  * of its own (`permalink={false}` on that page) and leads to the visual creator, opened on it.
  */
 export function QuoteBlock({
@@ -71,19 +73,29 @@ export function QuoteBlock({
       </blockquote>
 
       <figcaption className="mt-8 border-t border-line pt-5 [overflow-wrap:anywhere]">
-        <p className="text-lg font-semibold">
+        <div className="flex items-start gap-4">
           {authorLink ? (
-            <a
-              href={localePath(locale, authorPath(view.authorSlug))}
-              className="-my-1 inline-block py-1 underline decoration-line underline-offset-4 hover:decoration-fg"
-            >
-              {view.author}
+            // The picture is a second way to the same page for the mouse: the name is the link for the keyboard and for screen readers.
+            <a href={localePath(locale, authorPath(view.authorSlug))} tabIndex={-1} aria-hidden="true">
+              <AuthorAvatar slug={view.authorSlug} name={view.author} locale={locale} size="md" />
             </a>
-          ) : (
-            view.author
-          )}
-        </p>
-        {view.source ? <SourceNote text={view.source} readAll={demo.readAll} readLess={demo.readLess} /> : null}
+          ) : null}
+          <div className="min-w-0 flex-1">
+            <p className="text-lg font-semibold">
+              {authorLink ? (
+                <a
+                  href={localePath(locale, authorPath(view.authorSlug))}
+                  className="-my-1 inline-block py-1 underline decoration-line underline-offset-4 hover:decoration-fg"
+                >
+                  {view.author}
+                </a>
+              ) : (
+                view.author
+              )}
+            </p>
+            {view.source ? <SourceNote text={view.source} readAll={demo.readAll} readLess={demo.readLess} /> : null}
+          </div>
+        </div>
       </figcaption>
 
       {view.original ? (

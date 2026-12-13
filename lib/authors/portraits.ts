@@ -24,12 +24,34 @@ export interface Portrait {
   /** Who to name: the author of the picture, as Commons gives it. Null when it names nobody. */
   credit: string | null;
   sha256: string;
+  /**
+   * A small square copy of the picture for lists, a few kilobytes instead of tens (a page of fifty authors would
+   * otherwise load fifty full thumbnails). `source` is the sha256 of the picture it was cut from, so a replaced picture
+   * is known to need a new one.
+   */
+  avatar?: { key: string; width: number; height: number; source: string };
 }
 
 const PORTRAITS = (data as unknown as { portraits: Record<string, Portrait> }).portraits;
 
 const KEY = /^authors\/[a-z0-9]+(?:-[a-z0-9]+)*-[0-9a-f]{8}\.(?:jpg|png)$/;
+const AVATAR_KEY = /^authors\/[a-z0-9]+(?:-[a-z0-9]+)*-avatar-[0-9a-f]{8}\.jpg$/;
 const KINDS: readonly string[] = ["public-domain", "cc-by", "cc-by-sa"];
+
+function isAvatar(value: unknown): boolean {
+  if (typeof value !== "object" || value === null) return false;
+  const avatar = value as Record<string, unknown>;
+  return (
+    typeof avatar.key === "string" &&
+    AVATAR_KEY.test(avatar.key) &&
+    Number.isInteger(avatar.width) &&
+    (avatar.width as number) > 0 &&
+    Number.isInteger(avatar.height) &&
+    (avatar.height as number) > 0 &&
+    typeof avatar.source === "string" &&
+    /^[0-9a-f]{64}$/.test(avatar.source)
+  );
+}
 
 /** Whether something read from the data file has the shape the site relies on. The address ends up in an `img`, the page in a link. */
 export function isPortrait(value: unknown): value is Portrait {
@@ -58,7 +80,8 @@ export function isPortrait(value: unknown): value is Portrait {
     (licence.url === null || (typeof licence.url === "string" && licence.url.startsWith("https://"))) &&
     (portrait.credit === null || typeof portrait.credit === "string") &&
     typeof portrait.sha256 === "string" &&
-    /^[0-9a-f]{64}$/.test(portrait.sha256)
+    /^[0-9a-f]{64}$/.test(portrait.sha256) &&
+    (portrait.avatar === undefined || isAvatar(portrait.avatar))
   );
 }
 
@@ -70,6 +93,14 @@ export function portraitFor(slug: string): Portrait | null {
 
 export function portraitUrl(portrait: Pick<Portrait, "key">): string {
   return `${PORTRAIT_ORIGIN}/${portrait.key}`;
+}
+
+/**
+ * The address of the small square picture for lists: the avatar when there is one (and it was cut from this very
+ * picture), else the picture itself, which is right but heavier.
+ */
+export function avatarUrl(portrait: Pick<Portrait, "key" | "sha256" | "avatar">): string {
+  return portrait.avatar !== undefined && portrait.avatar.source === portrait.sha256 ? `${PORTRAIT_ORIGIN}/${portrait.avatar.key}` : portraitUrl(portrait);
 }
 
 /** The names a credit may carry that name nobody: they are left out rather than shown. */

@@ -6,6 +6,7 @@ import { Pager } from "@/components/quote/pager";
 import { QuoteBlock } from "@/components/quote/quote-block";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ArrowIcon } from "@/components/site/icons";
+import { TopicArt } from "@/components/topics/topic-art";
 import { TopicIcon } from "@/components/topics/topic-icon";
 import { isLocale } from "@/lib/i18n/config";
 import { getMessages } from "@/lib/i18n/messages";
@@ -65,18 +66,23 @@ export default async function TopicPage({ params, searchParams }: PageProps<"/[l
           {topics.back}
         </a>
 
-        <div className="mt-3 flex items-center gap-4 sm:mt-6">
-          <TopicIcon theme={theme} width={36} height={36} className="shrink-0 text-accent" />
-          <h1
-            id="topic-title"
-            className="min-w-0 text-balance font-serif text-[clamp(2rem,5vw,3.75rem)] font-medium leading-[1.05] tracking-tight"
-          >
-            {pickLocalized(topic.name, lang)}
-          </h1>
+        <div className="mt-3 flex items-start gap-5 sm:mt-6 sm:gap-8">
+          <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-sm border border-line sm:h-44 sm:w-44">
+            <TopicArt slug={theme} category={topic.category} />
+            <TopicIcon theme={theme} width={40} height={40} className="absolute inset-0 m-auto text-white/90 drop-shadow" />
+          </div>
+          <div className="min-w-0 flex-1">
+            <h1
+              id="topic-title"
+              className="min-w-0 text-balance font-serif text-[clamp(2rem,5vw,3.75rem)] font-medium leading-[1.05] tracking-tight"
+            >
+              {pickLocalized(topic.name, lang)}
+            </h1>
+            <p className="mt-3 max-w-2xl text-pretty text-lg leading-snug text-muted sm:mt-4 sm:text-xl sm:leading-relaxed">
+              {pickLocalized(topic.description, lang)}
+            </p>
+          </div>
         </div>
-        <p className="mt-3 max-w-2xl text-pretty text-lg leading-snug text-muted sm:mt-5 sm:text-xl sm:leading-relaxed">
-          {pickLocalized(topic.description, lang)}
-        </p>
         {quotes.some((quote) => quote.isDemo) ? <DemoNote badge={demo.badge}>{topics.demoNotice}</DemoNote> : null}
 
         {views.length > 0 ? (

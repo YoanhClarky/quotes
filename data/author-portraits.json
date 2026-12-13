@@ -15,7 +15,13 @@
         "url": null
       },
       "credit": "Alexander Gardner",
-      "sha256": "81a6bd51e7f4d3953b78b304766f9f4e8292390691367a4bf33923e5a4a1e05e"
+      "sha256": "81a6bd51e7f4d3953b78b304766f9f4e8292390691367a4bf33923e5a4a1e05e",
+      "avatar": {
+        "key": "authors/abraham-lincoln-avatar-927fabe1.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "81a6bd51e7f4d3953b78b304766f9f4e8292390691367a4bf33923e5a4a1e05e"
+      }
     },
     "adam-smith": {
       "key": "authors/adam-smith-492439b0.jpg",
@@ -31,7 +37,13 @@
         "url": null
       },
       "credit": null,
-      "sha256": "492439b096f5e1fdb3dc7ef86e8cfde01c30c5d4deb45bb8f000d95f29f80949"
+      "sha256": "492439b096f5e1fdb3dc7ef86e8cfde01c30c5d4deb45bb8f000d95f29f80949",
+      "avatar": {
+        "key": "authors/adam-smith-avatar-740d06cf.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "492439b096f5e1fdb3dc7ef86e8cfde01c30c5d4deb45bb8f000d95f29f80949"
+      }
     },
     "albert-einstein": {
       "key": "authors/albert-einstein-1445fb93.jpg",
@@ -47,7 +59,13 @@
         "url": null
       },
       "credit": "Oren Jack Turner",
-      "sha256": "1445fb93f6f084d780fbe2b21fa0d8245c1c42fcccba0185375d591c185c0d54"
+      "sha256": "1445fb93f6f084d780fbe2b21fa0d8245c1c42fcccba0185375d591c185c0d54",
+      "avatar": {
+        "key": "authors/albert-einstein-avatar-1712f358.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "1445fb93f6f084d780fbe2b21fa0d8245c1c42fcccba0185375d591c185c0d54"
+      }
     },
     "albert-schweitzer": {
       "key": "authors/albert-schweitzer-418e8294.jpg",
@@ -63,7 +81,13 @@
         "url": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en"
       },
       "credit": "Bundesarchiv, Bild 183-D0116-0041-019",
-      "sha256": "418e82942d9b9227543f5d930da94fdca00a036546a29682e616df558f5b338b"
+      "sha256": "418e82942d9b9227543f5d930da94fdca00a036546a29682e616df558f5b338b",
+      "avatar": {
+        "key": "authors/albert-schweitzer-avatar-72974863.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "418e82942d9b9227543f5d930da94fdca00a036546a29682e616df558f5b338b"
+      }
     },
     "alberto-santos-dumont": {
       "key": "authors/alberto-santos-dumont-c3527d0b.jpg",
@@ -79,7 +103,13 @@
         "url": null
       },
       "credit": "José Rosael/Hélio Nobre/Museu Paulista da USP",
-      "sha256": "c3527d0b93421b70fd3622b01309273fdfb3b809c91280da3083cc2714689690"
+      "sha256": "c3527d0b93421b70fd3622b01309273fdfb3b809c91280da3083cc2714689690",
+      "avatar": {
+        "key": "authors/alberto-santos-dumont-avatar-435b8f11.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "c3527d0b93421b70fd3622b01309273fdfb3b809c91280da3083cc2714689690"
+      }
     },
     "alexander-graham-bell": {
       "key": "authors/alexander-graham-bell-e418c2ed.jpg",
@@ -95,7 +125,13 @@
         "url": null
       },
       "credit": "Harris & Ewing",
-      "sha256": "e418c2ed584dd729fa34d9cbc0e0fc24adfebc58f9707de64ec578a47b423894"
+      "sha256": "e418c2ed584dd729fa34d9cbc0e0fc24adfebc58f9707de64ec578a47b423894",
+      "avatar": {
+        "key": "authors/alexander-graham-bell-avatar-7e7db01b.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "e418c2ed584dd729fa34d9cbc0e0fc24adfebc58f9707de64ec578a47b423894"
+      }
     },
     "alexander-hamilton": {
       "key": "authors/alexander-hamilton-fdacc204.jpg",
@@ -111,7 +147,13 @@
         "url": null
       },
       "credit": "John Trumbull",
-      "sha256": "fdacc2040ea53dec6ded318719d8772eafda53e43e4fe24f1394b9a3d92e9290"
+      "sha256": "fdacc2040ea53dec6ded318719d8772eafda53e43e4fe24f1394b9a3d92e9290",
+      "avatar": {
+        "key": "authors/alexander-hamilton-avatar-3bd0a238.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "fdacc2040ea53dec6ded318719d8772eafda53e43e4fe24f1394b9a3d92e9290"
+      }
     },
     "alexander-pushkin": {
       "key": "authors/alexander-pushkin-1cd4e38b.jpg",
@@ -127,7 +169,13 @@
         "url": null
       },
       "credit": "Orest Kiprensky",
-      "sha256": "1cd4e38b1d7d265143bd014f97f1abdbb758e4550edc050503c0437830e65b65"
+      "sha256": "1cd4e38b1d7d265143bd014f97f1abdbb758e4550edc050503c0437830e65b65",
+      "avatar": {
+        "key": "authors/alexander-pushkin-avatar-4ace1f31.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "1cd4e38b1d7d265143bd014f97f1abdbb758e4550edc050503c0437830e65b65"
+      }
     },
     "andrew-carnegie": {
       "key": "authors/andrew-carnegie-ac6439e5.jpg",
@@ -143,7 +191,13 @@
         "url": null
       },
       "credit": "Theodore C. Marceau",
-      "sha256": "ac6439e5ee60ee30ee0bec17e3362c69a17a2e14ebafb8f387b30edd24d7e2cc"
+      "sha256": "ac6439e5ee60ee30ee0bec17e3362c69a17a2e14ebafb8f387b30edd24d7e2cc",
+      "avatar": {
+        "key": "authors/andrew-carnegie-avatar-aab5759c.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "ac6439e5ee60ee30ee0bec17e3362c69a17a2e14ebafb8f387b30edd24d7e2cc"
+      }
     },
     "anton-chekhov": {
       "key": "authors/anton-chekhov-c4103d5c.jpg",
@@ -159,7 +213,13 @@
         "url": null
       },
       "credit": null,
-      "sha256": "c4103d5c08ddc20ad882d03b5b060202928fa8f619320eac8f9d8f64b4cad411"
+      "sha256": "c4103d5c08ddc20ad882d03b5b060202928fa8f619320eac8f9d8f64b4cad411",
+      "avatar": {
+        "key": "authors/anton-chekhov-avatar-5c5f6e2e.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "c4103d5c08ddc20ad882d03b5b060202928fa8f619320eac8f9d8f64b4cad411"
+      }
     },
     "aristotle": {
       "key": "authors/aristotle-1b7ff20c.jpg",
@@ -175,7 +235,13 @@
         "url": null
       },
       "credit": "After Lysippos",
-      "sha256": "1b7ff20c6ebc5edc4c8e50137ce8db0793927705f1d12992c6d57a171bd7bbb4"
+      "sha256": "1b7ff20c6ebc5edc4c8e50137ce8db0793927705f1d12992c6d57a171bd7bbb4",
+      "avatar": {
+        "key": "authors/aristotle-avatar-4609fe0e.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "1b7ff20c6ebc5edc4c8e50137ce8db0793927705f1d12992c6d57a171bd7bbb4"
+      }
     },
     "arrian": {
       "key": "authors/arrian-30424283.jpg",
@@ -191,7 +257,13 @@
         "url": "https://creativecommons.org/licenses/by/2.5"
       },
       "credit": "User:WikiSysop",
-      "sha256": "30424283526ad5e06a9a1b5467d7221f7cd5cfdf234c6ff8081b8e08455d4586"
+      "sha256": "30424283526ad5e06a9a1b5467d7221f7cd5cfdf234c6ff8081b8e08455d4586",
+      "avatar": {
+        "key": "authors/arrian-avatar-1c7dc7eb.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "30424283526ad5e06a9a1b5467d7221f7cd5cfdf234c6ff8081b8e08455d4586"
+      }
     },
     "arthur-conan-doyle": {
       "key": "authors/arthur-conan-doyle-6466c6f1.png",
@@ -207,7 +279,13 @@
         "url": null
       },
       "credit": "Walter Benington",
-      "sha256": "6466c6f12a962770f36f477afc8c19dfffe1be1c5948d9877903c6ac07e67868"
+      "sha256": "6466c6f12a962770f36f477afc8c19dfffe1be1c5948d9877903c6ac07e67868",
+      "avatar": {
+        "key": "authors/arthur-conan-doyle-avatar-d3785b4a.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "6466c6f12a962770f36f477afc8c19dfffe1be1c5948d9877903c6ac07e67868"
+      }
     },
     "auguste-escoffier": {
       "key": "authors/auguste-escoffier-4f8ccd0b.jpg",
@@ -223,7 +301,13 @@
         "url": null
       },
       "credit": null,
-      "sha256": "4f8ccd0bb3af5f5a64e382e6840a6678272108beabcd47d39a39a93fb7c1b038"
+      "sha256": "4f8ccd0bb3af5f5a64e382e6840a6678272108beabcd47d39a39a93fb7c1b038",
+      "avatar": {
+        "key": "authors/auguste-escoffier-avatar-743b9323.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "4f8ccd0bb3af5f5a64e382e6840a6678272108beabcd47d39a39a93fb7c1b038"
+      }
     },
     "auguste-rodin": {
       "key": "authors/auguste-rodin-d3c5081d.jpg",
@@ -239,7 +323,13 @@
         "url": null
       },
       "credit": "Nadar",
-      "sha256": "d3c5081da2e7169b3abb1997ac468616476479448df7cd12e0794baf9fe3e66f"
+      "sha256": "d3c5081da2e7169b3abb1997ac468616476479448df7cd12e0794baf9fe3e66f",
+      "avatar": {
+        "key": "authors/auguste-rodin-avatar-d7d3d0f7.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "d3c5081da2e7169b3abb1997ac468616476479448df7cd12e0794baf9fe3e66f"
+      }
     },
     "augustine-of-hippo": {
       "key": "authors/augustine-of-hippo-d79e8138.jpg",
@@ -255,7 +345,13 @@
         "url": null
       },
       "credit": "Philippe de Champaigne",
-      "sha256": "d79e8138b7e93b4ef3327caea9f43d3c0e09fd62531e1c22719043ef85ec49ed"
+      "sha256": "d79e8138b7e93b4ef3327caea9f43d3c0e09fd62531e1c22719043ef85ec49ed",
+      "avatar": {
+        "key": "authors/augustine-of-hippo-avatar-33eac565.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "d79e8138b7e93b4ef3327caea9f43d3c0e09fd62531e1c22719043ef85ec49ed"
+      }
     },
     "baruch-spinoza": {
       "key": "authors/baruch-spinoza-bcf7542b.jpg",
@@ -271,7 +367,13 @@
         "url": null
       },
       "credit": null,
-      "sha256": "bcf7542b031f6a8427894865dcfedb5c326748f4b383e9325474abe63deeb6a7"
+      "sha256": "bcf7542b031f6a8427894865dcfedb5c326748f4b383e9325474abe63deeb6a7",
+      "avatar": {
+        "key": "authors/baruch-spinoza-avatar-ec6174ec.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "bcf7542b031f6a8427894865dcfedb5c326748f4b383e9325474abe63deeb6a7"
+      }
     },
     "benjamin-franklin": {
       "key": "authors/benjamin-franklin-b81e8c63.jpg",
@@ -287,7 +389,13 @@
         "url": null
       },
       "credit": "Joseph-Siffred Duplessis",
-      "sha256": "b81e8c63d4c4129da8764322b9d6a8b99802aa56a7713be365eeddc05f6b6ae7"
+      "sha256": "b81e8c63d4c4129da8764322b9d6a8b99802aa56a7713be365eeddc05f6b6ae7",
+      "avatar": {
+        "key": "authors/benjamin-franklin-avatar-195b5e32.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "b81e8c63d4c4129da8764322b9d6a8b99802aa56a7713be365eeddc05f6b6ae7"
+      }
     },
     "bertha-von-suttner": {
       "key": "authors/bertha-von-suttner-7084edb0.jpg",
@@ -303,7 +411,13 @@
         "url": null
       },
       "credit": null,
-      "sha256": "7084edb0c54b158c0179d78566447b9e430229196e916d785086e953fe9297e7"
+      "sha256": "7084edb0c54b158c0179d78566447b9e430229196e916d785086e953fe9297e7",
+      "avatar": {
+        "key": "authors/bertha-von-suttner-avatar-6d289741.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "7084edb0c54b158c0179d78566447b9e430229196e916d785086e953fe9297e7"
+      }
     },
     "bertrand-russell": {
       "key": "authors/bertrand-russell-c375d4ee.jpg",
@@ -319,7 +433,13 @@
         "url": null
       },
       "credit": "Bassano Ltd",
-      "sha256": "c375d4ee412bedacee58b267efe0a2aff845eef5e685f361c73eaa803c857195"
+      "sha256": "c375d4ee412bedacee58b267efe0a2aff845eef5e685f361c73eaa803c857195",
+      "avatar": {
+        "key": "authors/bertrand-russell-avatar-85a81996.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "c375d4ee412bedacee58b267efe0a2aff845eef5e685f361c73eaa803c857195"
+      }
     },
     "blaise-pascal": {
       "key": "authors/blaise-pascal-645ee3f4.jpg",
@@ -335,7 +455,13 @@
         "url": null
       },
       "credit": null,
-      "sha256": "645ee3f4ccda4e066357aad94a633a76c48da1a9d1cdb059c9ed30f0d1fc9136"
+      "sha256": "645ee3f4ccda4e066357aad94a633a76c48da1a9d1cdb059c9ed30f0d1fc9136",
+      "avatar": {
+        "key": "authors/blaise-pascal-avatar-917b1ca8.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "645ee3f4ccda4e066357aad94a633a76c48da1a9d1cdb059c9ed30f0d1fc9136"
+      }
     },
     "booker-t-washington": {
       "key": "authors/booker-t-washington-3d439dea.jpg",
@@ -351,7 +477,13 @@
         "url": null
       },
       "credit": "Frances Benjamin Johnston",
-      "sha256": "3d439dea2e6078c32f23a971f7b405d93c0b5f46ac5b1119e86fab5d477e4aff"
+      "sha256": "3d439dea2e6078c32f23a971f7b405d93c0b5f46ac5b1119e86fab5d477e4aff",
+      "avatar": {
+        "key": "authors/booker-t-washington-avatar-89fe3970.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "3d439dea2e6078c32f23a971f7b405d93c0b5f46ac5b1119e86fab5d477e4aff"
+      }
     },
     "carl-jung": {
       "key": "authors/carl-jung-32a2816e.jpg",
@@ -367,7 +499,13 @@
         "url": null
       },
       "credit": "Unbekannt",
-      "sha256": "32a2816ecad0bbdfc2dc444c7808d9078838c9b0b809a8cb9e2b7b44650a3381"
+      "sha256": "32a2816ecad0bbdfc2dc444c7808d9078838c9b0b809a8cb9e2b7b44650a3381",
+      "avatar": {
+        "key": "authors/carl-jung-avatar-4d3eadf0.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "32a2816ecad0bbdfc2dc444c7808d9078838c9b0b809a8cb9e2b7b44650a3381"
+      }
     },
     "carl-von-clausewitz": {
       "key": "authors/carl-von-clausewitz-986e31f6.jpg",
@@ -383,7 +521,13 @@
         "url": null
       },
       "credit": "Wilhelm Wach",
-      "sha256": "986e31f6887fce807dc96a09a207e52f7810f3aaa72736e37fcb152dc478bf70"
+      "sha256": "986e31f6887fce807dc96a09a207e52f7810f3aaa72736e37fcb152dc478bf70",
+      "avatar": {
+        "key": "authors/carl-von-clausewitz-avatar-a79f7d5a.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "986e31f6887fce807dc96a09a207e52f7810f3aaa72736e37fcb152dc478bf70"
+      }
     },
     "charles-babbage": {
       "key": "authors/charles-babbage-ae2dc81a.jpg",
@@ -399,7 +543,13 @@
         "url": null
       },
       "credit": null,
-      "sha256": "ae2dc81af8d968cfcc40da2e19495e4fe43418c48764d05034de1c5cc270821f"
+      "sha256": "ae2dc81af8d968cfcc40da2e19495e4fe43418c48764d05034de1c5cc270821f",
+      "avatar": {
+        "key": "authors/charles-babbage-avatar-525e02f9.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "ae2dc81af8d968cfcc40da2e19495e4fe43418c48764d05034de1c5cc270821f"
+      }
     },
     "charles-darwin": {
       "key": "authors/charles-darwin-fb6364ed.jpg",
@@ -415,7 +565,13 @@
         "url": null
       },
       "credit": "Herbert Rose Barraud",
-      "sha256": "fb6364ed8ce50f5a8a3df5fa98755549171125c93fc224102b9ec3907eb49de9"
+      "sha256": "fb6364ed8ce50f5a8a3df5fa98755549171125c93fc224102b9ec3907eb49de9",
+      "avatar": {
+        "key": "authors/charles-darwin-avatar-34a34aba.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "fb6364ed8ce50f5a8a3df5fa98755549171125c93fc224102b9ec3907eb49de9"
+      }
     },
     "charles-dickens": {
       "key": "authors/charles-dickens-585e8694.jpg",
@@ -431,7 +587,13 @@
         "url": null
       },
       "credit": "Jeremiah Gurney",
-      "sha256": "585e8694b4d5243c007f0f7a80ffc5b94b070c9c3e7095aaafdc522299c6a073"
+      "sha256": "585e8694b4d5243c007f0f7a80ffc5b94b070c9c3e7095aaafdc522299c6a073",
+      "avatar": {
+        "key": "authors/charles-dickens-avatar-c393c03e.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "585e8694b4d5243c007f0f7a80ffc5b94b070c9c3e7095aaafdc522299c6a073"
+      }
     },
     "cicero": {
       "key": "authors/cicero-efdbab02.jpg",
@@ -447,7 +609,13 @@
         "url": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "credit": "José Luiz Bernardes Ribeiro",
-      "sha256": "efdbab02c462b0e7239b751a91e6898ce1cdcabca834eadf76eaadf6bd7efb5e"
+      "sha256": "efdbab02c462b0e7239b751a91e6898ce1cdcabca834eadf76eaadf6bd7efb5e",
+      "avatar": {
+        "key": "authors/cicero-avatar-5b5f722e.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "efdbab02c462b0e7239b751a91e6898ce1cdcabca834eadf76eaadf6bd7efb5e"
+      }
     },
     "confucius": {
       "key": "authors/confucius-11993d55.jpg",
@@ -463,7 +631,13 @@
         "url": null
       },
       "credit": "Anonymous Chinese painter of the Western Han period",
-      "sha256": "11993d552e6f43335ce55be40354f9bf3b57df0292fbb5da368c760d38e20860"
+      "sha256": "11993d552e6f43335ce55be40354f9bf3b57df0292fbb5da368c760d38e20860",
+      "avatar": {
+        "key": "authors/confucius-avatar-9c6fd8e3.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "11993d552e6f43335ce55be40354f9bf3b57df0292fbb5da368c760d38e20860"
+      }
     },
     "daniel-defoe": {
       "key": "authors/daniel-defoe-56550239.jpg",
@@ -479,7 +653,13 @@
         "url": null
       },
       "credit": "style of Sir Godfrey Kneller",
-      "sha256": "565502393a2dc0cbbfbd946ae8579aaf39ac74f9abda36ccf1cc788957d7952d"
+      "sha256": "565502393a2dc0cbbfbd946ae8579aaf39ac74f9abda36ccf1cc788957d7952d",
+      "avatar": {
+        "key": "authors/daniel-defoe-avatar-49f40811.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "565502393a2dc0cbbfbd946ae8579aaf39ac74f9abda36ccf1cc788957d7952d"
+      }
     },
     "david-hume": {
       "key": "authors/david-hume-3fdac6d9.jpg",
@@ -495,7 +675,13 @@
         "url": null
       },
       "credit": "Allan Ramsay",
-      "sha256": "3fdac6d98f0faee9096834db557c4122d3ffe12f628358211a22e53678d15b29"
+      "sha256": "3fdac6d98f0faee9096834db557c4122d3ffe12f628358211a22e53678d15b29",
+      "avatar": {
+        "key": "authors/david-hume-avatar-3af84cf3.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "3fdac6d98f0faee9096834db557c4122d3ffe12f628358211a22e53678d15b29"
+      }
     },
     "david-livingstone": {
       "key": "authors/david-livingstone-ac616a56.jpg",
@@ -511,7 +697,13 @@
         "url": null
       },
       "credit": "Thomas Annan, Adam Cuerden",
-      "sha256": "ac616a562dc46c485e753d1b19c2d32cb9454daa62ae49f0983a40ac73a493c7"
+      "sha256": "ac616a562dc46c485e753d1b19c2d32cb9454daa62ae49f0983a40ac73a493c7",
+      "avatar": {
+        "key": "authors/david-livingstone-avatar-fee3904f.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "ac616a562dc46c485e753d1b19c2d32cb9454daa62ae49f0983a40ac73a493c7"
+      }
     },
     "edgar-allan-poe": {
       "key": "authors/edgar-allan-poe-538692e9.jpg",
@@ -527,7 +719,13 @@
         "url": null
       },
       "credit": "Restored by Yann Forget and Adam Cuerden",
-      "sha256": "538692e98d7c25c065845c1559a6c68df3fd34d94c3b7e15d74cceef9f0aaa84"
+      "sha256": "538692e98d7c25c065845c1559a6c68df3fd34d94c3b7e15d74cceef9f0aaa84",
+      "avatar": {
+        "key": "authors/edgar-allan-poe-avatar-762552a2.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "538692e98d7c25c065845c1559a6c68df3fd34d94c3b7e15d74cceef9f0aaa84"
+      }
     },
     "edward-bernays": {
       "key": "authors/edward-bernays-ac78bdd9.png",
@@ -543,7 +741,13 @@
         "url": null
       },
       "credit": "Bain News Service",
-      "sha256": "ac78bdd95fa77fa5870a72fe1b2d694d7ccbac4189c25381bf50990d32e9a9e2"
+      "sha256": "ac78bdd95fa77fa5870a72fe1b2d694d7ccbac4189c25381bf50990d32e9a9e2",
+      "avatar": {
+        "key": "authors/edward-bernays-avatar-e1309b3e.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "ac78bdd95fa77fa5870a72fe1b2d694d7ccbac4189c25381bf50990d32e9a9e2"
+      }
     },
     "emile-zola": {
       "key": "authors/emile-zola-35dd5dcb.jpg",
@@ -559,7 +763,13 @@
         "url": null
       },
       "credit": "Émile Zola",
-      "sha256": "35dd5dcb223eacc46b598ac2469323e765e1044b2344790b43fc079a65222509"
+      "sha256": "35dd5dcb223eacc46b598ac2469323e765e1044b2344790b43fc079a65222509",
+      "avatar": {
+        "key": "authors/emile-zola-avatar-16e5350d.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "35dd5dcb223eacc46b598ac2469323e765e1044b2344790b43fc079a65222509"
+      }
     },
     "emma-goldman": {
       "key": "authors/emma-goldman-03456f14.jpg",
@@ -575,7 +785,13 @@
         "url": null
       },
       "credit": "Takuma Kajiwara",
-      "sha256": "03456f14014c6731e86918ccacb14a090eb85bfed76f3148bfef89fd5c09a269"
+      "sha256": "03456f14014c6731e86918ccacb14a090eb85bfed76f3148bfef89fd5c09a269",
+      "avatar": {
+        "key": "authors/emma-goldman-avatar-68cc7e87.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "03456f14014c6731e86918ccacb14a090eb85bfed76f3148bfef89fd5c09a269"
+      }
     },
     "emmeline-pankhurst": {
       "key": "authors/emmeline-pankhurst-6aba3339.jpg",
@@ -591,7 +807,13 @@
         "url": null
       },
       "credit": "Adam Cuerden",
-      "sha256": "6aba3339650b11f704e5a5a5986944de5e1b8b4b036dba669fa4ffc1a66f3db9"
+      "sha256": "6aba3339650b11f704e5a5a5986944de5e1b8b4b036dba669fa4ffc1a66f3db9",
+      "avatar": {
+        "key": "authors/emmeline-pankhurst-avatar-63c935a5.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "6aba3339650b11f704e5a5a5986944de5e1b8b4b036dba669fa4ffc1a66f3db9"
+      }
     },
     "epictetus": {
       "key": "authors/epictetus-9692116a.png",
@@ -607,7 +829,13 @@
         "url": null
       },
       "credit": "Theodoor Galle",
-      "sha256": "9692116a94a6df38f87609d7bb56bfa7bcdbfe05bd9c7b0232f06e2cba735776"
+      "sha256": "9692116a94a6df38f87609d7bb56bfa7bcdbfe05bd9c7b0232f06e2cba735776",
+      "avatar": {
+        "key": "authors/epictetus-avatar-cb4aa979.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "9692116a94a6df38f87609d7bb56bfa7bcdbfe05bd9c7b0232f06e2cba735776"
+      }
     },
     "ernest-shackleton": {
       "key": "authors/ernest-shackleton-4c88ed41.jpg",
@@ -623,7 +851,13 @@
         "url": null
       },
       "credit": "Nadar",
-      "sha256": "4c88ed416511e7c82a84be697e115df89da9c81f35726b27d55c43d56d1db742"
+      "sha256": "4c88ed416511e7c82a84be697e115df89da9c81f35726b27d55c43d56d1db742",
+      "avatar": {
+        "key": "authors/ernest-shackleton-avatar-29ab3a82.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "4c88ed416511e7c82a84be697e115df89da9c81f35726b27d55c43d56d1db742"
+      }
     },
     "ernst-mach": {
       "key": "authors/ernst-mach-b34cb755.jpg",
@@ -639,7 +873,13 @@
         "url": null
       },
       "credit": "Charles Scolik",
-      "sha256": "b34cb755287471fc006af4dff8b2c8eea795a0ed617c09c9c645429801243f3d"
+      "sha256": "b34cb755287471fc006af4dff8b2c8eea795a0ed617c09c9c645429801243f3d",
+      "avatar": {
+        "key": "authors/ernst-mach-avatar-41249649.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "b34cb755287471fc006af4dff8b2c8eea795a0ed617c09c9c645429801243f3d"
+      }
     },
     "errico-malatesta": {
       "key": "authors/errico-malatesta-296332f1.png",
@@ -655,7 +895,13 @@
         "url": null
       },
       "credit": null,
-      "sha256": "296332f1834ebf1e704fcb03d7688cbc690f1e260638de764c56181c2daf94d6"
+      "sha256": "296332f1834ebf1e704fcb03d7688cbc690f1e260638de764c56181c2daf94d6",
+      "avatar": {
+        "key": "authors/errico-malatesta-avatar-5b7993f1.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "296332f1834ebf1e704fcb03d7688cbc690f1e260638de764c56181c2daf94d6"
+      }
     },
     "eugene-delacroix": {
       "key": "authors/eugene-delacroix-777e1dca.jpg",
@@ -671,7 +917,13 @@
         "url": null
       },
       "credit": "Eugène Delacroix",
-      "sha256": "777e1dca8929f7acea08f11a9c634422cc157ae32fecbe88863302322fc84b92"
+      "sha256": "777e1dca8929f7acea08f11a9c634422cc157ae32fecbe88863302322fc84b92",
+      "avatar": {
+        "key": "authors/eugene-delacroix-avatar-0842f1ec.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "777e1dca8929f7acea08f11a9c634422cc157ae32fecbe88863302322fc84b92"
+      }
     },
     "eugene-viollet-le-duc": {
       "key": "authors/eugene-viollet-le-duc-3e3abf68.png",
@@ -687,7 +939,13 @@
         "url": null
       },
       "credit": "Paul Dujardin",
-      "sha256": "3e3abf68905b8771cd6f8f84b9675880095a10e239b63a3ddec631ce52078e29"
+      "sha256": "3e3abf68905b8771cd6f8f84b9675880095a10e239b63a3ddec631ce52078e29",
+      "avatar": {
+        "key": "authors/eugene-viollet-le-duc-avatar-d388c2fb.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "3e3abf68905b8771cd6f8f84b9675880095a10e239b63a3ddec631ce52078e29"
+      }
     },
     "fannie-farmer": {
       "key": "authors/fannie-farmer-e1a6a0f6.jpg",
@@ -703,7 +961,13 @@
         "url": null
       },
       "credit": null,
-      "sha256": "e1a6a0f65339e2227d27d1462ef431c7d974928a2a9753f803cdb10591be3b0f"
+      "sha256": "e1a6a0f65339e2227d27d1462ef431c7d974928a2a9753f803cdb10591be3b0f",
+      "avatar": {
+        "key": "authors/fannie-farmer-avatar-02196f0a.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "e1a6a0f65339e2227d27d1462ef431c7d974928a2a9753f803cdb10591be3b0f"
+      }
     },
     "felix-mendelssohn": {
       "key": "authors/felix-mendelssohn-d0b1d5e9.jpg",
@@ -719,7 +983,13 @@
         "url": null
       },
       "credit": "Eduard Magnus",
-      "sha256": "d0b1d5e955179afe503834691c24198bdad12cbbf54cd1c044967749fd5bf071"
+      "sha256": "d0b1d5e955179afe503834691c24198bdad12cbbf54cd1c044967749fd5bf071",
+      "avatar": {
+        "key": "authors/felix-mendelssohn-avatar-20e554f8.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "d0b1d5e955179afe503834691c24198bdad12cbbf54cd1c044967749fd5bf071"
+      }
     },
     "francis-bacon": {
       "key": "authors/francis-bacon-33f48ce1.jpg",
@@ -735,7 +1005,13 @@
         "url": null
       },
       "credit": "Paul van Somer I, Formerly attributed to Frans Pourbus the Younger",
-      "sha256": "33f48ce17a41be2b19081c508cb24467d19a264653ad07b3f62eecdd81e07269"
+      "sha256": "33f48ce17a41be2b19081c508cb24467d19a264653ad07b3f62eecdd81e07269",
+      "avatar": {
+        "key": "authors/francis-bacon-avatar-b7b0327c.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "33f48ce17a41be2b19081c508cb24467d19a264653ad07b3f62eecdd81e07269"
+      }
     },
     "frederick-douglass": {
       "key": "authors/frederick-douglass-6d03181b.jpg",
@@ -751,7 +1027,13 @@
         "url": null
       },
       "credit": "Engraved by J.C. Buttre from a daguerreotype.",
-      "sha256": "6d03181b0e9038590b558c7a9d52072cd15d4597f37539e9153e1e3ca281df40"
+      "sha256": "6d03181b0e9038590b558c7a9d52072cd15d4597f37539e9153e1e3ca281df40",
+      "avatar": {
+        "key": "authors/frederick-douglass-avatar-993bde35.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "6d03181b0e9038590b558c7a9d52072cd15d4597f37539e9153e1e3ca281df40"
+      }
     },
     "fridtjof-nansen": {
       "key": "authors/fridtjof-nansen-10575856.jpg",
@@ -767,7 +1049,13 @@
         "url": null
       },
       "credit": "Henry Van der Weyde",
-      "sha256": "10575856f2bdb3af671bc7d2428fadb52f6bfb92e55d3dfecea944b430b2a10a"
+      "sha256": "10575856f2bdb3af671bc7d2428fadb52f6bfb92e55d3dfecea944b430b2a10a",
+      "avatar": {
+        "key": "authors/fridtjof-nansen-avatar-f994d622.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "10575856f2bdb3af671bc7d2428fadb52f6bfb92e55d3dfecea944b430b2a10a"
+      }
     },
     "friedrich-nietzsche": {
       "key": "authors/friedrich-nietzsche-514aeb0e.jpg",
@@ -783,7 +1071,13 @@
         "url": null
       },
       "credit": "Friedrich Hermann Hartmann",
-      "sha256": "514aeb0e533a72d7cf16b4ef4bd0c3280bf013847c2626bba902580d481e5188"
+      "sha256": "514aeb0e533a72d7cf16b4ef4bd0c3280bf013847c2626bba902580d481e5188",
+      "avatar": {
+        "key": "authors/friedrich-nietzsche-avatar-6e1e9305.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "514aeb0e533a72d7cf16b4ef4bd0c3280bf013847c2626bba902580d481e5188"
+      }
     },
     "fyodor-dostoevsky": {
       "key": "authors/fyodor-dostoevsky-cbc5a88c.jpg",
@@ -799,7 +1093,13 @@
         "url": null
       },
       "credit": "Vasily Perov",
-      "sha256": "cbc5a88cecd188f39021ad182cf8cf2b7c076cedab087015c7e5698524362cb0"
+      "sha256": "cbc5a88cecd188f39021ad182cf8cf2b7c076cedab087015c7e5698524362cb0",
+      "avatar": {
+        "key": "authors/fyodor-dostoevsky-avatar-c72e5ea3.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "cbc5a88cecd188f39021ad182cf8cf2b7c076cedab087015c7e5698524362cb0"
+      }
     },
     "galileo-galilei": {
       "key": "authors/galileo-galilei-c717f829.jpg",
@@ -815,7 +1115,13 @@
         "url": null
       },
       "credit": "Justus Sustermans",
-      "sha256": "c717f829f15000ee345198220ff012e21c0da9d0fe6e5a4a5520c30c5fd603e8"
+      "sha256": "c717f829f15000ee345198220ff012e21c0da9d0fe6e5a4a5520c30c5fd603e8",
+      "avatar": {
+        "key": "authors/galileo-galilei-avatar-f40047bf.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "c717f829f15000ee345198220ff012e21c0da9d0fe6e5a4a5520c30c5fd603e8"
+      }
     },
     "gertrude-bell": {
       "key": "authors/gertrude-bell-89eaa1f0.png",
@@ -831,7 +1137,13 @@
         "url": null
       },
       "credit": "Historia/REX/Shutterstock.com (according to Brittanica.com)",
-      "sha256": "89eaa1f0b0e4d81e9c4b82e0dac1649fb2169e17d824425970891ff9e3c40492"
+      "sha256": "89eaa1f0b0e4d81e9c4b82e0dac1649fb2169e17d824425970891ff9e3c40492",
+      "avatar": {
+        "key": "authors/gertrude-bell-avatar-67ad1b85.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "89eaa1f0b0e4d81e9c4b82e0dac1649fb2169e17d824425970891ff9e3c40492"
+      }
     },
     "gustave-le-bon": {
       "key": "authors/gustave-le-bon-367744d6.jpg",
@@ -847,7 +1159,13 @@
         "url": "https://creativecommons.org/licenses/by-sa/3.0"
       },
       "credit": "Arnopeters",
-      "sha256": "367744d6676a6ea0762a25d814b030df4649664846118f72f600d599ebe568cb"
+      "sha256": "367744d6676a6ea0762a25d814b030df4649664846118f72f600d599ebe568cb",
+      "avatar": {
+        "key": "authors/gustave-le-bon-avatar-ad196565.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "367744d6676a6ea0762a25d814b030df4649664846118f72f600d599ebe568cb"
+      }
     },
     "guy-de-maupassant": {
       "key": "authors/guy-de-maupassant-05c73035.jpg",
@@ -863,7 +1181,13 @@
         "url": null
       },
       "credit": "Nadar",
-      "sha256": "05c73035f02781a832382562dd3b73ed16e257561aa7bca89a5063c767eb5128"
+      "sha256": "05c73035f02781a832382562dd3b73ed16e257561aa7bca89a5063c767eb5128",
+      "avatar": {
+        "key": "authors/guy-de-maupassant-avatar-d0382ff7.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "05c73035f02781a832382562dd3b73ed16e257561aa7bca89a5063c767eb5128"
+      }
     },
     "h-g-wells": {
       "key": "authors/h-g-wells-ae347220.jpg",
@@ -879,7 +1203,13 @@
         "url": null
       },
       "credit": "George Charles Beresford",
-      "sha256": "ae347220fb8bbd6d59eebb226b111c385a59725f2003bdf49a6f25621ab9cb33"
+      "sha256": "ae347220fb8bbd6d59eebb226b111c385a59725f2003bdf49a6f25621ab9cb33",
+      "avatar": {
+        "key": "authors/h-g-wells-avatar-0a44ca68.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "ae347220fb8bbd6d59eebb226b111c385a59725f2003bdf49a6f25621ab9cb33"
+      }
     },
     "harriet-martineau": {
       "key": "authors/harriet-martineau-88ba673b.jpg",
@@ -895,7 +1225,13 @@
         "url": null
       },
       "credit": "Richard Evans",
-      "sha256": "88ba673b6d81194cff4c7492ad267202e9374e837c359b2d1f6ac42303aae58c"
+      "sha256": "88ba673b6d81194cff4c7492ad267202e9374e837c359b2d1f6ac42303aae58c",
+      "avatar": {
+        "key": "authors/harriet-martineau-avatar-44b64416.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "88ba673b6d81194cff4c7492ad267202e9374e837c359b2d1f6ac42303aae58c"
+      }
     },
     "henry-david-thoreau": {
       "key": "authors/henry-david-thoreau-25c162de.jpg",
@@ -911,7 +1247,13 @@
         "url": null
       },
       "credit": "B. D. Maxham",
-      "sha256": "25c162deaef364feccf8e5bca19caa6c74d9ce62d87c637dcb41a802037c7161"
+      "sha256": "25c162deaef364feccf8e5bca19caa6c74d9ce62d87c637dcb41a802037c7161",
+      "avatar": {
+        "key": "authors/henry-david-thoreau-avatar-b771a1f8.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "25c162deaef364feccf8e5bca19caa6c74d9ce62d87c637dcb41a802037c7161"
+      }
     },
     "henry-ford": {
       "key": "authors/henry-ford-a7764242.jpg",
@@ -927,7 +1269,13 @@
         "url": null
       },
       "credit": "Fred Hartsook",
-      "sha256": "a7764242472410a500130e15384391f4307e94c3875a9a2a0fa10ac124f9aff3"
+      "sha256": "a7764242472410a500130e15384391f4307e94c3875a9a2a0fa10ac124f9aff3",
+      "avatar": {
+        "key": "authors/henry-ford-avatar-677edadd.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "a7764242472410a500130e15384391f4307e94c3875a9a2a0fa10ac124f9aff3"
+      }
     },
     "herman-melville": {
       "key": "authors/herman-melville-8033e1a1.jpg",
@@ -943,7 +1291,13 @@
         "url": null
       },
       "credit": "Joseph Oriel Eaton",
-      "sha256": "8033e1a1eecb44055608b457984162d0006829a56fc63bfb73f58bb2b8706017"
+      "sha256": "8033e1a1eecb44055608b457984162d0006829a56fc63bfb73f58bb2b8706017",
+      "avatar": {
+        "key": "authors/herman-melville-avatar-ceed6aac.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "8033e1a1eecb44055608b457984162d0006829a56fc63bfb73f58bb2b8706017"
+      }
     },
     "hermann-ebbinghaus": {
       "key": "authors/hermann-ebbinghaus-1af91e85.jpg",
@@ -959,7 +1313,13 @@
         "url": null
       },
       "credit": null,
-      "sha256": "1af91e8510cfa8e1298b9b4a59712c27a420a9e6ff2a0803c004fcfe89b30839"
+      "sha256": "1af91e8510cfa8e1298b9b4a59712c27a420a9e6ff2a0803c004fcfe89b30839",
+      "avatar": {
+        "key": "authors/hermann-ebbinghaus-avatar-7abb4980.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "1af91e8510cfa8e1298b9b4a59712c27a420a9e6ff2a0803c004fcfe89b30839"
+      }
     },
     "herodotus": {
       "key": "authors/herodotus-ccf968fb.jpg",
@@ -975,7 +1335,13 @@
         "url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
       },
       "credit": null,
-      "sha256": "ccf968fb4eccdc4c8d799c53fa72f5bfd9022b7ae3a052f0b34c8c88dde7def7"
+      "sha256": "ccf968fb4eccdc4c8d799c53fa72f5bfd9022b7ae3a052f0b34c8c88dde7def7",
+      "avatar": {
+        "key": "authors/herodotus-avatar-5b0cf91c.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "ccf968fb4eccdc4c8d799c53fa72f5bfd9022b7ae3a052f0b34c8c88dde7def7"
+      }
     },
     "hiram-bingham-iii": {
       "key": "authors/hiram-bingham-iii-1b58c2dc.jpg",
@@ -991,7 +1357,13 @@
         "url": null
       },
       "credit": "National Photo Company Collection",
-      "sha256": "1b58c2dcdd4b2b7f324cac9abc137e5bdd577d2efc6e5be5df5998880c066f68"
+      "sha256": "1b58c2dcdd4b2b7f324cac9abc137e5bdd577d2efc6e5be5df5998880c066f68",
+      "avatar": {
+        "key": "authors/hiram-bingham-iii-avatar-71d78247.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "1b58c2dcdd4b2b7f324cac9abc137e5bdd577d2efc6e5be5df5998880c066f68"
+      }
     },
     "hl-mencken": {
       "key": "authors/hl-mencken-b7cc981a.jpg",
@@ -1007,7 +1379,13 @@
         "url": null
       },
       "credit": "Ben Pinchot",
-      "sha256": "b7cc981aad7dae4c76900418a134fdb623c84577ba9d1f3b2f974cec2bc85402"
+      "sha256": "b7cc981aad7dae4c76900418a134fdb623c84577ba9d1f3b2f974cec2bc85402",
+      "avatar": {
+        "key": "authors/hl-mencken-avatar-6aa0dde4.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "b7cc981aad7dae4c76900418a134fdb623c84577ba9d1f3b2f974cec2bc85402"
+      }
     },
     "ida-b-wells": {
       "key": "authors/ida-b-wells-66a5026c.jpg",
@@ -1023,7 +1401,13 @@
         "url": null
       },
       "credit": "Adam Cuerden",
-      "sha256": "66a5026ce92c38ba1d246cab57bfc35315d2cceea922ae801190dd6a036a51cc"
+      "sha256": "66a5026ce92c38ba1d246cab57bfc35315d2cceea922ae801190dd6a036a51cc",
+      "avatar": {
+        "key": "authors/ida-b-wells-avatar-8b9f62fa.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "66a5026ce92c38ba1d246cab57bfc35315d2cceea922ae801190dd6a036a51cc"
+      }
     },
     "immanuel-kant": {
       "key": "authors/immanuel-kant-66f3081c.jpg",
@@ -1039,7 +1423,13 @@
         "url": null
       },
       "credit": "Becker",
-      "sha256": "66f3081c372479346319a7508acf91033ecea9d04f379f8848a86291364ef7f5"
+      "sha256": "66f3081c372479346319a7508acf91033ecea9d04f379f8848a86291364ef7f5",
+      "avatar": {
+        "key": "authors/immanuel-kant-avatar-5eecbfc9.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "66f3081c372479346319a7508acf91033ecea9d04f379f8848a86291364ef7f5"
+      }
     },
     "isaac-newton": {
       "key": "authors/isaac-newton-ecb2cf36.jpg",
@@ -1055,7 +1445,13 @@
         "url": null
       },
       "credit": "Godfrey Kneller",
-      "sha256": "ecb2cf36a343f4b9bfc91a20864ddfb03e116f2316e6ff99a7aa2244ec61c02a"
+      "sha256": "ecb2cf36a343f4b9bfc91a20864ddfb03e116f2316e6ff99a7aa2244ec61c02a",
+      "avatar": {
+        "key": "authors/isaac-newton-avatar-81d6c9f3.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "ecb2cf36a343f4b9bfc91a20864ddfb03e116f2316e6ff99a7aa2244ec61c02a"
+      }
     },
     "jack-london": {
       "key": "authors/jack-london-3e30cb22.jpg",
@@ -1071,7 +1467,13 @@
         "url": null
       },
       "credit": "published by L C Page and Company Boston 1903",
-      "sha256": "3e30cb22a87580a42bc665a6c48fc84400fd203b1cbd493c5a919262bf144d27"
+      "sha256": "3e30cb22a87580a42bc665a6c48fc84400fd203b1cbd493c5a919262bf144d27",
+      "avatar": {
+        "key": "authors/jack-london-avatar-9da5c232.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "3e30cb22a87580a42bc665a6c48fc84400fd203b1cbd493c5a919262bf144d27"
+      }
     },
     "jacob-burckhardt": {
       "key": "authors/jacob-burckhardt-a86a7581.jpg",
@@ -1087,7 +1489,13 @@
         "url": null
       },
       "credit": "Unbekannt",
-      "sha256": "a86a7581534aa8abf41776c98bace2552c84d74fcbbae0f7a8a72f6a1d83745f"
+      "sha256": "a86a7581534aa8abf41776c98bace2552c84d74fcbbae0f7a8a72f6a1d83745f",
+      "avatar": {
+        "key": "authors/jacob-burckhardt-avatar-83924e4d.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "a86a7581534aa8abf41776c98bace2552c84d74fcbbae0f7a8a72f6a1d83745f"
+      }
     },
     "james-joyce": {
       "key": "authors/james-joyce-acd5f142.jpg",
@@ -1103,7 +1511,13 @@
         "url": null
       },
       "credit": null,
-      "sha256": "acd5f142c9e7917653eda8c82a4d06e040e3de27aa5bdb715b595051d9a22202"
+      "sha256": "acd5f142c9e7917653eda8c82a4d06e040e3de27aa5bdb715b595051d9a22202",
+      "avatar": {
+        "key": "authors/james-joyce-avatar-1d5bf775.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "acd5f142c9e7917653eda8c82a4d06e040e3de27aa5bdb715b595051d9a22202"
+      }
     },
     "jane-austen": {
       "key": "authors/jane-austen-12483a30.jpg",
@@ -1119,7 +1533,13 @@
         "url": null
       },
       "credit": "Cassandra Austen",
-      "sha256": "12483a3095e2a6aa4e870dedc4206676b40d201a0e220fcc84c38188bda27974"
+      "sha256": "12483a3095e2a6aa4e870dedc4206676b40d201a0e220fcc84c38188bda27974",
+      "avatar": {
+        "key": "authors/jane-austen-avatar-7fca24bd.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "12483a3095e2a6aa4e870dedc4206676b40d201a0e220fcc84c38188bda27974"
+      }
     },
     "jean-jacques-rousseau": {
       "key": "authors/jean-jacques-rousseau-05f25b91.jpg",
@@ -1135,7 +1555,13 @@
         "url": null
       },
       "credit": "Maurice Quentin de La Tour",
-      "sha256": "05f25b916f39aba7a0f06ea3d6cfbccc921c34f62a5f6752f554166f15438382"
+      "sha256": "05f25b916f39aba7a0f06ea3d6cfbccc921c34f62a5f6752f554166f15438382",
+      "avatar": {
+        "key": "authors/jean-jacques-rousseau-avatar-7c81ff2a.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "05f25b916f39aba7a0f06ea3d6cfbccc921c34f62a5f6752f554166f15438382"
+      }
     },
     "jesus-of-nazareth": {
       "key": "authors/jesus-of-nazareth-be897001.jpg",
@@ -1151,7 +1577,13 @@
         "url": null
       },
       "credit": "Unknown artist",
-      "sha256": "be89700162ada8dc287895579d608d6a3fa4090c58860143a1dcb6c445b3b542"
+      "sha256": "be89700162ada8dc287895579d608d6a3fa4090c58860143a1dcb6c445b3b542",
+      "avatar": {
+        "key": "authors/jesus-of-nazareth-avatar-43ac4632.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "be89700162ada8dc287895579d608d6a3fa4090c58860143a1dcb6c445b3b542"
+      }
     },
     "johann-wolfgang-von-goethe": {
       "key": "authors/johann-wolfgang-von-goethe-192cabba.jpg",
@@ -1167,7 +1599,13 @@
         "url": null
       },
       "credit": "Joseph Karl Stieler",
-      "sha256": "192cabbae114d97684de99b15b23817ab9df8b116daa9fb9f11182a7e44804c7"
+      "sha256": "192cabbae114d97684de99b15b23817ab9df8b116daa9fb9f11182a7e44804c7",
+      "avatar": {
+        "key": "authors/johann-wolfgang-von-goethe-avatar-c52a9d17.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "192cabbae114d97684de99b15b23817ab9df8b116daa9fb9f11182a7e44804c7"
+      }
     },
     "john-calvin": {
       "key": "authors/john-calvin-885f4f76.png",
@@ -1183,7 +1621,13 @@
         "url": null
       },
       "credit": "Anonymous (France)Unknown author",
-      "sha256": "885f4f76af020b86b81a1f6a6aca93605a6c4d945e4bc1dc5085d16d3a1122af"
+      "sha256": "885f4f76af020b86b81a1f6a6aca93605a6c4d945e4bc1dc5085d16d3a1122af",
+      "avatar": {
+        "key": "authors/john-calvin-avatar-4801abae.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "885f4f76af020b86b81a1f6a6aca93605a6c4d945e4bc1dc5085d16d3a1122af"
+      }
     },
     "john-d-rockefeller": {
       "key": "authors/john-d-rockefeller-1910ee58.jpg",
@@ -1199,7 +1643,13 @@
         "url": null
       },
       "credit": null,
-      "sha256": "1910ee58743ed0c14ba1c85e7c72eb91bc39fe7c607a6bf60021dec8ed81906f"
+      "sha256": "1910ee58743ed0c14ba1c85e7c72eb91bc39fe7c607a6bf60021dec8ed81906f",
+      "avatar": {
+        "key": "authors/john-d-rockefeller-avatar-152f5535.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "1910ee58743ed0c14ba1c85e7c72eb91bc39fe7c607a6bf60021dec8ed81906f"
+      }
     },
     "john-dewey": {
       "key": "authors/john-dewey-85dd74c2.jpg",
@@ -1215,7 +1665,13 @@
         "url": null
       },
       "credit": null,
-      "sha256": "85dd74c2d876695cd4b2ff879d0da594b3e9e341ef1773d1ac0fdb6979672207"
+      "sha256": "85dd74c2d876695cd4b2ff879d0da594b3e9e341ef1773d1ac0fdb6979672207",
+      "avatar": {
+        "key": "authors/john-dewey-avatar-765f8abb.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "85dd74c2d876695cd4b2ff879d0da594b3e9e341ef1773d1ac0fdb6979672207"
+      }
     },
     "john-locke": {
       "key": "authors/john-locke-377239f1.png",
@@ -1231,7 +1687,13 @@
         "url": null
       },
       "credit": "Godfrey Kneller",
-      "sha256": "377239f13c2c571da0685626658f9fc5fe8eb71ead7242c8b5fc651300a4e512"
+      "sha256": "377239f13c2c571da0685626658f9fc5fe8eb71ead7242c8b5fc651300a4e512",
+      "avatar": {
+        "key": "authors/john-locke-avatar-55964d37.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "377239f13c2c571da0685626658f9fc5fe8eb71ead7242c8b5fc651300a4e512"
+      }
     },
     "john-stuart-mill": {
       "key": "authors/john-stuart-mill-2a7d91bd.jpg",
@@ -1247,7 +1709,13 @@
         "url": null
       },
       "credit": "London Stereoscopic Company",
-      "sha256": "2a7d91bd335c83a77339362198219b415d04a7ba28634319696ef34eb22e21a1"
+      "sha256": "2a7d91bd335c83a77339362198219b415d04a7ba28634319696ef34eb22e21a1",
+      "avatar": {
+        "key": "authors/john-stuart-mill-avatar-d985c17f.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "2a7d91bd335c83a77339362198219b415d04a7ba28634319696ef34eb22e21a1"
+      }
     },
     "jonathan-swift": {
       "key": "authors/jonathan-swift-d0ca960d.jpg",
@@ -1263,7 +1731,13 @@
         "url": null
       },
       "credit": "Charles Jervas",
-      "sha256": "d0ca960d99c48ced70b1c3fa5a7e044ba39d6dc1e952dde5a8ed765f8512a6e9"
+      "sha256": "d0ca960d99c48ced70b1c3fa5a7e044ba39d6dc1e952dde5a8ed765f8512a6e9",
+      "avatar": {
+        "key": "authors/jonathan-swift-avatar-9c5b25ca.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "d0ca960d99c48ced70b1c3fa5a7e044ba39d6dc1e952dde5a8ed765f8512a6e9"
+      }
     },
     "laozi": {
       "key": "authors/laozi-bf78a337.jpg",
@@ -1279,7 +1753,13 @@
         "url": null
       },
       "credit": "Zhang Lu",
-      "sha256": "bf78a3376a527973a2b8dd65ad62962d27fb5c0be3e9afac470cc3bea43df2b1"
+      "sha256": "bf78a3376a527973a2b8dd65ad62962d27fb5c0be3e9afac470cc3bea43df2b1",
+      "avatar": {
+        "key": "authors/laozi-avatar-5ff23bf3.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "bf78a3376a527973a2b8dd65ad62962d27fb5c0be3e9afac470cc3bea43df2b1"
+      }
     },
     "leo-tolstoy": {
       "key": "authors/leo-tolstoy-ad336a18.jpg",
@@ -1295,7 +1775,13 @@
         "url": null
       },
       "credit": "Sergei Prokudin-Gorskii",
-      "sha256": "ad336a18462f0d7f82962cb2858835be8a116e56df84d5b277c5a2e01b77a436"
+      "sha256": "ad336a18462f0d7f82962cb2858835be8a116e56df84d5b277c5a2e01b77a436",
+      "avatar": {
+        "key": "authors/leo-tolstoy-avatar-71a762ca.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "ad336a18462f0d7f82962cb2858835be8a116e56df84d5b277c5a2e01b77a436"
+      }
     },
     "leonardo-da-vinci": {
       "key": "authors/leonardo-da-vinci-7b8c6297.png",
@@ -1311,7 +1797,13 @@
         "url": null
       },
       "credit": "Attributed to Francesco Melzi",
-      "sha256": "7b8c6297ea3fa3b056d727e0e62ac077ded0c955d2b0e4fec3dbac0dde3dcfaf"
+      "sha256": "7b8c6297ea3fa3b056d727e0e62ac077ded0c955d2b0e4fec3dbac0dde3dcfaf",
+      "avatar": {
+        "key": "authors/leonardo-da-vinci-avatar-88a6fe68.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "7b8c6297ea3fa3b056d727e0e62ac077ded0c955d2b0e4fec3dbac0dde3dcfaf"
+      }
     },
     "lewis-carroll": {
       "key": "authors/lewis-carroll-5b35e580.jpg",
@@ -1327,7 +1819,13 @@
         "url": null
       },
       "credit": "Lewis Carroll",
-      "sha256": "5b35e580fcb18b048116ade3789a2b673a894d7d0c2f7b6eec780576cc66bc08"
+      "sha256": "5b35e580fcb18b048116ade3789a2b673a894d7d0c2f7b6eec780576cc66bc08",
+      "avatar": {
+        "key": "authors/lewis-carroll-avatar-ff7a50f8.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "5b35e580fcb18b048116ade3789a2b673a894d7d0c2f7b6eec780576cc66bc08"
+      }
     },
     "ludwig-van-beethoven": {
       "key": "authors/ludwig-van-beethoven-e606e723.jpg",
@@ -1343,7 +1841,13 @@
         "url": null
       },
       "credit": "Joseph Karl Stieler",
-      "sha256": "e606e723685521e93b1d13c57ff6c0a876855b40a8956b42b22b70b37e422bfe"
+      "sha256": "e606e723685521e93b1d13c57ff6c0a876855b40a8956b42b22b70b37e422bfe",
+      "avatar": {
+        "key": "authors/ludwig-van-beethoven-avatar-286f78f7.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "e606e723685521e93b1d13c57ff6c0a876855b40a8956b42b22b70b37e422bfe"
+      }
     },
     "marcel-proust": {
       "key": "authors/marcel-proust-6f5ad7da.jpg",
@@ -1359,7 +1863,13 @@
         "url": null
       },
       "credit": "Otto Wegener",
-      "sha256": "6f5ad7daa0ec430cf20fab3efc8c0f95e97a9417afa6a683819906445b3c282c"
+      "sha256": "6f5ad7daa0ec430cf20fab3efc8c0f95e97a9417afa6a683819906445b3c282c",
+      "avatar": {
+        "key": "authors/marcel-proust-avatar-ab576049.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "6f5ad7daa0ec430cf20fab3efc8c0f95e97a9417afa6a683819906445b3c282c"
+      }
     },
     "marco-polo": {
       "key": "authors/marco-polo-15c4ebd7.jpg",
@@ -1375,7 +1885,13 @@
         "url": null
       },
       "credit": "Salviati",
-      "sha256": "15c4ebd73a38ee5021408b1ef40fbb046127996ed8915e733626dd4ee748d63a"
+      "sha256": "15c4ebd73a38ee5021408b1ef40fbb046127996ed8915e733626dd4ee748d63a",
+      "avatar": {
+        "key": "authors/marco-polo-avatar-c8b447dc.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "15c4ebd73a38ee5021408b1ef40fbb046127996ed8915e733626dd4ee748d63a"
+      }
     },
     "marcus-aurelius": {
       "key": "authors/marcus-aurelius-c2a888e3.jpg",
@@ -1391,7 +1907,13 @@
         "url": "https://creativecommons.org/licenses/by/2.5"
       },
       "credit": "Marie-Lan Nguyen (2011)",
-      "sha256": "c2a888e3087bf39cafb59e281c82bc9c48de9c1dad4a1011d23c1cca5d746252"
+      "sha256": "c2a888e3087bf39cafb59e281c82bc9c48de9c1dad4a1011d23c1cca5d746252",
+      "avatar": {
+        "key": "authors/marcus-aurelius-avatar-90b8e1cd.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "c2a888e3087bf39cafb59e281c82bc9c48de9c1dad4a1011d23c1cca5d746252"
+      }
     },
     "maria-montessori": {
       "key": "authors/maria-montessori-23dd7eca.jpg",
@@ -1407,7 +1929,13 @@
         "url": null
       },
       "credit": null,
-      "sha256": "23dd7ecaac74e357652849ca963398f9dae98d8d10d64f1b8c1e0b6c5c49db56"
+      "sha256": "23dd7ecaac74e357652849ca963398f9dae98d8d10d64f1b8c1e0b6c5c49db56",
+      "avatar": {
+        "key": "authors/maria-montessori-avatar-7ad2deb3.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "23dd7ecaac74e357652849ca963398f9dae98d8d10d64f1b8c1e0b6c5c49db56"
+      }
     },
     "marie-curie": {
       "key": "authors/marie-curie-ba462d57.jpg",
@@ -1423,7 +1951,13 @@
         "url": null
       },
       "credit": null,
-      "sha256": "ba462d57abe6da78c7b37b45e79c69494f3ccb25e2ea87b1e71730ad9a17cc23"
+      "sha256": "ba462d57abe6da78c7b37b45e79c69494f3ccb25e2ea87b1e71730ad9a17cc23",
+      "avatar": {
+        "key": "authors/marie-curie-avatar-4324c2e4.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "ba462d57abe6da78c7b37b45e79c69494f3ccb25e2ea87b1e71730ad9a17cc23"
+      }
     },
     "mark-twain": {
       "key": "authors/mark-twain-22623f0d.jpg",
@@ -1439,7 +1973,13 @@
         "url": null
       },
       "credit": null,
-      "sha256": "22623f0d1816185c3f8476860c9f3fa834729ff69988fa4f712075420e73fa85"
+      "sha256": "22623f0d1816185c3f8476860c9f3fa834729ff69988fa4f712075420e73fa85",
+      "avatar": {
+        "key": "authors/mark-twain-avatar-cc80438e.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "22623f0d1816185c3f8476860c9f3fa834729ff69988fa4f712075420e73fa85"
+      }
     },
     "martin-luther": {
       "key": "authors/martin-luther-249186ff.jpg",
@@ -1455,7 +1995,13 @@
         "url": null
       },
       "credit": "Lucas Cranach the Elder",
-      "sha256": "249186ff6cc69c4b882982376f8ba1ecb75e8d5cb32c45ca5a1b3d6460c34347"
+      "sha256": "249186ff6cc69c4b882982376f8ba1ecb75e8d5cb32c45ca5a1b3d6460c34347",
+      "avatar": {
+        "key": "authors/martin-luther-avatar-6a192daf.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "249186ff6cc69c4b882982376f8ba1ecb75e8d5cb32c45ca5a1b3d6460c34347"
+      }
     },
     "mary-baker-eddy": {
       "key": "authors/mary-baker-eddy-127add63.jpg",
@@ -1471,7 +2017,13 @@
         "url": null
       },
       "credit": null,
-      "sha256": "127add639c72d76e153c3cbed77641c9e0cad13c0a1d1feba20f4110b80263fa"
+      "sha256": "127add639c72d76e153c3cbed77641c9e0cad13c0a1d1feba20f4110b80263fa",
+      "avatar": {
+        "key": "authors/mary-baker-eddy-avatar-4434bae6.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "127add639c72d76e153c3cbed77641c9e0cad13c0a1d1feba20f4110b80263fa"
+      }
     },
     "mary-shelley": {
       "key": "authors/mary-shelley-d99d59d8.jpg",
@@ -1487,7 +2039,13 @@
         "url": null
       },
       "credit": "Richard Rothwell",
-      "sha256": "d99d59d89f1fa89d644dcc6d2585d6847977d27f59bf9d57688ea10856f3db5b"
+      "sha256": "d99d59d89f1fa89d644dcc6d2585d6847977d27f59bf9d57688ea10856f3db5b",
+      "avatar": {
+        "key": "authors/mary-shelley-avatar-c9fe99a5.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "d99d59d89f1fa89d644dcc6d2585d6847977d27f59bf9d57688ea10856f3db5b"
+      }
     },
     "mary-wollstonecraft": {
       "key": "authors/mary-wollstonecraft-aaaa57f3.jpg",
@@ -1503,7 +2061,13 @@
         "url": null
       },
       "credit": "John Opie",
-      "sha256": "aaaa57f3f63847dc1d4da72fd45eccf6cf21e37a905631da96ec214e6a41ac6d"
+      "sha256": "aaaa57f3f63847dc1d4da72fd45eccf6cf21e37a905631da96ec214e6a41ac6d",
+      "avatar": {
+        "key": "authors/mary-wollstonecraft-avatar-644d6a74.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "aaaa57f3f63847dc1d4da72fd45eccf6cf21e37a905631da96ec214e6a41ac6d"
+      }
     },
     "matthew-arnold": {
       "key": "authors/matthew-arnold-b8fe98c7.jpg",
@@ -1519,7 +2083,13 @@
         "url": null
       },
       "credit": null,
-      "sha256": "b8fe98c7346f11fdd217f7942287634749f9cd37bddbd4887b0a161fb3753a03"
+      "sha256": "b8fe98c7346f11fdd217f7942287634749f9cd37bddbd4887b0a161fb3753a03",
+      "avatar": {
+        "key": "authors/matthew-arnold-avatar-c27d907a.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "b8fe98c7346f11fdd217f7942287634749f9cd37bddbd4887b0a161fb3753a03"
+      }
     },
     "matthew-henson": {
       "key": "authors/matthew-henson-2a19cefe.jpg",
@@ -1535,7 +2105,13 @@
         "url": null
       },
       "credit": null,
-      "sha256": "2a19cefe7224dcbc41d42bc4b09c08f319ff2b6601ce7676673a08e2ba63443f"
+      "sha256": "2a19cefe7224dcbc41d42bc4b09c08f319ff2b6601ce7676673a08e2ba63443f",
+      "avatar": {
+        "key": "authors/matthew-henson-avatar-38a25581.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "2a19cefe7224dcbc41d42bc4b09c08f319ff2b6601ce7676673a08e2ba63443f"
+      }
     },
     "michael-faraday": {
       "key": "authors/michael-faraday-3b2b8b12.jpg",
@@ -1551,7 +2127,13 @@
         "url": null
       },
       "credit": "Thomas Phillips",
-      "sha256": "3b2b8b12bb3f24661e89b1a89d5b2c12d737e5b52e15271d4b779cecc6cb25f8"
+      "sha256": "3b2b8b12bb3f24661e89b1a89d5b2c12d737e5b52e15271d4b779cecc6cb25f8",
+      "avatar": {
+        "key": "authors/michael-faraday-avatar-9f4d9228.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "3b2b8b12bb3f24661e89b1a89d5b2c12d737e5b52e15271d4b779cecc6cb25f8"
+      }
     },
     "michel-de-montaigne": {
       "key": "authors/michel-de-montaigne-d152c44c.jpg",
@@ -1567,7 +2149,13 @@
         "url": null
       },
       "credit": null,
-      "sha256": "d152c44c2569c5fdfaf2a5dc4dd7dfe08a927a854711ff15893686d1c1dca802"
+      "sha256": "d152c44c2569c5fdfaf2a5dc4dd7dfe08a927a854711ff15893686d1c1dca802",
+      "avatar": {
+        "key": "authors/michel-de-montaigne-avatar-aa3de6a1.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "d152c44c2569c5fdfaf2a5dc4dd7dfe08a927a854711ff15893686d1c1dca802"
+      }
     },
     "nellie-bly": {
       "key": "authors/nellie-bly-31bd6819.jpg",
@@ -1583,7 +2171,13 @@
         "url": null
       },
       "credit": "H. J. Myers, photographer",
-      "sha256": "31bd68192e1fab5011dc922db4a43b54b49e28d431035355992a180fdf2a2851"
+      "sha256": "31bd68192e1fab5011dc922db4a43b54b49e28d431035355992a180fdf2a2851",
+      "avatar": {
+        "key": "authors/nellie-bly-avatar-efb25cca.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "31bd68192e1fab5011dc922db4a43b54b49e28d431035355992a180fdf2a2851"
+      }
     },
     "olympe-de-gouges": {
       "key": "authors/olympe-de-gouges-cecabe1f.jpg",
@@ -1599,7 +2193,13 @@
         "url": null
       },
       "credit": "Alexander Kucharsky",
-      "sha256": "cecabe1fbbb002ce666ad5052921b84cbb378723ab8e6182948ce3bd239600c4"
+      "sha256": "cecabe1fbbb002ce666ad5052921b84cbb378723ab8e6182948ce3bd239600c4",
+      "avatar": {
+        "key": "authors/olympe-de-gouges-avatar-03508b22.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "cecabe1fbbb002ce666ad5052921b84cbb378723ab8e6182948ce3bd239600c4"
+      }
     },
     "oscar-wilde": {
       "key": "authors/oscar-wilde-27aab68f.jpg",
@@ -1615,7 +2215,13 @@
         "url": null
       },
       "credit": "Napoleon Sarony, Adam Cuerden",
-      "sha256": "27aab68f63c31b401d509ec9033003fd1da4d8e7a714ecf2ad2febb19f3a612f"
+      "sha256": "27aab68f63c31b401d509ec9033003fd1da4d8e7a714ecf2ad2febb19f3a612f",
+      "avatar": {
+        "key": "authors/oscar-wilde-avatar-82e3e667.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "27aab68f63c31b401d509ec9033003fd1da4d8e7a714ecf2ad2febb19f3a612f"
+      }
     },
     "p-t-barnum": {
       "key": "authors/p-t-barnum-ac6e2411.jpg",
@@ -1631,7 +2237,13 @@
         "url": null
       },
       "credit": "Brady-Handy Photograph Collection (Library of Congress)",
-      "sha256": "ac6e2411e09dc59a750be3304c0aa410582880da43d68549cc87d063fac7be99"
+      "sha256": "ac6e2411e09dc59a750be3304c0aa410582880da43d68549cc87d063fac7be99",
+      "avatar": {
+        "key": "authors/p-t-barnum-avatar-7f20c312.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "ac6e2411e09dc59a750be3304c0aa410582880da43d68549cc87d063fac7be99"
+      }
     },
     "peter-kropotkin": {
       "key": "authors/peter-kropotkin-4d1cdc9b.jpg",
@@ -1647,7 +2259,13 @@
         "url": null
       },
       "credit": null,
-      "sha256": "4d1cdc9b0e39cc2a64ba7149a6cd8aa366ca656ff3c929469d7e6753918aabca"
+      "sha256": "4d1cdc9b0e39cc2a64ba7149a6cd8aa366ca656ff3c929469d7e6753918aabca",
+      "avatar": {
+        "key": "authors/peter-kropotkin-avatar-929e02a8.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "4d1cdc9b0e39cc2a64ba7149a6cd8aa366ca656ff3c929469d7e6753918aabca"
+      }
     },
     "pierre-joseph-proudhon": {
       "key": "authors/pierre-joseph-proudhon-dda7e9ee.jpg",
@@ -1663,7 +2281,13 @@
         "url": null
       },
       "credit": "Nadar",
-      "sha256": "dda7e9eeb0a1efbc120887c85252349a4489300f833ea8f00ed01488324dbfb6"
+      "sha256": "dda7e9eeb0a1efbc120887c85252349a4489300f833ea8f00ed01488324dbfb6",
+      "avatar": {
+        "key": "authors/pierre-joseph-proudhon-avatar-3e97cd91.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "dda7e9eeb0a1efbc120887c85252349a4489300f833ea8f00ed01488324dbfb6"
+      }
     },
     "plato": {
       "key": "authors/plato-56ecd5bb.jpg",
@@ -1679,7 +2303,13 @@
         "url": "https://creativecommons.org/licenses/by/2.5"
       },
       "credit": "© Marie-Lan Nguyen, Wikimedia Commons",
-      "sha256": "56ecd5bbadf87b0a378966ee6d062e527e4b8dbeadc533140207e552c8d33a20"
+      "sha256": "56ecd5bbadf87b0a378966ee6d062e527e4b8dbeadc533140207e552c8d33a20",
+      "avatar": {
+        "key": "authors/plato-avatar-863869e6.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "56ecd5bbadf87b0a378966ee6d062e527e4b8dbeadc533140207e552c8d33a20"
+      }
     },
     "pyotr-ilyich-tchaikovsky": {
       "key": "authors/pyotr-ilyich-tchaikovsky-9d1162eb.jpg",
@@ -1695,7 +2325,13 @@
         "url": null
       },
       "credit": "Nikolai Kuznetsov",
-      "sha256": "9d1162eb4af342cf4d010d29366abbf7e3b139ffb70152f9896249ca29cb869e"
+      "sha256": "9d1162eb4af342cf4d010d29366abbf7e3b139ffb70152f9896249ca29cb869e",
+      "avatar": {
+        "key": "authors/pyotr-ilyich-tchaikovsky-avatar-eb3f2286.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "9d1162eb4af342cf4d010d29366abbf7e3b139ffb70152f9896249ca29cb869e"
+      }
     },
     "rabindranath-tagore": {
       "key": "authors/rabindranath-tagore-cea72428.jpg",
@@ -1711,7 +2347,13 @@
         "url": null
       },
       "credit": "Generalstabens litografiska anstalt",
-      "sha256": "cea724286853c84fb0df00acb24afc9f26f60e8ff122f770c29958a9cfeac1d3"
+      "sha256": "cea724286853c84fb0df00acb24afc9f26f60e8ff122f770c29958a9cfeac1d3",
+      "avatar": {
+        "key": "authors/rabindranath-tagore-avatar-c2f1e841.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "cea724286853c84fb0df00acb24afc9f26f60e8ff122f770c29958a9cfeac1d3"
+      }
     },
     "ralph-waldo-emerson": {
       "key": "authors/ralph-waldo-emerson-b49ec2f5.jpg",
@@ -1727,7 +2369,13 @@
         "url": null
       },
       "credit": "User:Scewing derivative work: 2009",
-      "sha256": "b49ec2f5c8f77f6e7e3d2781607359e371f8f882a951872e386f6b3c1b8a34fc"
+      "sha256": "b49ec2f5c8f77f6e7e3d2781607359e371f8f882a951872e386f6b3c1b8a34fc",
+      "avatar": {
+        "key": "authors/ralph-waldo-emerson-avatar-ab32c6ac.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "b49ec2f5c8f77f6e7e3d2781607359e371f8f882a951872e386f6b3c1b8a34fc"
+      }
     },
     "rene-descartes": {
       "key": "authors/rene-descartes-2c620c8d.jpg",
@@ -1743,7 +2391,13 @@
         "url": null
       },
       "credit": "After Frans Hals",
-      "sha256": "2c620c8df96dffadf04054897df2451038ab07e494faf1b4d07dd1a180821bb7"
+      "sha256": "2c620c8df96dffadf04054897df2451038ab07e494faf1b4d07dd1a180821bb7",
+      "avatar": {
+        "key": "authors/rene-descartes-avatar-589824e5.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "2c620c8df96dffadf04054897df2451038ab07e494faf1b4d07dd1a180821bb7"
+      }
     },
     "richard-francis-burton": {
       "key": "authors/richard-francis-burton-e866caf4.jpg",
@@ -1759,7 +2413,13 @@
         "url": null
       },
       "credit": "Rischgitz/Stringer",
-      "sha256": "e866caf471a0bfab8d81b761c9913398c22d0d1bdf55399032d9da7bcdfc6b00"
+      "sha256": "e866caf471a0bfab8d81b761c9913398c22d0d1bdf55399032d9da7bcdfc6b00",
+      "avatar": {
+        "key": "authors/richard-francis-burton-avatar-1a0b80d3.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "e866caf471a0bfab8d81b761c9913398c22d0d1bdf55399032d9da7bcdfc6b00"
+      }
     },
     "roald-amundsen": {
       "key": "authors/roald-amundsen-b38169ff.jpg",
@@ -1775,7 +2435,13 @@
         "url": null
       },
       "credit": "AnonymousUnknown author",
-      "sha256": "b38169ffc0dd40aaf87ca21ae6717d9405f5fc2add67380a467528db495aebd6"
+      "sha256": "b38169ffc0dd40aaf87ca21ae6717d9405f5fc2add67380a467528db495aebd6",
+      "avatar": {
+        "key": "authors/roald-amundsen-avatar-8b11f0e8.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "b38169ffc0dd40aaf87ca21ae6717d9405f5fc2add67380a467528db495aebd6"
+      }
     },
     "robert-hooke": {
       "key": "authors/robert-hooke-5237e9ab.jpg",
@@ -1791,7 +2457,13 @@
         "url": null
       },
       "credit": "Mary Beale",
-      "sha256": "5237e9abe9cb49c37f61edb746891e1c6ae06cc6000964e9dca9bcd509f98097"
+      "sha256": "5237e9abe9cb49c37f61edb746891e1c6ae06cc6000964e9dca9bcd509f98097",
+      "avatar": {
+        "key": "authors/robert-hooke-avatar-c628a77e.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "5237e9abe9cb49c37f61edb746891e1c6ae06cc6000964e9dca9bcd509f98097"
+      }
     },
     "robert-louis-stevenson": {
       "key": "authors/robert-louis-stevenson-b2d6dec7.jpg",
@@ -1807,7 +2479,13 @@
         "url": null
       },
       "credit": "Henry Walter Barnett",
-      "sha256": "b2d6dec7c4b599550d99099d94a7261f9536ce47c2b3f51d5d8b629da3e17bd0"
+      "sha256": "b2d6dec7c4b599550d99099d94a7261f9536ce47c2b3f51d5d8b629da3e17bd0",
+      "avatar": {
+        "key": "authors/robert-louis-stevenson-avatar-78b2099f.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "b2d6dec7c4b599550d99099d94a7261f9536ce47c2b3f51d5d8b629da3e17bd0"
+      }
     },
     "robert-schumann": {
       "key": "authors/robert-schumann-35a189d6.jpg",
@@ -1823,7 +2501,13 @@
         "url": null
       },
       "credit": "Williamtosun",
-      "sha256": "35a189d61c14ff5890e11420b6fee87fe96b7849ad3028c6441373ce9244c2cd"
+      "sha256": "35a189d61c14ff5890e11420b6fee87fe96b7849ad3028c6441373ce9244c2cd",
+      "avatar": {
+        "key": "authors/robert-schumann-avatar-62c6d871.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "35a189d61c14ff5890e11420b6fee87fe96b7849ad3028c6441373ce9244c2cd"
+      }
     },
     "saint-paul": {
       "key": "authors/saint-paul-d4a5f43e.jpg",
@@ -1839,7 +2523,13 @@
         "url": null
       },
       "credit": "Guercino",
-      "sha256": "d4a5f43eb13eca204b4726578d73f3edea62a4056559556dce6acf2a0f912c83"
+      "sha256": "d4a5f43eb13eca204b4726578d73f3edea62a4056559556dce6acf2a0f912c83",
+      "avatar": {
+        "key": "authors/saint-paul-avatar-e88c2672.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "d4a5f43eb13eca204b4726578d73f3edea62a4056559556dce6acf2a0f912c83"
+      }
     },
     "sallust": {
       "key": "authors/sallust-eab39fd0.jpg",
@@ -1855,7 +2545,13 @@
         "url": null
       },
       "credit": "Philippe Trière d'après «Maréchal»",
-      "sha256": "eab39fd0632bd8d04aa82a7ce99927b27f73f2d29ac52d47f7e971486e87ca37"
+      "sha256": "eab39fd0632bd8d04aa82a7ce99927b27f73f2d29ac52d47f7e971486e87ca37",
+      "avatar": {
+        "key": "authors/sallust-avatar-8932f0c7.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "eab39fd0632bd8d04aa82a7ce99927b27f73f2d29ac52d47f7e971486e87ca37"
+      }
     },
     "santiago-ramon-y-cajal": {
       "key": "authors/santiago-ramon-y-cajal-f7c21fdf.jpg",
@@ -1871,7 +2567,13 @@
         "url": null
       },
       "credit": null,
-      "sha256": "f7c21fdf61a467d0e8b84ffd4c796f6f26a08cc4d9b458bfb60eef72b05bf272"
+      "sha256": "f7c21fdf61a467d0e8b84ffd4c796f6f26a08cc4d9b458bfb60eef72b05bf272",
+      "avatar": {
+        "key": "authors/santiago-ramon-y-cajal-avatar-ae185d01.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "f7c21fdf61a467d0e8b84ffd4c796f6f26a08cc4d9b458bfb60eef72b05bf272"
+      }
     },
     "sarah-bernhardt": {
       "key": "authors/sarah-bernhardt-a66f0a04.png",
@@ -1887,7 +2589,13 @@
         "url": null
       },
       "credit": "Nadar",
-      "sha256": "a66f0a04b0e89f60d741d210874638c1d011e3b9b1b98b29062646fc7650854e"
+      "sha256": "a66f0a04b0e89f60d741d210874638c1d011e3b9b1b98b29062646fc7650854e",
+      "avatar": {
+        "key": "authors/sarah-bernhardt-avatar-5cc0a0cf.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "a66f0a04b0e89f60d741d210874638c1d011e3b9b1b98b29062646fc7650854e"
+      }
     },
     "seneca": {
       "key": "authors/seneca-04a0603b.jpg",
@@ -1903,7 +2611,13 @@
         "url": "https://creativecommons.org/licenses/by-sa/3.0/"
       },
       "credit": "Calidius",
-      "sha256": "04a0603bcfb1746a61e1de74a723e1274199c0134ee5192e7fc8675cc4f7b51c"
+      "sha256": "04a0603bcfb1746a61e1de74a723e1274199c0134ee5192e7fc8675cc4f7b51c",
+      "avatar": {
+        "key": "authors/seneca-avatar-3ff517b6.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "04a0603bcfb1746a61e1de74a723e1274199c0134ee5192e7fc8675cc4f7b51c"
+      }
     },
     "sigmund-freud": {
       "key": "authors/sigmund-freud-8e536d11.jpg",
@@ -1919,7 +2633,13 @@
         "url": null
       },
       "credit": "Max Halberstadt",
-      "sha256": "8e536d11d121ed070fd32dfba3c379737ec6fae4cf1737e6ff188ec68842ce5d"
+      "sha256": "8e536d11d121ed070fd32dfba3c379737ec6fae4cf1737e6ff188ec68842ce5d",
+      "avatar": {
+        "key": "authors/sigmund-freud-avatar-3c3b7bc4.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "8e536d11d121ed070fd32dfba3c379737ec6fae4cf1737e6ff188ec68842ce5d"
+      }
     },
     "stendhal": {
       "key": "authors/stendhal-25a30ae8.jpg",
@@ -1935,7 +2655,13 @@
         "url": null
       },
       "credit": "Olof Johan Södermark",
-      "sha256": "25a30ae854243d67d568697ab35b5b0c339a7681072141754400565f4273a75f"
+      "sha256": "25a30ae854243d67d568697ab35b5b0c339a7681072141754400565f4273a75f",
+      "avatar": {
+        "key": "authors/stendhal-avatar-de0de024.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "25a30ae854243d67d568697ab35b5b0c339a7681072141754400565f4273a75f"
+      }
     },
     "sun-yat-sen": {
       "key": "authors/sun-yat-sen-fa99b8a3.jpg",
@@ -1951,7 +2677,13 @@
         "url": null
       },
       "credit": "上海波尔照相馆",
-      "sha256": "fa99b8a35e42ed0ebca88c15fa9acabc8068c996ae53ef6752ef516b1b169683"
+      "sha256": "fa99b8a35e42ed0ebca88c15fa9acabc8068c996ae53ef6752ef516b1b169683",
+      "avatar": {
+        "key": "authors/sun-yat-sen-avatar-63c34f10.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "fa99b8a35e42ed0ebca88c15fa9acabc8068c996ae53ef6752ef516b1b169683"
+      }
     },
     "susan-b-anthony": {
       "key": "authors/susan-b-anthony-735262d9.jpg",
@@ -1967,7 +2699,13 @@
         "url": null
       },
       "credit": null,
-      "sha256": "735262d9b00814f4588df2a44acdd1fe47cb32b51e9e62b0a7c881f55b19aae1"
+      "sha256": "735262d9b00814f4588df2a44acdd1fe47cb32b51e9e62b0a7c881f55b19aae1",
+      "avatar": {
+        "key": "authors/susan-b-anthony-avatar-14d33394.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "735262d9b00814f4588df2a44acdd1fe47cb32b51e9e62b0a7c881f55b19aae1"
+      }
     },
     "tacitus": {
       "key": "authors/tacitus-c97f2120.jpg",
@@ -1983,7 +2721,13 @@
         "url": null
       },
       "credit": null,
-      "sha256": "c97f21206ba760e3aad5d7ae83eff92c6b77f7a23bd96ff74e5eb6e4f0393fc8"
+      "sha256": "c97f21206ba760e3aad5d7ae83eff92c6b77f7a23bd96ff74e5eb6e4f0393fc8",
+      "avatar": {
+        "key": "authors/tacitus-avatar-93ca8191.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "c97f21206ba760e3aad5d7ae83eff92c6b77f7a23bd96ff74e5eb6e4f0393fc8"
+      }
     },
     "theodor-herzl": {
       "key": "authors/theodor-herzl-1259b7f5.jpg",
@@ -1999,7 +2743,13 @@
         "url": null
       },
       "credit": "Carl Pietzner",
-      "sha256": "1259b7f5cad1c29582bcb8cfaca6c5db096f9f58e836fdae13ebff9f3a520e0a"
+      "sha256": "1259b7f5cad1c29582bcb8cfaca6c5db096f9f58e836fdae13ebff9f3a520e0a",
+      "avatar": {
+        "key": "authors/theodor-herzl-avatar-de1fba62.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "1259b7f5cad1c29582bcb8cfaca6c5db096f9f58e836fdae13ebff9f3a520e0a"
+      }
     },
     "theodore-roosevelt": {
       "key": "authors/theodore-roosevelt-ebbd51eb.jpg",
@@ -2015,7 +2765,13 @@
         "url": null
       },
       "credit": "Adam Cuerden",
-      "sha256": "ebbd51ebc3303ce6a141b09704ab5e2d493cb2f02b64b2103fb870634ec76ba3"
+      "sha256": "ebbd51ebc3303ce6a141b09704ab5e2d493cb2f02b64b2103fb870634ec76ba3",
+      "avatar": {
+        "key": "authors/theodore-roosevelt-avatar-86fea02a.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "ebbd51ebc3303ce6a141b09704ab5e2d493cb2f02b64b2103fb870634ec76ba3"
+      }
     },
     "theophile-gautier": {
       "key": "authors/theophile-gautier-936190b9.png",
@@ -2031,7 +2787,13 @@
         "url": null
       },
       "credit": "Nadar",
-      "sha256": "936190b99547fabedff038dc0c3bae2955ca2eceece01bcac7da112a001adc3f"
+      "sha256": "936190b99547fabedff038dc0c3bae2955ca2eceece01bcac7da112a001adc3f",
+      "avatar": {
+        "key": "authors/theophile-gautier-avatar-1de07e65.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "936190b99547fabedff038dc0c3bae2955ca2eceece01bcac7da112a001adc3f"
+      }
     },
     "thomas-aquinas": {
       "key": "authors/thomas-aquinas-709b8f04.jpg",
@@ -2047,7 +2809,13 @@
         "url": null
       },
       "credit": "Carlo Crivelli",
-      "sha256": "709b8f04b293cb79667d8aac0e8413a0403dfea9112447355f90fb479d8d9499"
+      "sha256": "709b8f04b293cb79667d8aac0e8413a0403dfea9112447355f90fb479d8d9499",
+      "avatar": {
+        "key": "authors/thomas-aquinas-avatar-9dda82e0.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "709b8f04b293cb79667d8aac0e8413a0403dfea9112447355f90fb479d8d9499"
+      }
     },
     "thomas-henry-huxley": {
       "key": "authors/thomas-henry-huxley-e3894ff4.jpg",
@@ -2063,7 +2831,13 @@
         "url": null
       },
       "credit": "Lock & Whitfield",
-      "sha256": "e3894ff4926088769c2fd28de777ecbf39b3ca585069f0eeeea92d8eb673caee"
+      "sha256": "e3894ff4926088769c2fd28de777ecbf39b3ca585069f0eeeea92d8eb673caee",
+      "avatar": {
+        "key": "authors/thomas-henry-huxley-avatar-7d6be3cb.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "e3894ff4926088769c2fd28de777ecbf39b3ca585069f0eeeea92d8eb673caee"
+      }
     },
     "thomas-hobbes": {
       "key": "authors/thomas-hobbes-9a58d04d.jpg",
@@ -2079,7 +2853,13 @@
         "url": null
       },
       "credit": "John Michael Wright",
-      "sha256": "9a58d04dfd5620ac1e7801d5d596cbbb31ed14b9c88134bec679cf6843777f07"
+      "sha256": "9a58d04dfd5620ac1e7801d5d596cbbb31ed14b9c88134bec679cf6843777f07",
+      "avatar": {
+        "key": "authors/thomas-hobbes-avatar-c12aaabc.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "9a58d04dfd5620ac1e7801d5d596cbbb31ed14b9c88134bec679cf6843777f07"
+      }
     },
     "thomas-jefferson": {
       "key": "authors/thomas-jefferson-b20f16c6.jpg",
@@ -2095,7 +2875,13 @@
         "url": null
       },
       "credit": "Rembrandt Peale",
-      "sha256": "b20f16c6d7cc0b54dd8c18a47b1a4eda84e4a704fe95385f51f234e767a18003"
+      "sha256": "b20f16c6d7cc0b54dd8c18a47b1a4eda84e4a704fe95385f51f234e767a18003",
+      "avatar": {
+        "key": "authors/thomas-jefferson-avatar-d72924c0.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "b20f16c6d7cc0b54dd8c18a47b1a4eda84e4a704fe95385f51f234e767a18003"
+      }
     },
     "thomas-paine": {
       "key": "authors/thomas-paine-f7fbf82d.jpg",
@@ -2111,7 +2897,13 @@
         "url": null
       },
       "credit": "Auguste Millière, After George Romney, After William Sharp",
-      "sha256": "f7fbf82d6fb63076cb3b8e0ae4f69ddaf300797f01ee5e44daff8b99c1c500d6"
+      "sha256": "f7fbf82d6fb63076cb3b8e0ae4f69ddaf300797f01ee5e44daff8b99c1c500d6",
+      "avatar": {
+        "key": "authors/thomas-paine-avatar-84d220c7.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "f7fbf82d6fb63076cb3b8e0ae4f69ddaf300797f01ee5e44daff8b99c1c500d6"
+      }
     },
     "thucydides": {
       "key": "authors/thucydides-b207a23c.jpg",
@@ -2127,7 +2919,13 @@
         "url": "https://creativecommons.org/licenses/by-sa/3.0"
       },
       "credit": "user:shakko",
-      "sha256": "b207a23cb840d961296ffc82b0c6dca8ad74c6014b0c1aaa8b3fd0944786ba4a"
+      "sha256": "b207a23cb840d961296ffc82b0c6dca8ad74c6014b0c1aaa8b3fd0944786ba4a",
+      "avatar": {
+        "key": "authors/thucydides-avatar-95976c06.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "b207a23cb840d961296ffc82b0c6dca8ad74c6014b0c1aaa8b3fd0944786ba4a"
+      }
     },
     "victor-hugo": {
       "key": "authors/victor-hugo-7e97874d.jpg",
@@ -2143,7 +2941,13 @@
         "url": null
       },
       "credit": "Étienne Carjat",
-      "sha256": "7e97874d610f345baf2fdd843fc3284c8b5f4a458caf5d8ee608a06fa82b24e2"
+      "sha256": "7e97874d610f345baf2fdd843fc3284c8b5f4a458caf5d8ee608a06fa82b24e2",
+      "avatar": {
+        "key": "authors/victor-hugo-avatar-54f14d04.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "7e97874d610f345baf2fdd843fc3284c8b5f4a458caf5d8ee608a06fa82b24e2"
+      }
     },
     "virginia-woolf": {
       "key": "authors/virginia-woolf-bfe23358.jpg",
@@ -2159,7 +2963,13 @@
         "url": null
       },
       "credit": null,
-      "sha256": "bfe23358ae608704552616e4de5934154eb20e9e9a6143d5bc2a985aea3381e5"
+      "sha256": "bfe23358ae608704552616e4de5934154eb20e9e9a6143d5bc2a985aea3381e5",
+      "avatar": {
+        "key": "authors/virginia-woolf-avatar-610d447f.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "bfe23358ae608704552616e4de5934154eb20e9e9a6143d5bc2a985aea3381e5"
+      }
     },
     "vitruvius": {
       "key": "authors/vitruvius-c3f58962.jpg",
@@ -2175,7 +2985,13 @@
         "url": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "credit": "Mikceo",
-      "sha256": "c3f589629060fd6ef7435c6bc0f1a0c40e6ab7b049975f7a94a88dff5b8c3b58"
+      "sha256": "c3f589629060fd6ef7435c6bc0f1a0c40e6ab7b049975f7a94a88dff5b8c3b58",
+      "avatar": {
+        "key": "authors/vitruvius-avatar-a1e2021d.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "c3f589629060fd6ef7435c6bc0f1a0c40e6ab7b049975f7a94a88dff5b8c3b58"
+      }
     },
     "voltaire": {
       "key": "authors/voltaire-43986675.jpg",
@@ -2191,7 +3007,13 @@
         "url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
       },
       "credit": "Nicolas de Largillière",
-      "sha256": "43986675e9620de1944c7cb34bb2c21d918697bf52df038599fb5e0f78764e55"
+      "sha256": "43986675e9620de1944c7cb34bb2c21d918697bf52df038599fb5e0f78764e55",
+      "avatar": {
+        "key": "authors/voltaire-avatar-54f3f29f.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "43986675e9620de1944c7cb34bb2c21d918697bf52df038599fb5e0f78764e55"
+      }
     },
     "walt-whitman": {
       "key": "authors/walt-whitman-7c15bf75.jpg",
@@ -2207,7 +3029,13 @@
         "url": null
       },
       "credit": "George Collins Cox, Adam Cuerden",
-      "sha256": "7c15bf7525c976e2b5b7fa413de1f9908dcf84474dca65af6704fd67625638a9"
+      "sha256": "7c15bf7525c976e2b5b7fa413de1f9908dcf84474dca65af6704fd67625638a9",
+      "avatar": {
+        "key": "authors/walt-whitman-avatar-827d6960.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "7c15bf7525c976e2b5b7fa413de1f9908dcf84474dca65af6704fd67625638a9"
+      }
     },
     "walter-scott": {
       "key": "authors/walter-scott-0c8ad89a.jpg",
@@ -2223,7 +3051,13 @@
         "url": null
       },
       "credit": "Henry Raeburn",
-      "sha256": "0c8ad89af95622a18b7b69b5abad0813e6a570ff8ef0b8675ad26bc2ea6f2d71"
+      "sha256": "0c8ad89af95622a18b7b69b5abad0813e6a570ff8ef0b8675ad26bc2ea6f2d71",
+      "avatar": {
+        "key": "authors/walter-scott-avatar-037bde77.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "0c8ad89af95622a18b7b69b5abad0813e6a570ff8ef0b8675ad26bc2ea6f2d71"
+      }
     },
     "web-du-bois": {
       "key": "authors/web-du-bois-23fe528c.jpg",
@@ -2239,7 +3073,13 @@
         "url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
       },
       "credit": "James E. Purdy, Adam Cuerden",
-      "sha256": "23fe528c71ae2993b8cb4dce6a8a730f94b4e81fc0aea2c6e62c1af81189732d"
+      "sha256": "23fe528c71ae2993b8cb4dce6a8a730f94b4e81fc0aea2c6e62c1af81189732d",
+      "avatar": {
+        "key": "authors/web-du-bois-avatar-d55617bf.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "23fe528c71ae2993b8cb4dce6a8a730f94b4e81fc0aea2c6e62c1af81189732d"
+      }
     },
     "wilhelm-von-humboldt": {
       "key": "authors/wilhelm-von-humboldt-34a81a99.jpg",
@@ -2255,7 +3095,13 @@
         "url": null
       },
       "credit": null,
-      "sha256": "34a81a994344640267ce09292cc1812542f5e27c3f1ea496b60f4bbd81029a4b"
+      "sha256": "34a81a994344640267ce09292cc1812542f5e27c3f1ea496b60f4bbd81029a4b",
+      "avatar": {
+        "key": "authors/wilhelm-von-humboldt-avatar-b840a837.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "34a81a994344640267ce09292cc1812542f5e27c3f1ea496b60f4bbd81029a4b"
+      }
     },
     "william-james": {
       "key": "authors/william-james-7c8be76e.jpg",
@@ -2271,7 +3117,13 @@
         "url": null
       },
       "credit": "Alice Boughton",
-      "sha256": "7c8be76e8ce27775a605c1ece9f7d7dcebd95c129c7750909b62a3d4d749d5d3"
+      "sha256": "7c8be76e8ce27775a605c1ece9f7d7dcebd95c129c7750909b62a3d4d749d5d3",
+      "avatar": {
+        "key": "authors/william-james-avatar-a363e890.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "7c8be76e8ce27775a605c1ece9f7d7dcebd95c129c7750909b62a3d4d749d5d3"
+      }
     },
     "william-shakespeare": {
       "key": "authors/william-shakespeare-8c3bc54e.jpg",
@@ -2287,7 +3139,13 @@
         "url": null
       },
       "credit": "Attributed to John Taylor",
-      "sha256": "8c3bc54e44fd0643687eb7f9e92e2443ee2e91334b820bd5235b7572e8814b52"
+      "sha256": "8c3bc54e44fd0643687eb7f9e92e2443ee2e91334b820bd5235b7572e8814b52",
+      "avatar": {
+        "key": "authors/william-shakespeare-avatar-2e3e2ff7.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "8c3bc54e44fd0643687eb7f9e92e2443ee2e91334b820bd5235b7572e8814b52"
+      }
     },
     "woodrow-wilson": {
       "key": "authors/woodrow-wilson-3604b3a9.jpg",
@@ -2303,7 +3161,13 @@
         "url": null
       },
       "credit": "Harris & Ewing, photographer",
-      "sha256": "3604b3a98ad74801534007bd080c88b17356d1584ec2787a1d1f15b025329c5c"
+      "sha256": "3604b3a98ad74801534007bd080c88b17356d1584ec2787a1d1f15b025329c5c",
+      "avatar": {
+        "key": "authors/woodrow-wilson-avatar-9747b1db.jpg",
+        "width": 160,
+        "height": 160,
+        "source": "3604b3a98ad74801534007bd080c88b17356d1584ec2787a1d1f15b025329c5c"
+      }
     }
   }
 }

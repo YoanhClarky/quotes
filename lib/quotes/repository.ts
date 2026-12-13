@@ -67,6 +67,8 @@ export interface CatalogueIndex {
 export interface QuoteRepository {
   list(query: QuoteQuery): Promise<QuotePage>;
   findById(id: string): Promise<Quote | null>;
+  /** Every published quote, newest first: what search reads. Not for pages, which are paged through `list`. */
+  publishedQuotes(): Promise<Quote[]>;
   /** All registered authors, including those without a published quote. */
   registeredAuthors(): Promise<Author[]>;
   authorCatalogue(options: { category: AuthorCategory; locale: Locale; limit: number; page: number }): Promise<{ items: AuthorCatalogueEntry[]; hasMore: boolean }>;
@@ -123,6 +125,9 @@ export const localQuoteRepository: QuoteRepository = {
   },
   async findById(id) {
     return published().find((quote) => quote.id === id) ?? null;
+  },
+  async publishedQuotes() {
+    return [...published()].sort((a, b) => (a.addedAt < b.addedAt ? 1 : a.addedAt > b.addedAt ? -1 : a.id.localeCompare(b.id)));
   },
   async registeredAuthors() {
     return [...DEMO_AUTHORS];

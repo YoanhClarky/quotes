@@ -42,6 +42,7 @@ export type PagePath =
   | `/topics/${string}`
   | "/authors"
   | `/authors/${string}`
+  | "/search"
   | AccountPage
   | `/c/${string}`;
 
@@ -60,6 +61,7 @@ export const PAGE_PATHS: readonly PagePath[] = [
   "/topics",
   ...QUOTE_THEMES.map((theme): PagePath => `/topics/${theme}`),
   "/authors",
+  "/search",
   ...ACCOUNT_PAGES,
 ];
 

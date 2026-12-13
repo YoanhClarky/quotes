@@ -123,6 +123,15 @@ export function quotesBreadcrumbJsonLd(locale: Locale, messages: Messages): Reco
   return breadcrumbJsonLd(locale, [{ name: messages.quotes.title, path: localePath(locale, "/quotes") }]);
 }
 
+/**
+ * The search page. It is never offered to search engines: what it shows depends on what was typed, and a page of
+ * results for a made-up word is not something to index. `query` is what was searched for, when something was.
+ */
+export function searchMetadata(locale: Locale, messages: Messages, query: string | null): Metadata {
+  const title = query === null ? messages.search.title : interpolate(messages.search.metaTitle, { query });
+  return pageMetadata(locale, "/search", { title, description: messages.search.lead }, false);
+}
+
 /** The topics page. `indexable` stays false until at least one real quote is published. */
 export function topicsMetadata(locale: Locale, messages: Messages, indexable: boolean): Metadata {
   return pageMetadata(locale, "/topics", { title: messages.topics.metaTitle, description: messages.topics.metaDescription }, indexable);
@@ -374,8 +383,8 @@ export function sitemapPages(index: CatalogueIndex): SitemapPage[] {
 }
 
 /**
- * Structured data for the home page. Deliberately small: no search action (search is not
- * connected) and nothing about the demo quotes, which are not published content.
+ * Structured data for the home page. Deliberately small: no search action (Google no longer shows a search box
+ * in its results, so there is nothing to gain) and nothing about the demo quotes, which are not published content.
  */
 export function websiteJsonLd(locale: Locale, messages: Messages): Record<string, unknown> {
   return {

@@ -11,7 +11,6 @@ export const fr: Messages = {
   header: {
     homeLabel: "Quotes, accueil",
     navLabel: "Navigation principale",
-    soon: "Bientôt",
     nav: {
       quotes: "Citations",
       authors: "Auteurs",
@@ -39,7 +38,21 @@ export const fr: Messages = {
   search: {
     label: "Rechercher des citations",
     placeholder: "Rechercher une citation, un auteur ou un thème",
-    note: "La recherche n’est pas encore connectée. Elle ouvrira avec les premières citations publiées.",
+    submit: "Rechercher",
+    title: "Recherche",
+    metaTitle: "Recherche\u00a0: {query}",
+    lead: "Trouvez une citation par ses mots, un auteur par son nom ou un thème par son titre.",
+    hint: "Essayez un mot, un nom ou un thème\u00a0: amour, Sénèque, courage.",
+    resultsFor: "Résultats pour {query}",
+    quotesHeading: "Citations ({count})",
+    authorsHeading: "Auteurs ({count})",
+    topicsHeading: "Thèmes ({count})",
+    quotesLabel: "Citations trouvées",
+    authorsLabel: "Auteurs trouvés",
+    topicsLabel: "Thèmes trouvés",
+    noResults: "Aucun résultat pour {query}. Vérifiez l’orthographe, essayez moins de mots ou parcourez les auteurs et les thèmes.",
+    tooShort: "Saisissez au moins deux lettres pour lancer la recherche.",
+    refine: "Les {shown} meilleurs résultats sont affichés. Ajoutez un mot pour affiner la recherche.",
   },
   demo: {
     title: "Deux citations pour essayer la mise en page",

@@ -17,7 +17,6 @@ export const en = {
   header: {
     homeLabel: "Quotes, home",
     navLabel: "Main navigation",
-    soon: "Soon",
     nav: {
       quotes: "Quotes",
       authors: "Authors",
@@ -45,7 +44,21 @@ export const en = {
   search: {
     label: "Search quotes",
     placeholder: "Search by quote, author or topic",
-    note: "Search is not connected yet. It opens with the first published quotes.",
+    submit: "Search",
+    title: "Search",
+    metaTitle: "Search: {query}",
+    lead: "Find a quote by its words, an author by their name or a topic by its title.",
+    hint: "Try a word, a name or a topic: love, Seneca, courage.",
+    resultsFor: "Results for {query}",
+    quotesHeading: "Quotes ({count})",
+    authorsHeading: "Authors ({count})",
+    topicsHeading: "Topics ({count})",
+    quotesLabel: "Matching quotes",
+    authorsLabel: "Matching authors",
+    topicsLabel: "Matching topics",
+    noResults: "Nothing matches {query}. Check the spelling, try fewer words, or browse the authors and the topics.",
+    tooShort: "Type at least two letters to search.",
+    refine: "Showing the {shown} best matches. Add a word to narrow the search.",
   },
   demo: {
     title: "Two quotes to try the layout",

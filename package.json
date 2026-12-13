@@ -16,6 +16,7 @@
     "db:import": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/import-catalogue.ts",
     "s3:check": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/s3-check.ts",
     "authors:images": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/author-images.ts",
+    "authors:avatars": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/author-avatars.ts",
     "admin": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/admin.ts"
   },
   "dependencies": {
@@ -35,6 +36,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "sharp": "^0.35.6",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   }

@@ -5,7 +5,7 @@ import { localePath, type PagePath } from "@/lib/site";
 
 import { AccountMenu } from "./account-menu";
 import { LanguageMenu, type LanguageOption } from "./language-menu";
-import { UserIcon } from "./icons";
+import { SearchIcon, UserIcon } from "./icons";
 import { Logo } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
 
@@ -33,7 +33,7 @@ export function languageOptions(pagePath: PagePath = ""): LanguageOption[] {
  * same pages from the footer and from the quotes themselves.
  */
 export function Header({ locale, messages, pagePath = "", account = null }: { locale: Locale; messages: Messages; pagePath?: PagePath; account?: { name: string; email: string } | null }) {
-  const { header, controls } = messages;
+  const { header, controls, search } = messages;
   const { menu, nav: accountNav, app, settings } = messages.account;
   const inQuotes = pagePath === "/quotes";
   const inTopics = pagePath === "/topics" || pagePath.startsWith("/topics/");
@@ -86,6 +86,14 @@ export function Header({ locale, messages, pagePath = "", account = null }: { lo
         </nav>
 
         <div className="flex items-center gap-2">
+          <a
+            href={localePath(locale, "/search")}
+            aria-label={search.label}
+            aria-current={pagePath === "/search" ? "page" : undefined}
+            className="inline-flex h-11 min-w-11 items-center justify-center text-fg hover:text-accent aria-[current=page]:text-accent"
+          >
+            <SearchIcon width={20} height={20} />
+          </a>
           {account ? (
             // Signed in: who they are, their creations and profile, the app, and the way out, from every page.
             <AccountMenu

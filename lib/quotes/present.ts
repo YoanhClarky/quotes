@@ -26,24 +26,20 @@ function isSameLanguage(tag: string, locale: Locale): boolean {
 }
 
 /**
- * Picks what to show for a locale: its translation, else the original when it is already in that
+ * Picks the text to show for a locale: its translation, else the original when it is already in that
  * language, else the English translation, else the original.
  */
-export function presentQuote(quote: Quote, locale: Locale): QuoteView {
-  const info = LOCALE_INFO[locale];
+export function displayText(quote: Quote, locale: Locale): { text: string; textLang: string } {
   const translated = quote.translations[locale];
   const english = quote.translations.en;
+  if (translated !== undefined) return { text: translated, textLang: LOCALE_INFO[locale].htmlLang };
+  if (!isSameLanguage(quote.originalLanguage, locale) && english !== undefined) return { text: english, textLang: "en" };
+  return { text: quote.text, textLang: quote.originalLanguage };
+}
 
-  let text = quote.text;
-  let textLang = quote.originalLanguage;
-  if (translated !== undefined) {
-    text = translated;
-    textLang = info.htmlLang;
-  } else if (!isSameLanguage(quote.originalLanguage, locale) && english !== undefined) {
-    text = english;
-    textLang = "en";
-  }
-
+/** Everything a quote block shows, for a locale. */
+export function presentQuote(quote: Quote, locale: Locale): QuoteView {
+  const { text, textLang } = displayText(quote, locale);
   const isOriginal = text === quote.text;
   const source = quote.source
     ? [pickLocalized(quote.source.title, locale), quote.source.reference].filter(Boolean).join(" ")

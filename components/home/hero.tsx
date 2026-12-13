@@ -1,5 +1,5 @@
 import { QuoteTile } from "@/components/quote/quote-tile";
-import { SearchIcon } from "@/components/site/icons";
+import { SearchForm } from "@/components/search/search-form";
 import type { Locale } from "@/lib/i18n/config";
 import type { Messages } from "@/lib/i18n/messages";
 import type { QuoteView } from "@/lib/quotes/present";
@@ -8,10 +8,10 @@ import { localePath } from "@/lib/site";
 /**
  * The first screen: what the site is, one clear action, and the thing it will make, shown. The
  * poster is the demo quote set as the image the visual creator will produce, labelled as demo.
- * The search box is visibly not connected yet: disabled, marked "Soon" and described for screen readers.
+ * The search box is a plain form that opens the search page (it works without JavaScript).
  */
 export function Hero({ view, locale, messages }: { view: QuoteView | undefined; locale: Locale; messages: Messages }) {
-  const { hero, search, demo, header } = messages;
+  const { hero, demo } = messages;
 
   return (
     <section aria-labelledby="hero-title">
@@ -31,28 +31,7 @@ export function Hero({ view, locale, messages }: { view: QuoteView | undefined; 
 
           <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-muted sm:text-xl">{hero.lead}</p>
 
-          <form role="search" aria-label={search.label} className="mt-9 max-w-xl">
-            <div className="flex h-14 items-center border border-line bg-sunken">
-              <label htmlFor="quote-search" className="sr-only">
-                {search.label}
-              </label>
-              <span className="flex w-12 shrink-0 items-center justify-center text-muted" aria-hidden="true">
-                <SearchIcon />
-              </span>
-              <input
-                id="quote-search"
-                type="search"
-                disabled
-                aria-describedby="search-note"
-                placeholder={search.placeholder}
-                className="w-0 min-w-0 flex-1 bg-transparent text-base text-fg placeholder:text-muted disabled:cursor-not-allowed"
-              />
-              <span className="badge me-3 shrink-0">{header.soon}</span>
-            </div>
-            <p id="search-note" className="sr-only">
-              {search.note}
-            </p>
-          </form>
+          <SearchForm locale={locale} messages={messages} id="quote-search" className="mt-9 max-w-xl" />
 
           <a
             href={localePath(locale, "/create")}

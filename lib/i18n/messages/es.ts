@@ -10,7 +10,6 @@ export const es: Messages = {
   header: {
     homeLabel: "Quotes, inicio",
     navLabel: "Navegación principal",
-    soon: "Próximamente",
     nav: {
       quotes: "Citas",
       authors: "Autores",
@@ -38,7 +37,21 @@ export const es: Messages = {
   search: {
     label: "Buscar citas",
     placeholder: "Busca por cita, autor o tema",
-    note: "La búsqueda aún no está conectada. Se abrirá con las primeras citas publicadas.",
+    submit: "Buscar",
+    title: "Búsqueda",
+    metaTitle: "Búsqueda: {query}",
+    lead: "Encuentra una cita por sus palabras, un autor por su nombre o un tema por su título.",
+    hint: "Prueba con una palabra, un nombre o un tema: amor, Séneca, valentía.",
+    resultsFor: "Resultados para {query}",
+    quotesHeading: "Citas ({count})",
+    authorsHeading: "Autores ({count})",
+    topicsHeading: "Temas ({count})",
+    quotesLabel: "Citas encontradas",
+    authorsLabel: "Autores encontrados",
+    topicsLabel: "Temas encontrados",
+    noResults: "Ningún resultado para {query}. Revisa la ortografía, prueba con menos palabras o explora los autores y los temas.",
+    tooShort: "Escribe al menos dos letras para buscar.",
+    refine: "Se muestran los {shown} mejores resultados. Añade una palabra para afinar la búsqueda.",
   },
   demo: {
     title: "Dos citas para probar el diseño",

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 
 import { DemoNote } from "@/components/quote/demo-note";
 import { ArrowIcon } from "@/components/site/icons";
+import { TopicArt } from "@/components/topics/topic-art";
 import { TopicIcon } from "@/components/topics/topic-icon";
 import { LOCALE_INFO, isLocale } from "@/lib/i18n/config";
 import { formatCount } from "@/lib/i18n/format";
@@ -122,8 +123,12 @@ export default async function TopicsPage({ params, searchParams }: PageProps<"/[
               <li key={topic.slug} className="h-full min-w-0">
                 <a
                   href={localePath(lang, topicPath(topic.slug))}
-                  className="group flex h-full min-h-32 min-w-0 flex-col border border-line p-4 hover:border-accent hover:bg-sunken sm:min-h-40 sm:p-5"
+                  className="group flex h-full min-h-32 min-w-0 flex-col border border-line hover:border-accent hover:bg-sunken sm:min-h-40"
                 >
+                  <span className="block h-20 overflow-hidden border-b border-line sm:h-24">
+                    <TopicArt slug={topic.slug} category={topic.category} />
+                  </span>
+                  <span className="flex flex-1 flex-col p-4 sm:p-5">
                   {/* Long names (German compounds, "Responsabilidade") must wrap inside the card: the flex children may shrink, and a word that still does not fit is hyphenated or broken. */}
                   <span className="flex items-center justify-between gap-3">
                     <span className="min-w-0 font-serif text-lg font-medium leading-tight hyphens-auto [overflow-wrap:anywhere] sm:text-xl">{pickLocalized(topic.name, lang)}</span>
@@ -132,6 +137,7 @@ export default async function TopicsPage({ params, searchParams }: PageProps<"/[
                   <span className="mt-4 flex flex-1 items-end justify-between gap-3 text-sm leading-relaxed text-muted">
                     <span className="min-w-0 hyphens-auto [overflow-wrap:anywhere]">{pickLocalized(topic.description, lang)}</span>
                     <ArrowIcon width={18} height={18} className="shrink-0 text-accent rtl:-scale-x-100" />
+                  </span>
                   </span>
                 </a>
               </li>

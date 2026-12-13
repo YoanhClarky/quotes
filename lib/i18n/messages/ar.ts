@@ -11,7 +11,6 @@ export const ar: Messages = {
   header: {
     homeLabel: "Quotes، الرئيسية",
     navLabel: "التنقل الرئيسي",
-    soon: "قريبًا",
     nav: {
       quotes: "اقتباسات",
       authors: "المؤلفون",
@@ -39,7 +38,21 @@ export const ar: Messages = {
   search: {
     label: "ابحث في الاقتباسات",
     placeholder: "ابحث باقتباس أو مؤلف أو موضوع",
-    note: "البحث غير مفعّل بعد. سيُفتح مع أولى الاقتباسات المنشورة.",
+    submit: "بحث",
+    title: "البحث",
+    metaTitle: "البحث: {query}",
+    lead: "اعثر على اقتباس من خلال كلماته، أو على مؤلف من خلال اسمه، أو على موضوع من خلال عنوانه.",
+    hint: "جرّب كلمة أو اسمًا أو موضوعًا: الحب، سنيكا، الشجاعة.",
+    resultsFor: "نتائج البحث عن {query}",
+    quotesHeading: "اقتباسات ({count})",
+    authorsHeading: "المؤلفون ({count})",
+    topicsHeading: "المواضيع ({count})",
+    quotesLabel: "الاقتباسات المطابقة",
+    authorsLabel: "المؤلفون المطابقون",
+    topicsLabel: "المواضيع المطابقة",
+    noResults: "لا توجد نتائج لـ {query}. تحقق من الإملاء، أو جرّب كلمات أقل، أو تصفح المؤلفين والمواضيع.",
+    tooShort: "اكتب حرفين على الأقل للبحث.",
+    refine: "تُعرض أفضل {shown} نتائج. أضف كلمة لتضييق البحث.",
   },
   demo: {
     title: "اقتباسان لتجربة التصميم",

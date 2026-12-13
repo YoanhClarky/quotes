@@ -92,6 +92,10 @@ The sixth batch is in `data/catalogue-quotes.v6.json`: **111 published quotes, o
 - **From a quote to an image.** Each quote block has "Create a visual from this quote": `/<lang>/create?quote=<id>` opens the creator on it. The id is checked against the id pattern and against the quotes the creator knows, and anything else is ignored. The canonical address stays `/<lang>/create`.
 - **Paging.** A topic page shows 50 quotes (`LIST_PAGE_SIZE`, `lib/quotes/paging.ts`); the next ones are at `?page=2` and after, each page with its own canonical address, title and hreflang set, and a plain "Previous page / Next page" link with `rel="prev"`/`rel="next"`. Anything that is not a whole number from 1 to 200 is page 1; a page past the end is a 404.
 
+## Topic pictures
+
+Every topic has a picture of its own, drawn by the site (`lib/topics/art.ts`, `components/topics/topic-art.tsx`): a composition of colour and shape (sun and hills, waves, rings, mountains, mosaic, arches) worked out from the topic's slug and its category. The **category sets the colour** (the 17 categories are spread round the colour wheel) and the **topic sets the drawing**, so the same topic always looks the same and the grid reads as a family. It is inline SVG: no file, no request, no other host, **nothing to license or credit**, sharp at every size, and the same on a light and a dark page. It is on the topic cards, beside the title of a topic page and on topic results in the search. The slug never reaches the SVG as text, only the numbers and path commands worked out from it (tested). If photos are wanted later, free sources exist (Wikimedia Commons, Pexels, Unsplash, Pixabay), but each of the 500+ topics would need a picture chosen by hand to fit, hosted and credited: the drawing is the choice that scales.
+
 ## Authors
 
 `/<lang>/authors` shows category cards with live author and published-quote counts. Selecting a category lists authors 50 at a time; `/<lang>/authors/<slug>` (`/en/authors/seneca`) shows the author and their quotes.
@@ -102,6 +106,17 @@ The sixth batch is in `data/catalogue-quotes.v6.json`: **111 published quotes, o
 - **Not indexed until it is worth indexing**, the same rule as topics (`MIN_QUOTES_TO_INDEX`, 2 real quotes): `noindex, follow` and out of the sitemap below that, on by itself with the second real quote. Paging works as for topics (an author with more than 50 quotes, such as Jane Austen, has `?page=2`).
 - **Links.** The name of the author on every quote leads to their page (not on their own page), the header, the footer and the home page lead to the list, and the creator is one tap from each quote.
 - **API.** A quote now carries `author.slug` next to the name (additive). There is no author filter in the API yet.
+
+### Search
+
+`/<lang>/search?q=...` (`app/[lang]/search/page.tsx`) searches the quotes, the authors and the topics. The box is a plain GET form (`components/search/search-form.tsx`), on the home page and on the search page, and there is a search icon in the header of every page, so it works without JavaScript and a search has an address that can be shared. The engine is `lib/quotes/search.ts`, pure and tested:
+
+- **What is compared is folded**: lower case, no accents or other marks, ligatures spelled out (`œ`, `ß`), Arabic alef forms unified. "Sénèque", "seneque" and "SENEQUE" are the same word. Chinese, Japanese and Korean are searched as text without spaces; one character is enough for them, two letters for the rest.
+- **Every word must be found**, each in any of: the text the visitor reads, the original wording, the author's name (in any language), the topic's name, the title of the source. "seneca anger" finds the quotes by Seneca that speak of anger. At most 6 words and 80 characters count.
+- **Order**: the words side by side in the order typed first, then whole words before parts of words, the text before the rest, then the newest quote, so the order is the same on every visit. Authors and topics are found by name (topics also by description), only those that hold a published quote, at most 8 of each, first page only. The quotes are paged like every list (50 a page, `?q=...&page=2`, a page past the end is a 404).
+- **Where the library comes from.** `repository.publishedQuotes()` is read once and kept for 30 seconds (`loadSearchCorpus`), so a burst of searches reads the store once; a quote published or taken down shows in search within 30 seconds (its own page is always current). The matching itself is in memory (20,000 quotes in about half a second, tested). **Beyond roughly 50,000 quotes**, replace it with PostgreSQL full text search (`tsvector`, a GIN index, a text search configuration per language) behind the same `searchCorpus` result shape.
+- **Never indexed.** `searchMetadata` gives `noindex, follow`, the page is not in the sitemap, and the page only links to other pages of the same search, so there is no crawl trap. The abuse guard counts a search like any page. A search text is only ever read as text: it is escaped by React and never reaches the database.
+- **Not done:** suggestions while typing, and the search of the topics page (`/topics?q=`, name and category) is separate from this one.
 
 ### Portraits of authors
 
@@ -121,7 +136,9 @@ npm run authors:images -- --publish --approve-unverified [--reject slug,slug]
 - **Wikimedia limits an anonymous client that goes fast** (HTTP 429): the script waits 1.5 s between requests, so the 164 authors take about 25 minutes.
 - **The bucket.** Credentials of an IAM user (`quotes-storage-user`) allowed `s3:PutObject`, `GetObject`, `DeleteObject` on `arn:aws:s3:::quotes-codigone-storage-2026/authors/*` and `s3:ListBucket` on the bucket; a bucket policy that lets everyone `s3:GetObject` on `authors/*` only; "Block public access" off for the two bucket-policy settings and on for the two ACL ones. Everything else in the bucket stays private. The four variables `AWS_REGION`, `AWS_S3_BUCKET`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` are needed **only on the machine that runs these scripts**: the site never calls S3 (the page only needs the picture's address), so leave them out of the server's `.env`.
 - **Code.** `lib/storage/sigv4.ts` signs the requests (AWS Signature V4, checked against the example in the AWS documentation) and `lib/storage/s3.ts` does put/get/head/delete over HTTPS, so the project has no AWS SDK. The security policy allows images from that one origin (`lib/authors/portrait-origin.ts`, `buildCsp`).
-- **Not done:** the portrait is not the share image of the page (it is small and not 1.91:1; the site's own share image stays), and the authors list does not show faces yet.
+- **Small pictures for lists.** The thumbnails are 250 to 500 px wide and tens of kilobytes; a page of fifty authors would load fifty of them. `npm run authors:avatars` cuts a 160 px square of every portrait (a few kilobytes, from a fifth of the way down the picture, where faces are), uploads it as `authors/<slug>-avatar-<hash>.jpg` and records it in the portrait's `avatar` (with the sha256 of the picture it was cut from: a replaced picture is known to need a new one). It needs `sharp` (a dev dependency) and the AWS keys, and only does what is missing; `-- --all` does everything again. A test refuses a data file where a portrait has no avatar.
+- **Faces in lists** (`components/author/avatar.tsx`): the authors list, every quote whose author is a link (the list of quotes, a topic, the search) and the search results show the avatar, or a **monogram** of the initials (`lib/authors/initials.ts`) for an author with no portrait, so a list has no holes. The avatar is decoration (`alt=""`, `aria-hidden`) next to the name, and it links to the author's page, where the credit and the licence are: a link to the credit satisfies CC BY and CC BY-SA (a reasonable way for the medium), and a public domain picture asks for nothing. Most of the 2,800 registered authors have no quote, so no portrait has been looked up for them: their rows show the monogram.
+- **Not done:** the portrait is not the share image of the page (it is small and not 1.91:1; the site's own share image stays).
 
 ## Back office
 
@@ -407,7 +424,7 @@ Editorial and minimal: white and black with a single coral accent, hairlines ins
 
 How the page is organised, and why:
 
-- **One notice, not eight labels.** A single line at the very top says what is not finished yet (the library; the creator is an early version). It replaced a "Soon" label on every disabled element, which made the page feel unfinished. The planned navigation items are plain muted text, hidden on a phone where they would only take a row; the disabled search box carries one "Soon" badge and is described for screen readers.
+- **One notice, not eight labels.** A single line at the very top says what is not finished yet (the library; the creator is an early version). It replaced a "Soon" label on every disabled element, which made the page feel unfinished. The planned navigation items are plain muted text, hidden on a phone where they would only take a row; the search box on the home page opens the search page (see Search).
 - **The product is shown, not explained.** The first screen has the headline, one action ("Create a visual") and a large poster: the demo quote set as the image the visual creator makes. The same `QuoteTile` draws the poster and the three styles and formats of the preview.
 - **A header you keep.** One row, stuck to the top while scrolling, with a two-letter language code on a phone so it fits from 360 px (it wraps below that rather than overflow).
 - **Easier to read.** Nothing below 13 px, larger quotes, and an icon for each customization so the list can be scanned.
@@ -415,7 +432,7 @@ How the page is organised, and why:
 - **Contrast**: every text pair meets WCAG AA, and `lib/design.test.ts` reads the colour tokens from `globals.css` and fails if one drops below 4.5:1 (it also checks that the two copies of the dark theme match).
 - **Fonts** (self-hosted by `next/font`, nothing fetched by a browser from Google): Newsreader (serif) and Instrument Sans, `latin` subset only, upright only: about 85 KB on a first visit. The Arabic faces (Noto Naskh Arabic, Noto Sans Arabic) are used only on `/ar`; Chinese uses system fonts. Three mistakes were made and fixed on the way, and are worth not repeating: an unused italic, the `latin-ext` subset (preloaded for every visitor) and the Arabic faces being triggered on every page by the word "العربية" in the language list. Together they were 705 KB.
 - **Arabic font stack**: on `/ar` the Arabic face comes first, because each Latin face brings a size-adjusted Arial fallback and Arial has Arabic glyphs. See `globals.css`.
-- **Accessibility**: skip link, landmarks, one `h1`, `lang` on every foreign-language fragment, visible focus, `prefers-reduced-motion`, the decorative visuals hidden from screen readers, and the disabled search box says why it is disabled.
+- **Accessibility**: skip link, landmarks, one `h1`, `lang` on every foreign-language fragment, visible focus, `prefers-reduced-motion`, the decorative visuals hidden from screen readers (avatars and topic pictures are decoration: the name is always beside them), and the search box is a real `<form role="search">` with a label.
 - **No inline `style` attributes** anywhere: the CSP would block them. Use classes.
 
 ## Deploying
@@ -494,27 +511,30 @@ components/site/            Notice banner, header, footer, logo, language menu, 
 components/home/            The sections of the home page
 components/quote/           A quote as text (QuoteBlock) and as a poster (QuoteTile)
 components/create/          The visual creator: state and canvas, tabs and controls
-components/topics/          The icon of each topic
+components/topics/          The icon and the drawn picture of each topic
+components/search/          The search box (home page and search page)
+app/[lang]/search/          The search page
+lib/topics/                 The picture of a topic: colour and shapes from its slug and category
 app/[lang]/create/          The creator page (server component: texts and quotes)
 app/[lang]/topics/          The topics list and one page per topic
 app/[lang]/authors/         The authors list and one page per author
 lib/i18n/                   Languages, negotiation, typography, dictionaries
 lib/authors/                Wikidata matching and the picture licence rules (wikidata.ts), the portrait records the site reads (portraits.ts)
 lib/storage/                AWS Signature V4 and the few S3 calls the scripts need (no SDK)
-components/author/          The portrait of an author with its credit
+components/author/          The portrait of an author with its credit, and the small avatar (or monogram) for lists
 data/author-portraits.json  Which picture each author has, where it is, whose it is (written by authors:images --publish)
-lib/quotes/                 Quote and author shape, demo data, repository (the PostgreSQL seam), topics, authors
+lib/quotes/                 Quote and author shape, demo data, repository (the PostgreSQL seam), topics, authors, search (search.ts)
 lib/visual/                 The creator's logic: formats, line breaking, options, the pure image spec, the canvas drawing, the size of a photo read from its header, the activity figures (activity.ts) and the chart arithmetic (chart.ts)
 lib/security/               Client address, rate limit, abuse score, log, validation, CSP, Turnstile, the vault that encrypts secrets (vault.ts)
 lib/admin/                  Passwords, second factor, sessions, sign-in, the catalogue queries, forms, CSV reader and import (and the variant index), what the dashboard says about the setup (security.ts)
 lib/account/                Visitors: sign-up, codes, sessions, e-mail, creations, collections, public links (service.ts and creations.ts are plain functions over a pool), image-safety.ts (rebuilds every image sent)
 lib/db/                     Pool (and the owner's), migrations list, repository, JSON import, field checks shared by every way of writing, the two roles (roles.ts), checking a quote against its Project Gutenberg text (gutenberg.ts)
-scripts/                    authors:images (portraits from Wikidata and Commons to S3), s3:check, db:migrate, db:roles (the application's role), db:import, quotes:verify (checks quotes against Project Gutenberg), admin (accounts and the encryption key), test-db (tests that need PostgreSQL)
+scripts/                    authors:images (portraits from Wikidata and Commons to S3), authors:avatars (the small squares for lists), s3:check, db:migrate, db:roles (the application's role), db:import, quotes:verify (checks quotes against Project Gutenberg), admin (accounts and the encryption key), test-db (tests that need PostgreSQL)
 db/migrations/              The schema, one file per step; applied once each and recorded in `schema_migrations` (lib/db/migrate.ts)
 lib/{seo,site,analytics,theme}.ts
 ```
 
-Logic lives in `lib/` as plain TypeScript with unit tests (586, `npm test`), and `proxy.ts` only wires it together. A further 184 tests need a PostgreSQL server (`npm run test:db`): each file creates a schema of its own (`qtest_...`), runs the migrations in it and drops it, so real rows are never read or written. Creating a schema is what the application's role cannot do, so these tests connect as the owner: `TEST_DATABASE_URL`, else `MIGRATION_DATABASE_URL` (the shell or `.env.migration`), else `DATABASE_URL`.
+Logic lives in `lib/` as plain TypeScript with unit tests (630, `npm test`), and `proxy.ts` only wires it together. A further 184 tests need a PostgreSQL server (`npm run test:db`): each file creates a schema of its own (`qtest_...`), runs the migrations in it and drops it, so real rows are never read or written. Creating a schema is what the application's role cannot do, so these tests connect as the owner: `TEST_DATABASE_URL`, else `MIGRATION_DATABASE_URL` (the shell or `.env.migration`), else `DATABASE_URL`.
 
 ## Things worth knowing
 

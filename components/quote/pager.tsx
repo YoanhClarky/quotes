@@ -8,7 +8,8 @@ import type { PagePath } from "@/lib/site";
  * Previous and next page of a list of quotes. These are plain links to real addresses
  * (`?page=2`), with `rel="prev"` and `rel="next"`, so a crawler walks the whole list the way a
  * visitor does: each quote is at most a few clicks from the first page. Nothing is drawn when the
- * list fits on one page.
+ * list fits on one page. A list whose addresses carry more than the page number (a search keeps what was typed)
+ * gives `hrefFor`.
  */
 export function Pager({
   locale,
@@ -16,13 +17,16 @@ export function Pager({
   number,
   hasMore,
   messages,
+  hrefFor,
 }: {
   locale: Locale;
   page: PagePath;
   number: number;
   hasMore: boolean;
   messages: Messages;
+  hrefFor?: (number: number) => string;
 }) {
+  const href = hrefFor ?? ((target: number) => listPagePath(locale, page, target));
   // The last page a visitor can reach has no "next": the address after it would be served as page 1.
   const more = hasMore && number < MAX_LIST_PAGE;
   if (number <= 1 && !more) return null;
@@ -30,7 +34,7 @@ export function Pager({
   return (
     <nav aria-label={pager.label} className="mt-8 flex max-w-3xl items-center justify-between gap-4">
       {number > 1 ? (
-        <a href={listPagePath(locale, page, number - 1)} rel="prev" className="min-h-11 content-center underline underline-offset-4">
+        <a href={href(number - 1)} rel="prev" className="min-h-11 content-center underline underline-offset-4">
           {pager.previous}
         </a>
       ) : (
@@ -38,7 +42,7 @@ export function Pager({
       )}
       <span className="text-sm text-muted">{interpolate(pager.current, { page: number.toLocaleString(locale) })}</span>
       {more ? (
-        <a href={listPagePath(locale, page, number + 1)} rel="next" className="min-h-11 content-center underline underline-offset-4">
+        <a href={href(number + 1)} rel="next" className="min-h-11 content-center underline underline-offset-4">
           {pager.next}
         </a>
       ) : (

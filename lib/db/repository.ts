@@ -75,6 +75,10 @@ export const postgresQuoteRepository: QuoteRepository = {
     const result = await getPool().query<QuoteRow>(`${QUOTE_SELECT} WHERE q.status = 'published' AND q.id = $1`, [id]);
     return result.rows[0] ? mapQuote(result.rows[0]) : null;
   },
+  async publishedQuotes() {
+    const result = await getPool().query<QuoteRow>(`${QUOTE_SELECT} WHERE q.status = 'published' ORDER BY q.added_at DESC, q.id`);
+    return result.rows.map(mapQuote);
+  },
   async registeredAuthors() {
     const result = await getPool().query("SELECT slug, name, years, description, category FROM authors ORDER BY slug");
     return result.rows.map(mapAuthor);
