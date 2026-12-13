@@ -14,6 +14,8 @@
     "db:roles": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/db-roles.ts",
     "quotes:verify": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/verify-quote-sources.ts",
     "db:import": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/import-catalogue.ts",
+    "s3:check": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/s3-check.ts",
+    "authors:images": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/author-images.ts",
     "admin": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/admin.ts"
   },
   "dependencies": {

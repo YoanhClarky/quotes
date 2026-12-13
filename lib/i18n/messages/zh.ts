@@ -229,6 +229,9 @@ export const zh: Messages = {
     catalogueCount: "{authors} 位作者 · {quotes} 条名言",
     previous: "上一页",
     next: "下一页",
+    portraitLabel: "图片：",
+    portraitAlt: "{author}的肖像",
+    publicDomain: "公有领域",
     paginationLabel: "作者列表分页",
     categories: {
       fiction: "虚构人物",

@@ -103,6 +103,26 @@ The sixth batch is in `data/catalogue-quotes.v6.json`: **111 published quotes, o
 - **Links.** The name of the author on every quote leads to their page (not on their own page), the header, the footer and the home page lead to the list, and the creator is one tap from each quote.
 - **API.** A quote now carries `author.slug` next to the name (additive). There is no author filter in the API yet.
 
+### Portraits of authors
+
+A person's page can show a picture of them, with the credit its licence asks for, and tells search engines which person it is (`image` and `sameAs` to Wikipedia and Wikidata in the `Person` JSON-LD, on the author page and on each quote page). The record of each picture is in `data/author-portraits.json` (read by `lib/authors/portraits.ts`, written by the script below); the files are small thumbnails kept in the public folder `authors/` of the S3 bucket `quotes-codigone-storage-2026` (eu-north-1), addressed with a hash in the name so that a changed picture is a new address and the cache can be a year.
+
+```
+npm run s3:check                                         # one round trip on the bucket: write, read back, read without keys, delete
+npm run authors:images -- --all                          # look up every author that has a quote: Wikidata, then Wikimedia Commons
+npm run authors:images -- --authors seneca,jane-austen   # or just some
+                                                         #   -> author-images-out/index.html (contact sheet to check), report.json, thumbnails
+npm run authors:images -- --publish                      # upload the checked ones and write data/author-portraits.json
+npm run authors:images -- --publish --approve-unverified [--reject slug,slug]
+```
+
+- **Rules, enforced in code** (`lib/authors/wikidata.ts`, tested): people only (never a fictional, manga, comics or mythological character), deceased only (the catalogue and Wikidata must not say the person is alive), and the person on Wikidata must have birth and death years that agree with the catalogue's. Only public domain, CC0, CC BY and CC BY-SA pictures pass; non-commercial, no-derivatives, GFDL alone, non-free or unknown licences are refused, and so is a licence that asks for a credit when Commons gives none.
+- **Not every match can be checked.** When the catalogue has no years for an author ("Dates not recorded", about two thirds of them), the best known human with exactly that name is taken and marked `unverified`. `--publish` leaves those out until you have looked at `index.html` and run it with `--approve-unverified` (and `--reject` for the wrong ones) or `--approve slug,slug`.
+- **Wikimedia limits an anonymous client that goes fast** (HTTP 429): the script waits 1.5 s between requests, so the 164 authors take about 25 minutes.
+- **The bucket.** Credentials of an IAM user (`quotes-storage-user`) allowed `s3:PutObject`, `GetObject`, `DeleteObject` on `arn:aws:s3:::quotes-codigone-storage-2026/authors/*` and `s3:ListBucket` on the bucket; a bucket policy that lets everyone `s3:GetObject` on `authors/*` only; "Block public access" off for the two bucket-policy settings and on for the two ACL ones. Everything else in the bucket stays private. The four variables `AWS_REGION`, `AWS_S3_BUCKET`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` are needed **only on the machine that runs these scripts**: the site never calls S3 (the page only needs the picture's address), so leave them out of the server's `.env`.
+- **Code.** `lib/storage/sigv4.ts` signs the requests (AWS Signature V4, checked against the example in the AWS documentation) and `lib/storage/s3.ts` does put/get/head/delete over HTTPS, so the project has no AWS SDK. The security policy allows images from that one origin (`lib/authors/portrait-origin.ts`, `buildCsp`).
+- **Not done:** the portrait is not the share image of the page (it is small and not 1.91:1; the site's own share image stays), and the authors list does not show faces yet.
+
 ## Back office
 
 An administrator signs in at `/admin` to add and edit quotes, authors and themes, to review and publish drafts in bulk, and to import files. It is written in French. There is no sign-up: an account can only be created by a command run on the server.
@@ -348,7 +368,7 @@ An administrator's two-factor secret is the one secret the database has to be ab
 
 ### Content Security Policy
 
-Scripts run only from this origin or with the request's nonce, so an injected script would not run. No `unsafe-inline`, no `unsafe-eval`, no third party. The two inline scripts of our own (the theme script, Analytics) carry the nonce; the page's JSON-LD is data, not script.
+Scripts run only from this origin or with the request's nonce, so an injected script would not run. No `unsafe-inline`, no `unsafe-eval`, no third party (the only other origin is the public `authors/` folder of the project's own S3 bucket, for images). The two inline scripts of our own (the theme script, Analytics) carry the nonce; the page's JSON-LD is data, not script.
 
 Consequences, on purpose: every page is rendered on request, so `cacheComponents` and partial prerendering are **off** (a static shell has no nonce), and HTML cannot be cached by a CDN. For a handful of small pages this costs milliseconds.
 
@@ -479,18 +499,22 @@ app/[lang]/create/          The creator page (server component: texts and quotes
 app/[lang]/topics/          The topics list and one page per topic
 app/[lang]/authors/         The authors list and one page per author
 lib/i18n/                   Languages, negotiation, typography, dictionaries
+lib/authors/                Wikidata matching and the picture licence rules (wikidata.ts), the portrait records the site reads (portraits.ts)
+lib/storage/                AWS Signature V4 and the few S3 calls the scripts need (no SDK)
+components/author/          The portrait of an author with its credit
+data/author-portraits.json  Which picture each author has, where it is, whose it is (written by authors:images --publish)
 lib/quotes/                 Quote and author shape, demo data, repository (the PostgreSQL seam), topics, authors
 lib/visual/                 The creator's logic: formats, line breaking, options, the pure image spec, the canvas drawing, the size of a photo read from its header, the activity figures (activity.ts) and the chart arithmetic (chart.ts)
 lib/security/               Client address, rate limit, abuse score, log, validation, CSP, Turnstile, the vault that encrypts secrets (vault.ts)
 lib/admin/                  Passwords, second factor, sessions, sign-in, the catalogue queries, forms, CSV reader and import (and the variant index), what the dashboard says about the setup (security.ts)
 lib/account/                Visitors: sign-up, codes, sessions, e-mail, creations, collections, public links (service.ts and creations.ts are plain functions over a pool), image-safety.ts (rebuilds every image sent)
 lib/db/                     Pool (and the owner's), migrations list, repository, JSON import, field checks shared by every way of writing, the two roles (roles.ts), checking a quote against its Project Gutenberg text (gutenberg.ts)
-scripts/                    db:migrate, db:roles (the application's role), db:import, quotes:verify (checks quotes against Project Gutenberg), admin (accounts and the encryption key), test-db (tests that need PostgreSQL)
+scripts/                    authors:images (portraits from Wikidata and Commons to S3), s3:check, db:migrate, db:roles (the application's role), db:import, quotes:verify (checks quotes against Project Gutenberg), admin (accounts and the encryption key), test-db (tests that need PostgreSQL)
 db/migrations/              The schema, one file per step; applied once each and recorded in `schema_migrations` (lib/db/migrate.ts)
 lib/{seo,site,analytics,theme}.ts
 ```
 
-Logic lives in `lib/` as plain TypeScript with unit tests (507, `npm test`), and `proxy.ts` only wires it together. A further 184 tests need a PostgreSQL server (`npm run test:db`): each file creates a schema of its own (`qtest_...`), runs the migrations in it and drops it, so real rows are never read or written. Creating a schema is what the application's role cannot do, so these tests connect as the owner: `TEST_DATABASE_URL`, else `MIGRATION_DATABASE_URL` (the shell or `.env.migration`), else `DATABASE_URL`.
+Logic lives in `lib/` as plain TypeScript with unit tests (586, `npm test`), and `proxy.ts` only wires it together. A further 184 tests need a PostgreSQL server (`npm run test:db`): each file creates a schema of its own (`qtest_...`), runs the migrations in it and drops it, so real rows are never read or written. Creating a schema is what the application's role cannot do, so these tests connect as the owner: `TEST_DATABASE_URL`, else `MIGRATION_DATABASE_URL` (the shell or `.env.migration`), else `DATABASE_URL`.
 
 ## Things worth knowing
 

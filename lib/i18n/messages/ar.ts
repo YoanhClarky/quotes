@@ -229,6 +229,9 @@ export const ar: Messages = {
     catalogueCount: "{authors} مؤلفًا · {quotes} اقتباسًا في الدليل",
     previous: "السابق",
     next: "التالي",
+    portraitLabel: "الصورة:",
+    portraitAlt: "صورة {author}",
+    publicDomain: "ملك عام",
     paginationLabel: "التنقل بين صفحات قائمة المؤلفين",
     categories: {
       fiction: "شخصيات خيالية",

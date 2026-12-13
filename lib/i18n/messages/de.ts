@@ -229,6 +229,9 @@ export const de: Messages = {
     catalogueCount: "{authors} Autoren · {quotes} Zitate im Katalog",
     previous: "Zurück",
     next: "Weiter",
+    portraitLabel: "Bild:",
+    portraitAlt: "Porträt von {author}",
+    publicDomain: "Gemeinfrei",
     paginationLabel: "Seitennavigation der Autorenliste",
     categories: {
       fiction: "Fiktive Figuren",

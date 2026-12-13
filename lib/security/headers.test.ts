@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
+import { PORTRAIT_ORIGIN } from "../authors/portrait-origin.ts";
 import { buildCsp, newNonce, staticSecurityHeaders } from "./headers.ts";
 import { isKnownPath, localeOfPath, pageOfPath } from "./paths.ts";
 import { TURNSTILE_VERIFY_URL, turnstileSecret, verifyTurnstile } from "./turnstile.ts";
@@ -19,8 +20,9 @@ describe("Content Security Policy", () => {
     assert.equal(directive(production, "style-src"), "style-src 'self' 'nonce-abc123'");
   });
 
-  it("allows nothing from third parties", () => {
-    assert.ok(!/https?:\/\//.test(production));
+  it("allows nothing from third parties, except images from the portraits folder of the project's own bucket", () => {
+    assert.deepEqual(production.match(/https?:\/\/[^\s;]+/g), [PORTRAIT_ORIGIN]);
+    assert.equal(directive(production, "img-src"), `img-src 'self' data: ${PORTRAIT_ORIGIN}`);
     assert.equal(directive(production, "default-src"), "default-src 'self'");
     assert.equal(directive(production, "connect-src"), "connect-src 'self'");
   });

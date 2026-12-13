@@ -5,6 +5,7 @@ import { DemoNote } from "@/components/quote/demo-note";
 import { QuoteBlock } from "@/components/quote/quote-block";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ArrowIcon } from "@/components/site/icons";
+import { portraitFor } from "@/lib/authors/portraits";
 import { isLocale } from "@/lib/i18n/config";
 import { interpolate } from "@/lib/i18n/format";
 import { getMessages } from "@/lib/i18n/messages";
@@ -117,7 +118,7 @@ export default async function QuotePage({ params }: PageProps<"/[lang]/quotes/[i
 
       {/* Nothing is described about a demo quote: it is sample content, and its page is noindex. */}
       {quote.isDemo ? null : (
-        <JsonLd data={[quoteBreadcrumbJsonLd(lang, messages, view), quoteJsonLd(lang, quote, view, { name: topicName, path: localePath(lang, topicPath(quote.theme)) })]} />
+        <JsonLd data={[quoteBreadcrumbJsonLd(lang, messages, view), quoteJsonLd(lang, quote, view, { name: topicName, path: localePath(lang, topicPath(quote.theme)) }, portraitFor(quote.author.slug))]} />
       )}
     </section>
   );

@@ -235,6 +235,9 @@ export const en = {
     catalogueCount: "{authors} authors · {quotes} quotes in the catalogue",
     previous: "Previous",
     next: "Next",
+    portraitLabel: "Image:",
+    portraitAlt: "Portrait of {author}",
+    publicDomain: "Public domain",
     paginationLabel: "Author list pagination",
     categories: {
       fiction: "Fictional characters",

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { portraitCreditName, portraitSameAs, portraitUrl, type Portrait } from "./authors/portraits.ts";
 import { LOCALES, LOCALE_INFO, type Locale } from "./i18n/config.ts";
 import { interpolate, wrapQuote } from "./i18n/format.ts";
 import type { Messages } from "./i18n/messages.ts";
@@ -241,14 +242,37 @@ export function quoteBreadcrumbJsonLd(locale: Locale, messages: Messages, view: 
 }
 
 /**
+ * What a portrait adds to the description of a person: the picture (with its credit and licence page when it has them) and the
+ * Wikipedia and Wikidata pages, which tell a search engine which person this is. Nothing for an author without a portrait.
+ */
+export function personDetails(portrait: Portrait | null | undefined): Record<string, unknown> {
+  if (portrait === null || portrait === undefined) return {};
+  const url = portraitUrl(portrait);
+  const credit = portraitCreditName(portrait);
+  return {
+    image: {
+      "@type": "ImageObject",
+      url,
+      contentUrl: url,
+      width: portrait.width,
+      height: portrait.height,
+      ...(credit ? { creditText: credit } : {}),
+      ...(portrait.licence.url ? { license: portrait.licence.url } : {}),
+      acquireLicensePage: portrait.page,
+    },
+    sameAs: portraitSameAs(portrait),
+  };
+}
+
+/**
  * Structured data for the page of one quote: a schema.org `Quotation`. The words are those the
  * visitor reads, in the language they are written in (`inLanguage`); the author is a `Person`, or,
  * for a character of fiction or myth, the one the line is `spokenByCharacter` by, because naming a
  * novel's character as its creator would be false. Demo quotes never get any (the page is noindex).
  */
-export function quoteJsonLd(locale: Locale, quote: Quote, view: QuoteView, topic: { name: string; path: string }): Record<string, unknown> {
+export function quoteJsonLd(locale: Locale, quote: Quote, view: QuoteView, topic: { name: string; path: string }, portrait?: Portrait | null): Record<string, unknown> {
   const url = absoluteUrl(localePath(locale, quotePath(quote.id)));
-  const person = { "@type": "Person", name: view.author, url: absoluteUrl(localePath(locale, authorPath(quote.author.slug))) };
+  const person = { "@type": "Person", name: view.author, url: absoluteUrl(localePath(locale, authorPath(quote.author.slug))), ...personDetails(portrait) };
   const sourceTitle = quote.source ? pickLocalized(quote.source.title, locale) : null;
   return {
     "@context": "https://schema.org",
@@ -299,11 +323,14 @@ export function collectionJsonLd(
 }
 
 /** What an author page is about: the person, or, for a character, a thing (a character is not a person to a search engine). */
-export function authorAbout(locale: Locale, author: Author): Record<string, unknown> {
+export function authorAbout(locale: Locale, author: Author, portrait?: Portrait | null): Record<string, unknown> {
+  const isCharacter = isCharacterCategory(author.category);
   return {
-    "@type": isCharacterCategory(author.category) ? "Thing" : "Person",
+    "@type": isCharacter ? "Thing" : "Person",
     name: pickLocalized(author.name, locale),
     url: absoluteUrl(localePath(locale, authorPath(author.slug))),
+    // A character has no portrait to show, and is not a person to be linked to a Wikipedia page of one.
+    ...(isCharacter ? {} : personDetails(portrait)),
   };
 }
 

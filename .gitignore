@@ -34,6 +34,9 @@ yarn-error.log*
 .env*
 !.env.example
 
+# author portrait lookups (npm run authors:images)
+/author-images-out
+
 # pm2 logs
 /logs
 

@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import { AuthorPortrait } from "@/components/author/portrait";
 import { DemoNote } from "@/components/quote/demo-note";
 import { Pager } from "@/components/quote/pager";
 import { QuoteBlock } from "@/components/quote/quote-block";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ArrowIcon, CreditIcon } from "@/components/site/icons";
+import { portraitFor } from "@/lib/authors/portraits";
 import { isLocale } from "@/lib/i18n/config";
 import { getMessages } from "@/lib/i18n/messages";
 import { pageWorthIndexing } from "@/lib/quotes/indexing";
@@ -50,6 +52,7 @@ export default async function AuthorPage({ params, searchParams }: PageProps<"/[
   const themes = await getQuoteRepository().registeredThemes();
   const themeNames = Object.fromEntries(themes.map((theme) => [theme.slug, theme.name]));
   const views = quotes.map((quote) => presentQuote(quote, lang));
+  const portrait = portraitFor(author.slug);
 
   return (
     <section aria-labelledby="author-title">
@@ -62,19 +65,24 @@ export default async function AuthorPage({ params, searchParams }: PageProps<"/[
           {authors.back}
         </a>
 
-        <div className="mt-3 flex items-center gap-4 sm:mt-6">
-          <CreditIcon width={36} height={36} className="shrink-0 text-accent" />
-          <h1
-            id="author-title"
-            className="min-w-0 text-balance font-serif text-[clamp(2rem,5vw,3.75rem)] font-medium leading-[1.05] tracking-tight"
-          >
-            {pickLocalized(author.name, lang)}
-          </h1>
+        <div className={portrait ? "mt-3 flex items-start gap-5 sm:mt-6 sm:gap-8" : "mt-3 sm:mt-6"}>
+          {portrait ? <AuthorPortrait portrait={portrait} name={pickLocalized(author.name, lang)} messages={messages} /> : null}
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center gap-4">
+              {portrait ? null : <CreditIcon width={36} height={36} className="shrink-0 text-accent" />}
+              <h1
+                id="author-title"
+                className="min-w-0 text-balance font-serif text-[clamp(2rem,5vw,3.75rem)] font-medium leading-[1.05] tracking-tight"
+              >
+                {pickLocalized(author.name, lang)}
+              </h1>
+            </div>
+            <p className="mt-3 text-base text-muted sm:mt-4">{pickLocalized(author.years, lang)}</p>
+            <p className="mt-2 max-w-2xl text-pretty text-lg leading-snug text-muted sm:text-xl sm:leading-relaxed">
+              {pickLocalized(author.description, lang)}
+            </p>
+          </div>
         </div>
-        <p className="mt-3 text-base text-muted sm:mt-4">{pickLocalized(author.years, lang)}</p>
-        <p className="mt-2 max-w-2xl text-pretty text-lg leading-snug text-muted sm:text-xl sm:leading-relaxed">
-          {pickLocalized(author.description, lang)}
-        </p>
         {quotes.some((quote) => quote.isDemo) ? <DemoNote badge={demo.badge}>{authors.demoNotice}</DemoNote> : null}
 
         {views.length > 0 ? (
@@ -102,7 +110,7 @@ export default async function AuthorPage({ params, searchParams }: PageProps<"/[
                   name: pickLocalized(author.name, lang),
                   description: pickLocalized(author.description, lang),
                   quoteIds: quotes.filter((quote) => !quote.isDemo).map((quote) => quote.id),
-                  about: authorAbout(lang, author),
+                  about: authorAbout(lang, author, portrait),
                 }),
               ]
             : []),

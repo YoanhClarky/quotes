@@ -1,12 +1,14 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
+import { PORTRAIT_ORIGIN } from "./authors/portrait-origin.ts";
+import type { Portrait } from "./authors/portraits.ts";
 import { LOCALES, LOCALE_INFO } from "./i18n/config.ts";
 import { getMessages } from "./i18n/messages.ts";
 import { DEMO_AUTHORS, DEMO_QUOTES } from "./quotes/data.ts";
 import { presentQuote } from "./quotes/present.ts";
 import { QUOTE_THEMES, pickLocalized, type Quote } from "./quotes/types.ts";
-import { OG_HEIGHT, OG_IMAGE_PATH, OG_WIDTH, SITEMAP_URL_LIMIT, alternatePaths, alternateUrls, authorAbout, authorMetadata, authorsBreadcrumbJsonLd, authorsMetadata, collectionJsonLd, createMetadata, creatorJsonLd, excerpt, homeMetadata, pagedTitle, quoteBreadcrumbJsonLd, quoteJsonLd, quoteMetadata, quotesMetadata, sitemapPages, topicMetadata, topicsBreadcrumbJsonLd, topicsMetadata, websiteJsonLd } from "./seo.ts";
+import { OG_HEIGHT, OG_IMAGE_PATH, OG_WIDTH, SITEMAP_URL_LIMIT, alternatePaths, alternateUrls, authorAbout, authorMetadata, authorsBreadcrumbJsonLd, authorsMetadata, collectionJsonLd, createMetadata, creatorJsonLd, excerpt, homeMetadata, personDetails, pagedTitle, quoteBreadcrumbJsonLd, quoteJsonLd, quoteMetadata, quotesMetadata, sitemapPages, topicMetadata, topicsBreadcrumbJsonLd, topicsMetadata, websiteJsonLd } from "./seo.ts";
 import { ACCOUNT_PAGES, DEFAULT_SITE_URL, PAGE_PATHS, SITE, absoluteUrl, isPagePath, isPrivatePage, localePath, publicCreationPath, quotePath, resolveSiteUrl, topicPath, authorPath } from "./site.ts";
 
 describe("site address", () => {
@@ -330,6 +332,57 @@ describe("the page of one quote", () => {
     assert.equal((data.spokenByCharacter as { name: string }).name, "Sherlock Holmes");
     assert.equal((authorAbout("en", holmes.author) as { "@type": string })["@type"], "Thing");
     assert.equal((authorAbout("en", real.author) as { "@type": string })["@type"], "Person");
+  });
+
+  describe("a portrait in the structured data", () => {
+    const portrait: Portrait = {
+      key: "authors/seneca-3f2a9c1d.jpg",
+      width: 500,
+      height: 617,
+      wikidata: "Q2054",
+      wikipedia: "Seneca the Younger",
+      file: "Seneca.jpg",
+      page: "https://commons.wikimedia.org/wiki/File:Seneca.jpg",
+      licence: { kind: "cc-by-sa", label: "CC BY-SA 3.0", url: "https://creativecommons.org/licenses/by-sa/3.0" },
+      credit: "Calidius",
+      sha256: "0".repeat(64),
+    };
+
+    it("adds the picture with its credit and licence, and the pages that say which person this is", () => {
+      const details = personDetails(portrait) as { image: Record<string, unknown>; sameAs: string[] };
+      assert.deepEqual(details.image, {
+        "@type": "ImageObject",
+        url: `${PORTRAIT_ORIGIN}/authors/seneca-3f2a9c1d.jpg`,
+        contentUrl: `${PORTRAIT_ORIGIN}/authors/seneca-3f2a9c1d.jpg`,
+        width: 500,
+        height: 617,
+        creditText: "Calidius",
+        license: "https://creativecommons.org/licenses/by-sa/3.0",
+        acquireLicensePage: "https://commons.wikimedia.org/wiki/File:Seneca.jpg",
+      });
+      assert.deepEqual(details.sameAs, ["https://en.wikipedia.org/wiki/Seneca_the_Younger", "https://www.wikidata.org/wiki/Q2054"]);
+    });
+
+    it("leaves out the credit and licence a public domain picture does not have, and adds nothing without a portrait", () => {
+      const open = personDetails({ ...portrait, credit: "Unknown author", licence: { kind: "public-domain", label: "Public domain", url: null }, wikipedia: null }) as { image: Record<string, unknown>; sameAs: string[] };
+      assert.ok(!("creditText" in open.image) && !("license" in open.image));
+      assert.deepEqual(open.sameAs, ["https://www.wikidata.org/wiki/Q2054"]);
+      assert.deepEqual(personDetails(null), {});
+      assert.deepEqual(personDetails(undefined), {});
+    });
+
+    it("goes into the person of the author page and of the quote page, never into a character", () => {
+      const about = authorAbout("en", real.author, portrait) as Record<string, unknown>;
+      assert.equal(about["@type"], "Person");
+      assert.ok("image" in about && "sameAs" in about);
+      const holmes = { ...real.author, slug: "sherlock-holmes", category: "fiction" as const };
+      const thing = authorAbout("en", holmes, portrait) as Record<string, unknown>;
+      assert.equal(thing["@type"], "Thing");
+      assert.ok(!("image" in thing) && !("sameAs" in thing));
+      const quote = quoteJsonLd("en", real, presentQuote(real, "en"), { name: "Mind", path: "/en/topics/mind" }, portrait) as { creator: Record<string, unknown> };
+      assert.ok("image" in quote.creator && "sameAs" in quote.creator);
+      assert.ok(!("image" in (authorAbout("en", real.author) as Record<string, unknown>)));
+    });
   });
 
   it("names the work a quote comes from, not the long reference sentence", async () => {
