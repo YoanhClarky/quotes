@@ -25,7 +25,7 @@ export function AuthorPortrait({ portrait, name, messages }: { portrait: Portrai
         decoding="async"
         className="aspect-[4/5] w-full rounded-sm border border-line bg-sunken object-cover object-[50%_20%]"
       />
-      <figcaption className="mt-2 text-sm leading-snug text-muted">
+      <figcaption className="mt-2 break-words text-sm leading-snug text-muted">
         {authors.portraitLabel}{" "}
         {credit === null ? null : (
           <>

@@ -220,12 +220,18 @@ function field(metadata: CommonsMetadata, name: string): string {
   return typeof value === "string" ? value.trim() : "";
 }
 
+/** Commons still gives "http://creativecommons.org/..." for many licences; the site links to the https address of the same page. */
+export function secureLicenceUrl(url: string): string | null {
+  if (url === "") return null;
+  return url.replace(/^http:\/\/(?=(?:www\.)?creativecommons\.org\/)/, "https://");
+}
+
 /** Public domain (including the Public Domain Mark an institution puts on what it owns), CC0, CC BY and CC BY-SA pass; anything else (non-commercial, no derivatives, GFDL alone, unknown) is refused. */
 export function licenseVerdict(metadata: CommonsMetadata | undefined): LicenseVerdict {
   const data = metadata ?? {};
   const code = (field(data, "License") || field(data, "LicenseShortName")).toLowerCase();
   const label = field(data, "LicenseShortName") || field(data, "License") || "unknown";
-  const url = field(data, "LicenseUrl") || null;
+  const url = secureLicenceUrl(field(data, "LicenseUrl"));
   const refuse = (reason: string): LicenseVerdict => ({ ok: false, kind: null, label, url, attribution: false, reason });
 
   if (field(data, "NonFree").toLowerCase() === "true") return refuse("marked non-free");
@@ -307,4 +313,34 @@ export function pictureSize(bytes: Uint8Array): { width: number; height: number 
     at += 2 + ((bytes[at + 2] << 8) | bytes[at + 3]);
   }
   return null;
+}
+
+export interface DisplayCredit {
+  /** What to print after "Image:", or null to print no name. */
+  credit: string | null;
+  /** False when the licence asks for a name but the credit Commons gives is not fit to print (a web address, a cut sentence). */
+  usable: boolean;
+}
+
+/**
+ * The credit as the page prints it. Public domain asks for no name: one is kept only when it is short and clean, so that a line
+ * of Commons boilerplate never ends up under a portrait. A licence that does ask for a name keeps what Commons gives, with the
+ * doubled "UnknownUnknown" cleaned up, and is not usable when that is a web address or a sentence cut short.
+ */
+export function displayCredit(credit: string | null, kind: LicenseKind | null): DisplayCredit {
+  // Commons packs several things into one line: "Bundesarchiv, Bild 183 / UnknownUnknown / CC-BY-SA 3.0" (the licence is printed
+  // next to it already) and "I, Calidius" for a picture its author made.
+  const cleaned = (credit ?? "")
+    .replace(/(Unknown(?: author)?)\1/gi, "$1")
+    .split(/\s+\/\s+/)
+    .filter((part) => !/^(?:unknown(?: author)?|cc[- ]?(?:by|0|zero)\b.*)$/i.test(part.trim()))
+    .join(", ")
+    .replace(/^I,\s+/, "")
+    .replace(/^unknown(?: author)?\s*[;,]\s*/i, "")
+    .trim();
+  const nobody = cleaned === "" || /^(?:unknown|unknown author|anonymous|author unknown|not given)$/i.test(cleaned);
+  const messy = /https?:\/\/|\[|…|\.(?:jpe?g|png)\b/i.test(cleaned) || cleaned.length > 100;
+  if (kind === "public-domain") return { credit: nobody || messy || cleaned.length > 70 ? null : cleaned, usable: true };
+  if (nobody || messy) return { credit: null, usable: false };
+  return { credit: cleaned, usable: true };
 }

@@ -8,6 +8,7 @@ import { isPortrait, type Portrait } from "../lib/authors/portraits.ts";
 import { headObject, putObject, s3ConfigFromEnv } from "../lib/storage/s3.ts";
 import { isCharacterCategory, type AuthorCategory } from "../lib/quotes/types.ts";
 import {
+  displayCredit,
   isDeceased,
   isSafeCommonsFileName,
   licenseVerdict,
@@ -16,6 +17,7 @@ import {
   pictureKind,
   pictureSize,
   plainCredit,
+  secureLicenceUrl,
   wikidataYear,
   type Candidate,
   type CommonsMetadata,
@@ -45,7 +47,7 @@ const DATA_FILE = "data/author-portraits.json";
 const USER_AGENT = "portrait-lookup/1.0 (script that looks up freely licensed author portraits)";
 /** Where Commons keeps its files: the original (upload) and the scaled copies (thumb). Nothing else is downloaded. */
 const MEDIA_HOSTS: ReadonlySet<string> = new Set(["upload.wikimedia.org", "thumb.wikimedia.org"]);
-const THUMBNAIL_WIDTHS = [500, 330];
+const THUMBNAIL_WIDTHS = [500, 330, 250];
 const MAX_THUMBNAIL_BYTES = 250_000;
 /** Wikimedia refuses an anonymous client that goes fast: one request every 1.5 seconds stays well under it. */
 const PAUSE_MS = 1500;
@@ -451,9 +453,15 @@ async function publish(): Promise<void> {
   let unchanged = 0;
   const waiting: string[] = [];
   const failed: string[] = [];
+  const held: string[] = [];
   for (const result of report) {
     const { picture, wikidata } = result;
-    if (result.outcome !== "ok" || picture === null || wikidata === null || reject.has(result.slug)) continue;
+    if (result.outcome !== "ok" || picture === null || wikidata === null) continue;
+    // A rejected portrait, or one whose credit cannot be printed, is taken out of the data file too if an earlier publish had put it there.
+    if (reject.has(result.slug)) {
+      delete stored.portraits[result.slug];
+      continue;
+    }
     if (result.match !== "matched" && !approveUnverified && !approve.has(result.slug)) {
       waiting.push(result.slug);
       continue;
@@ -466,7 +474,13 @@ async function publish(): Promise<void> {
       failed.push(`${result.slug}: the thumbnail on disk is not the one that was checked`);
       continue;
     }
-    const credit = picture.credit !== null && !/^unknown( author)?$/i.test(picture.credit) ? picture.credit : null;
+    const shown = displayCredit(picture.credit, picture.licence.kind);
+    if (!shown.usable) {
+      held.push(`${result.slug} (${picture.licence.label} asks for a name and the credit on Commons is not fit to print)`);
+      delete stored.portraits[result.slug];
+      continue;
+    }
+    const credit = shown.credit;
     const portrait: Portrait = {
       key: `authors/${result.slug}-${picture.sha256.slice(0, 8)}.${kind}`,
       width: size.width,
@@ -475,7 +489,7 @@ async function publish(): Promise<void> {
       wikipedia: wikidata.enwiki,
       file: picture.file,
       page: picture.commonsPage,
-      licence: { kind: picture.licence.kind!, label: picture.licence.label, url: picture.licence.url },
+      licence: { kind: picture.licence.kind!, label: picture.licence.label, url: secureLicenceUrl(picture.licence.url ?? "") },
       credit,
       sha256: picture.sha256,
     };
@@ -506,6 +520,7 @@ async function publish(): Promise<void> {
   await writeFile(DATA_FILE, `${JSON.stringify(stored, null, 2)}\n`);
   console.log(`\n${uploaded} uploaded, ${unchanged} already up to date, ${Object.keys(stored.portraits).length} portraits in ${DATA_FILE}.`);
   if (waiting.length > 0) console.log(`${waiting.length} waiting for your approval (look at index.html, then --approve-unverified or --approve slug,slug): ${waiting.join(", ")}`);
+  for (const line of held) console.log(`HELD BACK ${line}`);
   for (const line of failed) console.log(`FAILED ${line}`);
   if (failed.length > 0) process.exit(1);
 }

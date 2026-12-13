@@ -3,6 +3,7 @@ import { describe, it } from "node:test";
 
 import {
   datesAgree,
+  displayCredit,
   isDeceased,
   isSafeCommonsFileName,
   licenseVerdict,
@@ -12,6 +13,7 @@ import {
   pictureKind,
   pictureSize,
   plainCredit,
+  secureLicenceUrl,
   wikidataYear,
   type Candidate,
 } from "./wikidata.ts";
@@ -180,6 +182,15 @@ describe("which pictures can be shown", () => {
     assert.equal(licenseVerdict(meta("cc-by-sa-3.0-migrated", "CC BY-SA 3.0")).ok, true);
   });
 
+  it("links to the https address of a Creative Commons page, whatever Commons wrote", () => {
+    assert.equal(licenseVerdict(meta("cc-by-sa-3.0", "CC BY-SA 3.0", { LicenseUrl: "http://creativecommons.org/licenses/by-sa/3.0/" })).url, "https://creativecommons.org/licenses/by-sa/3.0/");
+    assert.equal(licenseVerdict(meta("cc0", "CC0", { LicenseUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en" })).url, "https://creativecommons.org/publicdomain/zero/1.0/deed.en");
+    assert.equal(licenseVerdict(meta("pd", "Public domain")).url, null);
+    assert.equal(secureLicenceUrl(""), null);
+    assert.equal(secureLicenceUrl("http://creativecommons.org/licenses/by/2.5/"), "https://creativecommons.org/licenses/by/2.5/");
+    assert.equal(secureLicenceUrl("http://example.org/licence"), "http://example.org/licence");
+  });
+
   it("refuses non-commercial, no-derivatives, GFDL alone, non-free and unknown licences", () => {
     for (const code of ["cc-by-nc-4.0", "cc-by-nd-3.0", "cc-by-nc-sa-2.0", "gfdl", "fair use", "attribution", "copyrighted"]) {
       assert.equal(licenseVerdict(meta(code)).ok, false, code);
@@ -245,5 +256,25 @@ describe("what comes back from Commons", () => {
     assert.equal(pictureSize(Uint8Array.from([0xff, 0xd8, 0xff, 0xe0, 0, 2])), null);
     assert.equal(pictureSize(new TextEncoder().encode("not a picture at all")), null);
     assert.equal(pictureSize(Uint8Array.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])), null);
+  });
+
+  it("shows no credit under a public domain picture unless it is short and clean", () => {
+    assert.deepEqual(displayCredit("Cassandra Austen", "public-domain"), { credit: "Cassandra Austen", usable: true });
+    assert.deepEqual(displayCredit("Unknown authorUnknown author", "public-domain"), { credit: null, usable: true });
+    assert.deepEqual(displayCredit("see https://example.org/x.jpg", "public-domain"), { credit: null, usable: true });
+    assert.deepEqual(displayCredit("x".repeat(71), "public-domain"), { credit: null, usable: true });
+    assert.deepEqual(displayCredit("a copy of the painting[réf. nécessaire]", "public-domain"), { credit: null, usable: true });
+  });
+
+  it("keeps the name a licence asks for, and refuses a credit that cannot be printed", () => {
+    assert.deepEqual(displayCredit("Marie-Lan Nguyen (2011)", "cc-by"), { credit: "Marie-Lan Nguyen (2011)", usable: true });
+    assert.deepEqual(displayCredit("Bundesarchiv, Bild 183 / UnknownUnknown / CC-BY-SA 3.0", "cc-by-sa"), { credit: "Bundesarchiv, Bild 183", usable: true });
+    assert.deepEqual(displayCredit("I, Calidius", "cc-by-sa"), { credit: "Calidius", usable: true });
+    assert.deepEqual(displayCredit("Unknown author; Restored by Yann Forget", "public-domain"), { credit: "Restored by Yann Forget", usable: true });
+    assert.deepEqual(displayCredit("James E. Purdy / Adam Cuerden", "cc-by"), { credit: "James E. Purdy, Adam Cuerden", usable: true });
+    assert.deepEqual(displayCredit("Unknown / CC BY 4.0", "cc-by"), { credit: null, usable: false });
+    assert.deepEqual(displayCredit("https://wellcomeimages.org/x Gallery", "cc-by"), { credit: null, usable: false });
+    assert.deepEqual(displayCredit(null, "cc-by-sa"), { credit: null, usable: false });
+    assert.deepEqual(displayCredit("Unknown", "cc-by"), { credit: null, usable: false });
   });
 });
