@@ -1,3 +1,4 @@
+import { CHARACTER_IMAGE_ORIGIN } from "../authors/character-origin.ts";
 import { PORTRAIT_ORIGIN } from "../authors/portrait-origin.ts";
 
 /** A fresh, unpredictable value for each request: it is what lets one inline script run under the CSP. */
@@ -33,14 +34,14 @@ const ANALYTICS_IMG = ["https://www.google-analytics.com", "https://*.google-ana
  * request's nonce, so an injected script would not run. There is no `strict-dynamic`: Cloudflare
  * can add its own same-origin script at the edge, which `'self'` still allows.
  *
- * Nothing third-party is allowed, except the public folder of portraits in the project's own S3 bucket (images only) and Google's
- * addresses for Analytics while it is on. The day
+ * Nothing third-party is allowed, except the public folder of portraits in the project's own S3 bucket and AniList's server of
+ * thumbnails for manga characters (images only, both) and Google's addresses for Analytics while it is on. The day
  * AdSense or Turnstile's widget is added, extend `script-src`, `connect-src` and `frame-src` here,
  * and only for what is used.
  */
 export function buildCsp({ nonce, isDev, secure, analytics = false }: CspOptions): string {
   const scriptSrc = ["'self'", `'nonce-${nonce}'`, ...(analytics ? [ANALYTICS_SCRIPT] : []), ...(isDev ? ["'unsafe-eval'"] : [])];
-  const imgSrc = ["'self'", "data:", PORTRAIT_ORIGIN, ...(analytics ? ANALYTICS_IMG : [])];
+  const imgSrc = ["'self'", "data:", PORTRAIT_ORIGIN, CHARACTER_IMAGE_ORIGIN, ...(analytics ? ANALYTICS_IMG : [])];
   const connectSrc = ["'self'", ...(analytics ? ANALYTICS_CONNECT : []), ...(isDev ? ["ws:", "wss:"] : [])];
 
   const directives = [

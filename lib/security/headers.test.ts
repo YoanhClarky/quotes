@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
+import { CHARACTER_IMAGE_ORIGIN } from "../authors/character-origin.ts";
 import { PORTRAIT_ORIGIN } from "../authors/portrait-origin.ts";
 import { buildCsp, newNonce, staticSecurityHeaders } from "./headers.ts";
 import { isKnownPath, localeOfPath, pageOfPath } from "./paths.ts";
@@ -20,9 +21,9 @@ describe("Content Security Policy", () => {
     assert.equal(directive(production, "style-src"), "style-src 'self' 'nonce-abc123'");
   });
 
-  it("allows nothing from third parties, except images from the portraits folder of the project's own bucket", () => {
-    assert.deepEqual(production.match(/https?:\/\/[^\s;]+/g), [PORTRAIT_ORIGIN]);
-    assert.equal(directive(production, "img-src"), `img-src 'self' data: ${PORTRAIT_ORIGIN}`);
+  it("allows nothing from third parties, except images from the portraits folder of the project's own bucket and AniList's thumbnails of manga characters", () => {
+    assert.deepEqual(production.match(/https?:\/\/[^\s;]+/g), [PORTRAIT_ORIGIN, CHARACTER_IMAGE_ORIGIN]);
+    assert.equal(directive(production, "img-src"), `img-src 'self' data: ${PORTRAIT_ORIGIN} ${CHARACTER_IMAGE_ORIGIN}`);
     assert.equal(directive(production, "default-src"), "default-src 'self'");
     assert.equal(directive(production, "connect-src"), "connect-src 'self'");
   });

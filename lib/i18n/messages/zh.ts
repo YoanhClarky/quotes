@@ -245,6 +245,8 @@ export const zh: Messages = {
     portraitLabel: "图片：",
     portraitAlt: "{author}的肖像",
     publicDomain: "公有领域",
+    characterAlt: "{author}的插图",
+    characterRights: "插图版权归其权利人所有。",
     paginationLabel: "作者列表分页",
     categories: {
       fiction: "虚构人物",

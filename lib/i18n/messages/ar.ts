@@ -245,6 +245,8 @@ export const ar: Messages = {
     portraitLabel: "الصورة:",
     portraitAlt: "صورة {author}",
     publicDomain: "ملك عام",
+    characterAlt: "رسم توضيحي لـ {author}",
+    characterRights: "الرسم ملك لأصحاب حقوقه.",
     paginationLabel: "التنقل بين صفحات قائمة المؤلفين",
     categories: {
       fiction: "شخصيات خيالية",

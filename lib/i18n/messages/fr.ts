@@ -246,6 +246,8 @@ export const fr: Messages = {
     portraitLabel: "Image :",
     portraitAlt: "Portrait de {author}",
     publicDomain: "Domaine public",
+    characterAlt: "Illustration de {author}",
+    characterRights: "Ce dessin appartient à ses ayants droit.",
     paginationLabel: "Pagination de la liste des auteurs",
     categories: {
       fiction: "Personnages de fiction",

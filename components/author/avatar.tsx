@@ -1,3 +1,4 @@
+import { characterImageFor } from "@/lib/authors/characters";
 import { avatarUrl, portraitFor } from "@/lib/authors/portraits";
 import { initialsOf } from "@/lib/authors/initials";
 import type { Locale } from "@/lib/i18n/config";
@@ -12,8 +13,9 @@ const SIZES = {
 export type AvatarSize = keyof typeof SIZES;
 
 /**
- * A small square picture of an author for a list: their portrait when they have one (the small copy, a few kilobytes),
- * else a monogram of their initials, so a list never has holes. It is decoration: the name is always next to it, so the picture
+ * A small square picture of an author for a list: their portrait when they have one (the small copy, a few kilobytes), else the
+ * thumbnail of a manga character (loaded from AniList's own server, which the page credits on the character's own page), else a
+ * monogram of their initials, so a list never has holes. It is decoration: the name is always next to it, so the picture
  * has no text of its own and the component is not a link. Where a list links the picture to the author's page, that page is
  * where the licence and the credit of the portrait are, as Creative Commons allows (a link to the credit is a credit).
  */
@@ -21,6 +23,28 @@ export function AuthorAvatar({ slug, name, locale, size = "md" }: { slug: string
   const portrait = portraitFor(slug);
   const box = `${SIZES[size]} shrink-0 overflow-hidden rounded-sm border border-line bg-sunken`;
 
+  const character = portrait === null ? characterImageFor(slug) : null;
+
+  if (portrait === null && character !== null) {
+    // The large thumbnail for the largest size, where the small one would be blurry; both are cropped to a square from the top, where faces are.
+    const picture = size === "lg" ? character.large : character.medium;
+    return (
+      <span aria-hidden="true" className={`${box} block`}>
+        {/* A plain img on purpose: the file is already a small thumbnail on its own host, which the CSP names. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={picture.url}
+          width={picture.width}
+          height={picture.height}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          referrerPolicy="no-referrer"
+          className="h-full w-full object-cover object-[50%_12%]"
+        />
+      </span>
+    );
+  }
   if (portrait === null) {
     return (
       <span aria-hidden="true" className={`${box} flex select-none items-center justify-center font-serif font-medium text-accent`}>

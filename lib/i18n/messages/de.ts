@@ -245,6 +245,8 @@ export const de: Messages = {
     portraitLabel: "Bild:",
     portraitAlt: "Porträt von {author}",
     publicDomain: "Gemeinfrei",
+    characterAlt: "Illustration von {author}",
+    characterRights: "Die Abbildung gehört den jeweiligen Rechteinhabern.",
     paginationLabel: "Seitennavigation der Autorenliste",
     categories: {
       fiction: "Fiktive Figuren",

@@ -17,6 +17,7 @@
     "s3:check": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/s3-check.ts",
     "authors:images": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/author-images.ts",
     "authors:avatars": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/author-avatars.ts",
+    "characters:images": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/character-images.ts",
     "admin": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/admin.ts"
   },
   "dependencies": {

@@ -1,0 +1,1579 @@
+{
+  "removed": [],
+  "skipped": [
+    "ada-wong",
+    "kaa",
+    "kasane-teto",
+    "kazuya-mishima",
+    "mario",
+    "miles-tails-prower",
+    "optimus-prime",
+    "ryu",
+    "sora",
+    "wario",
+    "waluigi",
+    "wikipe-tan"
+  ],
+  "characters": {
+    "alphonse-elric": {
+      "anilist": 12,
+      "name": "Alphonse Elric",
+      "work": "Fullmetal Alchemist: Brotherhood",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b12-tCKu8yK5kFL5.jpg",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b12-tCKu8yK5kFL5.jpg",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "android-18": {
+      "anilist": 4318,
+      "name": "Jinzouningen 18-gou",
+      "work": "Dragon Ball Z",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b4318-HfIy9rOIOZXM.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b4318-HfIy9rOIOZXM.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "ash-ketchum": {
+      "anilist": 2473,
+      "name": "Satoshi",
+      "work": "Pokémon",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b2473-JDoo3I82Km4l.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b2473-JDoo3I82Km4l.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "asuka-langley-soryu": {
+      "anilist": 94,
+      "name": "Asuka Langley Souryuu",
+      "work": "Neon Genesis Evangelion",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b94-d631a3Z2KPvd.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b94-d631a3Z2KPvd.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "asuna": {
+      "anilist": 36828,
+      "name": "Asuna Yuuki",
+      "work": "Sword Art Online",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b36828-j5ib0adAzGMx.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b36828-j5ib0adAzGMx.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "bardock": {
+      "anilist": 6122,
+      "name": "Bardock",
+      "work": "Dragon Ball Z",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b6122-N8XCxV2YPd1r.png",
+        "width": 100,
+        "height": 157
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b6122-N8XCxV2YPd1r.png",
+        "width": 230,
+        "height": 360
+      }
+    },
+    "bulma": {
+      "anilist": 678,
+      "name": "Bulma",
+      "work": "Dragon Ball Z",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b678-2YCe13F0tFos.jpg",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b678-2YCe13F0tFos.jpg",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "byakuya-kuchiki": {
+      "anilist": 907,
+      "name": "Byakuya Kuchiki",
+      "work": "Bleach",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b907-kgnDKeMtEN5y.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b907-kgnDKeMtEN5y.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "cell": {
+      "anilist": 3908,
+      "name": "Cell",
+      "work": "Dragon Ball Z",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/3908.jpg",
+        "width": 93,
+        "height": 144
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/3908.jpg",
+        "width": 225,
+        "height": 350
+      }
+    },
+    "chi-chi": {
+      "anilist": 2102,
+      "name": "Chi-Chi",
+      "work": "Dragon Ball Z",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/2102.jpg",
+        "width": 93,
+        "height": 144
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/2102.jpg",
+        "width": 225,
+        "height": 350
+      }
+    },
+    "chibiusa": {
+      "anilist": 2827,
+      "name": "Chibiusa",
+      "work": "Sailor Moon R",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b2827-XDpzQoIQSPL8.jpg",
+        "width": 100,
+        "height": 156
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b2827-XDpzQoIQSPL8.jpg",
+        "width": 230,
+        "height": 358
+      }
+    },
+    "dio-brando": {
+      "anilist": 4004,
+      "name": "Dio Brando",
+      "work": "JoJo's Bizarre Adventure (TV)",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b4004-w0OtWuvjhftG.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b4004-w0OtWuvjhftG.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "doraemon": {
+      "anilist": 4304,
+      "name": "Doraemon",
+      "work": "Doraemon",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b4304-4eXX8C1O4Pda.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b4304-4eXX8C1O4Pda.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "edward-elric": {
+      "anilist": 11,
+      "name": "Edward Elric",
+      "work": "Fullmetal Alchemist: Brotherhood",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b11-TA5Nuk7EDUZG.jpg",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b11-TA5Nuk7EDUZG.jpg",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "eren-yeager": {
+      "anilist": 40882,
+      "name": "Eren Yeager",
+      "work": "Attack on Titan",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b40882-dsj7IP943WFF.jpg",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b40882-dsj7IP943WFF.jpg",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "franky": {
+      "anilist": 64,
+      "name": "Franky",
+      "work": "ONE PIECE",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/n64-ChX6ZzHHjXqA.png",
+        "width": 100,
+        "height": 157
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/n64-ChX6ZzHHjXqA.png",
+        "width": 230,
+        "height": 360
+      }
+    },
+    "frieza": {
+      "anilist": 3694,
+      "name": "Freeza",
+      "work": "Dragon Ball Z",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b3694-bDfOdSSdFfPv.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b3694-bDfOdSSdFfPv.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "gaara": {
+      "anilist": 1662,
+      "name": "Gaara",
+      "work": "Naruto",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b1662-4E5J0LX9jZKZ.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b1662-4E5J0LX9jZKZ.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "gohan": {
+      "anilist": 2093,
+      "name": "Gohan Son",
+      "work": "Dragon Ball Z",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b2093-kdFZhqcNSsqW.png",
+        "width": 100,
+        "height": 156
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b2093-kdFZhqcNSsqW.png",
+        "width": 230,
+        "height": 359
+      }
+    },
+    "goku": {
+      "anilist": 246,
+      "name": "Gokuu Son",
+      "work": "Dragon Ball Z",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/246-wsRRr6z1kii8.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/246-wsRRr6z1kii8.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "goten": {
+      "anilist": 2551,
+      "name": "Goten Son",
+      "work": "Dragon Ball Z",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/2551.jpg",
+        "width": 93,
+        "height": 144
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/2551.jpg",
+        "width": 225,
+        "height": 350
+      }
+    },
+    "himura-kenshin": {
+      "anilist": 147,
+      "name": "Kenshin Himura",
+      "work": "Rurouni Kenshin",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b147-miunGYp6fkzb.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b147-miunGYp6fkzb.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "hinata-hyuga": {
+      "anilist": 1555,
+      "name": "Hinata Hyuuga",
+      "work": "Naruto",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b1555-Q41GLTV3FvYF.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b1555-Q41GLTV3FvYF.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "ichigo-kurosaki": {
+      "anilist": 5,
+      "name": "Ichigo Kurosaki",
+      "work": "Bleach",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b5-a7bkJgjhhigE.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b5-a7bkJgjhhigE.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "ino-yamanaka": {
+      "anilist": 2009,
+      "name": "Ino Yamanaka",
+      "work": "Naruto",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b2009-H7n38Ns1fr0Y.jpg",
+        "width": 100,
+        "height": 161
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b2009-H7n38Ns1fr0Y.jpg",
+        "width": 230,
+        "height": 371
+      }
+    },
+    "inuyasha": {
+      "anilist": 1353,
+      "name": "Inuyasha",
+      "work": "InuYasha",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b1353-xsZhvfi7IFzT.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b1353-xsZhvfi7IFzT.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "itachi-uchiha": {
+      "anilist": 14,
+      "name": "Itachi Uchiha",
+      "work": "Naruto",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b14-9Kb1E5oel1ke.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b14-9Kb1E5oel1ke.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "jiraiya-naruto": {
+      "anilist": 2423,
+      "name": "Jiraiya",
+      "work": "Naruto",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b2423-RO5MyoXSA9OL.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b2423-RO5MyoXSA9OL.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "kaito-kuroba": {
+      "anilist": 1747,
+      "name": "Kaito Kuroba",
+      "work": "Detective Conan",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b1747-LYyYIvIZIdnE.jpg",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b1747-LYyYIvIZIdnE.jpg",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "kakashi-hatake": {
+      "anilist": 85,
+      "name": "Kakashi Hatake",
+      "work": "Naruto",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b85-mkVBh2yjxjmx.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b85-mkVBh2yjxjmx.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "kankuro": {
+      "anilist": 4694,
+      "name": "Kankuro",
+      "work": "Naruto",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/n4694-2brvNKpdqARU.png",
+        "width": 100,
+        "height": 157
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/n4694-2brvNKpdqARU.png",
+        "width": 230,
+        "height": 360
+      }
+    },
+    "kaworu-nagisa": {
+      "anilist": 1261,
+      "name": "Kaworu Nagisa",
+      "work": "Neon Genesis Evangelion",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b1261-HYRv3HpsSL92.jpg",
+        "width": 100,
+        "height": 156
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b1261-HYRv3HpsSL92.jpg",
+        "width": 230,
+        "height": 358
+      }
+    },
+    "kenshin-himura": {
+      "anilist": 147,
+      "name": "Kenshin Himura",
+      "work": "Rurouni Kenshin",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b147-miunGYp6fkzb.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b147-miunGYp6fkzb.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "kiba-inuzuka": {
+      "anilist": 3495,
+      "name": "Kiba Inuzuka",
+      "work": "Naruto",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/n3495-dtw0gHa5SOo6.png",
+        "width": 100,
+        "height": 157
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/n3495-dtw0gHa5SOo6.png",
+        "width": 230,
+        "height": 360
+      }
+    },
+    "krillin": {
+      "anilist": 2159,
+      "name": "Kuririn",
+      "work": "Dragon Ball Z",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b2159-qtEuMYyOUkwY.jpg",
+        "width": 100,
+        "height": 156
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b2159-qtEuMYyOUkwY.jpg",
+        "width": 230,
+        "height": 359
+      }
+    },
+    "kurenai-yuhi": {
+      "anilist": 4773,
+      "name": "Kurenai Yuuhi",
+      "work": "Naruto",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/n4773-mfDggINe9pMD.png",
+        "width": 100,
+        "height": 157
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/n4773-mfDggINe9pMD.png",
+        "width": 230,
+        "height": 360
+      }
+    },
+    "l": {
+      "anilist": 71,
+      "name": "L Lawliet",
+      "work": "Death Note",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b71-1W4panC53vfs.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b71-1W4panC53vfs.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "light-yagami": {
+      "anilist": 80,
+      "name": "Light Yagami",
+      "work": "Death Note",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b80-26EhwSsSqQ50.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b80-26EhwSsSqQ50.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "madara-uchiha": {
+      "anilist": 53901,
+      "name": "Madara Uchiha",
+      "work": "Naruto: Shippuden",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b53901-HnRKSoHMG5Vg.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b53901-HnRKSoHMG5Vg.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "majin-buu": {
+      "anilist": 1012,
+      "name": "Majin Boo",
+      "work": "Dragon Ball Z",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/1012.jpg",
+        "width": 93,
+        "height": 144
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/1012.jpg",
+        "width": 225,
+        "height": 350
+      }
+    },
+    "mamoru-chiba": {
+      "anilist": 4013,
+      "name": "Mamoru Chiba",
+      "work": "Sailor Moon",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b4013-pnQ2obKyW7Tv.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b4013-pnQ2obKyW7Tv.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "master-roshi": {
+      "anilist": 6167,
+      "name": "Muten Roushi",
+      "work": "Dragon Ball Z",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b6167-aMPt1bHf5YbV.jpg",
+        "width": 100,
+        "height": 159
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b6167-aMPt1bHf5YbV.jpg",
+        "width": 230,
+        "height": 365
+      }
+    },
+    "mello": {
+      "anilist": 463,
+      "name": "Mihael Keehl",
+      "work": "Death Note",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b463-QBLeLf6XxVg6.png",
+        "width": 100,
+        "height": 158
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b463-QBLeLf6XxVg6.png",
+        "width": 230,
+        "height": 363
+      }
+    },
+    "mikasa-ackerman": {
+      "anilist": 40881,
+      "name": "Mikasa Ackerman",
+      "work": "Attack on Titan",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b40881-F3gr1PkreDvj.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b40881-F3gr1PkreDvj.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "minato-namikaze": {
+      "anilist": 2535,
+      "name": "Minato Namikaze",
+      "work": "Naruto",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b2535-Xq9WKNPJQEt3.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b2535-Xq9WKNPJQEt3.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "misa-amane": {
+      "anilist": 835,
+      "name": "Misa Amane",
+      "work": "Death Note",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b835-CiZa8y2z2gCz.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b835-CiZa8y2z2gCz.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "misato-katsuragi": {
+      "anilist": 1259,
+      "name": "Misato Katsuragi",
+      "work": "Neon Genesis Evangelion",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b1259-afTQkZ5SVMOn.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b1259-afTQkZ5SVMOn.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "monkey-d-luffy": {
+      "anilist": 40,
+      "name": "Luffy Monkey",
+      "work": "ONE PIECE",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b40-MNypXsxSRb1R.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b40-MNypXsxSRb1R.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "motoko-kusanagi": {
+      "anilist": 1795,
+      "name": "Motoko Kusanagi",
+      "work": "Ghost in the Shell",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b1795-vKakY5aXVyCl.jpg",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b1795-vKakY5aXVyCl.jpg",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "mr-satan": {
+      "anilist": 9377,
+      "name": "Mister Satan",
+      "work": "Dragon Ball Z",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/9377.jpg",
+        "width": 93,
+        "height": 144
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/9377.jpg",
+        "width": 225,
+        "height": 350
+      }
+    },
+    "nagato": {
+      "anilist": 3180,
+      "name": "Pain",
+      "work": "Naruto",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b3180-ITMGBLWNBOgV.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b3180-ITMGBLWNBOgV.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "nami": {
+      "anilist": 723,
+      "name": "Nami",
+      "work": "ONE PIECE",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b723-vp5hPptgnNEC.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b723-vp5hPptgnNEC.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "naruto-uzumaki": {
+      "anilist": 17,
+      "name": "Naruto Uzumaki",
+      "work": "Naruto",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b17-phjcWCkRuIhu.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b17-phjcWCkRuIhu.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "neji-hyuga": {
+      "anilist": 1694,
+      "name": "Neji Hyuuga",
+      "work": "Naruto",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b1694-TL4obouDwJ7k.jpg",
+        "width": 100,
+        "height": 156
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b1694-TL4obouDwJ7k.jpg",
+        "width": 230,
+        "height": 358
+      }
+    },
+    "nezuko-kamado": {
+      "anilist": 127518,
+      "name": "Nezuko Kamado",
+      "work": "Demon Slayer: Kimetsu no Yaiba",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b127518-NRlq1CQ1v1ro.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b127518-NRlq1CQ1v1ro.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "nico-robin": {
+      "anilist": 61,
+      "name": "Robin Nico",
+      "work": "ONE PIECE",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b61-ywXUyyocEEqt.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b61-ywXUyyocEEqt.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "obito-uchiha": {
+      "anilist": 3149,
+      "name": "Tobi",
+      "work": "Naruto: Shippuden",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b3149-j6cl8A9yup51.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b3149-j6cl8A9yup51.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "orihime-inoue": {
+      "anilist": 7,
+      "name": "Orihime Inoue",
+      "work": "Bleach",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b7-JdR4betokDjR.jpg",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b7-JdR4betokDjR.jpg",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "orochimaru": {
+      "anilist": 2455,
+      "name": "Orochimaru",
+      "work": "Naruto",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/n2455-V9tLMS3TIgJW.png",
+        "width": 100,
+        "height": 157
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/n2455-V9tLMS3TIgJW.png",
+        "width": 230,
+        "height": 361
+      }
+    },
+    "piccolo": {
+      "anilist": 914,
+      "name": "Piccolo",
+      "work": "Dragon Ball Z",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b914-KuS8AWjqBrqa.jpg",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b914-KuS8AWjqBrqa.jpg",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "portgas-d-ace": {
+      "anilist": 2072,
+      "name": "Ace Portgas",
+      "work": "ONE PIECE",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b2072-Lc6jEdsueJUK.jpg",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b2072-Lc6jEdsueJUK.jpg",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "ran-mouri": {
+      "anilist": 1748,
+      "name": "Ran Mouri",
+      "work": "Detective Conan",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b1748-j3PdfbQruuOV.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b1748-j3PdfbQruuOV.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "rei-ayanami": {
+      "anilist": 86,
+      "name": "Rei Ayanami",
+      "work": "Neon Genesis Evangelion",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/86-cA1zL7fyls8E.jpg",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/86-cA1zL7fyls8E.jpg",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "rei-hino": {
+      "anilist": 2367,
+      "name": "Rei Hino",
+      "work": "Sailor Moon",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b2367-KAExXjTB13mJ.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b2367-KAExXjTB13mJ.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "renji-abarai": {
+      "anilist": 906,
+      "name": "Renji Abarai",
+      "work": "Bleach",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b906-ImRjx5HFM8X6.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b906-ImRjx5HFM8X6.png",
+        "width": 230,
+        "height": 346
+      }
+    },
+    "rock-lee": {
+      "anilist": 306,
+      "name": "Rock Lee",
+      "work": "Naruto",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b306-oUTOO45xInXt.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b306-oUTOO45xInXt.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "roronoa-zoro": {
+      "anilist": 62,
+      "name": "Zoro Roronoa",
+      "work": "ONE PIECE",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b62-S7oAeA9WInjV.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b62-S7oAeA9WInjV.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "rukia-kuchiki": {
+      "anilist": 6,
+      "name": "Rukia Kuchiki",
+      "work": "Bleach",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b6-25WoBeWMZXBc.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b6-25WoBeWMZXBc.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "ryuk": {
+      "anilist": 75,
+      "name": "Ryuk",
+      "work": "Death Note",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b75-IkEpzO21LgFy.jpg",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b75-IkEpzO21LgFy.jpg",
+        "width": 230,
+        "height": 346
+      }
+    },
+    "sai": {
+      "anilist": 1901,
+      "name": "Sai",
+      "work": "Naruto: Shippuden",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b1901-vJRGRONNpaiG.jpg",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b1901-vJRGRONNpaiG.jpg",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "sailor-jupiter": {
+      "anilist": 2825,
+      "name": "Makoto Kino",
+      "work": "Sailor Moon",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b2825-d7HrsHjJgixD.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b2825-d7HrsHjJgixD.png",
+        "width": 230,
+        "height": 344
+      }
+    },
+    "sailor-mars": {
+      "anilist": 2367,
+      "name": "Rei Hino",
+      "work": "Sailor Moon",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b2367-KAExXjTB13mJ.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b2367-KAExXjTB13mJ.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "sailor-mercury": {
+      "anilist": 2366,
+      "name": "Ami Mizuno",
+      "work": "Sailor Moon",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b2366-IJmfKZoSYT3N.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b2366-IJmfKZoSYT3N.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "sailor-neptune": {
+      "anilist": 2829,
+      "name": "Michiru Kaiou",
+      "work": "Sailor Moon S",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b2829-UlgVH6pJExiB.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b2829-UlgVH6pJExiB.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "sailor-pluto": {
+      "anilist": 2828,
+      "name": "Setsuna Meiou",
+      "work": "Sailor Moon R",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b2828-1mJZhqN5Tzoo.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b2828-1mJZhqN5Tzoo.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "sailor-saturn": {
+      "anilist": 2875,
+      "name": "Hotaru Tomoe",
+      "work": "Sailor Moon S",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b2875-kces9U1sPUNm.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b2875-kces9U1sPUNm.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "sailor-uranus": {
+      "anilist": 2830,
+      "name": "Haruka Tenou",
+      "work": "Sailor Moon S",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b2830-m2n08NMoFPRy.jpg",
+        "width": 100,
+        "height": 156
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b2830-m2n08NMoFPRy.jpg",
+        "width": 230,
+        "height": 358
+      }
+    },
+    "sailor-venus": {
+      "anilist": 2826,
+      "name": "Minako Aino",
+      "work": "Sailor Moon",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b2826-BwX3oCmxTo6A.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b2826-BwX3oCmxTo6A.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "saitama-one-punch-man": {
+      "anilist": 73935,
+      "name": "Saitama",
+      "work": "One-Punch Man",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b73935-ON5d0mAcrItd.jpg",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b73935-ON5d0mAcrItd.jpg",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "sakura-haruno": {
+      "anilist": 145,
+      "name": "Sakura Haruno",
+      "work": "Naruto",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b145-IorfpI8arxeX.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b145-IorfpI8arxeX.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "sakura-kinomoto": {
+      "anilist": 2671,
+      "name": "Sakura Kinomoto",
+      "work": "Cardcaptor Sakura",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/2671-DflaemZz0xJo.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/2671-DflaemZz0xJo.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "sanji": {
+      "anilist": 305,
+      "name": "Sanji",
+      "work": "ONE PIECE",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b305-6lisPmHtCnLT.png",
+        "width": 100,
+        "height": 152
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b305-6lisPmHtCnLT.png",
+        "width": 230,
+        "height": 350
+      }
+    },
+    "sasuke-uchiha": {
+      "anilist": 13,
+      "name": "Sasuke Uchiha",
+      "work": "Naruto",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b13-SISLEw1oAD7a.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b13-SISLEw1oAD7a.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "satoru-gojo": {
+      "anilist": 127691,
+      "name": "Satoru Gojou",
+      "work": "JUJUTSU KAISEN",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b127691-9zqh1xpIubn7.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b127691-9zqh1xpIubn7.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "serena": {
+      "anilist": 87632,
+      "name": "Serena",
+      "work": "Pokémon the Series: XY",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b87632-CmNJcY4TdybY.jpg",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b87632-CmNJcY4TdybY.jpg",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "shikamaru-nara": {
+      "anilist": 2007,
+      "name": "Shikamaru Nara",
+      "work": "Naruto",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b2007-QaesJlIZDifj.jpg",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b2007-QaesJlIZDifj.jpg",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "shinji-ikari": {
+      "anilist": 89,
+      "name": "Shinji Ikari",
+      "work": "Neon Genesis Evangelion",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b89-ZtZhXkh1rITn.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b89-ZtZhXkh1rITn.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "shizuka-minamoto": {
+      "anilist": 8260,
+      "name": "Shizuka Minamoto",
+      "work": "Doraemon",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b8260-Hz17eZuElZ7U.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b8260-Hz17eZuElZ7U.png",
+        "width": 230,
+        "height": 346
+      }
+    },
+    "son-goku": {
+      "anilist": 246,
+      "name": "Gokuu Son",
+      "work": "Dragon Ball Z",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/246-wsRRr6z1kii8.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/246-wsRRr6z1kii8.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "sousuke-aizen": {
+      "anilist": 1086,
+      "name": "Sousuke Aizen",
+      "work": "Bleach",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b1086-qR9218BjZTC0.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b1086-qR9218BjZTC0.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "tanjiro-kamado": {
+      "anilist": 126071,
+      "name": "Tanjirou Kamado",
+      "work": "Demon Slayer: Kimetsu no Yaiba",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b126071-BTNEc1nRIv68.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b126071-BTNEc1nRIv68.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "temari": {
+      "anilist": 2174,
+      "name": "Temari",
+      "work": "Naruto",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b2174-XTX0TtzkZCnO.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b2174-XTX0TtzkZCnO.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "tien-shinhan": {
+      "anilist": 5499,
+      "name": "Tenshinhan",
+      "work": "Dragon Ball Z",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b5499-Cn9kTD2J9dU5.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b5499-Cn9kTD2J9dU5.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "tony-tony-chopper": {
+      "anilist": 309,
+      "name": "Chopper Tony Tony",
+      "work": "ONE PIECE",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b309-H64NhbJ2ywIQ.jpg",
+        "width": 100,
+        "height": 157
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b309-H64NhbJ2ywIQ.jpg",
+        "width": 230,
+        "height": 360
+      }
+    },
+    "toshiro-hitsugaya": {
+      "anilist": 245,
+      "name": "Toushirou Hitsugaya",
+      "work": "Bleach",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b245-buy3Cfn6IFSB.jpg",
+        "width": 100,
+        "height": 157
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b245-buy3Cfn6IFSB.jpg",
+        "width": 230,
+        "height": 360
+      }
+    },
+    "trunks": {
+      "anilist": 2707,
+      "name": "Trunks",
+      "work": "Dragon Ball Z",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b2707-YKWmn4q87oF8.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b2707-YKWmn4q87oF8.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "tsunade": {
+      "anilist": 2767,
+      "name": "Tsunade Senju",
+      "work": "Naruto",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b2767-r61Cj9v8I0wl.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b2767-r61Cj9v8I0wl.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "uryu-ishida": {
+      "anilist": 564,
+      "name": "Uryuu Ishida",
+      "work": "Bleach",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b564-a6LJitrjSfKC.jpg",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b564-a6LJitrjSfKC.jpg",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "usagi-tsukino": {
+      "anilist": 2030,
+      "name": "Usagi Tsukino",
+      "work": "Sailor Moon",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b2030-GQvVYPEYkXCy.jpg",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b2030-GQvVYPEYkXCy.jpg",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "usopp": {
+      "anilist": 724,
+      "name": "Usopp",
+      "work": "ONE PIECE",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b724-GFGgI9AJQkfy.jpg",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b724-GFGgI9AJQkfy.jpg",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "vegeta": {
+      "anilist": 913,
+      "name": "Vegeta",
+      "work": "Dragon Ball Z",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b913-NIFkKazWM8VO.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b913-NIFkKazWM8VO.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "yamcha": {
+      "anilist": 4014,
+      "name": "Yamcha",
+      "work": "Dragon Ball Z",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b4014-of2ONLvA7T8p.jpg",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b4014-of2ONLvA7T8p.jpg",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "yasutora-sado": {
+      "anilist": 575,
+      "name": "Yasutora Sado",
+      "work": "Bleach",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/575.jpg",
+        "width": 93,
+        "height": 144
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/575.jpg",
+        "width": 225,
+        "height": 350
+      }
+    },
+    "yugi-mutou": {
+      "anilist": 1374,
+      "name": "Yuugi Mutou",
+      "work": "Yu-Gi-Oh!",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b1374-dZVmlraKNPp3.jpg",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b1374-dZVmlraKNPp3.jpg",
+        "width": 230,
+        "height": 345
+      }
+    }
+  }
+}

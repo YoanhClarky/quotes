@@ -251,6 +251,8 @@ export const en = {
     portraitLabel: "Image:",
     portraitAlt: "Portrait of {author}",
     publicDomain: "Public domain",
+    characterAlt: "Illustration of {author}",
+    characterRights: "The artwork belongs to its rights holders.",
     paginationLabel: "Author list pagination",
     categories: {
       fiction: "Fictional characters",

@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import { CharacterPicture } from "@/components/author/character-picture";
 import { AuthorPortrait } from "@/components/author/portrait";
 import { DemoNote } from "@/components/quote/demo-note";
 import { Pager } from "@/components/quote/pager";
 import { QuoteBlock } from "@/components/quote/quote-block";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ArrowIcon, CreditIcon } from "@/components/site/icons";
+import { characterImageFor } from "@/lib/authors/characters";
 import { portraitFor } from "@/lib/authors/portraits";
 import { isLocale } from "@/lib/i18n/config";
 import { getMessages } from "@/lib/i18n/messages";
@@ -53,6 +55,8 @@ export default async function AuthorPage({ params, searchParams }: PageProps<"/[
   const themeNames = Object.fromEntries(themes.map((theme) => [theme.slug, theme.name]));
   const views = quotes.map((quote) => presentQuote(quote, lang));
   const portrait = portraitFor(author.slug);
+  const character = portrait === null ? characterImageFor(author.slug) : null;
+  const picture = portrait !== null || character !== null;
 
   return (
     <section aria-labelledby="author-title">
@@ -65,11 +69,12 @@ export default async function AuthorPage({ params, searchParams }: PageProps<"/[
           {authors.back}
         </a>
 
-        <div className={portrait ? "mt-3 flex items-start gap-5 sm:mt-6 sm:gap-8" : "mt-3 sm:mt-6"}>
+        <div className={picture ? "mt-3 flex items-start gap-5 sm:mt-6 sm:gap-8" : "mt-3 sm:mt-6"}>
           {portrait ? <AuthorPortrait portrait={portrait} name={pickLocalized(author.name, lang)} messages={messages} /> : null}
+          {character ? <CharacterPicture image={character} name={pickLocalized(author.name, lang)} messages={messages} /> : null}
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-4">
-              {portrait ? null : <CreditIcon width={36} height={36} className="shrink-0 text-accent" />}
+              {picture ? null : <CreditIcon width={36} height={36} className="shrink-0 text-accent" />}
               <h1
                 id="author-title"
                 className="min-w-0 text-balance font-serif text-[clamp(2rem,5vw,3.75rem)] font-medium leading-[1.05] tracking-tight"
