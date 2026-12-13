@@ -19,7 +19,7 @@ if (files.includes("--help")) {
   console.log(USAGE);
   process.exit(0);
 }
-const targets = files.length > 0 ? files : ["v1", "v2", "v3", "v4", "v5"].map((version) => `data/catalogue-quotes.${version}.json`);
+const targets = files.length > 0 ? files : ["v1", "v2", "v3", "v4", "v5", "v6"].map((version) => `data/catalogue-quotes.${version}.json`);
 
 const texts = new Map<string, string[] | null>();
 /** The text at an address, downloaded once; the network drops a lookup now and then, so a few tries. */
