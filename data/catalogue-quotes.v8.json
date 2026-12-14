@@ -1,0 +1,3029 @@
+{
+  "version": 1,
+  "themes": [],
+  "authors": [
+    {
+      "slug": "spike-spiegel",
+      "name": {
+        "en": "Spike Spiegel",
+        "fr": "Spike Spiegel",
+        "es": "Spike Spiegel",
+        "pt": "Spike Spiegel",
+        "de": "Spike Spiegel",
+        "it": "Spike Spiegel",
+        "ar": "سبايك سبيغل",
+        "zh": "史派克·斯皮格尔"
+      },
+      "years": {
+        "en": "Fictional character",
+        "fr": "Personnage de fiction",
+        "es": "Personaje ficticio",
+        "pt": "Personagem fictício",
+        "de": "Fiktive Figur",
+        "it": "Personaggio immaginario",
+        "ar": "شخصية خيالية",
+        "zh": "虚构人物"
+      },
+      "description": {
+        "en": "Bounty hunter and protagonist of the anime Cowboy Bebop.",
+        "fr": "Chasseur de primes et protagoniste de l’anime Cowboy Bebop.",
+        "es": "Cazarrecompensas y protagonista del anime Cowboy Bebop.",
+        "pt": "Caçador de recompensas e protagonista do anime Cowboy Bebop.",
+        "de": "Kopfgeldjäger und Protagonist des Animes Cowboy Bebop.",
+        "it": "Cacciatore di taglie e protagonista dell’anime Cowboy Bebop.",
+        "ar": "صياد جوائز وبطل أنمي Cowboy Bebop.",
+        "zh": "动漫《星际牛仔》中的赏金猎人和主角。"
+      },
+      "category": "manga"
+    },
+    {
+      "slug": "faye-valentine",
+      "name": {
+        "en": "Faye Valentine",
+        "fr": "Faye Valentine",
+        "es": "Faye Valentine",
+        "pt": "Faye Valentine",
+        "de": "Faye Valentine",
+        "it": "Faye Valentine",
+        "ar": "فاي فالنتاين",
+        "zh": "菲·瓦伦丁"
+      },
+      "years": {
+        "en": "Fictional character",
+        "fr": "Personnage de fiction",
+        "es": "Personaje ficticio",
+        "pt": "Personagem fictício",
+        "de": "Fiktive Figur",
+        "it": "Personaggio immaginario",
+        "ar": "شخصية خيالية",
+        "zh": "虚构人物"
+      },
+      "description": {
+        "en": "Gambler and bounty hunter in the anime Cowboy Bebop.",
+        "fr": "Joueuse et chasseuse de primes dans l’anime Cowboy Bebop.",
+        "es": "Jugadora y cazarrecompensas del anime Cowboy Bebop.",
+        "pt": "Jogadora e caçadora de recompensas no anime Cowboy Bebop.",
+        "de": "Glücksspielerin und Kopfgeldjägerin im Anime Cowboy Bebop.",
+        "it": "Giocatrice d’azzardo e cacciatrice di taglie nell’anime Cowboy Bebop.",
+        "ar": "مقامرة وصائدة جوائز في أنمي Cowboy Bebop.",
+        "zh": "动漫《星际牛仔》中的赌徒和赏金猎人。"
+      },
+      "category": "manga"
+    },
+    {
+      "slug": "guts",
+      "name": {
+        "en": "Guts",
+        "fr": "Guts",
+        "es": "Guts",
+        "pt": "Guts",
+        "de": "Guts",
+        "it": "Guts",
+        "ar": "غاتس",
+        "zh": "盖茨"
+      },
+      "years": {
+        "en": "Fictional character",
+        "fr": "Personnage de fiction",
+        "es": "Personaje ficticio",
+        "pt": "Personagem fictício",
+        "de": "Fiktive Figur",
+        "it": "Personaggio immaginario",
+        "ar": "شخصية خيالية",
+        "zh": "虚构人物"
+      },
+      "description": {
+        "en": "Wandering swordsman and protagonist of Kentaro Miura's manga Berserk.",
+        "fr": "Épéiste errant et protagoniste du manga Berserk de Kentaro Miura.",
+        "es": "Espadachín errante y protagonista del manga Berserk de Kentaro Miura.",
+        "pt": "Espadachim errante e protagonista do mangá Berserk de Kentaro Miura.",
+        "de": "Wandernder Schwertkämpfer und Protagonist des Mangas Berserk von Kentaro Miura.",
+        "it": "Spadaccino errante e protagonista del manga Berserk di Kentaro Miura.",
+        "ar": "سيّاف متجول وبطل مانغا Berserk من تأليف Kentaro Miura.",
+        "zh": "三浦建太郎漫画《剑风传奇》中的流浪剑士和主角。"
+      },
+      "category": "manga"
+    },
+    {
+      "slug": "griffith",
+      "name": {
+        "en": "Griffith",
+        "fr": "Griffith",
+        "es": "Griffith",
+        "pt": "Griffith",
+        "de": "Griffith",
+        "it": "Griffith",
+        "ar": "غريفيث",
+        "zh": "格里菲斯"
+      },
+      "years": {
+        "en": "Fictional character",
+        "fr": "Personnage de fiction",
+        "es": "Personaje ficticio",
+        "pt": "Personagem fictício",
+        "de": "Fiktive Figur",
+        "it": "Personaggio immaginario",
+        "ar": "شخصية خيالية",
+        "zh": "虚构人物"
+      },
+      "description": {
+        "en": "Charismatic leader of the Band of the Hawk in Kentaro Miura's manga Berserk.",
+        "fr": "Chef charismatique de la Bande du Faucon dans le manga Berserk de Kentaro Miura.",
+        "es": "Carismático líder de la Banda del Halcón en el manga Berserk de Kentaro Miura.",
+        "pt": "Líder carismático do Bando do Falcão no mangá Berserk de Kentaro Miura.",
+        "de": "Charismatischer Anführer der Falkenbande im Manga Berserk von Kentaro Miura.",
+        "it": "Carismatico capo della Banda del Falco nel manga Berserk di Kentaro Miura.",
+        "ar": "قائد كاريزمي لفرقة الصقر في مانغا Berserk من تأليف Kentaro Miura.",
+        "zh": "三浦建太郎漫画《剑风传奇》中鹰之团富有魅力的领袖。"
+      },
+      "category": "manga"
+    },
+    {
+      "slug": "lelouch-vi-britannia",
+      "name": {
+        "en": "Lelouch vi Britannia",
+        "fr": "Lelouch vi Britannia",
+        "es": "Lelouch vi Britannia",
+        "pt": "Lelouch vi Britannia",
+        "de": "Lelouch vi Britannia",
+        "it": "Lelouch vi Britannia",
+        "ar": "لولوش في بريتانيا",
+        "zh": "鲁路修·冯·布里塔尼亚"
+      },
+      "years": {
+        "en": "Fictional character",
+        "fr": "Personnage de fiction",
+        "es": "Personaje ficticio",
+        "pt": "Personagem fictício",
+        "de": "Fiktive Figur",
+        "it": "Personaggio immaginario",
+        "ar": "شخصية خيالية",
+        "zh": "虚构人物"
+      },
+      "description": {
+        "en": "Exiled prince and masked rebel Zero in the anime Code Geass.",
+        "fr": "Prince exilé et rebelle masqué Zero dans l’anime Code Geass.",
+        "es": "Príncipe exiliado y rebelde enmascarado Zero en el anime Code Geass.",
+        "pt": "Príncipe exilado e rebelde mascarado Zero no anime Code Geass.",
+        "de": "Verbannter Prinz und maskierter Rebell Zero im Anime Code Geass.",
+        "it": "Principe esiliato e ribelle mascherato Zero nell’anime Code Geass.",
+        "ar": "الأمير المنفي والمتمرد المقنّع زيرو في أنمي Code Geass.",
+        "zh": "动漫《叛逆的鲁路修》中被放逐的王子和蒙面反抗者零。"
+      },
+      "category": "manga"
+    },
+    {
+      "slug": "suzaku-kururugi",
+      "name": {
+        "en": "Suzaku Kururugi",
+        "fr": "Suzaku Kururugi",
+        "es": "Suzaku Kururugi",
+        "pt": "Suzaku Kururugi",
+        "de": "Suzaku Kururugi",
+        "it": "Suzaku Kururugi",
+        "ar": "سوزاكو كورورغي",
+        "zh": "枢木朱雀"
+      },
+      "years": {
+        "en": "Fictional character",
+        "fr": "Personnage de fiction",
+        "es": "Personaje ficticio",
+        "pt": "Personagem fictício",
+        "de": "Fiktive Figur",
+        "it": "Personaggio immaginario",
+        "ar": "شخصية خيالية",
+        "zh": "虚构人物"
+      },
+      "description": {
+        "en": "Japanese soldier and pilot, childhood friend of Lelouch in the anime Code Geass.",
+        "fr": "Soldat et pilote japonais, ami d’enfance de Lelouch dans l’anime Code Geass.",
+        "es": "Soldado y piloto japonés, amigo de la infancia de Lelouch en el anime Code Geass.",
+        "pt": "Soldado e piloto japonês, amigo de infância de Lelouch no anime Code Geass.",
+        "de": "Japanischer Soldat und Pilot, Kindheitsfreund von Lelouch im Anime Code Geass.",
+        "it": "Soldato e pilota giapponese, amico d’infanzia di Lelouch nell’anime Code Geass.",
+        "ar": "جندي وطيار ياباني وصديق طفولة لولوش في أنمي Code Geass.",
+        "zh": "动漫《叛逆的鲁路修》中的日本士兵和驾驶员，鲁路修的青梅竹马。"
+      },
+      "category": "manga"
+    },
+    {
+      "slug": "c-c",
+      "name": {
+        "en": "C.C.",
+        "fr": "C.C.",
+        "es": "C.C.",
+        "pt": "C.C.",
+        "de": "C.C.",
+        "it": "C.C.",
+        "ar": "سي.سي.",
+        "zh": "C.C."
+      },
+      "years": {
+        "en": "Fictional character",
+        "fr": "Personnage de fiction",
+        "es": "Personaje ficticio",
+        "pt": "Personagem fictício",
+        "de": "Fiktive Figur",
+        "it": "Personaggio immaginario",
+        "ar": "شخصية خيالية",
+        "zh": "虚构人物"
+      },
+      "description": {
+        "en": "Immortal young woman who gives Lelouch his power in the anime Code Geass.",
+        "fr": "Jeune femme immortelle qui donne son pouvoir à Lelouch dans l’anime Code Geass.",
+        "es": "Joven inmortal que le da su poder a Lelouch en el anime Code Geass.",
+        "pt": "Jovem imortal que dá a Lelouch o seu poder no anime Code Geass.",
+        "de": "Unsterbliche junge Frau, die Lelouch seine Macht verleiht, im Anime Code Geass.",
+        "it": "Giovane donna immortale che dona a Lelouch il suo potere nell’anime Code Geass.",
+        "ar": "شابة خالدة تمنح لولوش قوته في أنمي Code Geass.",
+        "zh": "动漫《叛逆的鲁路修》中赋予鲁路修力量的不死少女。"
+      },
+      "category": "manga"
+    },
+    {
+      "slug": "gintoki-sakata",
+      "name": {
+        "en": "Gintoki Sakata",
+        "fr": "Gintoki Sakata",
+        "es": "Gintoki Sakata",
+        "pt": "Gintoki Sakata",
+        "de": "Gintoki Sakata",
+        "it": "Gintoki Sakata",
+        "ar": "غينتوكي ساكاتا",
+        "zh": "坂田银时"
+      },
+      "years": {
+        "en": "Fictional character",
+        "fr": "Personnage de fiction",
+        "es": "Personaje ficticio",
+        "pt": "Personagem fictício",
+        "de": "Fiktive Figur",
+        "it": "Personaggio immaginario",
+        "ar": "شخصية خيالية",
+        "zh": "虚构人物"
+      },
+      "description": {
+        "en": "Freelance samurai and protagonist of Hideaki Sorachi's manga Gintama.",
+        "fr": "Samouraï indépendant et protagoniste du manga Gintama de Hideaki Sorachi.",
+        "es": "Samurái freelance y protagonista del manga Gintama de Hideaki Sorachi.",
+        "pt": "Samurai freelancer e protagonista do mangá Gintama de Hideaki Sorachi.",
+        "de": "Freiberuflicher Samurai und Protagonist des Mangas Gintama von Hideaki Sorachi.",
+        "it": "Samurai freelance e protagonista del manga Gintama di Hideaki Sorachi.",
+        "ar": "ساموراي مستقل وبطل مانغا Gintama من تأليف Hideaki Sorachi.",
+        "zh": "空知英秋漫画《银魂》中的自由武士和主角。"
+      },
+      "category": "manga"
+    },
+    {
+      "slug": "lupin-iii",
+      "name": {
+        "en": "Lupin III",
+        "fr": "Lupin III",
+        "es": "Lupin III",
+        "pt": "Lupin III",
+        "de": "Lupin III",
+        "it": "Lupin III",
+        "ar": "لوبين الثالث",
+        "zh": "鲁邦三世"
+      },
+      "years": {
+        "en": "Fictional character",
+        "fr": "Personnage de fiction",
+        "es": "Personaje ficticio",
+        "pt": "Personagem fictício",
+        "de": "Fiktive Figur",
+        "it": "Personaggio immaginario",
+        "ar": "شخصية خيالية",
+        "zh": "虚构人物"
+      },
+      "description": {
+        "en": "Gentleman thief and protagonist of Monkey Punch's manga Lupin III.",
+        "fr": "Gentleman cambrioleur et protagoniste du manga Lupin III de Monkey Punch.",
+        "es": "Ladrón de guante blanco y protagonista del manga Lupin III de Monkey Punch.",
+        "pt": "Ladrão cavalheiro e protagonista do mangá Lupin III de Monkey Punch.",
+        "de": "Gentleman-Dieb und Protagonist des Mangas Lupin III von Monkey Punch.",
+        "it": "Ladro gentiluomo e protagonista del manga Lupin III di Monkey Punch.",
+        "ar": "لص نبيل وبطل مانغا Lupin III من تأليف Monkey Punch.",
+        "zh": "Monkey Punch漫画《鲁邦三世》中的绅士怪盗和主角。"
+      },
+      "category": "manga"
+    },
+    {
+      "slug": "daisuke-jigen",
+      "name": {
+        "en": "Daisuke Jigen",
+        "fr": "Daisuke Jigen",
+        "es": "Daisuke Jigen",
+        "pt": "Daisuke Jigen",
+        "de": "Daisuke Jigen",
+        "it": "Daisuke Jigen",
+        "ar": "دايسوكي جيغن",
+        "zh": "次元大介"
+      },
+      "years": {
+        "en": "Fictional character",
+        "fr": "Personnage de fiction",
+        "es": "Personaje ficticio",
+        "pt": "Personagem fictício",
+        "de": "Fiktive Figur",
+        "it": "Personaggio immaginario",
+        "ar": "شخصية خيالية",
+        "zh": "虚构人物"
+      },
+      "description": {
+        "en": "Sharpshooter and trusted partner of Lupin in the manga Lupin III.",
+        "fr": "Tireur d’élite et partenaire de confiance de Lupin dans le manga Lupin III.",
+        "es": "Tirador de élite y compañero de confianza de Lupin en el manga Lupin III.",
+        "pt": "Atirador de elite e parceiro de confiança de Lupin no mangá Lupin III.",
+        "de": "Scharfschütze und vertrauter Partner von Lupin im Manga Lupin III.",
+        "it": "Cecchino e fidato partner di Lupin nel manga Lupin III.",
+        "ar": "قناص ماهر وشريك موثوق للوبين في مانغا Lupin III.",
+        "zh": "漫画《鲁邦三世》中的神枪手，鲁邦信赖的搭档。"
+      },
+      "category": "manga"
+    },
+    {
+      "slug": "koichi-zenigata",
+      "name": {
+        "en": "Koichi Zenigata",
+        "fr": "Koichi Zenigata",
+        "es": "Koichi Zenigata",
+        "pt": "Koichi Zenigata",
+        "de": "Koichi Zenigata",
+        "it": "Koichi Zenigata",
+        "ar": "كويتشي زينيغاتا",
+        "zh": "钱形幸一"
+      },
+      "years": {
+        "en": "Fictional character",
+        "fr": "Personnage de fiction",
+        "es": "Personaje ficticio",
+        "pt": "Personagem fictício",
+        "de": "Fiktive Figur",
+        "it": "Personaggio immaginario",
+        "ar": "شخصية خيالية",
+        "zh": "虚构人物"
+      },
+      "description": {
+        "en": "Interpol inspector who chases Lupin in the manga Lupin III.",
+        "fr": "Inspecteur d’Interpol qui poursuit Lupin dans le manga Lupin III.",
+        "es": "Inspector de la Interpol que persigue a Lupin en el manga Lupin III.",
+        "pt": "Inspetor da Interpol que persegue Lupin no mangá Lupin III.",
+        "de": "Interpol-Inspektor, der Lupin jagt, im Manga Lupin III.",
+        "it": "Ispettore dell’Interpol che dà la caccia a Lupin nel manga Lupin III.",
+        "ar": "مفتش في الإنتربول يطارد لوبين في مانغا Lupin III.",
+        "zh": "漫画《鲁邦三世》中追捕鲁邦的国际刑警探长。"
+      },
+      "category": "manga"
+    },
+    {
+      "slug": "mugen",
+      "name": {
+        "en": "Mugen",
+        "fr": "Mugen",
+        "es": "Mugen",
+        "pt": "Mugen",
+        "de": "Mugen",
+        "it": "Mugen",
+        "ar": "موغن",
+        "zh": "无幻"
+      },
+      "years": {
+        "en": "Fictional character",
+        "fr": "Personnage de fiction",
+        "es": "Personaje ficticio",
+        "pt": "Personagem fictício",
+        "de": "Fiktive Figur",
+        "it": "Personaggio immaginario",
+        "ar": "شخصية خيالية",
+        "zh": "虚构人物"
+      },
+      "description": {
+        "en": "Wild swordsman and one of the heroes of the anime Samurai Champloo.",
+        "fr": "Épéiste sauvage et l’un des héros de l’anime Samurai Champloo.",
+        "es": "Espadachín salvaje y uno de los héroes del anime Samurai Champloo.",
+        "pt": "Espadachim selvagem e um dos heróis do anime Samurai Champloo.",
+        "de": "Wilder Schwertkämpfer und einer der Helden des Animes Samurai Champloo.",
+        "it": "Spadaccino selvaggio e uno degli eroi dell’anime Samurai Champloo.",
+        "ar": "سيّاف جامح وأحد أبطال أنمي Samurai Champloo.",
+        "zh": "动漫《混沌武士》中狂野的剑客，主角之一。"
+      },
+      "category": "manga"
+    },
+    {
+      "slug": "jin",
+      "name": {
+        "en": "Jin",
+        "fr": "Jin",
+        "es": "Jin",
+        "pt": "Jin",
+        "de": "Jin",
+        "it": "Jin",
+        "ar": "جين",
+        "zh": "仁"
+      },
+      "years": {
+        "en": "Fictional character",
+        "fr": "Personnage de fiction",
+        "es": "Personaje ficticio",
+        "pt": "Personagem fictício",
+        "de": "Fiktive Figur",
+        "it": "Personaggio immaginario",
+        "ar": "شخصية خيالية",
+        "zh": "虚构人物"
+      },
+      "description": {
+        "en": "Disciplined ronin and one of the heroes of the anime Samurai Champloo.",
+        "fr": "Ronin discipliné et l’un des héros de l’anime Samurai Champloo.",
+        "es": "Ronin disciplinado y uno de los héroes del anime Samurai Champloo.",
+        "pt": "Ronin disciplinado e um dos heróis do anime Samurai Champloo.",
+        "de": "Disziplinierter Ronin und einer der Helden des Animes Samurai Champloo.",
+        "it": "Ronin disciplinato e uno degli eroi dell’anime Samurai Champloo.",
+        "ar": "رونين منضبط وأحد أبطال أنمي Samurai Champloo.",
+        "zh": "动漫《混沌武士》中自律的浪人，主角之一。"
+      },
+      "category": "manga"
+    },
+    {
+      "slug": "nicholas-d-wolfwood",
+      "name": {
+        "en": "Nicholas D. Wolfwood",
+        "fr": "Nicholas D. Wolfwood",
+        "es": "Nicholas D. Wolfwood",
+        "pt": "Nicholas D. Wolfwood",
+        "de": "Nicholas D. Wolfwood",
+        "it": "Nicholas D. Wolfwood",
+        "ar": "نيكولاس د. وولفوود",
+        "zh": "尼古拉斯·D·沃尔夫伍德"
+      },
+      "years": {
+        "en": "Fictional character",
+        "fr": "Personnage de fiction",
+        "es": "Personaje ficticio",
+        "pt": "Personagem fictício",
+        "de": "Fiktive Figur",
+        "it": "Personaggio immaginario",
+        "ar": "شخصية خيالية",
+        "zh": "虚构人物"
+      },
+      "description": {
+        "en": "Wandering priest who carries a giant cross in Yasuhiro Nightow's manga Trigun.",
+        "fr": "Prêtre errant qui porte une croix géante dans le manga Trigun de Yasuhiro Nightow.",
+        "es": "Sacerdote errante que lleva una cruz gigante en el manga Trigun de Yasuhiro Nightow.",
+        "pt": "Padre errante que carrega uma cruz gigante no mangá Trigun de Yasuhiro Nightow.",
+        "de": "Wandernder Priester, der ein riesiges Kreuz trägt, im Manga Trigun von Yasuhiro Nightow.",
+        "it": "Prete errante che porta una croce gigante nel manga Trigun di Yasuhiro Nightow.",
+        "ar": "كاهن متجول يحمل صليبًا عملاقًا في مانغا Trigun من تأليف Yasuhiro Nightow.",
+        "zh": "内藤泰弘漫画《枪神》中背着巨大十字架的流浪牧师。"
+      },
+      "category": "manga"
+    },
+    {
+      "slug": "kikyo",
+      "name": {
+        "en": "Kikyo",
+        "fr": "Kikyo",
+        "es": "Kikyo",
+        "pt": "Kikyo",
+        "de": "Kikyo",
+        "it": "Kikyo",
+        "ar": "كيكيو",
+        "zh": "桔梗"
+      },
+      "years": {
+        "en": "Fictional character",
+        "fr": "Personnage de fiction",
+        "es": "Personaje ficticio",
+        "pt": "Personagem fictício",
+        "de": "Fiktive Figur",
+        "it": "Personaggio immaginario",
+        "ar": "شخصية خيالية",
+        "zh": "虚构人物"
+      },
+      "description": {
+        "en": "Priestess who guarded the Shikon Jewel in Rumiko Takahashi's manga InuYasha.",
+        "fr": "Prêtresse qui gardait la Perle de Shikon dans le manga InuYasha de Rumiko Takahashi.",
+        "es": "Sacerdotisa que custodiaba la Joya de Shikon en el manga InuYasha de Rumiko Takahashi.",
+        "pt": "Sacerdotisa que guardava a Joia de Shikon no mangá InuYasha de Rumiko Takahashi.",
+        "de": "Priesterin, die das Shikon-Juwel hütete, im Manga InuYasha von Rumiko Takahashi.",
+        "it": "Sacerdotessa che custodiva il Gioiello di Shikon nel manga InuYasha di Rumiko Takahashi.",
+        "ar": "كاهنة كانت تحرس جوهرة شيكون في مانغا InuYasha من تأليف Rumiko Takahashi.",
+        "zh": "高桥留美子漫画《犬夜叉》中守护四魂之玉的巫女。"
+      },
+      "category": "manga"
+    },
+    {
+      "slug": "sesshomaru",
+      "name": {
+        "en": "Sesshomaru",
+        "fr": "Sesshomaru",
+        "es": "Sesshomaru",
+        "pt": "Sesshomaru",
+        "de": "Sesshomaru",
+        "it": "Sesshomaru",
+        "ar": "سيسشومارو",
+        "zh": "杀生丸"
+      },
+      "years": {
+        "en": "Fictional character",
+        "fr": "Personnage de fiction",
+        "es": "Personaje ficticio",
+        "pt": "Personagem fictício",
+        "de": "Fiktive Figur",
+        "it": "Personaggio immaginario",
+        "ar": "شخصية خيالية",
+        "zh": "虚构人物"
+      },
+      "description": {
+        "en": "Demon lord and half-brother of Inuyasha in Rumiko Takahashi's manga InuYasha.",
+        "fr": "Seigneur démon et demi-frère d’Inuyasha dans le manga InuYasha de Rumiko Takahashi.",
+        "es": "Señor demonio y medio hermano de Inuyasha en el manga InuYasha de Rumiko Takahashi.",
+        "pt": "Lorde demônio e meio-irmão de Inuyasha no mangá InuYasha de Rumiko Takahashi.",
+        "de": "Dämonenfürst und Halbbruder von Inuyasha im Manga InuYasha von Rumiko Takahashi.",
+        "it": "Signore dei demoni e fratellastro di Inuyasha nel manga InuYasha di Rumiko Takahashi.",
+        "ar": "سيد الشياطين والأخ غير الشقيق لإينوياشا في مانغا InuYasha من تأليف Rumiko Takahashi.",
+        "zh": "高桥留美子漫画《犬夜叉》中的妖怪领主，犬夜叉同父异母的哥哥。"
+      },
+      "category": "manga"
+    },
+    {
+      "slug": "kagome-higurashi",
+      "name": {
+        "en": "Kagome Higurashi",
+        "fr": "Kagome Higurashi",
+        "es": "Kagome Higurashi",
+        "pt": "Kagome Higurashi",
+        "de": "Kagome Higurashi",
+        "it": "Kagome Higurashi",
+        "ar": "كاغومي هيغوراشي",
+        "zh": "日暮戈薇"
+      },
+      "years": {
+        "en": "Fictional character",
+        "fr": "Personnage de fiction",
+        "es": "Personaje ficticio",
+        "pt": "Personagem fictício",
+        "de": "Fiktive Figur",
+        "it": "Personaggio immaginario",
+        "ar": "شخصية خيالية",
+        "zh": "虚构人物"
+      },
+      "description": {
+        "en": "Schoolgirl who travels to feudal Japan in Rumiko Takahashi's manga InuYasha.",
+        "fr": "Écolière qui voyage jusqu’au Japon féodal dans le manga InuYasha de Rumiko Takahashi.",
+        "es": "Colegiala que viaja al Japón feudal en el manga InuYasha de Rumiko Takahashi.",
+        "pt": "Estudante que viaja para o Japão feudal no mangá InuYasha de Rumiko Takahashi.",
+        "de": "Schülerin, die ins feudale Japan reist, im Manga InuYasha von Rumiko Takahashi.",
+        "it": "Studentessa che viaggia nel Giappone feudale nel manga InuYasha di Rumiko Takahashi.",
+        "ar": "تلميذة تسافر إلى اليابان الإقطاعية في مانغا InuYasha من تأليف Rumiko Takahashi.",
+        "zh": "高桥留美子漫画《犬夜叉》中穿越到封建时代日本的女学生。"
+      },
+      "category": "manga"
+    },
+    {
+      "slug": "miroku",
+      "name": {
+        "en": "Miroku",
+        "fr": "Miroku",
+        "es": "Miroku",
+        "pt": "Miroku",
+        "de": "Miroku",
+        "it": "Miroku",
+        "ar": "ميروكو",
+        "zh": "弥勒"
+      },
+      "years": {
+        "en": "Fictional character",
+        "fr": "Personnage de fiction",
+        "es": "Personaje ficticio",
+        "pt": "Personagem fictício",
+        "de": "Fiktive Figur",
+        "it": "Personaggio immaginario",
+        "ar": "شخصية خيالية",
+        "zh": "虚构人物"
+      },
+      "description": {
+        "en": "Wandering monk with a cursed hand in Rumiko Takahashi's manga InuYasha.",
+        "fr": "Moine errant à la main maudite dans le manga InuYasha de Rumiko Takahashi.",
+        "es": "Monje errante con una mano maldita en el manga InuYasha de Rumiko Takahashi.",
+        "pt": "Monge errante com uma mão amaldiçoada no mangá InuYasha de Rumiko Takahashi.",
+        "de": "Wandernder Mönch mit einer verfluchten Hand im Manga InuYasha von Rumiko Takahashi.",
+        "it": "Monaco errante con una mano maledetta nel manga InuYasha di Rumiko Takahashi.",
+        "ar": "راهب متجول بيد ملعونة في مانغا InuYasha من تأليف Rumiko Takahashi.",
+        "zh": "高桥留美子漫画《犬夜叉》中带着被诅咒之手的云游僧人。"
+      },
+      "category": "manga"
+    },
+    {
+      "slug": "sango",
+      "name": {
+        "en": "Sango",
+        "fr": "Sango",
+        "es": "Sango",
+        "pt": "Sango",
+        "de": "Sango",
+        "it": "Sango",
+        "ar": "سانغو",
+        "zh": "珊瑚"
+      },
+      "years": {
+        "en": "Fictional character",
+        "fr": "Personnage de fiction",
+        "es": "Personaje ficticio",
+        "pt": "Personagem fictício",
+        "de": "Fiktive Figur",
+        "it": "Personaggio immaginario",
+        "ar": "شخصية خيالية",
+        "zh": "虚构人物"
+      },
+      "description": {
+        "en": "Demon slayer and companion of Inuyasha in Rumiko Takahashi's manga InuYasha.",
+        "fr": "Exterminatrice de démons et compagne d’Inuyasha dans le manga InuYasha de Rumiko Takahashi.",
+        "es": "Exterminadora de demonios y compañera de Inuyasha en el manga InuYasha de Rumiko Takahashi.",
+        "pt": "Exterminadora de demônios e companheira de Inuyasha no mangá InuYasha de Rumiko Takahashi.",
+        "de": "Dämonenjägerin und Gefährtin von Inuyasha im Manga InuYasha von Rumiko Takahashi.",
+        "it": "Sterminatrice di demoni e compagna di Inuyasha nel manga InuYasha di Rumiko Takahashi.",
+        "ar": "قاتلة شياطين ورفيقة إينوياشا في مانغا InuYasha من تأليف Rumiko Takahashi.",
+        "zh": "高桥留美子漫画《犬夜叉》中的妖怪退治师，犬夜叉的同伴。"
+      },
+      "category": "manga"
+    },
+    {
+      "slug": "naraku",
+      "name": {
+        "en": "Naraku",
+        "fr": "Naraku",
+        "es": "Naraku",
+        "pt": "Naraku",
+        "de": "Naraku",
+        "it": "Naraku",
+        "ar": "ناراكو",
+        "zh": "奈落"
+      },
+      "years": {
+        "en": "Fictional character",
+        "fr": "Personnage de fiction",
+        "es": "Personaje ficticio",
+        "pt": "Personagem fictício",
+        "de": "Fiktive Figur",
+        "it": "Personaggio immaginario",
+        "ar": "شخصية خيالية",
+        "zh": "虚构人物"
+      },
+      "description": {
+        "en": "Scheming half-demon villain of Rumiko Takahashi's manga InuYasha.",
+        "fr": "Méchant demi-démon et manipulateur du manga InuYasha de Rumiko Takahashi.",
+        "es": "Villano semidemonio y maquinador del manga InuYasha de Rumiko Takahashi.",
+        "pt": "Vilão meio-demônio e manipulador do mangá InuYasha de Rumiko Takahashi.",
+        "de": "Intriganter Halbdämon und Schurke des Mangas InuYasha von Rumiko Takahashi.",
+        "it": "Intrigante mezzodemone e cattivo del manga InuYasha di Rumiko Takahashi.",
+        "ar": "شرير متآمر ونصف شيطان في مانغا InuYasha من تأليف Rumiko Takahashi.",
+        "zh": "高桥留美子漫画《犬夜叉》中诡计多端的半妖反派。"
+      },
+      "category": "manga"
+    },
+    {
+      "slug": "jonathan-joestar",
+      "name": {
+        "en": "Jonathan Joestar",
+        "fr": "Jonathan Joestar",
+        "es": "Jonathan Joestar",
+        "pt": "Jonathan Joestar",
+        "de": "Jonathan Joestar",
+        "it": "Jonathan Joestar",
+        "ar": "جوناثان جوستار",
+        "zh": "乔纳森·乔斯达"
+      },
+      "years": {
+        "en": "Fictional character",
+        "fr": "Personnage de fiction",
+        "es": "Personaje ficticio",
+        "pt": "Personagem fictício",
+        "de": "Fiktive Figur",
+        "it": "Personaggio immaginario",
+        "ar": "شخصية خيالية",
+        "zh": "虚构人物"
+      },
+      "description": {
+        "en": "Gentleman hero of the first part of Hirohiko Araki's manga JoJo's Bizarre Adventure.",
+        "fr": "Héros gentleman de la première partie du manga JoJo’s Bizarre Adventure de Hirohiko Araki.",
+        "es": "Héroe y caballero de la primera parte del manga JoJo's Bizarre Adventure de Hirohiko Araki.",
+        "pt": "Herói cavalheiro da primeira parte do mangá JoJo's Bizarre Adventure de Hirohiko Araki.",
+        "de": "Gentleman-Held des ersten Teils des Mangas JoJo's Bizarre Adventure von Hirohiko Araki.",
+        "it": "Eroe gentiluomo della prima parte del manga JoJo’s Bizarre Adventure di Hirohiko Araki.",
+        "ar": "البطل النبيل في الجزء الأول من مانغا JoJo's Bizarre Adventure من تأليف Hirohiko Araki.",
+        "zh": "荒木飞吕彦漫画《JOJO的奇妙冒险》第一部中的绅士主角。"
+      },
+      "category": "manga"
+    },
+    {
+      "slug": "jotaro-kujo",
+      "name": {
+        "en": "Jotaro Kujo",
+        "fr": "Jotaro Kujo",
+        "es": "Jotaro Kujo",
+        "pt": "Jotaro Kujo",
+        "de": "Jotaro Kujo",
+        "it": "Jotaro Kujo",
+        "ar": "جوتارو كوجو",
+        "zh": "空条承太郎"
+      },
+      "years": {
+        "en": "Fictional character",
+        "fr": "Personnage de fiction",
+        "es": "Personaje ficticio",
+        "pt": "Personagem fictício",
+        "de": "Fiktive Figur",
+        "it": "Personaggio immaginario",
+        "ar": "شخصية خيالية",
+        "zh": "虚构人物"
+      },
+      "description": {
+        "en": "Hero of the third part of Hirohiko Araki's manga JoJo's Bizarre Adventure.",
+        "fr": "Héros de la troisième partie du manga JoJo’s Bizarre Adventure de Hirohiko Araki.",
+        "es": "Héroe de la tercera parte del manga JoJo's Bizarre Adventure de Hirohiko Araki.",
+        "pt": "Herói da terceira parte do mangá JoJo's Bizarre Adventure de Hirohiko Araki.",
+        "de": "Held des dritten Teils des Mangas JoJo's Bizarre Adventure von Hirohiko Araki.",
+        "it": "Eroe della terza parte del manga JoJo’s Bizarre Adventure di Hirohiko Araki.",
+        "ar": "بطل الجزء الثالث من مانغا JoJo's Bizarre Adventure من تأليف Hirohiko Araki.",
+        "zh": "荒木飞吕彦漫画《JOJO的奇妙冒险》第三部的主角。"
+      },
+      "category": "manga"
+    },
+    {
+      "slug": "william-zeppeli",
+      "name": {
+        "en": "William Zeppeli",
+        "fr": "William Zeppeli",
+        "es": "William Zeppeli",
+        "pt": "William Zeppeli",
+        "de": "William Zeppeli",
+        "it": "William Zeppeli",
+        "ar": "ويليام زيبيلي",
+        "zh": "威廉·齐贝林"
+      },
+      "years": {
+        "en": "Fictional character",
+        "fr": "Personnage de fiction",
+        "es": "Personaje ficticio",
+        "pt": "Personagem fictício",
+        "de": "Fiktive Figur",
+        "it": "Personaggio immaginario",
+        "ar": "شخصية خيالية",
+        "zh": "虚构人物"
+      },
+      "description": {
+        "en": "Hamon master who trains Jonathan in Hirohiko Araki's manga JoJo's Bizarre Adventure.",
+        "fr": "Maître du Hamon qui entraîne Jonathan dans le manga JoJo’s Bizarre Adventure de Hirohiko Araki.",
+        "es": "Maestro del Hamon que entrena a Jonathan en el manga JoJo's Bizarre Adventure de Hirohiko Araki.",
+        "pt": "Mestre do Hamon que treina Jonathan no mangá JoJo's Bizarre Adventure de Hirohiko Araki.",
+        "de": "Hamon-Meister, der Jonathan ausbildet, im Manga JoJo's Bizarre Adventure von Hirohiko Araki.",
+        "it": "Maestro dell’Hamon che addestra Jonathan nel manga JoJo’s Bizarre Adventure di Hirohiko Araki.",
+        "ar": "معلم الهامون الذي يدرّب جوناثان في مانغا JoJo's Bizarre Adventure من تأليف Hirohiko Araki.",
+        "zh": "荒木飞吕彦漫画《JOJO的奇妙冒险》中训练乔纳森的波纹大师。"
+      },
+      "category": "manga"
+    },
+    {
+      "slug": "diavolo",
+      "name": {
+        "en": "Diavolo",
+        "fr": "Diavolo",
+        "es": "Diavolo",
+        "pt": "Diavolo",
+        "de": "Diavolo",
+        "it": "Diavolo",
+        "ar": "ديافولو",
+        "zh": "迪亚波罗"
+      },
+      "years": {
+        "en": "Fictional character",
+        "fr": "Personnage de fiction",
+        "es": "Personaje ficticio",
+        "pt": "Personagem fictício",
+        "de": "Fiktive Figur",
+        "it": "Personaggio immaginario",
+        "ar": "شخصية خيالية",
+        "zh": "虚构人物"
+      },
+      "description": {
+        "en": "Boss of the gang Passione in the fifth part of Hirohiko Araki's manga JoJo's Bizarre Adventure.",
+        "fr": "Chef du gang Passione dans la cinquième partie du manga JoJo’s Bizarre Adventure de Hirohiko Araki.",
+        "es": "Jefe de la banda Passione en la quinta parte del manga JoJo's Bizarre Adventure de Hirohiko Araki.",
+        "pt": "Chefe da gangue Passione na quinta parte do mangá JoJo's Bizarre Adventure de Hirohiko Araki.",
+        "de": "Boss der Gang Passione im fünften Teil des Mangas JoJo's Bizarre Adventure von Hirohiko Araki.",
+        "it": "Boss della gang Passione nella quinta parte del manga JoJo’s Bizarre Adventure di Hirohiko Araki.",
+        "ar": "زعيم عصابة Passione في الجزء الخامس من مانغا JoJo's Bizarre Adventure من تأليف Hirohiko Araki.",
+        "zh": "荒木飞吕彦漫画《JOJO的奇妙冒险》第五部中热情帮派的首领。"
+      },
+      "category": "manga"
+    },
+    {
+      "slug": "near",
+      "name": {
+        "en": "Near",
+        "fr": "Near",
+        "es": "Near",
+        "pt": "Near",
+        "de": "Near",
+        "it": "Near",
+        "ar": "نير",
+        "zh": "尼亚"
+      },
+      "years": {
+        "en": "Fictional character",
+        "fr": "Personnage de fiction",
+        "es": "Personaje ficticio",
+        "pt": "Personagem fictício",
+        "de": "Fiktive Figur",
+        "it": "Personaggio immaginario",
+        "ar": "شخصية خيالية",
+        "zh": "虚构人物"
+      },
+      "description": {
+        "en": "Young detective who succeeds L in the manga Death Note.",
+        "fr": "Jeune détective qui succède à L dans le manga Death Note.",
+        "es": "Joven detective que sucede a L en el manga Death Note.",
+        "pt": "Jovem detetive que sucede a L no mangá Death Note.",
+        "de": "Junger Detektiv, der L nachfolgt, im Manga Death Note.",
+        "it": "Giovane detective che succede a L nel manga Death Note.",
+        "ar": "محقق شاب يخلف إل في مانغا Death Note.",
+        "zh": "漫画《死亡笔记》中接替L的年轻侦探。"
+      },
+      "category": "manga"
+    },
+    {
+      "slug": "saito-hajime",
+      "name": {
+        "en": "Hajime Saito",
+        "fr": "Hajime Saito",
+        "es": "Hajime Saito",
+        "pt": "Hajime Saito",
+        "de": "Hajime Saito",
+        "it": "Hajime Saito",
+        "ar": "هاجيمي سايتو",
+        "zh": "斋藤一"
+      },
+      "years": {
+        "en": "Fictional character",
+        "fr": "Personnage de fiction",
+        "es": "Personaje ficticio",
+        "pt": "Personagem fictício",
+        "de": "Fiktive Figur",
+        "it": "Personaggio immaginario",
+        "ar": "شخصية خيالية",
+        "zh": "虚构人物"
+      },
+      "description": {
+        "en": "Former Shinsengumi captain turned police officer in Nobuhiro Watsuki's manga Rurouni Kenshin.",
+        "fr": "Ancien capitaine du Shinsengumi devenu policier dans le manga Rurouni Kenshin de Nobuhiro Watsuki.",
+        "es": "Excapitán del Shinsengumi convertido en policía en el manga Rurouni Kenshin de Nobuhiro Watsuki.",
+        "pt": "Ex-capitão do Shinsengumi que se tornou policial no mangá Rurouni Kenshin de Nobuhiro Watsuki.",
+        "de": "Ehemaliger Shinsengumi-Hauptmann und späterer Polizist im Manga Rurouni Kenshin von Nobuhiro Watsuki.",
+        "it": "Ex capitano dello Shinsengumi diventato poliziotto nel manga Rurouni Kenshin di Nobuhiro Watsuki.",
+        "ar": "قائد سابق في شينسينغومي أصبح ضابط شرطة في مانغا Rurouni Kenshin من تأليف Nobuhiro Watsuki.",
+        "zh": "和月伸宏漫画《浪客剑心》中曾任新选组队长、后来成为警察的人物。"
+      },
+      "category": "manga"
+    },
+    {
+      "slug": "sanosuke-sagara",
+      "name": {
+        "en": "Sanosuke Sagara",
+        "fr": "Sanosuke Sagara",
+        "es": "Sanosuke Sagara",
+        "pt": "Sanosuke Sagara",
+        "de": "Sanosuke Sagara",
+        "it": "Sanosuke Sagara",
+        "ar": "سانوسوكي ساغارا",
+        "zh": "相乐左之助"
+      },
+      "years": {
+        "en": "Fictional character",
+        "fr": "Personnage de fiction",
+        "es": "Personaje ficticio",
+        "pt": "Personagem fictício",
+        "de": "Fiktive Figur",
+        "it": "Personaggio immaginario",
+        "ar": "شخصية خيالية",
+        "zh": "虚构人物"
+      },
+      "description": {
+        "en": "Street fighter and friend of Kenshin in Nobuhiro Watsuki's manga Rurouni Kenshin.",
+        "fr": "Combattant de rue et ami de Kenshin dans le manga Rurouni Kenshin de Nobuhiro Watsuki.",
+        "es": "Luchador callejero y amigo de Kenshin en el manga Rurouni Kenshin de Nobuhiro Watsuki.",
+        "pt": "Lutador de rua e amigo de Kenshin no mangá Rurouni Kenshin de Nobuhiro Watsuki.",
+        "de": "Straßenkämpfer und Freund von Kenshin im Manga Rurouni Kenshin von Nobuhiro Watsuki.",
+        "it": "Combattente di strada e amico di Kenshin nel manga Rurouni Kenshin di Nobuhiro Watsuki.",
+        "ar": "مقاتل شوارع وصديق كينشين في مانغا Rurouni Kenshin من تأليف Nobuhiro Watsuki.",
+        "zh": "和月伸宏漫画《浪客剑心》中的街头格斗家，剑心的朋友。"
+      },
+      "category": "manga"
+    },
+    {
+      "slug": "seijuro-hiko",
+      "name": {
+        "en": "Seijuro Hiko",
+        "fr": "Seijuro Hiko",
+        "es": "Seijuro Hiko",
+        "pt": "Seijuro Hiko",
+        "de": "Seijuro Hiko",
+        "it": "Seijuro Hiko",
+        "ar": "سييجورو هيكو",
+        "zh": "比古清十郎"
+      },
+      "years": {
+        "en": "Fictional character",
+        "fr": "Personnage de fiction",
+        "es": "Personaje ficticio",
+        "pt": "Personagem fictício",
+        "de": "Fiktive Figur",
+        "it": "Personaggio immaginario",
+        "ar": "شخصية خيالية",
+        "zh": "虚构人物"
+      },
+      "description": {
+        "en": "Master swordsman who trained Kenshin in Nobuhiro Watsuki's manga Rurouni Kenshin.",
+        "fr": "Maître épéiste qui a formé Kenshin dans le manga Rurouni Kenshin de Nobuhiro Watsuki.",
+        "es": "Maestro espadachín que entrenó a Kenshin en el manga Rurouni Kenshin de Nobuhiro Watsuki.",
+        "pt": "Mestre espadachim que treinou Kenshin no mangá Rurouni Kenshin de Nobuhiro Watsuki.",
+        "de": "Schwertmeister, der Kenshin ausbildete, im Manga Rurouni Kenshin von Nobuhiro Watsuki.",
+        "it": "Maestro spadaccino che addestrò Kenshin nel manga Rurouni Kenshin di Nobuhiro Watsuki.",
+        "ar": "معلم سيف بارع درّب كينشين في مانغا Rurouni Kenshin من تأليف Nobuhiro Watsuki.",
+        "zh": "和月伸宏漫画《浪客剑心》中传授剑心剑术的剑术大师。"
+      },
+      "category": "manga"
+    },
+    {
+      "slug": "tomoyo-daidouji",
+      "name": {
+        "en": "Tomoyo Daidouji",
+        "fr": "Tomoyo Daidouji",
+        "es": "Tomoyo Daidouji",
+        "pt": "Tomoyo Daidouji",
+        "de": "Tomoyo Daidouji",
+        "it": "Tomoyo Daidouji",
+        "ar": "تومويو دايدوجي",
+        "zh": "大道寺知世"
+      },
+      "years": {
+        "en": "Fictional character",
+        "fr": "Personnage de fiction",
+        "es": "Personaje ficticio",
+        "pt": "Personagem fictício",
+        "de": "Fiktive Figur",
+        "it": "Personaggio immaginario",
+        "ar": "شخصية خيالية",
+        "zh": "虚构人物"
+      },
+      "description": {
+        "en": "Best friend of Sakura, who films her and makes her costumes, in the manga Cardcaptor Sakura.",
+        "fr": "Meilleure amie de Sakura, qui la filme et confectionne ses costumes, dans le manga Cardcaptor Sakura.",
+        "es": "Mejor amiga de Sakura, que la filma y le confecciona los trajes, en el manga Cardcaptor Sakura.",
+        "pt": "Melhor amiga de Sakura, que a filma e faz as suas fantasias, no mangá Cardcaptor Sakura.",
+        "de": "Beste Freundin von Sakura, die sie filmt und ihre Kostüme näht, im Manga Cardcaptor Sakura.",
+        "it": "Migliore amica di Sakura, che la filma e le confeziona i costumi, nel manga Cardcaptor Sakura.",
+        "ar": "أفضل صديقة لساكورا، تصوّرها بالفيديو وتصنع لها أزياءها، في مانغا Cardcaptor Sakura.",
+        "zh": "漫画《百变小樱》中小樱的挚友，她会为小樱拍摄录像并制作服装。"
+      },
+      "category": "manga"
+    },
+    {
+      "slug": "sailor-galaxia",
+      "name": {
+        "en": "Sailor Galaxia",
+        "fr": "Sailor Galaxia",
+        "es": "Sailor Galaxia",
+        "pt": "Sailor Galaxia",
+        "de": "Sailor Galaxia",
+        "it": "Sailor Galaxia",
+        "ar": "سايلور غالاكسيا",
+        "zh": "水手银河"
+      },
+      "years": {
+        "en": "Fictional character",
+        "fr": "Personnage de fiction",
+        "es": "Personaje ficticio",
+        "pt": "Personagem fictício",
+        "de": "Fiktive Figur",
+        "it": "Personaggio immaginario",
+        "ar": "شخصية خيالية",
+        "zh": "虚构人物"
+      },
+      "description": {
+        "en": "Powerful Sailor Guardian and final enemy in Naoko Takeuchi's manga Sailor Moon.",
+        "fr": "Puissante guerrière Sailor et ennemie finale du manga Sailor Moon de Naoko Takeuchi.",
+        "es": "Poderosa Guerrera Sailor y enemiga final del manga Sailor Moon de Naoko Takeuchi.",
+        "pt": "Poderosa Guerreira Sailor e inimiga final do mangá Sailor Moon de Naoko Takeuchi.",
+        "de": "Mächtige Sailor-Kriegerin und Endgegnerin im Manga Sailor Moon von Naoko Takeuchi.",
+        "it": "Potente Guerriera Sailor e nemica finale nel manga Sailor Moon di Naoko Takeuchi.",
+        "ar": "محاربة سايلور قوية والعدوة الأخيرة في مانغا Sailor Moon من تأليف Naoko Takeuchi.",
+        "zh": "武内直子漫画《美少女战士》中强大的水手战士和最终敌人。"
+      },
+      "category": "manga"
+    }
+  ],
+  "quotes": [
+    {
+      "text": "I'm not going there to die. I'm going to find out if I'm really alive. I have to do it, Faye.",
+      "language": "en",
+      "author": "spike-spiegel",
+      "theme": "life",
+      "translations": {
+        "en": "I'm not going there to die. I'm going to find out if I'm really alive. I have to do it, Faye.",
+        "fr": "Je n’y vais pas pour mourir. J’y vais pour savoir si je suis vraiment vivant. Il faut que je le fasse, Faye.",
+        "es": "No voy allí para morir. Voy a averiguar si de verdad estoy vivo. Tengo que hacerlo, Faye.",
+        "pt": "Não vou lá para morrer. Vou descobrir se estou realmente vivo. Preciso fazer isso, Faye.",
+        "de": "Ich gehe nicht dorthin, um zu sterben. Ich gehe, um herauszufinden, ob ich wirklich lebe. Ich muss das tun, Faye.",
+        "it": "Non ci vado per morire. Ci vado per scoprire se sono davvero vivo. Devo farlo, Faye.",
+        "ar": "لن أذهب إلى هناك لأموت. سأذهب لأعرف إن كنت حيًّا حقًّا. يجب أن أفعل ذلك يا فاي.",
+        "zh": "我去那里不是为了送死。我是去弄清楚自己是不是真的还活着。我必须这么做，菲。"
+      },
+      "source": {
+        "title": {
+          "en": "Cowboy Bebop"
+        },
+        "reference": "anime, episode \"The Real Folk Blues\" (numbered 1.26 on the Wikiquote page). Checked on https://en.wikiquote.org/wiki/Cowboy_Bebop."
+      },
+      "status": "published"
+    },
+    {
+      "text": "I'm just watching a bad dream I never wake up from.",
+      "language": "en",
+      "author": "spike-spiegel",
+      "theme": "mind",
+      "translations": {
+        "en": "I'm just watching a bad dream I never wake up from.",
+        "fr": "Je regarde juste un mauvais rêve dont je ne me réveille jamais.",
+        "es": "Solo estoy viendo una pesadilla de la que nunca despierto.",
+        "pt": "Estou apenas assistindo a um pesadelo do qual nunca acordo.",
+        "de": "Ich sehe mir nur einen schlechten Traum an, aus dem ich nie aufwache.",
+        "it": "Sto solo guardando un brutto sogno da cui non mi sveglio mai.",
+        "ar": "أنا فقط أشاهد حلمًا سيئًا لا أستيقظ منه أبدًا.",
+        "zh": "我只是在看一场永远醒不过来的噩梦。"
+      },
+      "source": {
+        "title": {
+          "en": "Cowboy Bebop"
+        },
+        "reference": "anime, episode \"Ballad of Fallen Angels\" (numbered 1.5 on the Wikiquote page). Checked on https://en.wikiquote.org/wiki/Cowboy_Bebop."
+      },
+      "status": "published"
+    },
+    {
+      "text": "You told me once to forget the past. Cause it doesn't matter.",
+      "language": "en",
+      "author": "faye-valentine",
+      "theme": "memory-history-and-memory",
+      "translations": {
+        "en": "You told me once to forget the past. Cause it doesn't matter.",
+        "fr": "Tu m’as dit un jour d’oublier le passé. Parce que ça n’a pas d’importance.",
+        "es": "Una vez me dijiste que olvidara el pasado. Porque no importa.",
+        "pt": "Você me disse uma vez para esquecer o passado. Porque ele não importa.",
+        "de": "Du hast mir einmal gesagt, ich soll die Vergangenheit vergessen. Weil sie keine Rolle spielt.",
+        "it": "Una volta mi hai detto di dimenticare il passato. Perché non conta.",
+        "ar": "قلتَ لي ذات مرة أن أنسى الماضي. لأنه لا يهم.",
+        "zh": "你曾经对我说过，要忘掉过去，因为那不重要。"
+      },
+      "source": {
+        "title": {
+          "en": "Cowboy Bebop"
+        },
+        "reference": "anime, episode \"The Real Folk Blues\" (numbered 1.26 on the Wikiquote page). Checked on https://en.wikiquote.org/wiki/Cowboy_Bebop."
+      },
+      "status": "published"
+    },
+    {
+      "text": "We deceive or we are deceived. Thus, we flourish or perish. Nothing good ever happened to me when I trusted others.",
+      "language": "en",
+      "author": "faye-valentine",
+      "theme": "truth-philosophy-and-ethics",
+      "translations": {
+        "en": "We deceive or we are deceived. Thus, we flourish or perish. Nothing good ever happened to me when I trusted others.",
+        "fr": "Soit on trompe, soit on est trompé. Ainsi, on prospère ou on périt. Rien de bon ne m’est jamais arrivé quand j’ai fait confiance aux autres.",
+        "es": "Engañamos o nos engañan. Así, prosperamos o perecemos. Nada bueno me ha pasado jamás cuando he confiado en los demás.",
+        "pt": "Ou enganamos, ou somos enganados. Assim, prosperamos ou perecemos. Nada de bom jamais me aconteceu quando confiei nos outros.",
+        "de": "Wir täuschen, oder wir werden getäuscht. So gedeihen wir oder gehen zugrunde. Nie ist mir etwas Gutes passiert, wenn ich anderen vertraut habe.",
+        "it": "O inganniamo o veniamo ingannati. Così prosperiamo o periamo. Non mi è mai successo niente di buono quando mi sono fidata degli altri.",
+        "ar": "إما أن نخدع أو نُخدَع. وهكذا نزدهر أو نهلك. لم يحدث لي شيء جيد قط حين وثقت بالآخرين.",
+        "zh": "不是我们欺骗别人，就是被别人欺骗。因此，我们或兴盛，或灭亡。每当我信任别人，从来没有发生过好事。"
+      },
+      "source": {
+        "title": {
+          "en": "Cowboy Bebop"
+        },
+        "reference": "anime, episode \"Toys in the Attic\" (numbered 1.11 on the Wikiquote page). Checked on https://en.wikiquote.org/wiki/Cowboy_Bebop."
+      },
+      "status": "published"
+    },
+    {
+      "text": "I'll never draw my sword for another man again, or be dangled by someone else's dream. From now on, I'll fight my own battles.",
+      "language": "en",
+      "author": "guts",
+      "theme": "freedom",
+      "translations": {
+        "en": "I'll never draw my sword for another man again, or be dangled by someone else's dream. From now on, I'll fight my own battles.",
+        "fr": "Je ne tirerai plus jamais mon épée pour un autre homme, et je ne me laisserai plus ballotter par le rêve de quelqu’un d’autre. Désormais, je mènerai mes propres combats.",
+        "es": "Nunca más desenvainaré mi espada por otro hombre, ni me dejaré manejar por el sueño de otro. A partir de ahora, lucharé mis propias batallas.",
+        "pt": "Nunca mais vou sacar a minha espada por outro homem, nem me deixar manipular pelo sonho de outra pessoa. A partir de agora, vou travar as minhas próprias batalhas.",
+        "de": "Ich werde nie wieder für einen anderen mein Schwert ziehen oder mich vom Traum eines anderen an der Nase herumführen lassen. Von jetzt an kämpfe ich meine eigenen Kämpfe.",
+        "it": "Non sguainerò mai più la spada per un altro uomo, né mi lascerò manovrare dal sogno di qualcun altro. D’ora in poi combatterò le mie battaglie.",
+        "ar": "لن أسلّ سيفي من أجل رجل آخر بعد الآن، ولن أنقاد خلف حلم أحد غيري. من الآن فصاعدًا سأخوض معاركي بنفسي.",
+        "zh": "我再也不会为别人拔剑，也不会再被别人的梦想牵着鼻子走。从现在起，我要打自己的仗。"
+      },
+      "source": {
+        "title": {
+          "en": "Berserk"
+        },
+        "reference": "anime, episode \"Confession\" (title as given on the Wikiquote page). Checked on https://en.wikiquote.org/wiki/Berserk_(anime)."
+      },
+      "status": "published"
+    },
+    {
+      "text": "You know, you talk too much. Let me tell you, in battle there is only one way you should be using your mouth!",
+      "language": "en",
+      "author": "guts",
+      "theme": "courage",
+      "translations": {
+        "en": "You know, you talk too much. Let me tell you, in battle there is only one way you should be using your mouth!",
+        "fr": "Tu sais, tu parles trop. Laisse-moi te dire qu’au combat, il n’y a qu’une seule façon de te servir de ta bouche !",
+        "es": "Sabes, hablas demasiado. ¡Déjame decirte que en el combate solo hay una forma de usar la boca!",
+        "pt": "Sabe, você fala demais. Deixa eu te dizer, numa batalha só existe uma maneira de usar a boca!",
+        "de": "Weißt du, du redest zu viel. Ich sage dir was: In einer Schlacht gibt es nur eine Art, wie du deinen Mund benutzen solltest!",
+        "it": "Sai, parli troppo. Lascia che te lo dica: in battaglia c’è un solo modo in cui dovresti usare la bocca!",
+        "ar": "أتعلم، أنت تتكلم كثيرًا. دعني أخبرك، في المعركة لا توجد سوى طريقة واحدة ينبغي أن تستخدم بها فمك!",
+        "zh": "你知道吗，你话太多了。我告诉你，在战场上，嘴只有一种用法！"
+      },
+      "source": {
+        "title": {
+          "en": "Berserk"
+        },
+        "reference": "anime, episode \"First Battle\" (title as given on the Wikiquote page). Checked on https://en.wikiquote.org/wiki/Berserk_(anime)."
+      },
+      "status": "published"
+    },
+    {
+      "text": "Stake your lives on this fight! Our survival demands that we stake our lives on this fight! And to survive, is to be victorious!",
+      "language": "en",
+      "author": "griffith",
+      "theme": "leadership-politics-and-leadership",
+      "translations": {
+        "en": "Stake your lives on this fight! Our survival demands that we stake our lives on this fight! And to survive, is to be victorious!",
+        "fr": "Jouez votre vie dans ce combat ! Notre survie exige que nous jouions notre vie dans ce combat ! Et survivre, c’est vaincre !",
+        "es": "¡Apuesten sus vidas en esta lucha! ¡Nuestra supervivencia exige que apostemos nuestras vidas en esta lucha! ¡Y sobrevivir es vencer!",
+        "pt": "Apostem suas vidas nesta luta! Nossa sobrevivência exige que apostemos nossas vidas nesta luta! E sobreviver é vencer!",
+        "de": "Setzt euer Leben in diesem Kampf aufs Spiel! Unser Überleben verlangt, dass wir unser Leben in diesem Kampf aufs Spiel setzen! Und zu überleben heißt, zu siegen!",
+        "it": "Giocatevi la vita in questa battaglia! La nostra sopravvivenza esige che ci giochiamo la vita in questa battaglia! E sopravvivere significa vincere!",
+        "ar": "راهنوا بحياتكم في هذه المعركة! بقاؤنا يتطلب أن نراهن بحياتنا في هذه المعركة! والبقاء يعني النصر!",
+        "zh": "把性命押在这场战斗上吧！我们要活下去，就必须把性命押在这场战斗上！而活下去，就是要取得胜利！"
+      },
+      "source": {
+        "title": {
+          "en": "Berserk"
+        },
+        "reference": "anime, episode \"The Decisive Battle\" (title as given on the Wikiquote page). Checked on https://en.wikiquote.org/wiki/Berserk_(anime)."
+      },
+      "status": "published"
+    },
+    {
+      "text": "I'll not betray my dream. That is all. I told you once, I will get my own kingdom. Nothing has changed.",
+      "language": "en",
+      "author": "griffith",
+      "theme": "resilience",
+      "translations": {
+        "en": "I'll not betray my dream. That is all. I told you once, I will get my own kingdom. Nothing has changed.",
+        "fr": "Je ne trahirai pas mon rêve. C’est tout. Je te l’ai déjà dit : j’aurai mon propre royaume. Rien n’a changé.",
+        "es": "No traicionaré mi sueño. Eso es todo. Te lo dije una vez: tendré mi propio reino. Nada ha cambiado.",
+        "pt": "Não vou trair o meu sonho. Só isso. Eu já te disse uma vez: terei o meu próprio reino. Nada mudou.",
+        "de": "Ich werde meinen Traum nicht verraten. Das ist alles. Ich habe es dir einmal gesagt: Ich werde mein eigenes Königreich bekommen. Nichts hat sich geändert.",
+        "it": "Non tradirò il mio sogno. Tutto qui. Te l’ho detto una volta: avrò un regno tutto mio. Nulla è cambiato.",
+        "ar": "لن أخون حلمي. هذا كل شيء. قلت لك ذات مرة إنني سأحصل على مملكتي الخاصة. لم يتغير شيء.",
+        "zh": "我不会背叛自己的梦想。仅此而已。我曾经对你说过，我要拥有属于自己的王国。一切都没有变。"
+      },
+      "source": {
+        "title": {
+          "en": "Berserk"
+        },
+        "reference": "anime, episode \"The Rent World\" (title as given on the Wikiquote page). Checked on https://en.wikiquote.org/wiki/Berserk_(anime)."
+      },
+      "status": "published"
+    },
+    {
+      "text": "Before creation there must be destruction. If my soul stands in the way, then I'll toss it aside. Yes, I have no choice but to move forward.",
+      "language": "en",
+      "author": "lelouch-vi-britannia",
+      "theme": "change",
+      "translations": {
+        "en": "Before creation there must be destruction. If my soul stands in the way, then I'll toss it aside. Yes, I have no choice but to move forward.",
+        "fr": "Avant la création, il doit y avoir la destruction. Si mon âme se dresse sur le chemin, je la jetterai de côté. Oui, je n’ai pas d’autre choix que d’avancer.",
+        "es": "Antes de la creación debe haber destrucción. Si mi alma se interpone en el camino, la arrojaré a un lado. Sí, no tengo más remedio que seguir adelante.",
+        "pt": "Antes da criação, deve haver destruição. Se minha alma estiver no caminho, vou jogá-la de lado. Sim, não tenho escolha a não ser seguir em frente.",
+        "de": "Vor der Schöpfung muss die Zerstörung kommen. Wenn meine Seele im Weg steht, werfe ich sie beiseite. Ja, mir bleibt nichts anderes übrig, als vorwärtszugehen.",
+        "it": "Prima della creazione deve esserci la distruzione. Se la mia anima si frappone sul cammino, la getterò via. Sì, non ho altra scelta che andare avanti.",
+        "ar": "قبل الخلق لا بد من الدمار. إن وقفت روحي في الطريق فسأنبذها جانبًا. نعم، لا خيار أمامي سوى المضي قدمًا.",
+        "zh": "在创造之前，必须先有毁灭。如果我的灵魂挡了路，那我就把它抛到一边。是的，我别无选择，只能前进。"
+      },
+      "source": {
+        "title": {
+          "en": "Code Geass"
+        },
+        "reference": "anime, episode \"At Least with Sorrow\" (title as given on the Wikiquote page). Checked on https://en.wikiquote.org/wiki/Code_Geass."
+      },
+      "status": "published"
+    },
+    {
+      "text": "I must spill yet more blood, so the blood already spilt will not be in vain.",
+      "language": "en",
+      "author": "lelouch-vi-britannia",
+      "theme": "responsibility-personal-growth",
+      "translations": {
+        "en": "I must spill yet more blood, so the blood already spilt will not be in vain.",
+        "fr": "Je dois verser encore plus de sang, afin que le sang déjà versé ne l’ait pas été en vain.",
+        "es": "Debo derramar aún más sangre, para que la sangre ya derramada no haya sido en vano.",
+        "pt": "Preciso derramar ainda mais sangue, para que o sangue já derramado não tenha sido em vão.",
+        "de": "Ich muss noch mehr Blut vergießen, damit das bereits vergossene Blut nicht umsonst war.",
+        "it": "Devo versare ancora più sangue, affinché il sangue già versato non sia stato versato invano.",
+        "ar": "يجب أن أريق المزيد من الدماء، كي لا تذهب الدماء التي أُريقت هدرًا.",
+        "zh": "我必须流更多的血，这样已经流下的血才不会白流。"
+      },
+      "source": {
+        "title": {
+          "en": "Code Geass"
+        },
+        "reference": "anime, episode \"Shirley at Gunpoint\" (title as given on the Wikiquote page). Checked on https://en.wikiquote.org/wiki/Code_Geass."
+      },
+      "status": "published"
+    },
+    {
+      "text": "Correct. I will demolish the present world and build a new and better one in its place.",
+      "language": "en",
+      "author": "lelouch-vi-britannia",
+      "theme": "justice-society-and-culture",
+      "translations": {
+        "en": "Correct. I will demolish the present world and build a new and better one in its place.",
+        "fr": "Exact. Je démolirai le monde actuel et j’en bâtirai un nouveau, meilleur, à sa place.",
+        "es": "Correcto. Demoleré el mundo actual y construiré en su lugar uno nuevo y mejor.",
+        "pt": "Correto. Vou demolir o mundo atual e construir em seu lugar um novo e melhor.",
+        "de": "Richtig. Ich werde die jetzige Welt niederreißen und an ihrer Stelle eine neue, bessere errichten.",
+        "it": "Esatto. Demolirò il mondo attuale e ne costruirò uno nuovo e migliore al suo posto.",
+        "ar": "صحيح. سأهدم العالم الحالي وأبني مكانه عالمًا جديدًا أفضل.",
+        "zh": "没错。我要摧毁当今的世界，建立一个全新而更美好的世界来取而代之。"
+      },
+      "source": {
+        "title": {
+          "en": "Code Geass"
+        },
+        "reference": "anime, episode \"Zero\" (title as given on the Wikiquote page). Checked on https://en.wikiquote.org/wiki/Code_Geass."
+      },
+      "status": "published"
+    },
+    {
+      "text": "I told you before, Lelouch, that I was going to change this world from the inside.",
+      "language": "en",
+      "author": "suzaku-kururugi",
+      "theme": "change",
+      "translations": {
+        "en": "I told you before, Lelouch, that I was going to change this world from the inside.",
+        "fr": "Je te l’avais déjà dit, Lelouch : j’allais changer ce monde de l’intérieur.",
+        "es": "Ya te lo dije antes, Lelouch: iba a cambiar este mundo desde dentro.",
+        "pt": "Eu já te disse antes, Lelouch, que ia mudar este mundo por dentro.",
+        "de": "Ich habe dir schon früher gesagt, Lelouch, dass ich diese Welt von innen heraus verändern werde.",
+        "it": "Te l’ho già detto, Lelouch, che avrei cambiato questo mondo dall’interno.",
+        "ar": "قلت لك من قبل يا لولوش إنني سأغيّر هذا العالم من الداخل.",
+        "zh": "我以前就对你说过，鲁路修，我要从内部改变这个世界。"
+      },
+      "source": {
+        "title": {
+          "en": "Code Geass"
+        },
+        "reference": "anime, episode \"Plan For Independent Japan\" (title as given on the Wikiquote page). Checked on https://en.wikiquote.org/wiki/Code_Geass."
+      },
+      "status": "published"
+    },
+    {
+      "text": "I wasn't sure at first, so I convinced myself that it wasn't true. But I really wanted to believe in you.",
+      "language": "en",
+      "author": "suzaku-kururugi",
+      "theme": "friendship",
+      "translations": {
+        "en": "I wasn't sure at first, so I convinced myself that it wasn't true. But I really wanted to believe in you.",
+        "fr": "Au début, je n’en étais pas sûr, alors je me suis persuadé que ce n’était pas vrai. Mais je voulais vraiment croire en toi.",
+        "es": "Al principio no estaba seguro, así que me convencí de que no era verdad. Pero de verdad quería creer en ti.",
+        "pt": "No começo eu não tinha certeza, então me convenci de que não era verdade. Mas eu queria muito acreditar em você.",
+        "de": "Anfangs war ich mir nicht sicher, also redete ich mir ein, dass es nicht wahr sei. Aber ich wollte wirklich an dich glauben.",
+        "it": "All’inizio non ne ero sicuro, così mi sono convinto che non fosse vero. Ma volevo davvero credere in te.",
+        "ar": "لم أكن متأكدًا في البداية، فأقنعت نفسي بأن ذلك غير صحيح. لكنني كنت أريد حقًا أن أؤمن بك.",
+        "zh": "起初我并不确定，所以我说服自己那不是真的。但我真的很想相信你。"
+      },
+      "source": {
+        "title": {
+          "en": "Code Geass"
+        },
+        "reference": "anime, episode \"Zero\" (title as given on the Wikiquote page). Checked on https://en.wikiquote.org/wiki/Code_Geass."
+      },
+      "status": "published"
+    },
+    {
+      "text": "In their hearts, everyone has faith in their own existence and ultimate triumph, however when time and destiny unfold, this faith turns out to be quite fleeting and pointless.",
+      "language": "en",
+      "author": "c-c",
+      "theme": "time",
+      "translations": {
+        "en": "In their hearts, everyone has faith in their own existence and ultimate triumph, however when time and destiny unfold, this faith turns out to be quite fleeting and pointless.",
+        "fr": "Dans leur cœur, chacun croit en sa propre existence et en son triomphe final ; pourtant, quand le temps et le destin se déploient, cette foi se révèle bien fugace et vaine.",
+        "es": "En su corazón, todos tienen fe en su propia existencia y en su triunfo final, pero cuando el tiempo y el destino se despliegan, esa fe resulta bastante efímera y vana.",
+        "pt": "No coração, todos têm fé na própria existência e no triunfo final, porém, quando o tempo e o destino se desenrolam, essa fé se revela bastante fugaz e inútil.",
+        "de": "In ihrem Herzen glaubt jeder an die eigene Existenz und an den endgültigen Triumph, doch wenn sich Zeit und Schicksal entfalten, erweist sich dieser Glaube als ziemlich flüchtig und sinnlos.",
+        "it": "Nel profondo del cuore, ognuno ha fede nella propria esistenza e nel proprio trionfo finale, ma quando il tempo e il destino si dispiegano, questa fede si rivela piuttosto effimera e vana.",
+        "ar": "في قلوبهم، يؤمن كل إنسان بوجوده وبانتصاره الأخير، لكن عندما يتكشّف الزمن والقدر، يتّضح أن هذا الإيمان عابر وعديم الجدوى تمامًا.",
+        "zh": "每个人心中都相信自己的存在与最终的胜利，然而当时间与命运展开之时，这份信念终究是那样短暂而毫无意义。"
+      },
+      "source": {
+        "title": {
+          "en": "Code Geass"
+        },
+        "reference": "anime, episode \"Battle for Narita\" (title as given on the Wikiquote page). Checked on https://en.wikiquote.org/wiki/Code_Geass."
+      },
+      "status": "published"
+    },
+    {
+      "text": "Lelouch, it's time you know the conditions of our contract and what I desire. My wish is to die; to end my existence in all worlds forever.",
+      "language": "en",
+      "author": "c-c",
+      "theme": "life",
+      "translations": {
+        "en": "Lelouch, it's time you know the conditions of our contract and what I desire. My wish is to die; to end my existence in all worlds forever.",
+        "fr": "Lelouch, il est temps que tu connaisses les conditions de notre contrat et ce que je désire. Mon souhait est de mourir : mettre fin à mon existence, dans tous les mondes, pour toujours.",
+        "es": "Lelouch, es hora de que conozcas las condiciones de nuestro contrato y lo que deseo. Mi deseo es morir: poner fin a mi existencia en todos los mundos para siempre.",
+        "pt": "Lelouch, é hora de você conhecer as condições do nosso contrato e o que eu desejo. Meu desejo é morrer: acabar com a minha existência em todos os mundos, para sempre.",
+        "de": "Lelouch, es ist Zeit, dass du die Bedingungen unseres Vertrags erfährst und was ich begehre. Mein Wunsch ist es zu sterben: meine Existenz in allen Welten für immer zu beenden.",
+        "it": "Lelouch, è ora che tu conosca le condizioni del nostro contratto e ciò che desidero. Il mio desiderio è morire: porre fine alla mia esistenza in tutti i mondi, per sempre.",
+        "ar": "يا لولوش، حان الوقت لتعرف شروط عقدنا وما أرغب فيه. أمنيتي هي أن أموت، أن أنهي وجودي في جميع العوالم إلى الأبد.",
+        "zh": "鲁路修，是时候让你知道我们契约的条件，以及我的愿望了。我的愿望就是死去，在所有的世界里永远结束我的存在。"
+      },
+      "source": {
+        "title": {
+          "en": "Code Geass"
+        },
+        "reference": "anime, episode \"C's World\" (title as given on the Wikiquote page). Checked on https://en.wikiquote.org/wiki/Code_Geass."
+      },
+      "status": "published"
+    },
+    {
+      "text": "Don’t run away! You yourself have to change first, or nothing will change for you!",
+      "language": "en",
+      "author": "gintoki-sakata",
+      "theme": "change",
+      "translations": {
+        "en": "Don’t run away! You yourself have to change first, or nothing will change for you!",
+        "fr": "Ne fuis pas ! C’est toi qui dois changer d’abord, sinon rien ne changera pour toi !",
+        "es": "¡No huyas! ¡Tú mismo tienes que cambiar primero, o nada cambiará para ti!",
+        "pt": "Não fuja! Você mesmo precisa mudar primeiro, ou nada vai mudar para você!",
+        "de": "Lauf nicht weg! Du selbst musst dich zuerst ändern, sonst ändert sich nichts für dich!",
+        "it": "Non scappare! Devi cambiare tu per primo, altrimenti niente cambierà per te!",
+        "ar": "لا تهرب! عليك أنت أن تتغير أولًا، وإلا فلن يتغير شيء بالنسبة لك!",
+        "zh": "别逃避！你自己必须先改变，否则对你来说什么都不会改变！"
+      },
+      "source": {
+        "title": {
+          "en": "Gintama"
+        },
+        "reference": "anime, episode 2 (numbering of the Wikiquote page). Checked on https://en.wikiquote.org/wiki/Gin_Tama."
+      },
+      "status": "published"
+    },
+    {
+      "text": "You can’t just run away, especially from the things you want to forget!",
+      "language": "en",
+      "author": "gintoki-sakata",
+      "theme": "resilience",
+      "translations": {
+        "en": "You can’t just run away, especially from the things you want to forget!",
+        "fr": "Tu ne peux pas simplement fuir, surtout pas ce que tu veux oublier !",
+        "es": "¡No puedes simplemente huir, y menos de las cosas que quieres olvidar!",
+        "pt": "Você não pode simplesmente fugir, principalmente das coisas que quer esquecer!",
+        "de": "Du kannst nicht einfach weglaufen, schon gar nicht vor den Dingen, die du vergessen willst!",
+        "it": "Non puoi limitarti a scappare, soprattutto da ciò che vuoi dimenticare!",
+        "ar": "لا يمكنك أن تهرب هكذا ببساطة، خصوصًا من الأشياء التي تريد نسيانها!",
+        "zh": "你不能就这样一逃了之，尤其是逃避那些你想忘记的事！"
+      },
+      "source": {
+        "title": {
+          "en": "Gintama"
+        },
+        "reference": "anime, episode 2 (numbering of the Wikiquote page). Checked on https://en.wikiquote.org/wiki/Gin_Tama."
+      },
+      "status": "published"
+    },
+    {
+      "text": "You just think about protecting your sister. I’ll protect who I want to protect.",
+      "language": "en",
+      "author": "gintoki-sakata",
+      "theme": "responsibility-personal-growth",
+      "translations": {
+        "en": "You just think about protecting your sister. I’ll protect who I want to protect.",
+        "fr": "Toi, tu ne penses qu’à protéger ta sœur. Moi, je protégerai qui je veux protéger.",
+        "es": "Tú solo piensas en proteger a tu hermana. Yo protegeré a quien quiera proteger.",
+        "pt": "Você só pensa em proteger a sua irmã. Eu vou proteger quem eu quiser proteger.",
+        "de": "Du denkst nur daran, deine Schwester zu beschützen. Ich beschütze, wen ich beschützen will.",
+        "it": "Tu pensi solo a proteggere tua sorella. Io proteggerò chi voglio proteggere.",
+        "ar": "أنت لا تفكر إلا في حماية أختك. أما أنا فسأحمي من أريد حمايته.",
+        "zh": "你只想着保护你的姐姐。我要保护我想保护的人。"
+      },
+      "source": {
+        "title": {
+          "en": "Gintama"
+        },
+        "reference": "anime, episode 3 (numbering of the Wikiquote page). Checked on https://en.wikiquote.org/wiki/Gin_Tama."
+      },
+      "status": "published"
+    },
+    {
+      "text": "So someone's running around impersonating me. I mean, what's so hard to grasp? I am something of a celebrity, you know.",
+      "language": "en",
+      "author": "lupin-iii",
+      "theme": "identity-personal-growth",
+      "translations": {
+        "en": "So someone's running around impersonating me. I mean, what's so hard to grasp? I am something of a celebrity, you know.",
+        "fr": "Donc quelqu’un se balade en se faisant passer pour moi. Je veux dire, qu’est-ce qu’il y a de si difficile à comprendre ? Je suis quand même une sorte de célébrité, tu sais.",
+        "es": "Así que hay alguien por ahí haciéndose pasar por mí. Quiero decir, ¿qué tiene eso de difícil de entender? Soy un poco una celebridad, ¿sabes?",
+        "pt": "Então tem alguém por aí se passando por mim. Quer dizer, o que é tão difícil de entender? Sou meio que uma celebridade, sabe?",
+        "de": "Da läuft also jemand herum und gibt sich als ich aus. Ich meine, was ist daran so schwer zu begreifen? Ich bin schließlich so etwas wie eine Berühmtheit, weißt du.",
+        "it": "Quindi c’è qualcuno in giro che si spaccia per me. Voglio dire, che cosa c’è di così difficile da capire? Sono pur sempre una specie di celebrità, sai.",
+        "ar": "إذن هناك من يتجول منتحلًا شخصيتي. أعني، ما الصعب في فهم ذلك؟ أنا نوعًا ما من المشاهير، كما تعلم.",
+        "zh": "原来有人到处冒充我啊。我是说，这有什么难理解的？我可是个名人，你知道的。"
+      },
+      "source": {
+        "title": {
+          "en": "Lupin III"
+        },
+        "reference": "anime, episode 16, \"The Two Faces of Lupin\" (as listed on the Wikiquote page). Checked on https://en.wikiquote.org/wiki/Lupin_III."
+      },
+      "status": "published"
+    },
+    {
+      "text": "You keep trying, Pops. At least the law of averages is on your side, if nothing else.",
+      "language": "en",
+      "author": "lupin-iii",
+      "theme": "resilience",
+      "translations": {
+        "en": "You keep trying, Pops. At least the law of averages is on your side, if nothing else.",
+        "fr": "Continue d’essayer, papy. Au moins, la loi des moyennes est de ton côté, si rien d’autre.",
+        "es": "Sigue intentándolo, viejo. Al menos la ley de los promedios está de tu lado, si no otra cosa.",
+        "pt": "Continue tentando, velhinho. Pelo menos a lei das médias está do seu lado, se mais nada estiver.",
+        "de": "Versuch es ruhig weiter, Opa. Wenigstens ist das Gesetz der großen Zahlen auf deiner Seite, wenn schon sonst nichts.",
+        "it": "Continua a provarci, vecchio. Almeno la legge dei grandi numeri è dalla tua parte, se non altro.",
+        "ar": "واصل المحاولة يا عجوز. على الأقل قانون المتوسطات في صفك، إن لم يكن شيء آخر.",
+        "zh": "继续努力吧，老头。至少大数法则还站在你这一边，除此之外就没别的了。"
+      },
+      "source": {
+        "title": {
+          "en": "Lupin III"
+        },
+        "reference": "anime, episode 5, \"I'll Show You How to Transport Gold Bullion\" (as listed on the Wikiquote page). Checked on https://en.wikiquote.org/wiki/Lupin_III."
+      },
+      "status": "published"
+    },
+    {
+      "text": "All this co-piloting's kinda exhausting. Think I'll take me a little nap. You can wake me up when we get to heaven. And if we end up in the other place, just let me sleep.",
+      "language": "en",
+      "author": "daisuke-jigen",
+      "theme": "life",
+      "translations": {
+        "en": "All this co-piloting's kinda exhausting. Think I'll take me a little nap. You can wake me up when we get to heaven. And if we end up in the other place, just let me sleep.",
+        "fr": "Tout ce travail de copilote, c’est plutôt crevant. Je crois que je vais piquer un petit somme. Tu me réveilleras quand on arrivera au paradis. Et si on atterrit dans l’autre endroit, laisse-moi dormir.",
+        "es": "Esto de ser copiloto es un poco agotador. Creo que me echaré una siestecita. Despiértame cuando lleguemos al cielo. Y si acabamos en el otro lugar, déjame dormir.",
+        "pt": "Essa história de ser copiloto é meio cansativa. Acho que vou tirar uma sonequinha. Pode me acordar quando chegarmos ao céu. E se acabarmos no outro lugar, é só me deixar dormir.",
+        "de": "Der ganze Copilotenjob ist ziemlich anstrengend. Ich glaube, ich mache ein kleines Nickerchen. Du kannst mich wecken, wenn wir im Himmel ankommen. Und wenn wir am anderen Ort landen, lass mich einfach schlafen.",
+        "it": "Fare il copilota è piuttosto estenuante. Credo che mi farò un pisolino. Puoi svegliarmi quando arriviamo in paradiso. E se finiamo nell’altro posto, lasciami dormire.",
+        "ar": "كل هذا العمل كمساعد طيار متعب نوعًا ما. أظن أنني سأغفو قليلًا. يمكنك أن توقظني حين نصل إلى الجنة. وإن انتهى بنا المطاف في المكان الآخر، فاتركني أنام.",
+        "zh": "当副驾驶真是累人。我想我先小睡一会儿。等我们到了天堂再叫醒我。要是我们最后去了另一个地方，就让我继续睡吧。"
+      },
+      "source": {
+        "title": {
+          "en": "Lupin III"
+        },
+        "reference": "anime, episode 73, \"Flowers and Storms and a Thieves' Race\" (as listed on the Wikiquote page). Checked on https://en.wikiquote.org/wiki/Lupin_III."
+      },
+      "status": "published"
+    },
+    {
+      "text": "You know, you're like a friggin' teenager, Lupin. You gotta grow up, man.",
+      "language": "en",
+      "author": "daisuke-jigen",
+      "theme": "change",
+      "translations": {
+        "en": "You know, you're like a friggin' teenager, Lupin. You gotta grow up, man.",
+        "fr": "Tu sais, t’es comme un foutu ado, Lupin. Faut que tu grandisses, mec.",
+        "es": "Sabes, eres como un maldito adolescente, Lupin. Tienes que crecer, hombre.",
+        "pt": "Sabe, você parece um maldito adolescente, Lupin. Precisa crescer, cara.",
+        "de": "Weißt du, du bist wie ein verdammter Teenager, Lupin. Du musst erwachsen werden, Mann.",
+        "it": "Sai, sei come un dannato adolescente, Lupin. Devi crescere, amico.",
+        "ar": "أتعلم، أنت كأنك مراهق سخيف يا لوبين. عليك أن تكبر يا رجل.",
+        "zh": "我说，你简直像个该死的青少年，鲁邦。你得长大了，老兄。"
+      },
+      "source": {
+        "title": {
+          "en": "Lupin III"
+        },
+        "reference": "anime, episode 10, \"Steal File M123\" (as listed on the Wikiquote page). Checked on https://en.wikiquote.org/wiki/Lupin_III."
+      },
+      "status": "published"
+    },
+    {
+      "text": "Having spent my life chasing this fool, I never even found a wife! I don't even have any darling children! My fate won't allow it!",
+      "language": "en",
+      "author": "koichi-zenigata",
+      "theme": "family",
+      "translations": {
+        "en": "Having spent my life chasing this fool, I never even found a wife! I don't even have any darling children! My fate won't allow it!",
+        "fr": "À force de passer ma vie à courir après cet imbécile, je n’ai même jamais trouvé de femme ! Je n’ai même pas d’adorables enfants ! Mon destin ne le permet pas !",
+        "es": "¡Después de pasarme la vida persiguiendo a este tonto, ni siquiera he encontrado esposa! ¡Ni siquiera tengo unos hijos adorables! ¡Mi destino no lo permite!",
+        "pt": "Passei a vida perseguindo este idiota e nem sequer encontrei uma esposa! Nem filhos queridos eu tenho! O meu destino não permite!",
+        "de": "Ich habe mein Leben damit verbracht, diesen Narren zu jagen, und nicht einmal eine Frau gefunden! Ich habe nicht einmal liebe Kinder! Mein Schicksal lässt es nicht zu!",
+        "it": "Ho passato la vita a inseguire questo idiota e non ho mai trovato nemmeno una moglie! Non ho nemmeno dei figli adorabili! Il mio destino non lo permette!",
+        "ar": "بعد أن أمضيت عمري أطارد هذا الأحمق، لم أجد حتى زوجة! ولا حتى أطفال أعزاء! قدري لا يسمح بذلك!",
+        "zh": "我一辈子都在追这个混蛋，连个老婆都没找到！连可爱的孩子都没有！我的命运不允许啊！"
+      },
+      "source": {
+        "title": {
+          "en": "Lupin III"
+        },
+        "reference": "anime, episode 44, \"Our Papa is a Thief\" (as listed on the Wikiquote page). Checked on https://en.wikiquote.org/wiki/Lupin_III."
+      },
+      "status": "published"
+    },
+    {
+      "text": "I've been chasing you for ten years. And all that time I've never had a day of rest.",
+      "language": "en",
+      "author": "koichi-zenigata",
+      "theme": "work",
+      "translations": {
+        "en": "I've been chasing you for ten years. And all that time I've never had a day of rest.",
+        "fr": "Cela fait dix ans que je te cours après. Et pendant tout ce temps, je n’ai pas eu un seul jour de repos.",
+        "es": "Llevo diez años persiguiéndote. Y en todo ese tiempo no he tenido ni un día de descanso.",
+        "pt": "Faz dez anos que eu venho te perseguindo. E durante todo esse tempo nunca tive um dia de descanso.",
+        "de": "Ich jage dich jetzt seit zehn Jahren. Und die ganze Zeit hatte ich keinen einzigen Ruhetag.",
+        "it": "Ti inseguo da dieci anni. E in tutto questo tempo non ho mai avuto un giorno di riposo.",
+        "ar": "أنا أطاردك منذ عشر سنوات. وطوال ذلك الوقت لم أحظَ بيوم راحة واحد.",
+        "zh": "我追了你十年。这么长时间里，我连一天的休息都没有过。"
+      },
+      "source": {
+        "title": {
+          "en": "Lupin III"
+        },
+        "reference": "anime, episode 32, \"10 Million Dollar Key\" (as listed on the Wikiquote page). Checked on https://en.wikiquote.org/wiki/Lupin_III."
+      },
+      "status": "published"
+    },
+    {
+      "text": "If living means bowing down to the likes of you bastards, I'd rather die on my feet with my head held high.",
+      "language": "en",
+      "author": "mugen",
+      "theme": "freedom",
+      "translations": {
+        "en": "If living means bowing down to the likes of you bastards, I'd rather die on my feet with my head held high.",
+        "fr": "Si vivre veut dire s’incliner devant des salauds de votre espèce, je préfère mourir debout, la tête haute.",
+        "es": "Si vivir significa inclinarse ante malnacidos como ustedes, prefiero morir de pie con la cabeza bien alta.",
+        "pt": "Se viver significa me curvar diante de bastardos como vocês, prefiro morrer de pé, de cabeça erguida.",
+        "de": "Wenn Leben bedeutet, sich vor Bastarden wie euch zu verbeugen, dann sterbe ich lieber aufrecht und mit erhobenem Haupt.",
+        "it": "Se vivere significa inchinarsi a bastardi come voi, preferisco morire in piedi, a testa alta.",
+        "ar": "إن كانت الحياة تعني الانحناء لأمثالكم أيها الأوغاد، فأفضّل أن أموت واقفًا ورأسي مرفوع.",
+        "zh": "如果活着就意味着要向你们这些混蛋低头，那我宁可昂首挺胸，站着死去。"
+      },
+      "source": {
+        "title": {
+          "en": "Samurai Champloo"
+        },
+        "reference": "anime, episode \"Tempestuous Temperaments\" (numbered 1.1 on the Wikiquote page). Checked on https://en.wikiquote.org/wiki/Samurai_Champloo."
+      },
+      "status": "published"
+    },
+    {
+      "text": "I don't believe in anyone but me and what I can do.",
+      "language": "en",
+      "author": "mugen",
+      "theme": "identity-personal-growth",
+      "translations": {
+        "en": "I don't believe in anyone but me and what I can do.",
+        "fr": "Je ne crois en personne d’autre qu’en moi et en ce dont je suis capable.",
+        "es": "No creo en nadie más que en mí y en lo que puedo hacer.",
+        "pt": "Não acredito em ninguém além de mim e do que eu sou capaz de fazer.",
+        "de": "Ich glaube an niemanden außer an mich und an das, was ich kann.",
+        "it": "Non credo in nessuno se non in me stesso e in ciò che so fare.",
+        "ar": "لا أؤمن بأحد سواي وبما أستطيع فعله.",
+        "zh": "我谁也不信，只信我自己和我自己的本事。"
+      },
+      "source": {
+        "title": {
+          "en": "Samurai Champloo"
+        },
+        "reference": "anime, episode \"Hellhounds for Hire\" (numbered 1.4 on the Wikiquote page). Checked on https://en.wikiquote.org/wiki/Samurai_Champloo."
+      },
+      "status": "published"
+    },
+    {
+      "text": "I think I've found what I was looking for all this time. I, who was always alone, found friends for the first time. You two were my first friends.",
+      "language": "en",
+      "author": "jin",
+      "theme": "friendship",
+      "translations": {
+        "en": "I think I've found what I was looking for all this time. I, who was always alone, found friends for the first time. You two were my first friends.",
+        "fr": "Je crois avoir trouvé ce que je cherchais depuis tout ce temps. Moi, qui ai toujours été seul, j’ai trouvé des amis pour la première fois. Vous deux, vous avez été mes premiers amis.",
+        "es": "Creo que he encontrado lo que buscaba todo este tiempo. Yo, que siempre estuve solo, encontré amigos por primera vez. Ustedes dos fueron mis primeros amigos.",
+        "pt": "Acho que encontrei o que procurava durante todo esse tempo. Eu, que sempre estive sozinho, encontrei amigos pela primeira vez. Vocês dois foram os meus primeiros amigos.",
+        "de": "Ich glaube, ich habe gefunden, wonach ich die ganze Zeit gesucht habe. Ich, der immer allein war, habe zum ersten Mal Freunde gefunden. Ihr beide wart meine ersten Freunde.",
+        "it": "Credo di aver trovato ciò che cercavo da tutto questo tempo. Io, che sono sempre stato solo, ho trovato degli amici per la prima volta. Voi due siete stati i miei primi amici.",
+        "ar": "أظن أنني وجدت ما كنت أبحث عنه طوال هذا الوقت. أنا الذي كنت دائمًا وحيدًا، وجدت أصدقاء للمرة الأولى. أنتما كنتما أول أصدقائي.",
+        "zh": "我想，我终于找到了这些年一直在寻找的东西。一直孤身一人的我，第一次交到了朋友。你们两个，是我的第一批朋友。"
+      },
+      "source": {
+        "title": {
+          "en": "Samurai Champloo"
+        },
+        "reference": "anime, episode \"Evanescent Encounter\" (numbered 2.9 on the Wikiquote page). Checked on https://en.wikiquote.org/wiki/Samurai_Champloo."
+      },
+      "status": "published"
+    },
+    {
+      "text": "I'm not the one who did the betraying. But I won't make excuses. Regardless, it's true that I killed my master.",
+      "language": "en",
+      "author": "jin",
+      "theme": "responsibility-personal-growth",
+      "translations": {
+        "en": "I'm not the one who did the betraying. But I won't make excuses. Regardless, it's true that I killed my master.",
+        "fr": "Ce n’est pas moi qui ai trahi. Mais je ne chercherai pas d’excuses. Quoi qu’il en soit, il est vrai que j’ai tué mon maître.",
+        "es": "Yo no fui quien traicionó. Pero no voy a poner excusas. Aun así, es cierto que maté a mi maestro.",
+        "pt": "Não fui eu quem traiu. Mas não vou dar desculpas. Seja como for, é verdade que matei o meu mestre.",
+        "de": "Ich bin nicht derjenige, der verraten hat. Aber ich werde keine Ausreden machen. Trotzdem stimmt es, dass ich meinen Meister getötet habe.",
+        "it": "Non sono io quello che ha tradito. Ma non cercherò scuse. In ogni caso, è vero che ho ucciso il mio maestro.",
+        "ar": "لست أنا من خان. لكنني لن أختلق الأعذار. ومهما يكن، فالحقيقة أنني قتلت معلّمي.",
+        "zh": "背叛的人不是我。但我不会找借口。不管怎样，我杀了我的师父，这是事实。"
+      },
+      "source": {
+        "title": {
+          "en": "Samurai Champloo"
+        },
+        "reference": "anime, episode \"The Art of Altercation\" (numbered 1.8 on the Wikiquote page). Checked on https://en.wikiquote.org/wiki/Samurai_Champloo."
+      },
+      "status": "published"
+    },
+    {
+      "text": "Man is born a mortal being, and we all make mistakes. It's part of the game. Just be more careful the next time.",
+      "language": "en",
+      "author": "nicholas-d-wolfwood",
+      "theme": "life",
+      "translations": {
+        "en": "Man is born a mortal being, and we all make mistakes. It's part of the game. Just be more careful the next time.",
+        "fr": "L’homme naît mortel, et nous faisons tous des erreurs. Ça fait partie du jeu. Sois juste plus prudent la prochaine fois.",
+        "es": "El hombre nace mortal y todos cometemos errores. Es parte del juego. Solo ten más cuidado la próxima vez.",
+        "pt": "O homem nasce mortal, e todos nós cometemos erros. Faz parte do jogo. Só tome mais cuidado da próxima vez.",
+        "de": "Der Mensch wird als sterbliches Wesen geboren, und wir alle machen Fehler. Das gehört zum Spiel. Sei beim nächsten Mal einfach vorsichtiger.",
+        "it": "L’uomo nasce mortale e tutti commettiamo errori. Fa parte del gioco. Stai solo più attento la prossima volta.",
+        "ar": "يولد الإنسان كائنًا فانيًا، وكلنا نرتكب الأخطاء. هذا جزء من اللعبة. فقط كن أكثر حذرًا في المرة القادمة.",
+        "zh": "人生来就是凡人，我们都会犯错。这是游戏的一部分。下次只要多加小心就行了。"
+      },
+      "source": {
+        "title": {
+          "en": "Trigun"
+        },
+        "reference": "anime, episode \"Paradise\" (numbered 1.23 on the Wikiquote page). Checked on https://en.wikiquote.org/wiki/Trigun."
+      },
+      "status": "published"
+    },
+    {
+      "text": "Then you can choose to suffer. That's also a part of the experience of mortal life.",
+      "language": "en",
+      "author": "nicholas-d-wolfwood",
+      "theme": "resilience",
+      "translations": {
+        "en": "Then you can choose to suffer. That's also a part of the experience of mortal life.",
+        "fr": "Alors tu peux choisir de souffrir. Cela fait aussi partie de l’expérience de la vie mortelle.",
+        "es": "Entonces puedes elegir sufrir. Eso también es parte de la experiencia de la vida mortal.",
+        "pt": "Então você pode escolher sofrer. Isso também faz parte da experiência da vida mortal.",
+        "de": "Dann kannst du dich entscheiden zu leiden. Auch das gehört zur Erfahrung des sterblichen Lebens.",
+        "it": "Allora puoi scegliere di soffrire. Anche questo fa parte dell’esperienza della vita mortale.",
+        "ar": "إذن يمكنك أن تختار المعاناة. فهذا أيضًا جزء من تجربة الحياة الفانية.",
+        "zh": "那你可以选择受苦。这也是凡人生活体验的一部分。"
+      },
+      "source": {
+        "title": {
+          "en": "Trigun"
+        },
+        "reference": "anime, episode \"Paradise\" (numbered 1.23 on the Wikiquote page). Checked on https://en.wikiquote.org/wiki/Trigun."
+      },
+      "status": "published"
+    },
+    {
+      "text": "You said you would become human. I believed your words. That day, I carried the Shikon Jewel and went to you.",
+      "language": "en",
+      "author": "kikyo",
+      "theme": "love",
+      "translations": {
+        "en": "You said you would become human. I believed your words. That day, I carried the Shikon Jewel and went to you.",
+        "fr": "Tu as dit que tu deviendrais humain. J’ai cru en tes paroles. Ce jour-là, j’ai pris la Perle de Shikon et je suis venue à toi.",
+        "es": "Dijiste que te volverías humano. Creí en tus palabras. Ese día, llevé la Joya de Shikon y fui hacia ti.",
+        "pt": "Você disse que se tornaria humano. Acreditei em suas palavras. Naquele dia, levei a Joia de Shikon e fui até você.",
+        "de": "Du sagtest, du würdest ein Mensch werden. Ich glaubte deinen Worten. An jenem Tag nahm ich das Shikon-Juwel und ging zu dir.",
+        "it": "Hai detto che saresti diventato umano. Ho creduto alle tue parole. Quel giorno ho portato il Gioiello di Shikon e sono venuta da te.",
+        "ar": "قلتَ إنك ستصبح إنسانًا. صدّقتُ كلماتك. في ذلك اليوم، حملتُ جوهرة شيكون وذهبتُ إليك.",
+        "zh": "你说过你会变成人类。我相信了你的话。那一天，我带着四魂之玉去找你。"
+      },
+      "source": {
+        "title": {
+          "en": "InuYasha"
+        },
+        "reference": "anime, episode \"Return of the Tragic Priestess, Kikyo\" (title as given on the Wikiquote page). Checked on https://en.wikiquote.org/wiki/InuYasha."
+      },
+      "status": "published"
+    },
+    {
+      "text": "When Inuyasha and I parted, we despised one another. The love you speak of is but a shallow emotion. Nothing can fuel the desire for enacting vengeance. Only bitterness can.",
+      "language": "en",
+      "author": "kikyo",
+      "theme": "ethics",
+      "translations": {
+        "en": "When Inuyasha and I parted, we despised one another. The love you speak of is but a shallow emotion. Nothing can fuel the desire for enacting vengeance. Only bitterness can.",
+        "fr": "Quand Inuyasha et moi nous sommes séparés, nous nous méprisions. L’amour dont tu parles n’est qu’un sentiment superficiel. Rien ne peut nourrir le désir de vengeance. Seule l’amertume le peut.",
+        "es": "Cuando Inuyasha y yo nos separamos, nos despreciábamos. El amor del que hablas no es más que un sentimiento superficial. Nada puede alimentar el deseo de venganza. Solo la amargura puede hacerlo.",
+        "pt": "Quando Inuyasha e eu nos separamos, nos desprezávamos. O amor de que você fala não passa de um sentimento superficial. Nada pode alimentar o desejo de vingança. Só a amargura pode.",
+        "de": "Als Inuyasha und ich uns trennten, verachteten wir einander. Die Liebe, von der du sprichst, ist nur ein oberflächliches Gefühl. Nichts kann den Wunsch nach Rache nähren. Nur Bitterkeit kann es.",
+        "it": "Quando io e Inuyasha ci siamo separati, ci disprezzavamo a vicenda. L’amore di cui parli non è che un sentimento superficiale. Niente può alimentare il desiderio di vendetta. Solo l’amarezza può.",
+        "ar": "عندما افترقتُ أنا وإينوياشا، كنا نحتقر بعضنا بعضًا. الحب الذي تتحدث عنه ليس سوى شعور سطحي. لا شيء يستطيع أن يغذي الرغبة في الانتقام. المرارة وحدها تستطيع ذلك.",
+        "zh": "我和犬夜叉分开的时候，我们彼此憎恶。你所说的爱，不过是一种肤浅的情感。没有什么能助长复仇的欲望，只有怨恨可以。"
+      },
+      "source": {
+        "title": {
+          "en": "InuYasha"
+        },
+        "reference": "anime, episode \"Kagome's Voice and Kikyo's Kiss\" (title as given on the Wikiquote page). Checked on https://en.wikiquote.org/wiki/InuYasha."
+      },
+      "status": "published"
+    },
+    {
+      "text": "I see you no longer have the strength to put a barrier. It looks like that arrogance of yours will turn out to be your downfall. And so I shall deliver the finishing blow.",
+      "language": "en",
+      "author": "sesshomaru",
+      "theme": "wisdom",
+      "translations": {
+        "en": "I see you no longer have the strength to put a barrier. It looks like that arrogance of yours will turn out to be your downfall. And so I shall deliver the finishing blow.",
+        "fr": "Je vois que tu n’as plus la force d’ériger une barrière. On dirait que ton arrogance causera ta perte. Alors je vais te porter le coup de grâce.",
+        "es": "Veo que ya no tienes fuerzas para levantar una barrera. Parece que esa arrogancia tuya será tu perdición. Así que te daré el golpe de gracia.",
+        "pt": "Vejo que você não tem mais forças para erguer uma barreira. Parece que essa sua arrogância será a sua ruína. E assim, desferirei o golpe final.",
+        "de": "Ich sehe, du hast nicht mehr die Kraft, eine Barriere zu errichten. Es scheint, dass deine Arroganz dir zum Verhängnis wird. Also werde ich dir den Todesstoß versetzen.",
+        "it": "Vedo che non hai più la forza di erigere una barriera. Pare che quella tua arroganza sarà la tua rovina. Perciò ti infliggerò il colpo di grazia.",
+        "ar": "أرى أنك لم تعد تملك القوة لإقامة حاجز. يبدو أن غرورك هذا سيكون سبب سقوطك. ولذلك سأوجّه إليك الضربة القاضية.",
+        "zh": "看来你已经没有力气再设结界了。你那份傲慢，终究会成为你的败因。那么，就由我来给你最后一击。"
+      },
+      "source": {
+        "title": {
+          "en": "InuYasha"
+        },
+        "reference": "anime, episode \"Destroy Naraku with the Adamant Barrage!\" (title as given on the Wikiquote page). Checked on https://en.wikiquote.org/wiki/InuYasha."
+      },
+      "status": "published"
+    },
+    {
+      "text": "Remember your past, Inuyasha. You lost your heart to a mortal and ended under a spell for years.",
+      "language": "en",
+      "author": "sesshomaru",
+      "theme": "memory-history-and-memory",
+      "translations": {
+        "en": "Remember your past, Inuyasha. You lost your heart to a mortal and ended under a spell for years.",
+        "fr": "Souviens-toi de ton passé, Inuyasha. Tu as perdu ton cœur pour une mortelle et tu as fini sous un sort pendant des années.",
+        "es": "Recuerda tu pasado, Inuyasha. Le entregaste tu corazón a una mortal y acabaste bajo un hechizo durante años.",
+        "pt": "Lembre-se do seu passado, Inuyasha. Você entregou o coração a uma mortal e acabou sob um feitiço por anos.",
+        "de": "Erinnere dich an deine Vergangenheit, Inuyasha. Du hast dein Herz an eine Sterbliche verloren und standest jahrelang unter einem Bann.",
+        "it": "Ricorda il tuo passato, Inuyasha. Hai perso il cuore per una mortale e sei finito sotto un incantesimo per anni.",
+        "ar": "تذكّر ماضيك يا إينوياشا. لقد سلّمتَ قلبك لإنسانة فانية وانتهى بك الأمر تحت تعويذة لسنوات.",
+        "zh": "想想你的过去吧，犬夜叉。你把心交给了一个凡人，结果被咒语封印了多年。"
+      },
+      "source": {
+        "title": {
+          "en": "InuYasha"
+        },
+        "reference": "anime, episode \"Target: Sesshomaru and Inuyasha\" (title as given on the Wikiquote page). Checked on https://en.wikiquote.org/wiki/InuYasha."
+      },
+      "status": "published"
+    },
+    {
+      "text": "I want to be here with you, Inuyasha. I tried to forget you but I can't.",
+      "language": "en",
+      "author": "kagome-higurashi",
+      "theme": "love",
+      "translations": {
+        "en": "I want to be here with you, Inuyasha. I tried to forget you but I can't.",
+        "fr": "Je veux être ici avec toi, Inuyasha. J’ai essayé de t’oublier, mais je n’y arrive pas.",
+        "es": "Quiero estar aquí contigo, Inuyasha. Intenté olvidarte, pero no puedo.",
+        "pt": "Quero estar aqui com você, Inuyasha. Tentei te esquecer, mas não consigo.",
+        "de": "Ich will hier bei dir sein, Inuyasha. Ich habe versucht, dich zu vergessen, aber ich kann es nicht.",
+        "it": "Voglio stare qui con te, Inuyasha. Ho provato a dimenticarti, ma non ci riesco.",
+        "ar": "أريد أن أكون هنا معك يا إينوياشا. حاولتُ أن أنساك لكنني لا أستطيع.",
+        "zh": "我想留在这里，和你在一起，犬夜叉。我试着忘记你，可是我做不到。"
+      },
+      "source": {
+        "title": {
+          "en": "InuYasha"
+        },
+        "reference": "anime, episode 48, \"Return to the Place Where We First Met\" (as listed on the Wikiquote page). Checked on https://en.wikiquote.org/wiki/InuYasha."
+      },
+      "status": "published"
+    },
+    {
+      "text": "Because a certain guy we both know would be heartbroken if you weren't around.",
+      "language": "en",
+      "author": "kagome-higurashi",
+      "theme": "friendship",
+      "translations": {
+        "en": "Because a certain guy we both know would be heartbroken if you weren't around.",
+        "fr": "Parce qu’un certain garçon que nous connaissons tous les deux aurait le cœur brisé si tu n’étais plus là.",
+        "es": "Porque cierto chico que los dos conocemos tendría el corazón roto si tú no estuvieras.",
+        "pt": "Porque um certo cara que nós dois conhecemos ficaria de coração partido se você não estivesse por perto.",
+        "de": "Weil ein gewisser Typ, den wir beide kennen, untröstlich wäre, wenn du nicht mehr da wärst.",
+        "it": "Perché un certo tizio che conosciamo entrambi avrebbe il cuore spezzato se tu non ci fossi.",
+        "ar": "لأن شخصًا معينًا نعرفه كلانا سينكسر قلبه لو غاب وجودك من حوله.",
+        "zh": "因为我们都认识的某个人，要是你不在了，他会心碎的。"
+      },
+      "source": {
+        "title": {
+          "en": "InuYasha"
+        },
+        "reference": "anime, episode \"Kikyo and Kagome: Alone in a Cave\" (title as given on the Wikiquote page). Checked on https://en.wikiquote.org/wiki/InuYasha."
+      },
+      "status": "published"
+    },
+    {
+      "text": "You don't know who you're dealing with! What meaning does my life have without the woman I deeply care for?! I would sacrifice my life for hers!",
+      "language": "en",
+      "author": "miroku",
+      "theme": "love",
+      "translations": {
+        "en": "You don't know who you're dealing with! What meaning does my life have without the woman I deeply care for?! I would sacrifice my life for hers!",
+        "fr": "Tu ne sais pas à qui tu as affaire ! Quel sens a ma vie sans la femme qui me tient tant à cœur ?! Je sacrifierais ma vie pour la sienne !",
+        "es": "¡No sabes con quién estás tratando! ¿Qué sentido tiene mi vida sin la mujer a la que quiero profundamente? ¡Daría mi vida por la de ella!",
+        "pt": "Você não sabe com quem está lidando! Que sentido tem a minha vida sem a mulher a quem tanto estimo?! Eu sacrificaria minha vida pela dela!",
+        "de": "Du weißt nicht, mit wem du es zu tun hast! Welchen Sinn hat mein Leben ohne die Frau, die mir so sehr am Herzen liegt?! Ich würde mein Leben für ihres opfern!",
+        "it": "Non sai con chi hai a che fare! Che senso ha la mia vita senza la donna a cui tengo profondamente?! Sacrificherei la mia vita per la sua!",
+        "ar": "أنت لا تعرف مع من تتعامل! أي معنى لحياتي من دون المرأة التي أهتم لأمرها بعمق؟! سأضحّي بحياتي من أجل حياتها!",
+        "zh": "你不知道你在跟谁打交道！没有我深爱的那个女人，我的人生还有什么意义？！我愿意为她牺牲我的性命！"
+      },
+      "source": {
+        "title": {
+          "en": "InuYasha"
+        },
+        "reference": "anime, episode \"Into the Depths of Mount Hakurei\" (title as given on the Wikiquote page). Checked on https://en.wikiquote.org/wiki/InuYasha."
+      },
+      "status": "published"
+    },
+    {
+      "text": "If there's any way I can lend you some comfort, then please let me know.",
+      "language": "en",
+      "author": "miroku",
+      "theme": "compassion-society-and-culture",
+      "translations": {
+        "en": "If there's any way I can lend you some comfort, then please let me know.",
+        "fr": "S’il y a un moyen de t’apporter un peu de réconfort, fais-le-moi savoir, je t’en prie.",
+        "es": "Si hay alguna forma de ofrecerte consuelo, por favor, házmelo saber.",
+        "pt": "Se houver algum jeito de eu lhe dar algum conforto, por favor, me avise.",
+        "de": "Wenn ich dir irgendwie etwas Trost spenden kann, dann sag es mir bitte.",
+        "it": "Se c’è un modo per offrirti un po’ di conforto, ti prego, fammelo sapere.",
+        "ar": "إن كان هناك أي سبيل لأمنحك بعض العزاء، فأرجو أن تخبرني.",
+        "zh": "如果有什么我能为你带来一点安慰的地方，请告诉我。"
+      },
+      "source": {
+        "title": {
+          "en": "InuYasha"
+        },
+        "reference": "anime, episode \"Trap of the Cursed Wall Hanging\" (title as given on the Wikiquote page). Checked on https://en.wikiquote.org/wiki/InuYasha."
+      },
+      "status": "published"
+    },
+    {
+      "text": "Miroku, you heard Inuyasha. Until the Sacred Jewel is gone for good, the fighting over it won't end. You know what that means.",
+      "language": "en",
+      "author": "sango",
+      "theme": "peace",
+      "translations": {
+        "en": "Miroku, you heard Inuyasha. Until the Sacred Jewel is gone for good, the fighting over it won't end. You know what that means.",
+        "fr": "Miroku, tu as entendu Inuyasha. Tant que la Perle de Shikon n’aura pas disparu pour de bon, les combats à son sujet ne cesseront pas. Tu sais ce que cela signifie.",
+        "es": "Miroku, oíste a Inuyasha. Hasta que la Joya de Shikon desaparezca para siempre, la lucha por ella no terminará. Sabes lo que eso significa.",
+        "pt": "Miroku, você ouviu o Inuyasha. Até que a Joia de Shikon desapareça para sempre, a luta por ela não vai acabar. Você sabe o que isso significa.",
+        "de": "Miroku, du hast Inuyasha gehört. Solange das Shikon-Juwel nicht für immer verschwunden ist, wird der Kampf darum nicht enden. Du weißt, was das bedeutet.",
+        "it": "Miroku, hai sentito Inuyasha. Finché il Gioiello di Shikon non sarà sparito per sempre, i combattimenti per esso non finiranno. Sai cosa significa.",
+        "ar": "ميروكو، سمعتَ ما قاله إينوياشا. ما لم تختفِ جوهرة شيكون إلى الأبد، فلن ينتهي القتال من أجلها. أنت تعرف ما يعنيه ذلك.",
+        "zh": "弥勒，你也听到犬夜叉说的了。只要四魂之玉没有彻底消失，围绕它的争斗就不会结束。你知道这意味着什么。"
+      },
+      "source": {
+        "title": {
+          "en": "InuYasha"
+        },
+        "reference": "anime, episode \"Destroy Naraku with the Adamant Barrage!\" (title as given on the Wikiquote page). Checked on https://en.wikiquote.org/wiki/InuYasha."
+      },
+      "status": "published"
+    },
+    {
+      "text": "Inuyasha can't go in past the barrier, remember? It has to be the two of us.",
+      "language": "en",
+      "author": "sango",
+      "theme": "friendship",
+      "translations": {
+        "en": "Inuyasha can't go in past the barrier, remember? It has to be the two of us.",
+        "fr": "Inuyasha ne peut pas franchir la barrière, tu te souviens ? Ça doit être nous deux.",
+        "es": "Inuyasha no puede pasar de la barrera, ¿recuerdas? Tenemos que ser nosotros dos.",
+        "pt": "O Inuyasha não pode passar da barreira, lembra? Tem que ser nós dois.",
+        "de": "Inuyasha kann nicht durch die Barriere, erinnerst du dich? Wir beide müssen es tun.",
+        "it": "Inuyasha non può oltrepassare la barriera, ricordi? Dobbiamo essere noi due.",
+        "ar": "إينوياشا لا يستطيع اجتياز الحاجز، أتذكر؟ لا بدّ أن نكون نحن الاثنين.",
+        "zh": "犬夜叉过不了结界，你忘了吗？只能我们两个人去。"
+      },
+      "source": {
+        "title": {
+          "en": "InuYasha"
+        },
+        "reference": "anime, episode \"The Sacred Vajra and the Mystery of the Living Buddha\" (title as given on the Wikiquote page). Checked on https://en.wikiquote.org/wiki/InuYasha."
+      },
+      "status": "published"
+    },
+    {
+      "text": "It's appeared again. No matter how often I change flesh, the burn scars of the human Onigumo, will not leave my back!",
+      "language": "en",
+      "author": "naraku",
+      "theme": "memory-history-and-memory",
+      "translations": {
+        "en": "It's appeared again. No matter how often I change flesh, the burn scars of the human Onigumo, will not leave my back!",
+        "fr": "Ça refait surface. Peu importe combien de fois je change de chair, les cicatrices de brûlure de l’humain Onigumo ne quitteront pas mon dos !",
+        "es": "Ha vuelto a aparecer. ¡No importa cuántas veces cambie de carne, las cicatrices de quemaduras del humano Onigumo no abandonarán mi espalda!",
+        "pt": "Apareceu de novo. Não importa quantas vezes eu troque de carne, as cicatrizes de queimadura do humano Onigumo não saem das minhas costas!",
+        "de": "Es ist wieder aufgetaucht. Egal, wie oft ich mein Fleisch wechsle, die Brandnarben des Menschen Onigumo gehen nicht von meinem Rücken weg!",
+        "it": "È comparso di nuovo. Non importa quante volte cambi carne, le cicatrici da ustione dell’umano Onigumo non lasceranno la mia schiena!",
+        "ar": "لقد ظهر من جديد. مهما بدّلتُ جسدي مرارًا، فإن ندوب الحروق الخاصة بالإنسان أونيغومو لن تفارق ظهري!",
+        "zh": "又出现了。不管我换多少次肉身，人类鬼蜘蛛留下的烧伤疤痕都不会从我的背上消失！"
+      },
+      "source": {
+        "title": {
+          "en": "InuYasha"
+        },
+        "reference": "anime, episode 34, \"Kikyo, Captured by Naraku\" (as listed on the Wikiquote page). Checked on https://en.wikiquote.org/wiki/InuYasha."
+      },
+      "status": "published"
+    },
+    {
+      "text": "You speak the truth, Kikyo. Indeed, if I still had Onigumo's heart, I wouldn't be able to lay a hand on you, now would I?",
+      "language": "en",
+      "author": "naraku",
+      "theme": "mind",
+      "translations": {
+        "en": "You speak the truth, Kikyo. Indeed, if I still had Onigumo's heart, I wouldn't be able to lay a hand on you, now would I?",
+        "fr": "Tu dis vrai, Kikyo. En effet, si j’avais encore le cœur d’Onigumo, je ne pourrais pas lever la main sur toi, n’est-ce pas ?",
+        "es": "Dices la verdad, Kikyo. En efecto, si aún tuviera el corazón de Onigumo, no podría ponerte una mano encima, ¿verdad?",
+        "pt": "Você diz a verdade, Kikyo. De fato, se eu ainda tivesse o coração de Onigumo, não seria capaz de levantar a mão contra você, não é?",
+        "de": "Du sprichst die Wahrheit, Kikyo. In der Tat, hätte ich noch Onigumos Herz, könnte ich keine Hand an dich legen, nicht wahr?",
+        "it": "Dici il vero, Kikyo. In effetti, se avessi ancora il cuore di Onigumo, non potrei metterti le mani addosso, vero?",
+        "ar": "تقولين الحقيقة يا كيكيو. فعلًا، لو كان قلب أونيغومو ما زال معي، لما استطعتُ أن أضع يدًا عليكِ، أليس كذلك؟",
+        "zh": "你说得对，桔梗。确实，如果我还有鬼蜘蛛的心，我就没办法对你下手了，不是吗？"
+      },
+      "source": {
+        "title": {
+          "en": "InuYasha"
+        },
+        "reference": "anime, episode \"Onigumo's Memory, Restored!\" (title as given on the Wikiquote page). Checked on https://en.wikiquote.org/wiki/InuYasha."
+      },
+      "status": "published"
+    },
+    {
+      "text": "How my heart resonates! I'm pulsing with heat and life! My very blood is a symphony within me!",
+      "language": "en",
+      "author": "jonathan-joestar",
+      "theme": "life",
+      "translations": {
+        "en": "How my heart resonates! I'm pulsing with heat and life! My very blood is a symphony within me!",
+        "fr": "Comme mon cœur résonne ! Je palpite de chaleur et de vie ! Mon sang lui-même est une symphonie en moi !",
+        "es": "¡Cómo resuena mi corazón! ¡Estoy palpitando de calor y de vida! ¡Mi propia sangre es una sinfonía dentro de mí!",
+        "pt": "Como meu coração ressoa! Estou pulsando de calor e de vida! Meu próprio sangue é uma sinfonia dentro de mim!",
+        "de": "Wie mein Herz widerhallt! Ich pulsiere vor Hitze und Leben! Mein eigenes Blut ist eine Symphonie in mir!",
+        "it": "Come risuona il mio cuore! Pulso di calore e di vita! Il mio stesso sangue è una sinfonia dentro di me!",
+        "ar": "كم يتردد صدى قلبي! إنني أنبض بالحرارة والحياة! دمي نفسه سيمفونية في داخلي!",
+        "zh": "我的心跳多么激昂！我浑身脉动着热度与生命！我的血液本身就是体内的一首交响曲！"
+      },
+      "source": {
+        "title": {
+          "en": "JoJo's Bizarre Adventure"
+        },
+        "reference": "anime, season 1, episode 6 (numbering of the Wikiquote page). Checked on https://en.wikiquote.org/wiki/JoJo's_Bizarre_Adventure."
+      },
+      "status": "published"
+    },
+    {
+      "text": "You’re wrong! With true conviction, the human race can overcome anything! Let me demonstrate to just what heights a human being can rise!",
+      "language": "en",
+      "author": "jonathan-joestar",
+      "theme": "hope",
+      "translations": {
+        "en": "You’re wrong! With true conviction, the human race can overcome anything! Let me demonstrate to just what heights a human being can rise!",
+        "fr": "Tu as tort ! Avec une vraie conviction, la race humaine peut tout surmonter ! Laisse-moi te montrer jusqu’où un être humain peut s’élever !",
+        "es": "¡Te equivocas! ¡Con verdadera convicción, la raza humana puede superarlo todo! ¡Déjame demostrarte a qué alturas puede elevarse un ser humano!",
+        "pt": "Você está errado! Com convicção verdadeira, a raça humana pode superar qualquer coisa! Deixe-me demonstrar a que alturas um ser humano pode chegar!",
+        "de": "Du irrst dich! Mit wahrer Überzeugung kann die Menschheit alles überwinden! Lass mich dir zeigen, zu welchen Höhen sich ein Mensch erheben kann!",
+        "it": "Ti sbagli! Con una vera convinzione, la razza umana può superare qualsiasi cosa! Lascia che ti dimostri a quali altezze può innalzarsi un essere umano!",
+        "ar": "أنت مخطئ! بقناعة حقيقية، يستطيع الجنس البشري أن يتغلب على أي شيء! دعني أريك إلى أي علوٍّ يمكن أن يرتقي الإنسان!",
+        "zh": "你错了！只要怀有真正的信念，人类就能战胜一切！让我来向你展示，人类究竟能攀升到怎样的高度！"
+      },
+      "source": {
+        "title": {
+          "en": "JoJo's Bizarre Adventure"
+        },
+        "reference": "anime, season 1, episode 7 (numbering of the Wikiquote page). Checked on https://en.wikiquote.org/wiki/JoJo's_Bizarre_Adventure."
+      },
+      "status": "published"
+    },
+    {
+      "text": "Ask for forgiveness from Enya, the woman you killed. But as for me, I never had the slightest intention of forgiving you.",
+      "language": "en",
+      "author": "jotaro-kujo",
+      "theme": "justice-society-and-culture",
+      "translations": {
+        "en": "Ask for forgiveness from Enya, the woman you killed. But as for me, I never had the slightest intention of forgiving you.",
+        "fr": "Demande pardon à Enya, la femme que tu as tuée. Quant à moi, je n’ai jamais eu la moindre intention de te pardonner.",
+        "es": "Pide perdón a Enya, la mujer a la que mataste. En cuanto a mí, nunca tuve la menor intención de perdonarte.",
+        "pt": "Peça perdão a Enya, a mulher que você matou. Quanto a mim, nunca tive a menor intenção de perdoar você.",
+        "de": "Bitte Enya um Vergebung, die Frau, die du getötet hast. Ich für meinen Teil hatte nie die geringste Absicht, dir zu vergeben.",
+        "it": "Chiedi perdono a Enya, la donna che hai ucciso. Quanto a me, non ho mai avuto la minima intenzione di perdonarti.",
+        "ar": "اطلب المغفرة من إنيا، المرأة التي قتلتها. أما أنا، فلم تكن لدي أدنى نية في مسامحتك.",
+        "zh": "去向你杀死的那个女人恩雅请求原谅吧。至于我，从来就没有一丝想原谅你的念头。"
+      },
+      "source": {
+        "title": {
+          "en": "JoJo's Bizarre Adventure"
+        },
+        "reference": "anime, \"The Lovers\" (numbered 2.16 to 2.17 on the Wikiquote page). Checked on https://en.wikiquote.org/wiki/JoJo's_Bizarre_Adventure."
+      },
+      "status": "published"
+    },
+    {
+      "text": "Answer this. Will I hit you with my right fist or decide to deck you with my left? I'd love to know.",
+      "language": "en",
+      "author": "jotaro-kujo",
+      "theme": "courage",
+      "translations": {
+        "en": "Answer this. Will I hit you with my right fist or decide to deck you with my left? I'd love to know.",
+        "fr": "Réponds à ça. Vais-je te frapper du poing droit ou décider de t’envoyer au tapis du gauche ? Je serais curieux de le savoir.",
+        "es": "Responde esto. ¿Te golpearé con el puño derecho o decidiré tumbarte con el izquierdo? Me encantaría saberlo.",
+        "pt": "Responda isto. Vou te acertar com o punho direito ou decidir te derrubar com o esquerdo? Eu adoraria saber.",
+        "de": "Antworte mir. Schlage ich dich mit der rechten Faust oder entscheide ich mich, dich mit der linken umzuhauen? Das würde ich zu gern wissen.",
+        "it": "Rispondi a questo. Ti colpirò con il pugno destro o deciderò di stenderti con il sinistro? Mi piacerebbe saperlo.",
+        "ar": "أجبني عن هذا. هل سأضربك بقبضتي اليمنى أم سأقرر أن أطرحك أرضًا باليسرى؟ أودّ حقًا أن أعرف.",
+        "zh": "回答我。我是用右拳揍你，还是决定用左拳把你打倒？我倒很想知道。"
+      },
+      "source": {
+        "title": {
+          "en": "JoJo's Bizarre Adventure"
+        },
+        "reference": "anime, \"D'Arby the Player\" (numbered 2.40 to 2.41 on the Wikiquote page). Checked on https://en.wikiquote.org/wiki/JoJo's_Bizarre_Adventure."
+      },
+      "status": "published"
+    },
+    {
+      "text": "It seems to me that in you, I have found both a best friend and a new family.",
+      "language": "en",
+      "author": "william-zeppeli",
+      "theme": "friendship",
+      "translations": {
+        "en": "It seems to me that in you, I have found both a best friend and a new family.",
+        "fr": "Il me semble qu’en toi, j’ai trouvé à la fois un meilleur ami et une nouvelle famille.",
+        "es": "Me parece que en ti he encontrado tanto a un mejor amigo como a una nueva familia.",
+        "pt": "Parece que, em você, encontrei tanto um melhor amigo quanto uma nova família.",
+        "de": "Mir scheint, in dir habe ich sowohl einen besten Freund als auch eine neue Familie gefunden.",
+        "it": "Mi sembra che in te io abbia trovato sia un migliore amico sia una nuova famiglia.",
+        "ar": "يبدو لي أنني وجدتُ فيك صديقًا مقربًا وعائلة جديدة معًا.",
+        "zh": "在我看来，我在你身上既找到了最好的朋友，也找到了新的家人。"
+      },
+      "source": {
+        "title": {
+          "en": "JoJo's Bizarre Adventure"
+        },
+        "reference": "anime, season 1, episode 7 (numbering of the Wikiquote page). Checked on https://en.wikiquote.org/wiki/JoJo's_Bizarre_Adventure."
+      },
+      "status": "published"
+    },
+    {
+      "text": "It seems you've passed the test with flying colors, JoJo. Boreas has fathered another Viking!",
+      "language": "en",
+      "author": "william-zeppeli",
+      "theme": "courage",
+      "translations": {
+        "en": "It seems you've passed the test with flying colors, JoJo. Boreas has fathered another Viking!",
+        "fr": "Il semble que tu aies réussi l’épreuve haut la main, JoJo. Borée a engendré un nouveau Viking !",
+        "es": "Parece que has superado la prueba con creces, JoJo. ¡Bóreas ha engendrado a otro vikingo!",
+        "pt": "Parece que você passou no teste com louvor, JoJo. Bóreas gerou mais um viking!",
+        "de": "Es scheint, du hast die Prüfung mit Bravour bestanden, JoJo. Boreas hat einen weiteren Wikinger gezeugt!",
+        "it": "Pare che tu abbia superato la prova a pieni voti, JoJo. Borea ha generato un altro vichingo!",
+        "ar": "يبدو أنك اجتزتَ الاختبار بتفوق، يا جوجو. لقد أنجب بورياس فايكنغًا آخر!",
+        "zh": "看来你以最优异的成绩通过了考验，乔乔。玻瑞阿斯又孕育出了一位维京人！"
+      },
+      "source": {
+        "title": {
+          "en": "JoJo's Bizarre Adventure"
+        },
+        "reference": "anime, season 1, episode 4 (numbering of the Wikiquote page). Checked on https://en.wikiquote.org/wiki/JoJo's_Bizarre_Adventure."
+      },
+      "status": "published"
+    },
+    {
+      "text": "The only way to deal with fear is to crush it into dust.",
+      "language": "en",
+      "author": "diavolo",
+      "theme": "courage",
+      "translations": {
+        "en": "The only way to deal with fear is to crush it into dust.",
+        "fr": "La seule façon de gérer la peur est de la réduire en poussière.",
+        "es": "La única manera de lidiar con el miedo es reducirlo a polvo.",
+        "pt": "A única forma de lidar com o medo é esmagá-lo até virar pó.",
+        "de": "Die einzige Möglichkeit, mit Angst umzugehen, ist, sie zu Staub zu zermalmen.",
+        "it": "L’unico modo di affrontare la paura è ridurla in polvere.",
+        "ar": "الطريقة الوحيدة للتعامل مع الخوف هي أن تسحقه حتى يصير غبارًا.",
+        "zh": "对付恐惧的唯一办法，就是把它碾成粉末。"
+      },
+      "source": {
+        "title": {
+          "en": "JoJo's Bizarre Adventure"
+        },
+        "reference": "anime, episode \"Get to the Collosseum in Rome\" (title as given on the Wikiquote page). Checked on https://en.wikiquote.org/wiki/JoJo's_Bizarre_Adventure."
+      },
+      "status": "published"
+    },
+    {
+      "text": "Leave while you can, Bruno Bucciarati. Step out from that pillar and you'll lose your life in the process.",
+      "language": "en",
+      "author": "diavolo",
+      "theme": "ethics",
+      "translations": {
+        "en": "Leave while you can, Bruno Bucciarati. Step out from that pillar and you'll lose your life in the process.",
+        "fr": "Pars tant que tu le peux, Bruno Bucciarati. Quitte ce pilier et tu y perdras la vie.",
+        "es": "Vete mientras puedas, Bruno Bucciarati. Sal de ese pilar y perderás la vida en el intento.",
+        "pt": "Vá embora enquanto pode, Bruno Bucciarati. Saia daquele pilar e você perderá a vida no processo.",
+        "de": "Geh, solange du kannst, Bruno Bucciarati. Tritt hinter dieser Säule hervor, und du verlierst dabei dein Leben.",
+        "it": "Vattene finché puoi, Bruno Bucciarati. Esci da quel pilastro e perderai la vita nel farlo.",
+        "ar": "ارحل ما دمتَ قادرًا يا برونو بوتشياراتي. اخرج من ذلك العمود وستفقد حياتك في أثناء ذلك.",
+        "zh": "趁你还能走，快离开吧，布鲁诺·布加拉提。一旦从那根柱子旁走出来，你就会因此丧命。"
+      },
+      "source": {
+        "title": {
+          "en": "JoJo's Bizarre Adventure"
+        },
+        "reference": "anime, episode \"The Final Mission from the Boss\" (title as given on the Wikiquote page). Checked on https://en.wikiquote.org/wiki/JoJo's_Bizarre_Adventure."
+      },
+      "status": "published"
+    },
+    {
+      "text": "If you can't win the game, if you can't solve the puzzle, then you're nothing but a loser.",
+      "language": "en",
+      "author": "near",
+      "theme": "success",
+      "translations": {
+        "en": "If you can't win the game, if you can't solve the puzzle, then you're nothing but a loser.",
+        "fr": "Si tu ne peux pas gagner la partie, si tu ne peux pas résoudre l’énigme, alors tu n’es qu’un perdant.",
+        "es": "Si no puedes ganar el juego, si no puedes resolver el rompecabezas, entonces no eres más que un perdedor.",
+        "pt": "Se você não consegue vencer o jogo, se não consegue resolver o quebra-cabeça, então não passa de um perdedor.",
+        "de": "Wenn du das Spiel nicht gewinnen kannst, wenn du das Rätsel nicht lösen kannst, dann bist du nichts als ein Verlierer.",
+        "it": "Se non puoi vincere la partita, se non sai risolvere il rompicapo, allora non sei altro che un perdente.",
+        "ar": "إن لم تستطع الفوز في اللعبة، وإن لم تستطع حل اللغز، فأنت لا شيء سوى خاسر.",
+        "zh": "如果你赢不了这场游戏，如果你解不开这个谜题，那你就只是个失败者。"
+      },
+      "source": {
+        "title": {
+          "en": "Death Note"
+        },
+        "reference": "anime, English dub, episode 27. Checked on https://en.wikiquote.org/wiki/Death_Note."
+      },
+      "status": "published"
+    },
+    {
+      "text": "Don't worry, Commander Rester, making assumptions is part of any investigation. If we're wrong, all it'll cost is an apology.",
+      "language": "en",
+      "author": "near",
+      "theme": "mind",
+      "translations": {
+        "en": "Don't worry, Commander Rester, making assumptions is part of any investigation. If we're wrong, all it'll cost is an apology.",
+        "fr": "Ne vous inquiétez pas, commandant Rester, faire des suppositions fait partie de toute enquête. Si nous nous trompons, il n’en coûtera qu’une excuse.",
+        "es": "No se preocupe, comandante Rester, hacer suposiciones es parte de toda investigación. Si nos equivocamos, solo costará una disculpa.",
+        "pt": "Não se preocupe, comandante Rester, fazer suposições faz parte de qualquer investigação. Se estivermos errados, só vai custar um pedido de desculpas.",
+        "de": "Keine Sorge, Commander Rester, Vermutungen anzustellen gehört zu jeder Ermittlung. Wenn wir falsch liegen, kostet es uns nur eine Entschuldigung.",
+        "it": "Non si preoccupi, comandante Rester, fare supposizioni fa parte di ogni indagine. Se ci sbagliamo, costerà soltanto delle scuse.",
+        "ar": "لا تقلق أيها القائد ريستر، فالافتراضات جزء من أي تحقيق. وإذا أخطأنا، فكل ما سيكلفنا هو اعتذار.",
+        "zh": "别担心，雷斯特指挥官，做出推测本来就是任何调查的一部分。就算我们错了，也不过是道个歉而已。"
+      },
+      "source": {
+        "title": {
+          "en": "Death Note"
+        },
+        "reference": "anime, English dub, episode 30. Checked on https://en.wikiquote.org/wiki/Death_Note."
+      },
+      "status": "published"
+    },
+    {
+      "text": "If it's for Light, I can die without regrets.",
+      "language": "en",
+      "author": "misa-amane",
+      "theme": "love",
+      "translations": {
+        "en": "If it's for Light, I can die without regrets.",
+        "fr": "Si c’est pour Light, je peux mourir sans regrets.",
+        "es": "Si es por Light, puedo morir sin arrepentimientos.",
+        "pt": "Se é pelo Light, posso morrer sem arrependimentos.",
+        "de": "Wenn es für Light ist, kann ich ohne Reue sterben.",
+        "it": "Se è per Light, posso morire senza rimpianti.",
+        "ar": "إن كان من أجل لايت، فبوسعي أن أموت دون ندم.",
+        "zh": "如果是为了夜神月，我死而无憾。"
+      },
+      "source": {
+        "title": {
+          "en": "Death Note"
+        },
+        "reference": "manga, English translation, chapter 45. Checked on https://en.wikiquote.org/wiki/Death_Note."
+      },
+      "status": "published"
+    },
+    {
+      "text": "I'm satisfied with just being used by you. Trust me.",
+      "language": "en",
+      "author": "misa-amane",
+      "theme": "love",
+      "translations": {
+        "en": "I'm satisfied with just being used by you. Trust me.",
+        "fr": "Je me contente d’être utilisée par toi. Fais-moi confiance.",
+        "es": "Me basta con que me uses. Confía en mí.",
+        "pt": "Fico satisfeita só de ser usada por você. Acredite em mim.",
+        "de": "Es reicht mir, von dir benutzt zu werden. Vertrau mir.",
+        "it": "Mi basta essere usata da te. Fidati di me.",
+        "ar": "يكفيني أن تستخدمني. ثق بي.",
+        "zh": "只要能被你利用，我就心满意足了。相信我。"
+      },
+      "source": {
+        "title": {
+          "en": "Death Note"
+        },
+        "reference": "manga, English translation, chapter 29. Checked on https://en.wikiquote.org/wiki/Death_Note."
+      },
+      "status": "published"
+    },
+    {
+      "text": "In the end there is no greater motivation than revenge.",
+      "language": "en",
+      "author": "mello",
+      "theme": "ethics",
+      "translations": {
+        "en": "In the end there is no greater motivation than revenge.",
+        "fr": "Au final, il n’existe pas de plus grande motivation que la vengeance.",
+        "es": "Al final, no hay mayor motivación que la venganza.",
+        "pt": "No fim das contas, não há motivação maior do que a vingança.",
+        "de": "Am Ende gibt es keine größere Motivation als Rache.",
+        "it": "Alla fine non esiste motivazione più grande della vendetta.",
+        "ar": "في النهاية، لا يوجد دافع أعظم من الانتقام.",
+        "zh": "说到底，没有什么动力比复仇更强大。"
+      },
+      "source": {
+        "title": {
+          "en": "Death Note"
+        },
+        "reference": "manga, English translation, chapter 64. Checked on https://en.wikiquote.org/wiki/Death_Note."
+      },
+      "status": "published"
+    },
+    {
+      "text": "I wanna eliminate my competition. I will be the best. I don't care what it takes.",
+      "language": "en",
+      "author": "mello",
+      "theme": "success",
+      "translations": {
+        "en": "I wanna eliminate my competition. I will be the best. I don't care what it takes.",
+        "fr": "Je veux éliminer ma concurrence. Je serai le meilleur. Je me fiche de ce qu’il faudra faire.",
+        "es": "Quiero eliminar a mi competencia. Seré el mejor. No me importa lo que cueste.",
+        "pt": "Quero eliminar a minha concorrência. Eu serei o melhor. Não me importa o que for preciso.",
+        "de": "Ich will meine Konkurrenz ausschalten. Ich werde der Beste sein. Mir ist egal, was dafür nötig ist.",
+        "it": "Voglio eliminare la mia concorrenza. Sarò il migliore. Non mi importa cosa ci vorrà.",
+        "ar": "أريد أن أقضي على منافسيّ. سأكون الأفضل. لا يهمني ما يتطلبه الأمر.",
+        "zh": "我要铲除我的竞争对手。我会成为最强的。不管付出什么代价，我都不在乎。"
+      },
+      "source": {
+        "title": {
+          "en": "Death Note"
+        },
+        "reference": "anime, English dub, episode 27. Checked on https://en.wikiquote.org/wiki/Death_Note."
+      },
+      "status": "published"
+    },
+    {
+      "text": "I've never considered finding that notebook and gaining that power a misfortune.",
+      "language": "en",
+      "author": "light-yagami",
+      "theme": "ethics",
+      "translations": {
+        "en": "I've never considered finding that notebook and gaining that power a misfortune.",
+        "fr": "Je n’ai jamais considéré comme un malheur d’avoir trouvé ce carnet et d’avoir obtenu ce pouvoir.",
+        "es": "Nunca he considerado una desgracia haber encontrado ese cuaderno y obtener ese poder.",
+        "pt": "Nunca considerei uma desgraça encontrar aquele caderno e obter aquele poder.",
+        "de": "Ich habe es nie als Unglück betrachtet, dieses Notizbuch gefunden und diese Macht erlangt zu haben.",
+        "it": "Non ho mai considerato una sventura aver trovato quel quaderno e aver ottenuto quel potere.",
+        "ar": "لم أعتبر يومًا أن العثور على ذلك الدفتر والحصول على تلك القوة كان سوء حظ.",
+        "zh": "我从来不认为找到那本笔记本、得到那份力量是一种不幸。"
+      },
+      "source": {
+        "title": {
+          "en": "Death Note"
+        },
+        "reference": "anime, English dub, episode 10. Checked on https://en.wikiquote.org/wiki/Death_Note."
+      },
+      "status": "published"
+    },
+    {
+      "text": "Live by the sword, die by the sword. There is no other way for you and me.",
+      "language": "en",
+      "author": "saito-hajime",
+      "theme": "life",
+      "translations": {
+        "en": "Live by the sword, die by the sword. There is no other way for you and me.",
+        "fr": "Qui vit par l’épée meurt par l’épée. Il n’y a pas d’autre voie pour toi et moi.",
+        "es": "Quien vive por la espada, muere por la espada. No hay otro camino para ti y para mí.",
+        "pt": "Quem vive pela espada morre pela espada. Não existe outro caminho para você e para mim.",
+        "de": "Wer durch das Schwert lebt, stirbt durch das Schwert. Für dich und mich gibt es keinen anderen Weg.",
+        "it": "Chi vive di spada muore di spada. Non c’è altra via per te e per me.",
+        "ar": "من عاش بالسيف مات بالسيف. لا يوجد طريق آخر لك ولي.",
+        "zh": "以剑为生，便以剑而亡。对你我来说，没有别的路。"
+      },
+      "source": {
+        "title": {
+          "en": "Rurouni Kenshin"
+        },
+        "reference": "anime, line listed under \"Recurring Quotes\" on the Wikiquote page (no episode given). Checked on https://en.wikiquote.org/wiki/Rurouni_Kenshin."
+      },
+      "status": "published"
+    },
+    {
+      "text": "The essence of combat is to strike at the vulnerabilities of one's opponent.",
+      "language": "en",
+      "author": "saito-hajime",
+      "theme": "wisdom",
+      "translations": {
+        "en": "The essence of combat is to strike at the vulnerabilities of one's opponent.",
+        "fr": "L’essence du combat, c’est de frapper les points faibles de son adversaire.",
+        "es": "La esencia del combate es golpear los puntos débiles del oponente.",
+        "pt": "A essência do combate é atacar os pontos fracos do adversário.",
+        "de": "Das Wesen des Kampfes besteht darin, die Schwachstellen des Gegners zu treffen.",
+        "it": "L’essenza del combattimento è colpire i punti deboli dell’avversario.",
+        "ar": "جوهر القتال هو ضرب نقاط ضعف الخصم.",
+        "zh": "战斗的本质，就是攻击对手的弱点。"
+      },
+      "source": {
+        "title": {
+          "en": "Rurouni Kenshin"
+        },
+        "reference": "anime, season 2, episode 3 (numbering of the Wikiquote page). Checked on https://en.wikiquote.org/wiki/Rurouni_Kenshin."
+      },
+      "status": "published"
+    },
+    {
+      "text": "Slay evil immediately: That was the code upheld by both the Shinsengumi and the Hitokiri.",
+      "language": "en",
+      "author": "saito-hajime",
+      "theme": "justice-society-and-culture",
+      "translations": {
+        "en": "Slay evil immediately: That was the code upheld by both the Shinsengumi and the Hitokiri.",
+        "fr": "Abattre le mal sur-le-champ : tel était le code que respectaient à la fois les Shinsengumi et les Hitokiri.",
+        "es": "Aniquila el mal de inmediato: ese era el código que defendían tanto los Shinsengumi como los Hitokiri.",
+        "pt": "Eliminar o mal imediatamente: esse era o código seguido tanto pelos Shinsengumi quanto pelos Hitokiri.",
+        "de": "Das Böse sofort ausmerzen: Das war der Kodex, den sowohl die Shinsengumi als auch die Hitokiri hochhielten.",
+        "it": "Eliminare subito il male: era questo il codice che rispettavano sia gli Shinsengumi sia gli Hitokiri.",
+        "ar": "اقضِ على الشر فورًا: كان هذا هو المبدأ الذي التزم به كل من الشينسينغومي والهيتوكيري.",
+        "zh": "立即斩除邪恶：这就是新选组和人斩共同遵守的信条。"
+      },
+      "source": {
+        "title": {
+          "en": "Rurouni Kenshin"
+        },
+        "reference": "anime, season 2, episode 31 (numbering of the Wikiquote page). Checked on https://en.wikiquote.org/wiki/Rurouni_Kenshin."
+      },
+      "status": "published"
+    },
+    {
+      "text": "A true fight isn't like a sword duel. The better swordsman doesn't always win. The winner is the one who remains standing!",
+      "language": "en",
+      "author": "sanosuke-sagara",
+      "theme": "resilience",
+      "translations": {
+        "en": "A true fight isn't like a sword duel. The better swordsman doesn't always win. The winner is the one who remains standing!",
+        "fr": "Un vrai combat, ce n’est pas un duel au sabre. Le meilleur sabreur ne gagne pas toujours. Le vainqueur, c’est celui qui reste debout !",
+        "es": "Una pelea de verdad no es un duelo de espadas. El mejor espadachín no siempre gana. ¡El ganador es el que sigue en pie!",
+        "pt": "Uma luta de verdade não é como um duelo de espadas. O melhor espadachim nem sempre vence. Quem vence é aquele que continua de pé!",
+        "de": "Ein echter Kampf ist kein Schwertduell. Der bessere Schwertkämpfer gewinnt nicht immer. Gewonnen hat der, der noch steht!",
+        "it": "Un vero scontro non è come un duello di spada. Il miglior spadaccino non vince sempre. Vince chi resta in piedi!",
+        "ar": "القتال الحقيقي ليس كمبارزة السيوف. فالأمهر في استخدام السيف لا يفوز دائمًا. الفائز هو من يبقى واقفًا!",
+        "zh": "真正的战斗和剑术对决不一样。剑术更高明的人未必会赢。站到最后的人才是赢家！"
+      },
+      "source": {
+        "title": {
+          "en": "Rurouni Kenshin"
+        },
+        "reference": "line listed under \"Unsorted\" on the Wikiquote page (no episode or chapter given). Checked on https://en.wikiquote.org/wiki/Rurouni_Kenshin."
+      },
+      "status": "published"
+    },
+    {
+      "text": "I can't stand the sound of a fat toad croaking in his little pond, any longer.",
+      "language": "en",
+      "author": "sanosuke-sagara",
+      "theme": "freedom",
+      "translations": {
+        "en": "I can't stand the sound of a fat toad croaking in his little pond, any longer.",
+        "fr": "Je ne supporte plus d’entendre un gros crapaud coasser dans sa petite mare.",
+        "es": "Ya no soporto oír a un sapo gordo croando en su charquito.",
+        "pt": "Não aguento mais ouvir um sapo gordo coaxando na sua lagoinha.",
+        "de": "Ich ertrage es nicht länger, wie eine fette Kröte in ihrem kleinen Teich quakt.",
+        "it": "Non sopporto più il suono di un grasso rospo che gracida nel suo stagno.",
+        "ar": "لم أعد أحتمل سماع نقيق ضفدع سمين في بركته الصغيرة.",
+        "zh": "我再也受不了一只肥蛤蟆在自己的小池塘里呱呱乱叫了。"
+      },
+      "source": {
+        "title": {
+          "en": "Rurouni Kenshin"
+        },
+        "reference": "line listed under \"Unsorted\" on the Wikiquote page (no episode or chapter given). Checked on https://en.wikiquote.org/wiki/Rurouni_Kenshin."
+      },
+      "status": "published"
+    },
+    {
+      "text": "Swords are weapons. The way of swords is the way to kill. However you try to dress it up in phony righteousness, killing is your truth.",
+      "language": "en",
+      "author": "seijuro-hiko",
+      "theme": "ethics",
+      "translations": {
+        "en": "Swords are weapons. The way of swords is the way to kill. However you try to dress it up in phony righteousness, killing is your truth.",
+        "fr": "Les sabres sont des armes. La voie du sabre est la voie pour tuer. Tu as beau l’enrober d’une fausse droiture, tuer est ta vérité.",
+        "es": "Las espadas son armas. El camino de la espada es el camino de matar. Por más que lo disfraces con una falsa justicia, matar es tu verdad.",
+        "pt": "Espadas são armas. O caminho da espada é o caminho de matar. Por mais que você tente disfarçar com uma falsa justiça, matar é a sua verdade.",
+        "de": "Schwerter sind Waffen. Der Weg des Schwertes ist der Weg des Tötens. Wie sehr du ihn auch mit falscher Gerechtigkeit schönfärben willst, Töten ist deine Wahrheit.",
+        "it": "Le spade sono armi. La via della spada è la via per uccidere. Per quanto tu cerchi di travestirla da falsa giustizia, uccidere è la tua verità.",
+        "ar": "السيوف أسلحة. وطريق السيف هو طريق القتل. مهما حاولت أن تلبسه ثوب عدالة زائفة، فالقتل هو حقيقتك.",
+        "zh": "剑是凶器。剑术之道就是杀人之道。无论你怎样用虚伪的正义来粉饰，杀人才是你的真相。"
+      },
+      "source": {
+        "title": {
+          "en": "Rurouni Kenshin"
+        },
+        "reference": "anime, season 2, episode 14 (numbering of the Wikiquote page). Checked on https://en.wikiquote.org/wiki/Rurouni_Kenshin."
+      },
+      "status": "published"
+    },
+    {
+      "text": "Man or woman, to attain buddhahood without knowing the taste of good sake is a crime. A good sake is the least I can do.",
+      "language": "en",
+      "author": "seijuro-hiko",
+      "theme": "life",
+      "translations": {
+        "en": "Man or woman, to attain buddhahood without knowing the taste of good sake is a crime. A good sake is the least I can do.",
+        "fr": "Homme ou femme, atteindre l’état de bouddha sans connaître le goût d’un bon saké est un crime. Un bon saké, c’est bien le moins que je puisse faire.",
+        "es": "Hombre o mujer, alcanzar el estado de buda sin conocer el sabor de un buen sake es un crimen. Un buen sake es lo mínimo que puedo hacer.",
+        "pt": "Homem ou mulher, alcançar o estado de buda sem conhecer o sabor de um bom saquê é um crime. Um bom saquê é o mínimo que posso fazer.",
+        "de": "Ob Mann oder Frau: Die Buddhaschaft zu erlangen, ohne den Geschmack eines guten Sake zu kennen, ist ein Verbrechen. Ein guter Sake ist das Mindeste, was ich tun kann.",
+        "it": "Uomo o donna, raggiungere lo stato di buddha senza conoscere il sapore di un buon sake è un crimine. Un buon sake è il minimo che io possa fare.",
+        "ar": "رجلًا كنت أم امرأة، فبلوغ مرتبة بوذا دون معرفة طعم الساكي الجيد جريمة. والساكي الجيد أقل ما يمكنني فعله.",
+        "zh": "无论男女，没尝过好清酒的滋味就想成佛，都是一种罪过。好清酒，是我至少能做的事。"
+      },
+      "source": {
+        "title": {
+          "en": "Rurouni Kenshin"
+        },
+        "reference": "anime, season 2, episode 16 (numbering of the Wikiquote page). Checked on https://en.wikiquote.org/wiki/Rurouni_Kenshin."
+      },
+      "status": "published"
+    },
+    {
+      "text": "You shouldn't blush, Sakura. You're the world's only Cardcaptor! Seeing you in action wearing this costume, Sakura, it is so touching!",
+      "language": "en",
+      "author": "tomoyo-daidouji",
+      "theme": "friendship",
+      "translations": {
+        "en": "You shouldn't blush, Sakura. You're the world's only Cardcaptor! Seeing you in action wearing this costume, Sakura, it is so touching!",
+        "fr": "Tu ne devrais pas rougir, Sakura. Tu es la seule Chasseuse de Cartes au monde ! Te voir en action dans ce costume, Sakura, c’est tellement émouvant !",
+        "es": "No deberías sonrojarte, Sakura. ¡Eres la única Cazadora de Cartas del mundo! Verte en acción con este traje, Sakura, ¡es tan conmovedor!",
+        "pt": "Você não deveria corar, Sakura. Você é a única Cardcaptor do mundo! Ver você em ação com esta fantasia, Sakura, é tão emocionante!",
+        "de": "Du solltest nicht erröten, Sakura. Du bist die einzige Cardcaptor der Welt! Dich in diesem Kostüm in Aktion zu sehen, Sakura, ist so rührend!",
+        "it": "Non devi arrossire, Sakura. Sei l’unica Cardcaptor del mondo! Vederti in azione con questo costume, Sakura, è così commovente!",
+        "ar": "لا ينبغي أن تخجلي يا ساكورا. أنتِ صائدة البطاقات الوحيدة في العالم! رؤيتكِ وأنتِ في قلب المعركة بهذا الزي يا ساكورا أمر مؤثر للغاية!",
+        "zh": "小樱，你不用害羞。你可是全世界唯一的魔卡少女呀！看到穿着这身衣服大显身手的你，小樱，我好感动！"
+      },
+      "source": {
+        "title": {
+          "en": "Cardcaptor Sakura"
+        },
+        "reference": "anime, English dub, season 1, episode 24 (numbering of the Wikiquote page). Checked on https://en.wikiquote.org/wiki/Cardcaptor_Sakura."
+      },
+      "status": "published"
+    },
+    {
+      "text": "Did something nice happen to you? Because you've looked so happy since you came in.",
+      "language": "en",
+      "author": "tomoyo-daidouji",
+      "theme": "happiness",
+      "translations": {
+        "en": "Did something nice happen to you? Because you've looked so happy since you came in.",
+        "fr": "Il t’est arrivé quelque chose d’agréable ? Tu rayonnes de joie depuis ton arrivée.",
+        "es": "¿Te pasó algo bueno? Es que te ves tan feliz desde que llegaste.",
+        "pt": "Aconteceu alguma coisa boa com você? Porque você parece tão feliz desde que chegou.",
+        "de": "Ist dir etwas Schönes passiert? Du siehst nämlich so glücklich aus, seit du hereingekommen bist.",
+        "it": "Ti è successo qualcosa di bello? Hai un’aria così felice da quando sei qui.",
+        "ar": "هل حدث لكِ شيء جميل؟ فأنتِ تبدين سعيدة جدًا منذ أن دخلتِ.",
+        "zh": "发生什么好事了吗？你从进来的时候起就一脸开心的样子。"
+      },
+      "source": {
+        "title": {
+          "en": "Cardcaptor Sakura"
+        },
+        "reference": "anime, English dub, season 1, episode 23 (numbering of the Wikiquote page). Checked on https://en.wikiquote.org/wiki/Cardcaptor_Sakura."
+      },
+      "status": "published"
+    },
+    {
+      "text": "Protected by Uranus, the Planet of the Wind. Guardian of Heavens. I am Sailor Uranus!",
+      "language": "en",
+      "author": "sailor-uranus",
+      "theme": "identity-personal-growth",
+      "translations": {
+        "en": "Protected by Uranus, the Planet of the Wind. Guardian of Heavens. I am Sailor Uranus!",
+        "fr": "Sous la protection d’Uranus, la planète du Vent. Gardienne des Cieux. Je suis Sailor Uranus !",
+        "es": "Protegida por Urano, el Planeta del Viento. Guardiana de los Cielos. ¡Yo soy Sailor Uranus!",
+        "pt": "Protegida por Urano, o Planeta do Vento. Guardiã dos Céus. Eu sou Sailor Uranus!",
+        "de": "Beschützt von Uranus, dem Planeten des Windes. Wächterin der Himmel. Ich bin Sailor Uranus!",
+        "it": "Protetta da Urano, il pianeta del Vento. Guardiana dei Cieli. Io sono Sailor Uranus!",
+        "ar": "بحماية أورانوس، كوكب الرياح. حارسة السماوات. أنا سيلور أورانوس!",
+        "zh": "受风之行星天王星庇护。天空的守护者。我是水手天王星！"
+      },
+      "source": {
+        "title": {
+          "en": "Sailor Moon"
+        },
+        "reference": "manga and Sailor Moon Crystal, transformation speech listed under \"Manga/Sailor Moon Crystal\" on the Wikiquote page. Checked on https://en.wikiquote.org/wiki/Sailor_Moon."
+      },
+      "status": "published"
+    },
+    {
+      "text": "The one who can save the world is supposed to have unlimited power and strength and Sailor Moon clearly doesn't have that.",
+      "language": "en",
+      "author": "sailor-uranus",
+      "theme": "leadership-politics-and-leadership",
+      "translations": {
+        "en": "The one who can save the world is supposed to have unlimited power and strength and Sailor Moon clearly doesn't have that.",
+        "fr": "Celle qui peut sauver le monde est censée posséder une puissance et une force illimitées, et Sailor Moon n’en a clairement pas.",
+        "es": "Se supone que quien puede salvar el mundo tiene un poder y una fuerza ilimitados, y Sailor Moon claramente no los tiene.",
+        "pt": "Quem pode salvar o mundo deveria ter poder e força ilimitados, e Sailor Moon claramente não tem isso.",
+        "de": "Wer die Welt retten kann, müsste unbegrenzte Macht und Stärke besitzen, und die hat Sailor Moon eindeutig nicht.",
+        "it": "Chi può salvare il mondo dovrebbe avere un potere e una forza illimitati, e Sailor Moon chiaramente non li ha.",
+        "ar": "من يستطيع إنقاذ العالم يُفترض أن يمتلك قوة وبأسًا بلا حدود، وسيلور مون من الواضح أنها لا تمتلك ذلك.",
+        "zh": "能拯救世界的人，理应拥有无限的力量，而水手月亮显然没有。"
+      },
+      "source": {
+        "title": {
+          "en": "Sailor Moon"
+        },
+        "reference": "anime, English dub, season 3, episode 22 (numbering of the Wikiquote page). Checked on https://en.wikiquote.org/wiki/Sailor_Moon."
+      },
+      "status": "published"
+    },
+    {
+      "text": "Protected by Neptune, the Planet of Oceans. Guardian of Deep Sea. I am Sailor Neptune!",
+      "language": "en",
+      "author": "sailor-neptune",
+      "theme": "nature",
+      "translations": {
+        "en": "Protected by Neptune, the Planet of Oceans. Guardian of Deep Sea. I am Sailor Neptune!",
+        "fr": "Sous la protection de Neptune, la planète des Océans. Gardienne des Mers profondes. Je suis Sailor Neptune !",
+        "es": "Protegida por Neptuno, el Planeta de los Océanos. Guardiana del Mar Profundo. ¡Yo soy Sailor Neptune!",
+        "pt": "Protegida por Netuno, o Planeta dos Oceanos. Guardiã do Mar Profundo. Eu sou Sailor Neptune!",
+        "de": "Beschützt von Neptun, dem Planeten der Ozeane. Wächterin der Tiefsee. Ich bin Sailor Neptune!",
+        "it": "Protetta da Nettuno, il pianeta degli Oceani. Guardiana degli Abissi marini. Io sono Sailor Neptune!",
+        "ar": "بحماية نبتون، كوكب المحيطات. حارسة أعماق البحر. أنا سيلور نبتون!",
+        "zh": "受海洋之星海王星庇护。深海的守护者。我是水手海王星！"
+      },
+      "source": {
+        "title": {
+          "en": "Sailor Moon"
+        },
+        "reference": "manga and Sailor Moon Crystal, transformation speech listed under \"Manga/Sailor Moon Crystal\" on the Wikiquote page. Checked on https://en.wikiquote.org/wiki/Sailor_Moon."
+      },
+      "status": "published"
+    },
+    {
+      "text": "The Silence is coming to this world; all will be destroyed unless the Messiah has the Holy Grail. She's the only one who can use its power to save us.",
+      "language": "en",
+      "author": "sailor-neptune",
+      "theme": "hope",
+      "translations": {
+        "en": "The Silence is coming to this world; all will be destroyed unless the Messiah has the Holy Grail. She's the only one who can use its power to save us.",
+        "fr": "Le Silence arrive sur ce monde ; tout sera détruit, à moins que le Messie ne détienne le Saint Graal. Elle est la seule à pouvoir utiliser son pouvoir pour nous sauver.",
+        "es": "El Silencio se acerca a este mundo; todo será destruido a menos que la Mesías tenga el Santo Grial. Ella es la única que puede usar su poder para salvarnos.",
+        "pt": "O Silêncio está chegando a este mundo; tudo será destruído a menos que a Messias tenha o Santo Graal. Ela é a única que pode usar o poder dele para nos salvar.",
+        "de": "Die Stille kommt über diese Welt; alles wird zerstört werden, es sei denn, die Messias hält den Heiligen Gral. Sie ist die Einzige, die seine Macht nutzen kann, um uns zu retten.",
+        "it": "Il Silenzio sta arrivando in questo mondo; tutto verrà distrutto a meno che la Messia non abbia il Santo Graal. Lei è l’unica che può usare il suo potere per salvarci.",
+        "ar": "الصمت قادم إلى هذا العالم؛ سيُدمَّر كل شيء ما لم تمتلك المخلِّصة الكأس المقدسة. هي الوحيدة القادرة على استخدام قوتها لإنقاذنا.",
+        "zh": "沉默正降临这个世界；除非救世主得到圣杯，否则一切都将毁灭。只有她能运用圣杯的力量拯救我们。"
+      },
+      "source": {
+        "title": {
+          "en": "Sailor Moon"
+        },
+        "reference": "anime, English dub, season 3, episode 21 (numbering of the Wikiquote page). Checked on https://en.wikiquote.org/wiki/Sailor_Moon."
+      },
+      "status": "published"
+    },
+    {
+      "text": "Protected by Pluto, the planet of underworld. Guardian of the Underworld. I am Sailor Pluto!",
+      "language": "en",
+      "author": "sailor-pluto",
+      "theme": "time",
+      "translations": {
+        "en": "Protected by Pluto, the planet of underworld. Guardian of the Underworld. I am Sailor Pluto!",
+        "fr": "Sous la protection de Pluton, la planète des Enfers. Gardienne des Enfers. Je suis Sailor Pluto !",
+        "es": "Protegida por Plutón, el planeta del inframundo. Guardiana del Inframundo. ¡Yo soy Sailor Pluto!",
+        "pt": "Protegida por Plutão, o planeta do submundo. Guardiã do Submundo. Eu sou Sailor Pluto!",
+        "de": "Beschützt von Pluto, dem Planeten der Unterwelt. Wächterin der Unterwelt. Ich bin Sailor Pluto!",
+        "it": "Protetta da Plutone, il pianeta degli inferi. Guardiana degli Inferi. Io sono Sailor Pluto!",
+        "ar": "بحماية بلوتو، كوكب العالم السفلي. حارسة العالم السفلي. أنا سيلور بلوتو!",
+        "zh": "受冥界之星冥王星庇护。冥界的守护者。我是水手冥王星！"
+      },
+      "source": {
+        "title": {
+          "en": "Sailor Moon"
+        },
+        "reference": "manga and Sailor Moon Crystal, transformation speech listed under \"Manga/Sailor Moon Crystal\" on the Wikiquote page. Checked on https://en.wikiquote.org/wiki/Sailor_Moon."
+      },
+      "status": "published"
+    },
+    {
+      "text": "I've stopped time for you. Now go on while my power still holds.",
+      "language": "en",
+      "author": "sailor-pluto",
+      "theme": "responsibility-personal-growth",
+      "translations": {
+        "en": "I've stopped time for you. Now go on while my power still holds.",
+        "fr": "J’ai arrêté le temps pour toi. Vas-y maintenant, tant que mon pouvoir tient encore.",
+        "es": "He detenido el tiempo para ti. Ahora ve, mientras mi poder aún resiste.",
+        "pt": "Eu parei o tempo para você. Agora vá, enquanto meu poder ainda resiste.",
+        "de": "Ich habe die Zeit für dich angehalten. Geh jetzt, solange meine Kraft noch hält.",
+        "it": "Ho fermato il tempo per te. Ora va’, finché il mio potere regge ancora.",
+        "ar": "لقد أوقفت الزمن من أجلك. اذهب الآن ما دامت قوتي صامدة.",
+        "zh": "我为你停住了时间。趁我的力量还能撑住，快走吧。"
+      },
+      "source": {
+        "title": {
+          "en": "Sailor Moon"
+        },
+        "reference": "anime, English dub, season 3, episode 35 (numbering of the Wikiquote page). Checked on https://en.wikiquote.org/wiki/Sailor_Moon."
+      },
+      "status": "published"
+    },
+    {
+      "text": "Protected by Venus, the planet of beauty. The Guardian of Love. I am Sailor Venus! I'll punish you with Love.",
+      "language": "en",
+      "author": "sailor-venus",
+      "theme": "love",
+      "translations": {
+        "en": "Protected by Venus, the planet of beauty. The Guardian of Love. I am Sailor Venus! I'll punish you with Love.",
+        "fr": "Sous la protection de Vénus, la planète de la beauté. Gardienne de l’Amour. Je suis Sailor Venus ! Je te punirai par l’Amour.",
+        "es": "Protegida por Venus, el planeta de la belleza. La Guardiana del Amor. ¡Yo soy Sailor Venus! Te castigaré con Amor.",
+        "pt": "Protegida por Vênus, o planeta da beleza. A Guardiã do Amor. Eu sou Sailor Venus! Vou punir você com Amor.",
+        "de": "Beschützt von Venus, dem Planeten der Schönheit. Die Wächterin der Liebe. Ich bin Sailor Venus! Ich werde dich mit Liebe bestrafen.",
+        "it": "Protetta da Venere, il pianeta della bellezza. La Guardiana dell’Amore. Io sono Sailor Venus! Ti punirò con l’Amore.",
+        "ar": "بحماية الزهرة، كوكب الجمال. حارسة الحب. أنا سيلور فينوس! سأعاقبك بالحب.",
+        "zh": "受美丽之星金星庇护。爱的守护者。我是水手金星！我要用爱来惩罚你！"
+      },
+      "source": {
+        "title": {
+          "en": "Sailor Moon"
+        },
+        "reference": "manga and Sailor Moon Crystal, transformation speech listed under \"Manga/Sailor Moon Crystal\" on the Wikiquote page. Checked on https://en.wikiquote.org/wiki/Sailor_Moon."
+      },
+      "status": "published"
+    },
+    {
+      "text": "I'm not. But like all of you, I'm a Guardian dedicated to protecting the princess.",
+      "language": "en",
+      "author": "sailor-venus",
+      "theme": "friendship",
+      "translations": {
+        "en": "I'm not. But like all of you, I'm a Guardian dedicated to protecting the princess.",
+        "fr": "Je ne le suis pas. Mais comme vous toutes, je suis une Gardienne vouée à la protection de la princesse.",
+        "es": "No lo soy. Pero, como todas ustedes, soy una Guardiana dedicada a proteger a la princesa.",
+        "pt": "Eu não sou. Mas, como todas vocês, sou uma Guardiã dedicada a proteger a princesa.",
+        "de": "Das bin ich nicht. Aber wie ihr alle bin ich eine Wächterin, die sich dem Schutz der Prinzessin verschrieben hat.",
+        "it": "Non lo sono. Ma, come tutte voi, sono una Guardiana votata alla protezione della principessa.",
+        "ar": "لست كذلك. لكنني، مثلكن جميعًا، حارسة مكرَّسة لحماية الأميرة.",
+        "zh": "我不是。但和你们所有人一样，我是一名致力于保护公主的守护者。"
+      },
+      "source": {
+        "title": {
+          "en": "Sailor Moon"
+        },
+        "reference": "anime, English dub, season 1, episode 34 (numbering of the Wikiquote page). Checked on https://en.wikiquote.org/wiki/Sailor_Moon."
+      },
+      "status": "published"
+    },
+    {
+      "text": "You could tell me that you believe in me as a friend. Maybe that's why you don't tell me anything, 'cause you don't believe in me!",
+      "language": "en",
+      "author": "chibiusa",
+      "theme": "friendship",
+      "translations": {
+        "en": "You could tell me that you believe in me as a friend. Maybe that's why you don't tell me anything, 'cause you don't believe in me!",
+        "fr": "Tu pourrais me dire que tu crois en moi en tant qu’amie. C’est peut-être pour ça que tu ne me dis rien : parce que tu ne crois pas en moi !",
+        "es": "Podrías decirme que crees en mí como amiga. Quizá por eso no me cuentas nada: ¡porque no crees en mí!",
+        "pt": "Você poderia me dizer que acredita em mim como amiga. Talvez seja por isso que não me conta nada: porque não acredita em mim!",
+        "de": "Du könntest mir sagen, dass du als Freundin an mich glaubst. Vielleicht erzählst du mir ja deshalb nichts, weil du nicht an mich glaubst!",
+        "it": "Potresti dirmi che credi in me come amica. Forse è per questo che non mi dici niente: perché non credi in me!",
+        "ar": "كان بإمكانك أن تخبرني أنك تؤمن بي كصديقة. ربما لهذا لا تخبرني بشيء، لأنك لا تؤمن بي!",
+        "zh": "你完全可以告诉我，你相信我这个朋友。也许就是因为你不相信我，才什么都不告诉我！"
+      },
+      "source": {
+        "title": {
+          "en": "Sailor Moon"
+        },
+        "reference": "anime, English dub, season 4, episode 30 (numbering of the Wikiquote page). Checked on https://en.wikiquote.org/wiki/Sailor_Moon."
+      },
+      "status": "published"
+    },
+    {
+      "text": "I feel so helpless. If only I could release the power of the Golden Crystal.",
+      "language": "en",
+      "author": "chibiusa",
+      "theme": "hope",
+      "translations": {
+        "en": "I feel so helpless. If only I could release the power of the Golden Crystal.",
+        "fr": "Je me sens tellement impuissante. Si seulement je pouvais libérer le pouvoir du Cristal d’Or.",
+        "es": "Me siento tan impotente. Si tan solo pudiera liberar el poder del Cristal Dorado.",
+        "pt": "Eu me sinto tão impotente. Se ao menos eu pudesse liberar o poder do Cristal Dourado.",
+        "de": "Ich fühle mich so hilflos. Wenn ich nur die Kraft des Goldkristalls freisetzen könnte.",
+        "it": "Mi sento così impotente. Se solo potessi liberare il potere del Cristallo d’Oro.",
+        "ar": "أشعر بعجز شديد. ليتني أستطيع إطلاق قوة البلورة الذهبية.",
+        "zh": "我觉得好无力。要是我能释放出黄金水晶的力量就好了。"
+      },
+      "source": {
+        "title": {
+          "en": "Sailor Moon"
+        },
+        "reference": "anime, English dub, season 4, episode 35 (numbering of the Wikiquote page). Checked on https://en.wikiquote.org/wiki/Sailor_Moon."
+      },
+      "status": "published"
+    },
+    {
+      "text": "Have faith. Let's have faith in the people of this world we both love. It'll be all right. After all, don't forget that the Light of Hope resides within everyone's heart as well.",
+      "language": "en",
+      "author": "usagi-tsukino",
+      "theme": "hope",
+      "translations": {
+        "en": "Have faith. Let's have faith in the people of this world we both love. It'll be all right. After all, don't forget that the Light of Hope resides within everyone's heart as well.",
+        "fr": "Aie confiance. Faisons confiance aux habitants de ce monde que nous aimons tous les deux. Tout ira bien. Après tout, n’oublie pas que la Lumière de l’Espoir réside aussi dans le cœur de chacun.",
+        "es": "Ten fe. Tengamos fe en la gente de este mundo que ambos amamos. Todo saldrá bien. Después de todo, no olvides que la Luz de la Esperanza también reside en el corazón de todos.",
+        "pt": "Tenha fé. Vamos ter fé nas pessoas deste mundo que nós dois amamos. Vai ficar tudo bem. Afinal, não se esqueça de que a Luz da Esperança também reside no coração de todos.",
+        "de": "Hab Vertrauen. Lass uns auf die Menschen dieser Welt vertrauen, die wir beide lieben. Es wird alles gut werden. Vergiss schließlich nicht, dass das Licht der Hoffnung auch in jedem Herzen wohnt.",
+        "it": "Abbi fede. Abbiamo fiducia nelle persone di questo mondo che amiamo entrambi. Andrà tutto bene. Dopotutto, non dimenticare che la Luce della Speranza risiede anche nel cuore di ognuno.",
+        "ar": "آمن. فلنؤمن بأهل هذا العالم الذي نحبه نحن الاثنان. سيكون كل شيء على ما يرام. ففي النهاية، لا تنسَ أن نور الأمل يسكن أيضًا في قلب كل إنسان.",
+        "zh": "要有信心。让我们相信这个我们都深爱的世界里的人们。一切都会好起来的。毕竟，别忘了，希望之光也存在于每个人的心中。"
+      },
+      "source": {
+        "title": {
+          "en": "Sailor Moon"
+        },
+        "reference": "anime, English dub, season 5, episode 34 (numbering of the Wikiquote page). Checked on https://en.wikiquote.org/wiki/Sailor_Moon."
+      },
+      "status": "published"
+    },
+    {
+      "text": "I'll never allow you to take Hotaru, and I won't let this world fall into your evil hands, either!",
+      "language": "en",
+      "author": "usagi-tsukino",
+      "theme": "courage",
+      "translations": {
+        "en": "I'll never allow you to take Hotaru, and I won't let this world fall into your evil hands, either!",
+        "fr": "Je ne te laisserai jamais prendre Hotaru, et je ne laisserai pas non plus ce monde tomber entre tes mains maléfiques !",
+        "es": "¡Jamás permitiré que te lleves a Hotaru, y tampoco dejaré que este mundo caiga en tus malvadas manos!",
+        "pt": "Eu nunca permitirei que você leve a Hotaru, e também não vou deixar este mundo cair nas suas mãos malignas!",
+        "de": "Ich werde niemals zulassen, dass du Hotaru nimmst, und ich lasse auch nicht zu, dass diese Welt in deine bösen Hände fällt!",
+        "it": "Non permetterò mai che tu prenda Hotaru, e non lascerò nemmeno che questo mondo cada nelle tue mani malvagie!",
+        "ar": "لن أسمح لك أبدًا بأن تأخذ هوتارو، ولن أدع هذا العالم يقع في يديك الشريرتين أيضًا!",
+        "zh": "我绝不会让你带走萤，也绝不会让这个世界落入你邪恶的手中！"
+      },
+      "source": {
+        "title": {
+          "en": "Sailor Moon"
+        },
+        "reference": "anime, English dub, season 3, episode 36 (numbering of the Wikiquote page). Checked on https://en.wikiquote.org/wiki/Sailor_Moon."
+      },
+      "status": "published"
+    },
+    {
+      "text": "You're finally free, Serena. You're free and now I remember everything. It's all so clear. I am Prince Darien.",
+      "language": "en",
+      "author": "mamoru-chiba",
+      "theme": "memory-history-and-memory",
+      "translations": {
+        "en": "You're finally free, Serena. You're free and now I remember everything. It's all so clear. I am Prince Darien.",
+        "fr": "Tu es enfin libre, Serena. Tu es libre, et maintenant je me souviens de tout. Tout est si clair. Je suis le prince Darien.",
+        "es": "Por fin eres libre, Serena. Eres libre y ahora lo recuerdo todo. Todo está tan claro. Soy el príncipe Darien.",
+        "pt": "Você finalmente está livre, Serena. Você está livre e agora eu me lembro de tudo. Está tudo tão claro. Eu sou o príncipe Darien.",
+        "de": "Du bist endlich frei, Serena. Du bist frei, und jetzt erinnere ich mich an alles. Alles ist so klar. Ich bin Prinz Darien.",
+        "it": "Finalmente sei libera, Serena. Sei libera e ora ricordo tutto. È tutto così chiaro. Io sono il principe Darien.",
+        "ar": "أنتِ حرة أخيرًا يا سيرينا. أنتِ حرة وقد تذكرتُ الآن كل شيء. كل شيء واضح تمامًا. أنا الأمير داريان.",
+        "zh": "你终于自由了，赛琳娜。你自由了，而我现在想起了一切。一切都那么清晰。我是达里安王子。"
+      },
+      "source": {
+        "title": {
+          "en": "Sailor Moon"
+        },
+        "reference": "anime, English dub, season 1, episode 35 (numbering of the Wikiquote page). Checked on https://en.wikiquote.org/wiki/Sailor_Moon."
+      },
+      "status": "published"
+    },
+    {
+      "text": "You could throw a whole army at me and it wouldn't be enough. None of you will ever be able to lay a finger on me.",
+      "language": "en",
+      "author": "sailor-galaxia",
+      "theme": "leadership-politics-and-leadership",
+      "translations": {
+        "en": "You could throw a whole army at me and it wouldn't be enough. None of you will ever be able to lay a finger on me.",
+        "fr": "Vous pourriez me lancer toute une armée que ça ne suffirait pas. Aucun de vous ne pourra jamais me toucher.",
+        "es": "Podrían lanzarme un ejército entero y no sería suficiente. Ninguno de ustedes podrá jamás ponerme un dedo encima.",
+        "pt": "Vocês poderiam jogar um exército inteiro contra mim e não seria o bastante. Nenhum de vocês jamais conseguirá encostar um dedo em mim.",
+        "de": "Ihr könntet eine ganze Armee auf mich hetzen, und es würde nicht reichen. Keiner von euch wird mir je auch nur ein Haar krümmen können.",
+        "it": "Potreste scagliarmi contro un intero esercito e non basterebbe. Nessuno di voi riuscirà mai a sfiorarmi.",
+        "ar": "يمكنكم أن تُلقوا عليّ جيشًا كاملًا ولن يكون ذلك كافيًا. لن يستطيع أحد منكم أن يمسني ولو بإصبع.",
+        "zh": "就算你们派来一整支军队也不够。你们谁也别想碰我一根手指。"
+      },
+      "source": {
+        "title": {
+          "en": "Sailor Moon"
+        },
+        "reference": "anime, English dub, season 5, episode 31 (numbering of the Wikiquote page). Checked on https://en.wikiquote.org/wiki/Sailor_Moon."
+      },
+      "status": "published"
+    },
+    {
+      "text": "Silence! I rule over this entire galaxy, and I'm free to use it; however I see fit!",
+      "language": "en",
+      "author": "sailor-galaxia",
+      "theme": "freedom",
+      "translations": {
+        "en": "Silence! I rule over this entire galaxy, and I'm free to use it; however I see fit!",
+        "fr": "Silence ! Je règne sur toute cette galaxie, et je suis libre d’en user comme bon me semble !",
+        "es": "¡Silencio! Yo gobierno toda esta galaxia, y soy libre de usarla como mejor me parezca.",
+        "pt": "Silêncio! Eu governo toda esta galáxia e sou livre para usá-la como eu achar melhor!",
+        "de": "Ruhe! Ich herrsche über diese ganze Galaxie und kann sie nutzen, wie es mir beliebt!",
+        "it": "Silenzio! Governo l’intera galassia e sono libera di usarla come meglio credo!",
+        "ar": "صمتًا! أنا أحكم هذه المجرة بأكملها، ولي مطلق الحرية في استخدامها كما أراه مناسبًا!",
+        "zh": "住口！整个银河都由我统治，我想怎么用就怎么用！"
+      },
+      "source": {
+        "title": {
+          "en": "Sailor Moon"
+        },
+        "reference": "anime, English dub, season 5, episode 31 (numbering of the Wikiquote page). Checked on https://en.wikiquote.org/wiki/Sailor_Moon."
+      },
+      "status": "published"
+    },
+    {
+      "text": "Someone who can't sacrifice anything, can't ever change anything.",
+      "language": "en",
+      "author": "eren-yeager",
+      "theme": "change",
+      "translations": {
+        "en": "Someone who can't sacrifice anything, can't ever change anything.",
+        "fr": "Celui qui ne peut rien sacrifier ne pourra jamais rien changer.",
+        "es": "Quien no puede sacrificar nada, nunca podrá cambiar nada.",
+        "pt": "Quem não consegue sacrificar nada nunca conseguirá mudar nada.",
+        "de": "Wer nichts opfern kann, kann auch nie etwas verändern.",
+        "it": "Chi non sa sacrificare nulla non potrà mai cambiare nulla.",
+        "ar": "من لا يستطيع التضحية بشيء، لن يستطيع تغيير أي شيء أبدًا.",
+        "zh": "什么都无法舍弃的人，什么也改变不了。"
+      },
+      "source": {
+        "title": {
+          "en": "Attack on Titan"
+        },
+        "reference": "manga, line listed under \"Quotes to be Organized\" on the Wikiquote page (no chapter given). Checked on https://en.wikiquote.org/wiki/Attack_on_Titan."
+      },
+      "status": "published"
+    },
+    {
+      "text": "On that day, mankind received a grim reminder. We lived in fear of the titans, and were disgraced to live in these cages we called walls.",
+      "language": "en",
+      "author": "eren-yeager",
+      "theme": "freedom",
+      "translations": {
+        "en": "On that day, mankind received a grim reminder. We lived in fear of the titans, and were disgraced to live in these cages we called walls.",
+        "fr": "Ce jour-là, l’humanité a reçu un sombre rappel. Nous vivions dans la peur des Titans, et dans la honte de vivre dans ces cages que nous appelions des murs.",
+        "es": "Ese día, la humanidad recibió un sombrío recordatorio. Vivíamos con miedo a los titanes y con la vergüenza de vivir en estas jaulas que llamábamos muros.",
+        "pt": "Naquele dia, a humanidade recebeu um lembrete sombrio. Vivíamos com medo dos titãs, e com a vergonha de viver nestas jaulas que chamávamos de muros.",
+        "de": "An jenem Tag erhielt die Menschheit eine düstere Erinnerung. Wir lebten in Furcht vor den Titanen und schämten uns, in diesen Käfigen zu leben, die wir Mauern nannten.",
+        "it": "Quel giorno, l’umanità ricevette un cupo promemoria. Vivevamo nel terrore dei Titani e con la vergogna di vivere in queste gabbie che chiamavamo mura.",
+        "ar": "في ذلك اليوم، تلقّت البشرية تذكيرًا قاسيًا. كنا نعيش في خوف من العمالقة، ونخجل من العيش داخل هذه الأقفاص التي كنا نسميها أسوارًا.",
+        "zh": "那一天，人类得到了一次惨痛的提醒。我们活在对巨人的恐惧之中，还要耻辱地生活在这些我们称之为城墙的牢笼里。"
+      },
+      "source": {
+        "title": {
+          "en": "Attack on Titan"
+        },
+        "reference": "manga and anime, chapters 1 and 2, episodes 1 and 2 (section \"Fall of Shiganshina\" of the Wikiquote page). Checked on https://en.wikiquote.org/wiki/Attack_on_Titan."
+      },
+      "status": "published"
+    },
+    {
+      "text": "One must learn to judge things via the perceived truths that one receives from others.",
+      "language": "en",
+      "author": "asuka-langley-soryu",
+      "theme": "truth-philosophy-and-ethics",
+      "translations": {
+        "en": "One must learn to judge things via the perceived truths that one receives from others.",
+        "fr": "Il faut apprendre à juger les choses à partir des vérités perçues que l’on reçoit des autres.",
+        "es": "Hay que aprender a juzgar las cosas a través de las verdades percibidas que uno recibe de los demás.",
+        "pt": "É preciso aprender a julgar as coisas por meio das verdades percebidas que recebemos dos outros.",
+        "de": "Man muss lernen, die Dinge anhand der wahrgenommenen Wahrheiten zu beurteilen, die man von anderen erhält.",
+        "it": "Bisogna imparare a giudicare le cose attraverso le verità percepite che si ricevono dagli altri.",
+        "ar": "على المرء أن يتعلم الحكم على الأشياء من خلال الحقائق المُدرَكة التي يتلقاها من الآخرين.",
+        "zh": "人必须学会依据从他人那里得到的、自己所感知的真相来判断事物。"
+      },
+      "source": {
+        "title": {
+          "en": "Neon Genesis Evangelion"
+        },
+        "reference": "anime, season 1, episode 26 (numbering of the Wikiquote page). Checked on https://en.wikiquote.org/wiki/Neon_Genesis_Evangelion."
+      },
+      "status": "published"
+    },
+    {
+      "text": "You misunderstood from the very beginning. You just believed what you wanted to believe.",
+      "language": "en",
+      "author": "rei-ayanami",
+      "theme": "mind",
+      "translations": {
+        "en": "You misunderstood from the very beginning. You just believed what you wanted to believe.",
+        "fr": "Tu t’es trompé dès le début. Tu as simplement cru ce que tu voulais croire.",
+        "es": "Lo entendiste mal desde el principio. Solo creíste lo que querías creer.",
+        "pt": "Você entendeu errado desde o começo. Você só acreditou no que queria acreditar.",
+        "de": "Du hast es von Anfang an falsch verstanden. Du hast einfach das geglaubt, was du glauben wolltest.",
+        "it": "Hai frainteso fin dall’inizio. Hai semplicemente creduto a ciò che volevi credere.",
+        "ar": "لقد أسأتَ الفهم منذ البداية. أنت فقط صدّقتَ ما أردتَ تصديقه.",
+        "zh": "你从一开始就误会了。你只是相信了自己想相信的东西。"
+      },
+      "source": {
+        "title": {
+          "en": "Neon Genesis Evangelion"
+        },
+        "reference": "film The End of Evangelion (1997), line listed under that title on the Wikiquote page. Checked on https://en.wikiquote.org/wiki/Neon_Genesis_Evangelion."
+      },
+      "status": "published"
+    },
+    {
+      "text": "No matter what darkness may await me, even if it means killing you, I will meet it head on. And whatever happens, I will get that power. From this point on I am an avenger.",
+      "language": "en",
+      "author": "sasuke-uchiha",
+      "theme": "courage",
+      "translations": {
+        "en": "No matter what darkness may await me, even if it means killing you, I will meet it head on. And whatever happens, I will get that power. From this point on I am an avenger.",
+        "fr": "Quelles que soient les ténèbres qui m’attendent, même s’il faut pour cela te tuer, je les affronterai de plein fouet. Et quoi qu’il arrive, j’obtiendrai cette puissance. À partir de maintenant, je suis un vengeur.",
+        "es": "No importa qué oscuridad me aguarde, aunque eso signifique matarte, la enfrentaré de frente. Y pase lo que pase, conseguiré ese poder. A partir de ahora soy un vengador.",
+        "pt": "Não importa que escuridão me aguarde, mesmo que isso signifique matar você, eu a enfrentarei de frente. E aconteça o que acontecer, eu vou conquistar esse poder. A partir de agora, sou um vingador.",
+        "de": "Egal welche Dunkelheit mich erwartet, selbst wenn es bedeutet, dich zu töten, ich werde ihr direkt entgegentreten. Und was auch geschieht, ich werde diese Macht bekommen. Von nun an bin ich ein Rächer.",
+        "it": "Qualunque oscurità mi attenda, anche se significa ucciderti, la affronterò a testa alta. E qualunque cosa accada, otterrò quel potere. Da questo momento sono un vendicatore.",
+        "ar": "مهما كان الظلام الذي ينتظرني، حتى لو كان ذلك يعني قتلك، سأواجهه وجهًا لوجه. ومهما حدث، سأحصل على تلك القوة. منذ هذه اللحظة أنا منتقم.",
+        "zh": "无论有什么样的黑暗在等着我，即使意味着杀死你，我也会正面迎上。不管发生什么，我都要得到那份力量。从现在起，我是一名复仇者。"
+      },
+      "source": {
+        "title": {
+          "en": "Naruto"
+        },
+        "reference": "anime, English dub, season 3, episode 48 (numbering of the Wikiquote page). Checked on https://en.wikiquote.org/wiki/Naruto."
+      },
+      "status": "published"
+    },
+    {
+      "text": "When that day comes, I hope you're not too disappointed. I've beaten you once, and I'll do it again.",
+      "language": "en",
+      "author": "son-goku",
+      "theme": "resilience",
+      "translations": {
+        "en": "When that day comes, I hope you're not too disappointed. I've beaten you once, and I'll do it again.",
+        "fr": "Quand ce jour viendra, j’espère que tu ne seras pas trop déçu. Je t’ai battu une fois, et je recommencerai.",
+        "es": "Cuando llegue ese día, espero que no te decepciones demasiado. Ya te derroté una vez, y lo haré de nuevo.",
+        "pt": "Quando esse dia chegar, espero que você não fique muito decepcionado. Eu já te derrotei uma vez e vou fazer isso de novo.",
+        "de": "Wenn dieser Tag kommt, hoffe ich, dass du nicht allzu enttäuscht bist. Ich habe dich einmal besiegt, und ich werde es wieder tun.",
+        "it": "Quando verrà quel giorno, spero che non sarai troppo deluso. Ti ho battuto una volta e lo farò di nuovo.",
+        "ar": "حين يأتي ذلك اليوم، آمل ألا تصاب بخيبة أمل كبيرة. لقد هزمتك مرة، وسأفعلها مجددًا.",
+        "zh": "那一天到来的时候，希望你别太失望。我打败过你一次，还会再打败你一次。"
+      },
+      "source": {
+        "title": {
+          "en": "Dragon Ball"
+        },
+        "reference": "anime, season 9, episode 26 (numbering of the Wikiquote page). Checked on https://en.wikiquote.org/wiki/Dragon_Ball."
+      },
+      "status": "published"
+    }
+  ]
+}

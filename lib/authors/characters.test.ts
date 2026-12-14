@@ -67,7 +67,9 @@ describe("the data file", () => {
   it("holds only valid pictures of manga characters of the catalogue, none of them with a portrait, none of them taken down", async () => {
     const file = JSON.parse(await readFile(new URL("../../data/character-images.json", import.meta.url), "utf8")) as CharacterImages;
     const authors = JSON.parse(await readFile(new URL("../../data/catalogue-authors.v1.json", import.meta.url), "utf8")) as { authors: Array<{ slug: string; category?: string }> };
-    const manga = new Set(authors.authors.filter((author) => author.category === "manga").map((author) => author.slug));
+    // The manga characters of the catalogue: the author file, and the characters that the quote batches add (v8 registered 30).
+    const batches = await Promise.all(["v5", "v6", "v7", "v8"].map(async (version) => JSON.parse(await readFile(new URL(`../../data/catalogue-quotes.${version}.json`, import.meta.url), "utf8")) as { authors?: Array<{ slug: string; category?: string }> }));
+    const manga = new Set([...authors.authors, ...batches.flatMap((batch) => batch.authors ?? [])].filter((author) => author.category === "manga").map((author) => author.slug));
 
     assert.ok(Array.isArray(file.removed) && file.removed.every((id) => Number.isInteger(id) && id > 0));
     for (const slug of file.skipped ?? []) {

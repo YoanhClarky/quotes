@@ -19,6 +19,7 @@ export const MIGRATION_FILES = [
   "008_repair_accents.sql",
   "009_reviews.sql",
   "010_visual_events.sql",
+  "011_repair_dub_wording.sql",
 ] as const;
 
 export function migrationUrl(file: string): URL {

@@ -10,8 +10,8 @@
     "optimus-prime",
     "ryu",
     "sora",
-    "wario",
     "waluigi",
+    "wario",
     "wikipe-tan"
   ],
   "characters": {
@@ -135,6 +135,21 @@
         "height": 345
       }
     },
+    "c-c": {
+      "anilist": 1111,
+      "name": "C.C.",
+      "work": "Code Geass: Lelouch of the Rebellion",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b1111-UhmlFtRFrnWa.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b1111-UhmlFtRFrnWa.png",
+        "width": 230,
+        "height": 345
+      }
+    },
     "cell": {
       "anilist": 3908,
       "name": "Cell",
@@ -178,6 +193,36 @@
         "url": "https://s4.anilist.co/file/anilistcdn/character/large/b2827-XDpzQoIQSPL8.jpg",
         "width": 230,
         "height": 358
+      }
+    },
+    "daisuke-jigen": {
+      "anilist": 1045,
+      "name": "Daisuke Jigen",
+      "work": "Lupin the 3rd",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/1045-5VLjexUmCT6p.jpg",
+        "width": 100,
+        "height": 156
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/1045-5VLjexUmCT6p.jpg",
+        "width": 230,
+        "height": 358
+      }
+    },
+    "diavolo": {
+      "anilist": 27155,
+      "name": "Diavolo",
+      "work": "JoJo's Bizarre Adventure: Golden Wind",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b27155-ZqYlVLxAZjzV.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b27155-ZqYlVLxAZjzV.png",
+        "width": 230,
+        "height": 345
       }
     },
     "dio-brando": {
@@ -240,6 +285,21 @@
         "height": 345
       }
     },
+    "faye-valentine": {
+      "anilist": 2,
+      "name": "Faye Valentine",
+      "work": "Cowboy Bebop",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b2-0Iszg6Izgt4p.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b2-0Iszg6Izgt4p.png",
+        "width": 230,
+        "height": 345
+      }
+    },
     "franky": {
       "anilist": 64,
       "name": "Franky",
@@ -281,6 +341,21 @@
       },
       "large": {
         "url": "https://s4.anilist.co/file/anilistcdn/character/large/b1662-4E5J0LX9jZKZ.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "gintoki-sakata": {
+      "anilist": 672,
+      "name": "Gintoki Sakata",
+      "work": "Gintama",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b672-cP5VPriN67xJ.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b672-cP5VPriN67xJ.png",
         "width": 230,
         "height": 345
       }
@@ -328,6 +403,36 @@
         "url": "https://s4.anilist.co/file/anilistcdn/character/large/2551.jpg",
         "width": 225,
         "height": 350
+      }
+    },
+    "griffith": {
+      "anilist": 424,
+      "name": "Griffith",
+      "work": "Berserk",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b424-Jfrsf8I7zBps.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b424-Jfrsf8I7zBps.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "guts": {
+      "anilist": 422,
+      "name": "Guts",
+      "work": "Berserk",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b422-XTaiTuvRohsV.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b422-XTaiTuvRohsV.png",
+        "width": 230,
+        "height": 345
       }
     },
     "himura-kenshin": {
@@ -420,6 +525,21 @@
         "height": 345
       }
     },
+    "jin": {
+      "anilist": 391,
+      "name": "Jin",
+      "work": "Samurai Champloo",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b391-f9fHDJEEFzn1.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b391-f9fHDJEEFzn1.png",
+        "width": 230,
+        "height": 345
+      }
+    },
     "jiraiya-naruto": {
       "anilist": 2423,
       "name": "Jiraiya",
@@ -431,6 +551,51 @@
       },
       "large": {
         "url": "https://s4.anilist.co/file/anilistcdn/character/large/b2423-RO5MyoXSA9OL.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "jonathan-joestar": {
+      "anilist": 8087,
+      "name": "Jonathan Joestar",
+      "work": "JoJo's Bizarre Adventure (TV)",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b8087-GTrObHQvujB5.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b8087-GTrObHQvujB5.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "jotaro-kujo": {
+      "anilist": 4003,
+      "name": "Joutarou Kuujou",
+      "work": "JoJo's Bizarre Adventure (TV)",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b4003-gWDSEGbeOAll.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b4003-gWDSEGbeOAll.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "kagome-higurashi": {
+      "anilist": 1354,
+      "name": "Kagome Higurashi",
+      "work": "InuYasha",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b1354-PuUTCSX7UzKA.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b1354-PuUTCSX7UzKA.png",
         "width": 230,
         "height": 345
       }
@@ -525,6 +690,36 @@
         "height": 360
       }
     },
+    "kikyo": {
+      "anilist": 1359,
+      "name": "Kikyou",
+      "work": "InuYasha",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b1359-AFczK1HRd3ub.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b1359-AFczK1HRd3ub.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "koichi-zenigata": {
+      "anilist": 1048,
+      "name": "Kouichi Zenigata",
+      "work": "Lupin the 3rd",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b1048-GDlCKww1le0Q.jpg",
+        "width": 100,
+        "height": 156
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b1048-GDlCKww1le0Q.jpg",
+        "width": 230,
+        "height": 358
+      }
+    },
     "krillin": {
       "anilist": 2159,
       "name": "Kuririn",
@@ -570,6 +765,21 @@
         "height": 345
       }
     },
+    "lelouch-vi-britannia": {
+      "anilist": 417,
+      "name": "Lelouch Lamperouge",
+      "work": "Code Geass: Lelouch of the Rebellion",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b417-gVLmIJu9phcK.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b417-gVLmIJu9phcK.png",
+        "width": 230,
+        "height": 345
+      }
+    },
     "light-yagami": {
       "anilist": 80,
       "name": "Light Yagami",
@@ -583,6 +793,21 @@
         "url": "https://s4.anilist.co/file/anilistcdn/character/large/b80-26EhwSsSqQ50.png",
         "width": 230,
         "height": 345
+      }
+    },
+    "lupin-iii": {
+      "anilist": 1044,
+      "name": "Arsène Lupin III",
+      "work": "Lupin the 3rd",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/1044-UriNGSc2CKPO.jpg",
+        "width": 100,
+        "height": 156
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/1044-UriNGSc2CKPO.jpg",
+        "width": 230,
+        "height": 358
       }
     },
     "madara-uchiha": {
@@ -690,6 +915,21 @@
         "height": 345
       }
     },
+    "miroku": {
+      "anilist": 1356,
+      "name": "Miroku",
+      "work": "InuYasha",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b1356-rLhVHJzPY0Mp.jpg",
+        "width": 100,
+        "height": 157
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b1356-rLhVHJzPY0Mp.jpg",
+        "width": 230,
+        "height": 361
+      }
+    },
     "misa-amane": {
       "anilist": 835,
       "name": "Misa Amane",
@@ -765,6 +1005,21 @@
         "height": 350
       }
     },
+    "mugen": {
+      "anilist": 390,
+      "name": "Mugen",
+      "work": "Samurai Champloo",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b390-30DZg8NvIrVk.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b390-30DZg8NvIrVk.png",
+        "width": 230,
+        "height": 345
+      }
+    },
     "nagato": {
       "anilist": 3180,
       "name": "Pain",
@@ -795,6 +1050,21 @@
         "height": 345
       }
     },
+    "naraku": {
+      "anilist": 1367,
+      "name": "Naraku",
+      "work": "InuYasha",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/1367.jpg",
+        "width": 93,
+        "height": 144
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/1367.jpg",
+        "width": 225,
+        "height": 350
+      }
+    },
     "naruto-uzumaki": {
       "anilist": 17,
       "name": "Naruto Uzumaki",
@@ -808,6 +1078,21 @@
         "url": "https://s4.anilist.co/file/anilistcdn/character/large/b17-phjcWCkRuIhu.png",
         "width": 230,
         "height": 345
+      }
+    },
+    "near": {
+      "anilist": 464,
+      "name": "Nate River",
+      "work": "Death Note",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/n464-6KeJpU6g7Hwj.jpg",
+        "width": 100,
+        "height": 153
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/n464-6KeJpU6g7Hwj.jpg",
+        "width": 230,
+        "height": 351
       }
     },
     "neji-hyuga": {
@@ -836,6 +1121,21 @@
       },
       "large": {
         "url": "https://s4.anilist.co/file/anilistcdn/character/large/b127518-NRlq1CQ1v1ro.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "nicholas-d-wolfwood": {
+      "anilist": 722,
+      "name": "Nicholas D. Wolfwood",
+      "work": "Trigun",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b722-Ernx5wHAXugB.jpg",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b722-Ernx5wHAXugB.jpg",
         "width": 230,
         "height": 345
       }
@@ -1065,6 +1365,21 @@
         "height": 345
       }
     },
+    "sailor-galaxia": {
+      "anilist": 4900,
+      "name": "Sailor Galaxia",
+      "work": "Sailor Moon Sailor Stars",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b4900-tZaavKaGHeMJ.jpg",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b4900-tZaavKaGHeMJ.jpg",
+        "width": 230,
+        "height": 345
+      }
+    },
     "sailor-jupiter": {
       "anilist": 2825,
       "name": "Makoto Kino",
@@ -1200,6 +1515,21 @@
         "height": 345
       }
     },
+    "saito-hajime": {
+      "anilist": 1409,
+      "name": "Hajime Saitou",
+      "work": "Rurouni Kenshin",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b1409-V7taAezM5IUI.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b1409-V7taAezM5IUI.png",
+        "width": 230,
+        "height": 345
+      }
+    },
     "sakura-haruno": {
       "anilist": 145,
       "name": "Sakura Haruno",
@@ -1230,6 +1560,21 @@
         "height": 345
       }
     },
+    "sango": {
+      "anilist": 1355,
+      "name": "Sango",
+      "work": "InuYasha",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b1355-zPTmTwhMXQbt.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b1355-zPTmTwhMXQbt.png",
+        "width": 230,
+        "height": 345
+      }
+    },
     "sanji": {
       "anilist": 305,
       "name": "Sanji",
@@ -1243,6 +1588,21 @@
         "url": "https://s4.anilist.co/file/anilistcdn/character/large/b305-6lisPmHtCnLT.png",
         "width": 230,
         "height": 350
+      }
+    },
+    "sanosuke-sagara": {
+      "anilist": 149,
+      "name": "Sanosuke Sagara",
+      "work": "Rurouni Kenshin",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b149-YxCJj4qtMUzB.jpg",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b149-YxCJj4qtMUzB.jpg",
+        "width": 230,
+        "height": 345
       }
     },
     "sasuke-uchiha": {
@@ -1275,6 +1635,21 @@
         "height": 345
       }
     },
+    "seijuro-hiko": {
+      "anilist": 2406,
+      "name": "Seijuurou Hiko",
+      "work": "Rurouni Kenshin",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b2406-qs91arelv3df.png",
+        "width": 100,
+        "height": 156
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b2406-qs91arelv3df.png",
+        "width": 230,
+        "height": 358
+      }
+    },
     "serena": {
       "anilist": 87632,
       "name": "Serena",
@@ -1286,6 +1661,21 @@
       },
       "large": {
         "url": "https://s4.anilist.co/file/anilistcdn/character/large/b87632-CmNJcY4TdybY.jpg",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "sesshomaru": {
+      "anilist": 1358,
+      "name": "Sesshoumaru",
+      "work": "InuYasha",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b1358-oR7bIGfc5pnX.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b1358-oR7bIGfc5pnX.png",
         "width": 230,
         "height": 345
       }
@@ -1365,6 +1755,36 @@
         "height": 345
       }
     },
+    "spike-spiegel": {
+      "anilist": 1,
+      "name": "Spike Spiegel",
+      "work": "Cowboy Bebop",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b1-ChxaldmieFlQ.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b1-ChxaldmieFlQ.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "suzaku-kururugi": {
+      "anilist": 559,
+      "name": "Suzaku Kururugi",
+      "work": "Code Geass: Lelouch of the Rebellion",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b559-KRvTdc6zdCuU.jpg",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b559-KRvTdc6zdCuU.jpg",
+        "width": 230,
+        "height": 345
+      }
+    },
     "tanjiro-kamado": {
       "anilist": 126071,
       "name": "Tanjirou Kamado",
@@ -1406,6 +1826,21 @@
       },
       "large": {
         "url": "https://s4.anilist.co/file/anilistcdn/character/large/b5499-Cn9kTD2J9dU5.png",
+        "width": 230,
+        "height": 345
+      }
+    },
+    "tomoyo-daidouji": {
+      "anilist": 3120,
+      "name": "Tomoyo Daidouji",
+      "work": "Cardcaptor Sakura",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/b3120-oZ4uB6NX5ReK.png",
+        "width": 100,
+        "height": 150
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/b3120-oZ4uB6NX5ReK.png",
         "width": 230,
         "height": 345
       }
@@ -1528,6 +1963,21 @@
         "url": "https://s4.anilist.co/file/anilistcdn/character/large/b913-NIFkKazWM8VO.png",
         "width": 230,
         "height": 345
+      }
+    },
+    "william-zeppeli": {
+      "anilist": 18062,
+      "name": "Will A. Zeppeli",
+      "work": "JoJo's Bizarre Adventure (TV)",
+      "medium": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/medium/18062-FjIMwcBJra9L.jpg",
+        "width": 100,
+        "height": 133
+      },
+      "large": {
+        "url": "https://s4.anilist.co/file/anilistcdn/character/large/18062-FjIMwcBJra9L.jpg",
+        "width": 230,
+        "height": 307
       }
     },
     "yamcha": {
